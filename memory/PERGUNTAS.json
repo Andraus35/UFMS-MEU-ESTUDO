@@ -84,6 +84,16 @@
         "Prioridade da proxima sessao: mesclar, rodar a n1d e abrir o E57",
         "Processo: manter lote, PR draft e E56/E57 a cada sessao"
       ]
+    },
+    {
+      "registrado_em": "2026-11-28T19:43:10Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #224) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
+      "respostas": [
+        "Limites do lote GATES-NOTEBOOK (#224): ligar G1-G3 ao volta_n1, termos secretos por canário, rubrica humana e calibração, pré-teste da superfície e Configurar chat",
+        "ROADMAP: manter RM-09 ativo (RM-08 segue bloqueado)",
+        "FILA: rodar a n1d depois do merge, com gates ligados",
+        "Merge do #224: após o lote completo"
+      ]
     }
   ]
 }
