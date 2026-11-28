@@ -5,7 +5,7 @@
 ## Bloco A: fechar o ciclo aberto (abrir primeiro)
 | # | Tipo | O que perguntar | Recomendado |
 |---|---|---|---|
-| A1 | decisão | **Mesclar o PR #222** (preparo da rodada `n1d`)? Conferir CI no head exato antes. | Mesclar |
+| A1 | decisão | **Mesclar o PR #223** (persistência pós-merge: recibo do #222 e ajustes de registro), se ainda estiver aberto? Conferir CI no head exato antes. (O #222, preparo da rodada `n1d`, **já foi mesclado**.) | Mesclar |
 | A2 | ato dele | **"Review request" do App Claude** (configurações do GitHub): o que pede? O App no `entrada` supera a P8; aceitar só o necessário ao despertar; reduzir o App ao `entrada` (tirar `Sistema-Operacional-de-Trading--SOT` e `Inteligencia-SOT`) e o escopo `workflows`. | Não aceitar sem ler; reduzir |
 | A3 | ato dele | **Revogar o anexo do `entrada`** da sessão (e o `add_repo` se repete na sessão nova). | Revogar ao fim do lote |
 
