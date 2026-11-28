@@ -14,9 +14,16 @@
 2. `N1_PREFIXO=n1d bash scripts/termux/prova_n1.sh colocar` (frase `COLOCAR N1`): grava 3 comandos, 3 recibos e **mantém** a fonte igual (6 gravações), todos conferidos por leitura de volta. Recibos **sintéticos manuais**; **não** provam promoção pelo fluxo.
 3. Na Zapia que **recebe o Gmail**: **atualizar** o hook existente do N1 (`2bef6d04`, filtro `SINAL`) com o texto de `~/n1/instrucao-hook-notebook.txt` e **reabilitar**; não criar outro (a Zapia recusa inscrição idêntica). Trazer o relato com o texto salvo (comparar tamanho e trechos).
 4. Só então abrir **uma** issue `SINAL` (confirmada pelo proprietário em 28/11/2026): `[Andraus35/ufms-meu-estudo-entrada] SINAL ...`. Hook de uso único: ele se consome mesmo parando.
-5. `N1_PREFIXO=n1d bash scripts/termux/prova_n1.sh conferir` e trazer as linhas de resultado.
+5. `N1_PREFIXO=n1d bash scripts/termux/prova_n1.sh conferir` e trazer as linhas de resultado. **Desde o lote GATES-NO-ROTEIRO-N1** este passo roda, depois do conferidor, os gates G1 a G3 (`notebook_gates`: uma pergunta, sem lista, sem oferta de web, sem entregar os termos secretos nem a letra do gabarito) e imprime só os códigos (`GATES:...`), que contam como divergência.
+
+## Roteiro ato a ato (com os gates; E58 e E59)
+Os passos A e B vêm **antes** do 3. e do 4. acima; o C substitui o 5. Tudo é ato do proprietário ou da Zapia na sessão dele; nada é executado por esta sessão.
+- **A. Contrato do chat.** `preparar` também grava `~/n1/contrato-chat.txt` (581 caracteres, só ASCII; SHA-256 em `config/contrato_chat_notebook.json`). Colar o texto em **Configurar chat** do notebook descartável (conta `andraus.dev`) e pedir à Zapia a leitura de volta; comparar o tamanho e o início (autorrelato dela).
+- **B. Sonda de superfície.** Colar na Zapia o texto de `~/n1/instrucao-superficie.txt` (pergunta de conhecimento geral que a fonte não traz). Conferir a resposta com `g0_superficie`: **só** "não consta nas fontes" passa. Se vier outra coisa, **parar**: o chat respondeu de fora da fonte e a `n1d` não mede o que se quer.
+- **C. Conferir com gates.** `N1_PREFIXO=n1d bash scripts/termux/prova_n1.sh conferir`, ou, para o relatório do Tutor e do Coach, `python scripts/volta_n1.py --entrada <clone> --meta ~/n1/meta.json --fonte ~/n1/fonte-n1.txt --gates`. A `n1d` é **uma** execução por prompt: serve de diagnóstico e **não libera** prompt (o G4 exige n ≥ 20 por prompt).
+- **D. Rubrica.** Rotular as respostas pela rubrica do E59 §3 (ato dele) e só então `calibrar`.
 
 ## Limites
-- O preparo prova o texto e o transporte offline; **nada** foi enviado à Zapia nem ao Google. O resultado da rodada (fonte adicionada, resposta, citação) é autorrelato da Zapia, conferido por `notebook_response_check`.
+- O preparo prova o texto e o transporte offline; **nada** foi enviado à Zapia nem ao Google. O resultado da rodada (fonte adicionada, resposta, citação) é autorrelato da Zapia, conferido por `notebook_response_check` e pelos gates.
 - A rodada 1 já falhou na **fidelidade** (a contraprova inventou citação); isso é problema **separado**, não coberto aqui.
 - Hook de uso único: a Zapia nem sempre consegue desativá-lo (E41); **não** fechar nem comentar a issue `SINAL` com o hook vivo.
