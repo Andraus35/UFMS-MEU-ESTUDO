@@ -4,15 +4,15 @@
 
 ## 0. Por onde começar (nesta ordem)
 1. START de engenharia e `python scripts/next_task.py` (diz o ciclo e o próximo item: hoje `N1-RODADA-4`).
-2. **Conferir no GitHub o PR #222** (draft, lote `N1-RODADA-4` só de preparo; CI `validate` estava verde nos heads `f86f1e5` e `1989dfe`; o head avança a cada registro de persistência: confira o último) e perguntar ao proprietário: **"Mesclar #222?"** (merge só por pedido dele, citando PR e head, CI verde no head exato; "Mesclar" vale com um só PR aberto).
-3. Depois do merge: `git fetch origin main <branch>`, `git reset --hard origin/main`, `git merge -s ours origin/<branch>` e push normal (o squash recusa o push direto). O recibo do merge entra no **primeiro commit** do lote seguinte (`python scripts/record_merge_receipt.py ... --apply`, precisa do número do novo PR: abra o PR draft antes).
+2. **O PR #222 já foi MESCLADO** (squash `811440ed8b26eb035059d8023e6bdab0f4758fb3`, CI verde no head `65ec7f8`; pedido dele no chat de 28/11/2026). Conferir no GitHub se o PR de **persistência pós-merge** (#223, draft, só recibo do #222 e ajustes de registro) está aberto: se estiver, perguntar **"Mesclar #223?"** (CI verde no head exato); se já estiver mesclado, o ciclo está fechado.
+3. Depois de cada merge: `git fetch origin main <branch>`, `git reset --hard origin/main`, `git merge -s ours origin/<branch>` e push normal (o squash recusa o push direto). O recibo do merge entra no **primeiro commit** do lote seguinte (`python scripts/record_merge_receipt.py ... --apply`, precisa do número do novo PR: abra o PR draft antes).
 4. **Rodar a rodada `n1d` com o proprietário** (E48, `docs/governanca/E48_N1_RODADA_4_PREPARO.md`; os atos são dele, no Termux e na Zapia que recebe o Gmail; só depois eu abro **uma** issue `SINAL`, já confirmada por ele). O item só fecha quando o resultado for **conferido por código** (entrega `E48_N1_RODADA_4.md`, ainda inexistente).
 
 5. **Abrir as pendências com perguntas automatizadas:** `docs/governanca/E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md` (blocos A a E: decisões, limites e atos dele; abrir o bloco A primeiro; não repetir o que `memory/PERGUNTAS.json` já registra).
 
 ## 1. Onde estamos (28/11/2026)
-- `main` tem os PRs **#213 a #221** mesclados; último merge: **#221**, squash `2c1b53db6ddfa11d42350293f91ad7bcc919f77f`, e antes dele **#220** (`1f53718ba704c4356562137543f5a200a03204dd`) e **#219** (`4368e00d31f8917f6ed9b3c8dd2867d4759b4b6e`). Ciclo ativo: **#222**.
-- Entregas do dia: hook de perguntas que **persiste** o estado e as respostas (`memory/PERGUNTAS.json`, `scripts/registrar_perguntas.py`) com fallback do transcript corrigido; **canal de engenharia provado** (`notebook_listar`, `tec_listar_cadernos`, `tec_estrutura_caderno`, passo 5); hook ENG **v14** (3927 caracteres) na Zapia; sinônimo `items` no validador; **rotina de despertar** criada e provada em 4 execuções (`E54_PROVA_DESPERTAR_ROTINA.md`); **emenda E54 da S6-R6** (Issues no `zapia token`) e perfil `privado_issues` (padrão issue #12; **sonda real CONFERE**, 28/11 13:08); **resumo do canal no START do broker** (`--entrada`, E55) e rodada Tutor–Coach sintética com subagentes reais (a saída do Coach foi recusada por `REFS`); filtro de CPF ignora **hash hexadecimal inteiro** (`FILTRO-HASH-CPF`, E56_FILTRO_CPF_EM_HASHES; 0 falsos positivos em 20.000 hashes); `state/WORKFLOW.json` arquivado (59,6 KB); **N1-RODADA-4, só o preparo** (#222): hook do Notebook **v4** (conta, código por etapa, critério de fonte), `N1_PREFIXO` no roteiro.
+- `main` tem os PRs **#213 a #222** mesclados; último merge: **#222**, squash `811440ed8b26eb035059d8023e6bdab0f4758fb3`, e antes dele **#221** (`2c1b53db6ddfa11d42350293f91ad7bcc919f77f`), **#220** (`1f53718ba704c4356562137543f5a200a03204dd`) e **#219** (`4368e00d31f8917f6ed9b3c8dd2867d4759b4b6e`). Ciclo ativo: **#223** (persistência pós-merge, draft).
+- Entregas do dia: hook de perguntas que **persiste** o estado e as respostas (`memory/PERGUNTAS.json`, `scripts/registrar_perguntas.py`) com fallback do transcript corrigido; **canal de engenharia provado** (`notebook_listar`, `tec_listar_cadernos`, `tec_estrutura_caderno`, passo 5); hook ENG **v14** (3927 caracteres) na Zapia; sinônimo `items` no validador; **rotina de despertar** criada e provada em 4 execuções (`E54_PROVA_DESPERTAR_ROTINA.md`); **emenda E54 da S6-R6** (Issues no `zapia token`) e perfil `privado_issues` (padrão issue #12; **sonda real CONFERE**, 28/11 13:08); **resumo do canal no START do broker** (`--entrada`, E55) e rodada Tutor–Coach sintética com subagentes reais (a saída do Coach foi recusada por `REFS`); filtro de CPF ignora **hash hexadecimal inteiro** (`FILTRO-HASH-CPF`, E56_FILTRO_CPF_EM_HASHES; 0 falsos positivos em 20.000 hashes); `state/WORKFLOW.json` arquivado (59,6 KB); **N1-RODADA-4, só o preparo** (#222, **mesclado**): hook do Notebook **v4** (conta, código por etapa, critério de fonte), `N1_PREFIXO` no roteiro.
 - Fila: próximo item liberado `N1-RODADA-4`; bloqueados por ele: `PJ`, `ZAPIA-LIGAR`, `S22-PROVA-MIN` (precisa da frase "Criar a tarefa S22" e de um horário); `RM-08` segue bloqueado (piloto, persistência provada, reauditoria). Estado de estudo: E0, zero eventos; resultados pessoais **desligados**.
 
 ## 2. Como o canal funciona hoje
@@ -34,11 +34,11 @@
 
 ## 3. Pendências do proprietário
 1. **Revisar o "Review request" pendente do App Claude** (nas configurações do GitHub) e contar o que ele pede **antes de aceitar**; o App no `entrada` está lá por decisão dele (despertar) e **supera a P8**.
-2. Rodar a rodada `n1d` (E48 §"Como rodar") **depois** do merge do #222.
+2. Rodar a rodada `n1d` (E48 §"Como rodar"): o #222 **já está na `main`**, então `git pull --ff-only origin main` no Termux basta.
 3. Revogar o anexo do `entrada` ao fim; PJ, RM-08 e `S22-PROVA-MIN` seguem dele.
 
 ## 4. Ordem das tarefas (uma por vez, merge antes de mudar de frente)
-1. Mesclar o #222 (pedido dele) → 2. rodar e conferir a `n1d` (fecha `N1-RODADA-4`) → 3. se a Zapia travar, voltar a diagnóstico do N1 (E47, E48) → 4. `RODADA-NO-START` evoluir: gravar a rodada Tutor–Coach no `entrada` com subagentes reais (hoje só sintética) → 5. `ZAPIA-LIGAR`, PJ e RM-08 só com os atos dele.
+1. (feito: #222 mesclado; só falta mesclar o #223 de persistência) → 2. rodar e conferir a `n1d` (fecha `N1-RODADA-4`) → 3. se a Zapia travar, voltar a diagnóstico do N1 (E47, E48) → 4. `RODADA-NO-START` evoluir: gravar a rodada Tutor–Coach no `entrada` com subagentes reais (hoje só sintética) → 5. `ZAPIA-LIGAR`, PJ e RM-08 só com os atos dele.
 
 ## 5. Armadilhas
 - `state/WORKFLOW.json` ~59,6 KB (limite 64 KiB); HANDOFF ~57,8 KB (orçamento 60 KiB): arquive antes de crescer.
