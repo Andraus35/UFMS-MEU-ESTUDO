@@ -1,31 +1,36 @@
-# E56: ponto de retomada depois do lote de 28/11/2026 (canal pronto, rotina de despertar, rodada Tutor–Coach)
+# E56: ponto de retomada no fim da sessão de 28/11/2026 (leia depois do START; é onde a próxima sessão COMEÇA)
 
-**Natureza:** registro de **continuidade**, não contrato nem prova. Estado vivo: `state/WORKFLOW.json` e `python scripts/next_task.py`. **Substitui** o estado do E52 (§1 a §4 e §6); o resto do E52 (armadilhas, decisões) continua válido. Leia depois do START.
+**Natureza:** registro de **continuidade**, não contrato nem prova. Estado vivo e fonte única: `state/WORKFLOW.json` e `python scripts/next_task.py`. **Substitui** o estado do E52 (§1 a §4 e §6); o resto do E52 (armadilhas, decisões) continua válido. Rode sempre o START (`python scripts/bootstrap.py --mode engineering`, `python scripts/single_flow_gate.py --check`) e **confirme no GitHub** o estado do PR antes de afirmá-lo.
+
+## 0. Por onde começar (nesta ordem)
+1. START de engenharia e `python scripts/next_task.py` (diz o ciclo e o próximo item: hoje `N1-RODADA-4`).
+2. **Conferir no GitHub o PR #222** (draft, lote `N1-RODADA-4` só de preparo; CI `validate` estava verde no head `f86f1e5`; o head pode ter avançado com este registro) e perguntar ao proprietário: **"Mesclar #222?"** (merge só por pedido dele, citando PR e head, CI verde no head exato; "Mesclar" vale com um só PR aberto).
+3. Depois do merge: `git fetch origin main <branch>`, `git reset --hard origin/main`, `git merge -s ours origin/<branch>` e push normal (o squash recusa o push direto). O recibo do merge entra no **primeiro commit** do lote seguinte (`python scripts/record_merge_receipt.py ... --apply`, precisa do número do novo PR: abra o PR draft antes).
+4. **Rodar a rodada `n1d` com o proprietário** (E48, `docs/governanca/E48_N1_RODADA_4_PREPARO.md`; os atos são dele, no Termux e na Zapia que recebe o Gmail; só depois eu abro **uma** issue `SINAL`, já confirmada por ele). O item só fecha quando o resultado for **conferido por código** (entrega `E48_N1_RODADA_4.md`, ainda inexistente).
 
 ## 1. Onde estamos (28/11/2026)
-- `main` tem os PRs **#213 a #219** mesclados (squash do #219: `4368e00d31f8917f6ed9b3c8dd2867d4759b4b6e`). Ciclo ativo: **#220** (lote de reconciliação; draft). Merge **só por pedido do proprietário**, CI verde no head exato ("Mesclar" vale com um só PR aberto).
-- Entregas: hook de perguntas que **persiste** o estado e as respostas (`memory/PERGUNTAS.json`, `scripts/registrar_perguntas.py`, E53 do hook); **canal de engenharia provado** para `notebook_listar`, `tec_listar_cadernos`, `tec_estrutura_caderno` e o **passo 5**; hook ENG **v14** (3927 caracteres) na Zapia; sinônimo `items` aceito no validador; **rotina de despertar** criada e provada em 4 execuções; **emenda E54** da S6-R6 (Issues no `zapia token`) com o perfil `privado_issues`; **resumo do canal no START do broker** (`--entrada`, E55); rodada Tutor–Coach sintética com subagentes reais; `state/WORKFLOW.json` arquivado (59 KB).
+- `main` tem os PRs **#213 a #221** mesclados; último merge: **#221**, squash `2c1b53db6ddfa11d42350293f91ad7bcc919f77f`, e antes dele **#220** (`1f53718ba704c4356562137543f5a200a03204dd`) e **#219** (`4368e00d31f8917f6ed9b3c8dd2867d4759b4b6e`). Ciclo ativo: **#222**.
+- Entregas do dia: hook de perguntas que **persiste** o estado e as respostas (`memory/PERGUNTAS.json`, `scripts/registrar_perguntas.py`) com fallback do transcript corrigido; **canal de engenharia provado** (`notebook_listar`, `tec_listar_cadernos`, `tec_estrutura_caderno`, passo 5); hook ENG **v14** (3927 caracteres) na Zapia; sinônimo `items` no validador; **rotina de despertar** criada e provada em 4 execuções (E54_PROVA_DESPERTAR_ROTINA); **emenda E54 da S6-R6** (Issues no `zapia token`) e perfil `privado_issues` (padrão issue #12; **sonda real CONFERE**, 28/11 13:08); **resumo do canal no START do broker** (`--entrada`, E55) e rodada Tutor–Coach sintética com subagentes reais (a saída do Coach foi recusada por `REFS`); filtro de CPF ignora **hash hexadecimal inteiro** (`FILTRO-HASH-CPF`, E56_FILTRO_CPF_EM_HASHES; 0 falsos positivos em 20.000 hashes); `state/WORKFLOW.json` arquivado (59,6 KB); **N1-RODADA-4, só o preparo** (#222): hook do Notebook **v4** (conta, código por etapa, critério de fonte), `N1_PREFIXO` no roteiro.
+- Fila: próximo item liberado `N1-RODADA-4`; bloqueados por ele: `PJ`, `ZAPIA-LIGAR`, `S22-PROVA-MIN` (precisa da frase "Criar a tarefa S22" e de um horário); `RM-08` segue bloqueado (piloto, persistência provada, reauditoria). Estado de estudo: E0, zero eventos; resultados pessoais **desligados**.
 
 ## 2. Como o canal funciona hoje
-1. Orquestrador grava `pedidos/eng-NNNN.json` (`canal_engenharia.montar_pedido`) no `entrada` e abre a issue `ENG eng-NNNN`; **a 1ª issue às vezes não acorda o hook** (2 de 6): reabra outra issue com o mesmo título após ~5 minutos.
-2. Hook de Gmail (`9f622bbf`) → Zapia opera TEC ou Notebook, grava `respostas/` e abre `RESP eng-NNNN` (resposta em 2 a 5 minutos; a chave pode vir como `items`, aceita).
-3. Rotina de despertar (gatilho GitHub, ambiente Default) grava `registro/` em **branch `claude/adoring-turing-*`**; o orquestrador **confere por código** (`--conferir`) e grava o `registro/` na `main`.
-- `add_repo` do `entrada` (`access: push`) e clone em `/home/user/ufms-meu-estudo-entrada` se repetem em sessão nova; **revogar é ato do proprietário**. Issues `ENG`/`RESP` (#12 em diante): **não fechar nem comentar**.
+1. Orquestrador grava `pedidos/eng-NNNN.json` no `entrada` (`canal_engenharia.montar_pedido`) e abre a issue `ENG eng-NNNN`. **A 1ª issue às vezes não acorda o hook (2 de 6)**: regra de trabalho: sem resposta em ~5 minutos, **reabra outra issue com o mesmo título** (a idempotência do passo 1 evita resposta dupla).
+2. Hook de Gmail (`9f622bbf`) → a Zapia opera TEC ou Notebook, grava `respostas/` e abre `RESP eng-NNNN` (2 a 5 minutos; pode escrever `items`, aceito).
+3. A rotina de despertar (gatilho GitHub "Issue: Aberto" no `entrada`, **filtro Autor = Andraus35**, ambiente Default, sem conectores, prompt `config/rotina_despertar_prompt.txt`, SHA-256 `666d66c7…dda7`) grava `registro/` em **branch `claude/adoring-turing-*`**; o orquestrador **confere por código** (`python scripts/canal_engenharia.py --entrada <clone> --conferir eng-NNNN`) e grava o `registro/` na `main` do `entrada`.
+- `add_repo` do `entrada` (`access: push`) e clone `--depth 1` em `/home/user/ufms-meu-estudo-entrada` **se repetem em sessão nova**; grave só em `comandos/engenharia/`. **Revogar o anexo é ato do proprietário** (revogue ao fim do lote). Issues `ENG`/`RESP` (de #12 em diante): **não fechar nem comentar** com o hook vivo; ao encerrar o canal, desligue o hook e feche em lote. Os 4 branches `claude/adoring-turing-*` **foram excluídos** por ele pelo navegador (a exclusão por este ambiente é recusada); novos branches da rotina vão reaparecer.
+- Hook ENG (v14) na Zapia que recebe o Gmail `souza.merchan`; texto gerado por `python scripts/canal_engenharia.py --entrada . --prompt-hook` (**≤ 3950** caracteres, só ASCII). A Zapia diz "sem diferenças" **sem conferir**: compare tamanho e trechos. Token da Zapia (`github_ufms_repo_token`): fine-grained, só `entrada`, Contents e Issues em escrita, **validade 31/07/2027**.
 
 ## 3. Pendências do proprietário
-1. Sonda do token: `PERFIL=privado_issues bash scripts/termux/verifica_token.sh` (sem mostrar o token).
-2. Excluir pelo navegador os branches `claude/adoring-turing-*` do `entrada` (a exclusão por este ambiente foi **recusada**).
-3. Conferir nos detalhes da rotina se o **filtro Autor = Andraus35** está ativo; revisar o **pedido de permissões pendente** do App Claude antes de aceitar.
-4. Revogar o anexo do `entrada` ao fim; PJ, RM-08, `S22-PROVA-MIN` (frase "Criar a tarefa S22" e horário) e `N1-RODADA-4` seguem dele.
+1. **Revisar o "Review request" pendente do App Claude** (nas configurações do GitHub) e contar o que ele pede **antes de aceitar**; o App no `entrada` está lá por decisão dele (despertar) e **supera a P8**.
+2. Rodar a rodada `n1d` (E48 §"Como rodar") **depois** do merge do #222.
+3. Revogar o anexo do `entrada` ao fim; PJ, RM-08 e `S22-PROVA-MIN` seguem dele.
 
 ## 4. Ordem das tarefas (uma por vez, merge antes de mudar de frente)
-1. Conferir CI e mesclar o #220 (reconciliação). Depois, `git fetch` e `git reset --hard origin/main` + `git merge -s ours origin/<branch>` (squash recusa o push normal).
-2. **`FILTRO-HASH-CPF`** (decidido: isentar campos de hash no `scan_text`, com contraprova de que CPF de verdade segue recusado; muda código de segurança, texto a aprovar).
-3. `N1-RODADA-4` (próximo item liberado; uma issue `SINAL` já confirmada pelo proprietário).
-4. Eventual `RODADA-NO-START` evoluir: chamar os subagentes numa sessão com o clone do `entrada` e gravar a rodada (hoje só sintética, sem gravação).
+1. Mesclar o #222 (pedido dele) → 2. rodar e conferir a `n1d` (fecha `N1-RODADA-4`) → 3. se a Zapia travar, voltar a diagnóstico do N1 (E47, E48) → 4. `RODADA-NO-START` evoluir: gravar a rodada Tutor–Coach no `entrada` com subagentes reais (hoje só sintética) → 5. `ZAPIA-LIGAR`, PJ e RM-08 só com os atos dele.
 
 ## 5. Armadilhas
-- O texto do hook tem de ter **≤ 3950** caracteres, só ASCII; mudar o hook exige a Zapia reaplicar (prompt: `python scripts/canal_engenharia.py --entrada . --prompt-hook`). A Zapia **diz "sem diferenças" sem conferir**: compare o tamanho e trechos.
-- `state/WORKFLOW.json` ~59 KB (limite 64 KiB); o HANDOFF tem orçamento de 60 KiB. Arquive antes de crescer.
-- `.claude/hooks/` e `scripts/agent_entrypoint.py` pedem aprovação expressa do texto; tarefa em lote não mistura frentes.
-- Um subagente real tende a devolver campos extras; a recusa em código é o que protege.
+- `state/WORKFLOW.json` ~59,6 KB (limite 64 KiB); HANDOFF ~57,7 KB (orçamento 60 KiB): arquive antes de crescer.
+- `.claude/hooks/`, `scripts/agent_entrypoint.py`, `scripts/agent_commands.py` e a S6 pedem aprovação expressa do texto; lote não mistura frentes; um PR draft por vez.
+- Um subagente real tende a devolver campos extras; a recusa em código é o que protege. A sonda do token com 404 pode ser **issue inexistente** (use `ISSUE=<n>` que exista).
+- O hook de perguntas do fim do turno pede commit e push de árvore suja: deixe a árvore limpa antes de encerrar.
+- **Não provado:** que a Zapia obedeça ao esqueleto do hook (usa `items`), a frequência da ativação perdida, o consumo do cursor `leitura/orquestrador.json`, o despertar do Tutor e do Coach além do registro, a fidelidade da contraprova do Notebook, e tudo o que for autorrelato dela (confiança B).

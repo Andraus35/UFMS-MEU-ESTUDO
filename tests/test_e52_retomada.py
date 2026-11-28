@@ -76,8 +76,9 @@ class RetomadaE56Test(unittest.TestCase):
 
     def test_o_e56_traz_estado_pendencias_ordem_e_armadilhas(self):
         d = (ROOT / "docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md").read_text(encoding="utf-8")
-        for trecho in ("4368e00d31f8917f6ed9b3c8dd2867d4759b4b6e", "FILTRO-HASH-CPF", "privado_issues", "claude/adoring-turing-*", "Autor = Andraus35",
-                       "revogar é ato do proprietário", "git merge -s ours", "≤ 3950", "sem diferenças", "N1-RODADA-4", "S22-PROVA-MIN"):
+        for trecho in ("2c1b53db6ddfa11d42350293f91ad7bcc919f77f", "FILTRO-HASH-CPF", "privado_issues", "claude/adoring-turing-*", "Autor = Andraus35",
+                       "Revogar o anexo é ato do proprietário", "git merge -s ours", "≤ 3950", "sem diferenças", "N1-RODADA-4", "S22-PROVA-MIN",
+                       "Por onde começar", "PR #222", "N1_PREFIXO", "Review request", "31/07/2027", "n1d", "E48_N1_RODADA_4_PREPARO.md"):
             self.assertIn(trecho, d, trecho)
 
     def test_p8_registra_que_o_entrada_voltou_ao_app(self):
