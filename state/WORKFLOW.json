@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote N1-RODADA-4-CORRECOES (RM-09), frente N1-RODADA-4: hook do Notebook v5 com guarda contra aceitar pesquisa na web, G0 corrigido (resposta de fora x oferta de web), sonda de superficie autossuficiente e roteiro com braco A (so prompt, pelo hook) e braco B (contrato, em conversa); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
+    "scope": "Lote N1D-RESULTADO-E-HOOK-V6 (RM-09), frente N1-RODADA-4: registro honesto da n1d (N1_NAO_PROVADO) com fechamento do item e novo item N1-RODADA-5, hook v6 (contraprova sem citacao e copia literal), G2 da questao sem falso positivo e correcao de E48 e E57; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
     "branch": "ccr-d9bf8777-f447e2",
-    "pr_number": 226,
+    "pr_number": 227,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #225 integrado em main no merge commit c9edfedd686dd9693c802b6d98137badd90073c7. Frente única ativa: RM-09 (Lote N1-RODADA-4-CORRECOES (RM-09), frente N1-RODADA-4: hook do Notebook v5 com guarda contra aceitar pesquisa na web, G0 corrigido (resposta de fora x oferta de web), sonda de superficie autossuficiente e roteiro com braco A (so prompt, pelo hook) e braco B (contrato, em conversa); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real), branch ccr-d9bf8777-f447e2, PR #226. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal, credenciais e integrações externas não autorizadas.",
+  "notes": "PR #226 integrado em main no merge commit 283ccbde831ab787c619bd6e46aef4274942c5a0. Frente única ativa: RM-09 (Lote N1D-RESULTADO-E-HOOK-V6 (RM-09), frente N1-RODADA-4: registro honesto da n1d (N1_NAO_PROVADO) com fechamento do item e novo item N1-RODADA-5, hook v6 (contraprova sem citacao e copia literal), G2 da questao sem falso positivo e correcao de E48 e E57; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real), branch ccr-d9bf8777-f447e2, PR #227. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal, credenciais e integrações externas não autorizadas.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 225,
-    "merge_commit_sha": "c9edfedd686dd9693c802b6d98137badd90073c7"
+    "pr_number": 226,
+    "merge_commit_sha": "283ccbde831ab787c619bd6e46aef4274942c5a0"
   },
   "work_queue": [
     {
@@ -1283,6 +1283,17 @@
       "blocking_inputs": [
         "decisão do proprietário sobre alterar o filtro"
       ],
+      "optional_inputs": []
+    },
+    {
+      "id": "N1-RODADA-5",
+      "title": "Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4)",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E60_N1_RODADA_5.md",
+      "depends_on": [
+        "N1-RODADA-4"
+      ],
+      "blocking_inputs": [],
       "optional_inputs": []
     }
   ],

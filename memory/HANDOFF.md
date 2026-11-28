@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #225; SHA c9edfedd686dd9693c802b6d98137badd90073c7
-- Frente ativa: **RM-09 / PR #226**; branch `ccr-d9bf8777-f447e2`; base main; fase review.
+- Último merge comprovado: PR #226; SHA 283ccbde831ab787c619bd6e46aef4274942c5a0
+- Frente ativa: **RM-09 / PR #227**; branch `ccr-d9bf8777-f447e2`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.
@@ -15,7 +15,7 @@
 
 
 
-**PONTO DE RETOMADA (28/11/2026, noite, lote N1-RODADA-4-CORRECOES, PR #226 draft):** #224 e #225 mesclados (`1c68515`, `c9edfed`). Tarefa 1 da `n1d` feita pelo proprietário (`preparar` e `colocar`, `n1d-*` no `entrada`). Sonda de superfície feita (Gemini Notebook com busca na web; o chat OFERECEU pesquisar, não executou; autorrelato B). Defeitos meus corrigidos no #226: G0 (exigia frase exata), hook v5 (guarda contra aceitar pesquisa na web, 3947 caracteres) e roteiro (o hook cria caderno NOVO: contrato = braço B, teste em conversa). Detalhes: `docs/governanca/E48_N1_RODADA_4_PREPARO.md` e `E59_...`. Falta: CI do head do #226, merge por pedido dele, hook v5 na Zapia, uma issue `SINAL`, conferir com `--gates`, P9 antes de 04/12/2026.
+**PONTO DE RETOMADA (28/11/2026, noite, lote N1D-RESULTADO-E-HOOK-V6, PR #227 draft):** #224, #225 e #226 mesclados (`283ccbd`). A **n1d rodou** (hook novo `74931572`, issue `SINAL` #35, 3 respostas): **`N1_NAO_PROVADO`** (fonte: citação com 1 caractere trocado; contraprova: `PARADO` `SEM_CITACAO`; questão: conferida, G2 deu falso positivo). O #227 registra o resultado (`docs/governanca/E48_N1_RODADA_4.md`, fecha o item `N1-RODADA-4`), traz o hook **v6** e o G2 da questão corrigido, e abre o item `N1-RODADA-5` (n1e). Falta: CI do head, merge por pedido dele, aplicar o hook v6 (criar hook novo, uso único), UMA issue `SINAL` só com a confirmação dele, P9 antes de 04/12/2026, revogar o anexo do `entrada` (ato dele).
 
 **LEITURA OBRIGATÓRIA (28/11/2026, estado mais novo): `docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md`** (canal provado, rotina de despertar, hook v14, emenda E54, resumo do canal no START; pendências dele e ordem das tarefas; substitui o estado do E52). **Depois do START, abra as pendências por perguntas automatizadas: `docs/governanca/E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md`.**
 

@@ -12,7 +12,7 @@
 ## Bloco B: próxima frente (N1) e atos dele
 | # | Tipo | O que perguntar | Recomendado |
 |---|---|---|---|
-| B1 | ato dele | Rodar a **rodada `n1d`** (E48 §"Como rodar"): `N1_PREFIXO=n1d bash scripts/termux/prova_n1.sh preparar` e `colocar`; atualizar na Zapia que **recebe o Gmail** o hook `2bef6d04` (filtro `SINAL`) com o texto v4 e reabilitar; só então **uma** issue `SINAL`; `conferir`. **Estado do hook `2bef6d04` NÃO verificado** (pode estar desabilitado ou na outra conta Zapia). | Rodar depois do merge do #222 |
+| B1 | ato dele | Rodar a **rodada `n1d`** (E48 §"Como rodar"): `N1_PREFIXO=n1d bash scripts/termux/prova_n1.sh preparar` e `colocar`; **FEITO em 28/11/2026 (E48_N1_RODADA_4: `N1_NAO_PROVADO`)**: o hook `2bef6d04` **não existe** na Zapia que recebe o Gmail; foi criado o hook `74931572` (uso único, texto v5) e aberta a issue `SINAL` #35. Próxima: n1e (`N1-RODADA-5`, hook v6), só com a confirmação dele. | Rodar depois do merge do #222 |
 | B2 | limite | A fidelidade da contraprova do Notebook (a rodada 1 inventou citação) é **problema separado**: tratar depois da `n1d` ou endurecer os prompts do Tutor? | Depois da `n1d` |
 | B3 | decisão | Cadernos de teste do Notebook: há dois "diagnostico-n1-descartavel" (`cff90194` com 2 fontes, `3ed6adfe` com 0): **apagar ou manter**? Nunca "REVISAO UFMS DIREITO ADM" nem "AUDITORIA". | Apagar os dois descartáveis |
 
