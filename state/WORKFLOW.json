@@ -1197,7 +1197,7 @@
     },
     {
       "id": "N1-RODADA-4",
-      "title": "Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7)",
+      "title": "Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py)",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E48_N1_RODADA_4.md",
       "depends_on": [
