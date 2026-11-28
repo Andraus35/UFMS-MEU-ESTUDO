@@ -51,5 +51,5 @@ S14-R12: juiz-LLM **só auxilia a triagem, nunca decide** entrega; por isso o G3
 ## 7. Limites
 Heurísticas lexicais: o G3 não prova entailment, nada aqui mede qualidade pedagógica; n=3 do N1 atual jamais liberaria um prompt (G4); a pesquisa foi lida pelos resumos da busca; o autorrelato do Gemini é confiança C; nenhuma execução no Notebook real.
 
-## 8. Próximas microtarefas do mesmo lote (não feitas)
-Ligar G1 a G3 a `volta_n1.py` (campo `codigos_gates`, sem repetir códigos do conferidor); campo `termos_secretos` por canário em `config/propostas_tutor_n1.json` (nova proposta do Tutor e novo hash); aplicar o G4 aos resultados da `n1d`.
+## 8. Microtarefas seguintes do mesmo lote (feitas; ver E59)
+Ligação de G1 a G3 ao `volta_n1.py --gates` (sem repetir códigos do conferidor); `termos_secretos` por comando no `config/propostas_tutor_n1.json` e no `meta.json` do kit (fora do prompt e do hash); contrato do "Configurar chat" versionado e validado; sonda de superfície `G0`; rubrica humana e `calibrar`. Detalhes, roteiros e o que ainda depende de ato dele: `docs/governanca/E59_RUBRICA_CALIBRACAO_SUPERFICIE_E_CONTRATO_DO_CHAT.md`.
