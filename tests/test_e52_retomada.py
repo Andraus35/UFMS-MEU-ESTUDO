@@ -78,7 +78,8 @@ class RetomadaE56Test(unittest.TestCase):
         d = (ROOT / "docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md").read_text(encoding="utf-8")
         for trecho in ("2c1b53db6ddfa11d42350293f91ad7bcc919f77f", "FILTRO-HASH-CPF", "privado_issues", "claude/adoring-turing-*", "Autor = Andraus35",
                        "Revogar o anexo é ato do proprietário", "git merge -s ours", "≤ 3950", "sem diferenças", "N1-RODADA-4", "S22-PROVA-MIN",
-                       "Por onde começar", "PR #222", "N1_PREFIXO", "Review request", "31/07/2027", "n1d", "E48_N1_RODADA_4_PREPARO.md"):
+                       "Por onde começar", "PR #222", "N1_PREFIXO", "Review request", "31/07/2027", "n1d", "E48_N1_RODADA_4_PREPARO.md",
+                       "Decisões do proprietário de 28/11/2026", "aceitar `items` como único sinônimo", "sonda_zapia_issues.sh", "excluídos por ele"):
             self.assertIn(trecho, d, trecho)
 
     def test_p8_registra_que_o_entrada_voltou_ao_app(self):
