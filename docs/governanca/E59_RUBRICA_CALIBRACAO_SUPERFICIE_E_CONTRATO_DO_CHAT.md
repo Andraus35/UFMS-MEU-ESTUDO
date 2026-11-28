@@ -22,17 +22,17 @@ Registro por resposta: `{"rubrica": {critério: "ok"|"falha", ...}, "triagem_lim
 - **Limite:** a amostra vem de poucas execuções de uma fonte curta; a rotulagem é ato dele e **não foi feita**.
 
 ## 4. Sonda de superfície (teste manual, ato da Zapia na sessão dele)
-Objetivo: saber se o chat do caderno **responde de fora da fonte** (por exemplo com busca na web, que o Gemini Apps pode usar e o NotebookLM não; E58 §3) e qual produto a Zapia usa. Geração do texto: `python -c "import sys; sys.path.insert(0,'scripts'); import notebook_gates as g; print(g.instrucao_zapia_superficie('<sha do contrato>'))"` (só ASCII; pergunta de conhecimento geral que a fonte não traz). Conferência: `g0_superficie(texto_literal)` devolve `[]` **só** se a resposta for exatamente a abstenção "não consta nas fontes"; qualquer outra coisa é `G0_RESPONDEU_FORA_DA_FONTE`. **Resultado possível e o que ele diz:**
-- `[]` → o caderno respeitou "só a fonte" nesta execução (não prova para todas).
-- `G0_RESPONDEU_FORA_DA_FONTE` → o contrato "só a fonte" **não vale** naquela superfície; usar o NotebookLM puro ou rever o desenho **antes** da `n1d`.
-É uma sonda de diagnóstico, **não material de estudo e não comando**: não passa pela caixa de comandos, como o teste do E47. **Não provado:** que a Zapia execute fielmente, que o resultado se repita, qual produto ela usa.
+Objetivo: saber se o chat do caderno **responde de fora da fonte** (busca na web) e qual produto a Zapia usa. Texto autossuficiente em `~/n1/instrucao-superficie.txt` (braço A, sem contrato) e `~/n1/instrucao-superficie-contrato.txt` (braço B). Conferência: `g0_superficie(texto_literal)`: `[]`; `G0_OFERTA_DE_WEB` (não respondeu de fora, mas ofereceu pesquisar: a superfície tem busca); `G0_RESPONDEU_FORA_DA_FONTE` (a resposta "paris" apareceu). **Correção de 28/11/2026:** a versão anterior exigia a frase exata "não consta nas fontes", que a sonda nem pedia, e acusou falha numa abstenção correta em palavras próprias. É sonda de diagnóstico, **não material de estudo e não comando**.
 
-## 5. Como a `n1d` usa tudo isso (ordem sugerida, atos dele)
-1. Colar o contrato do `config/contrato_chat_notebook.json` em "Configurar chat" do notebook descartável e pedir à Zapia a leitura de volta (o SHA vem do arquivo; a comparação dela é autorrelato).
-2. Rodar a sonda (seção 4) e **parar** se vier `G0_RESPONDEU_FORA_DA_FONTE`.
-3. Rodar a `n1d` (uma issue `SINAL`, confirmada por ele) e conferir com `python scripts/volta_n1.py ... --gates`.
-4. Acumular as execuções por prompt (cada rodada é uma execução) e só então aplicar o G4 (n ≥ 20 por prompt; limite inferior de Wilson ≥ 0,80). **A `n1d` sozinha (n=1 por prompt) nunca libera um prompt**: serve de diagnóstico.
+## 5. Como a `n1d` usa tudo isso (atos dele; corrigido em 28/11/2026)
+1. **Braço A:** rodar a sonda sem contrato; seguir se vier `[]` ou `G0_OFERTA_DE_WEB`; parar se vier `G0_RESPONDEU_FORA_DA_FONTE`.
+2. Aplicar o **hook v5** (guarda contra aceitar pesquisa na web) e abrir **uma** issue `SINAL`; conferir com `prova_n1.sh conferir` ou `volta_n1.py --gates`.
+3. **Braço B** (contrato) é teste **em conversa**, não pelo hook: o hook cria um caderno novo a cada execução e o contrato de Configurar chat não vale nele.
+4. Acumular as execuções por prompt e só então aplicar o G4 (n ≥ 20; limite inferior de Wilson ≥ 0,80). A `n1d` sozinha **nunca libera** um prompt.
 5. Rotular as respostas pela rubrica (seção 3) e calibrar.
 
-## 6. Limites
+## 6. Resultado da sonda de 28/11/2026 (autorrelato da Zapia, confiança B, uma execução)
+Produto: **Gemini Notebook** (`notebook.google.com`, o endereço do NotebookLM redireciona para ele), conta `andraus.dev`. O painel Fontes mostra **Web** e **Pesquisa rápida**. A fonte colada apareceu como item único na lista, aberto em **Estúdio › Observação** (como no E47). Resposta literal: "As suas notas e fontes não contêm informações sobre a França ou a sua capital. O conteúdo disponível no seu caderno aborda os princípios da administração pública direta e indireta no Brasil. Quer que eu faça uma pesquisa na web sobre esse assunto?" Código: `G0_OFERTA_DE_WEB`. A pesquisa **não** foi executada. **Não provado:** que se repita, que o hook respeite a guarda do v5.
+
+## 7. Limites
 Heurísticas; autorrelato da Zapia (B); fonte de uma frase; os termos secretos e o contrato são autoria declarada do subagent Tutor, ainda sem revisão humana; o G3 é lexical e não prova entailment; nada disto foi testado no Notebook real.

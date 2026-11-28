@@ -28,7 +28,7 @@ TMP="$(mktemp -d)"; chmod 700 "$TMP"; trap 'rm -rf "$TMP"' EXIT
 
 if [ "$PASSO" = "preparar" ]; then
   python "$ROOT/scripts/zapia_n1_prep.py" --saida "$N1_DIR" --prefixo "$N1_PREFIXO" >/dev/null || falha "o preparo recusou (validador do prompt ou caixa)."
-  ok "arquivos gerados em $N1_DIR (comandos, recibos, fonte-n1.txt, instrucao-zapia.txt, contrato-chat.txt, instrucao-superficie.txt)."
+  ok "arquivos gerados em $N1_DIR (comandos, recibos, fonte-n1.txt, instrucao-zapia.txt, contrato-chat.txt, instrucao-superficie.txt, instrucao-superficie-contrato.txt)."
   echo "Próximo: bash scripts/termux/prova_n1.sh colocar"
   exit 0
 fi
@@ -62,7 +62,7 @@ if [ "$PASSO" = "colocar" ]; then
     grava "comandos/validados/$n" "$N1_DIR/$n"
     grava "comandos/recibos/$n" "$N1_DIR/${n%.json}.recibo.json"
   done
-  echo "Antes do hook (E59): cole $N1_DIR/contrato-chat.txt em Configurar chat do caderno e rode o teste de superfície com $N1_DIR/instrucao-superficie.txt; pare se a resposta não for 'não consta nas fontes'."
+  echo "Antes do hook (E59): rode o teste de superfície (braço A) colando $N1_DIR/instrucao-superficie.txt na Zapia; pare se o chat responder de fora da fonte. O hook cria um caderno NOVO a cada execução e NÃO usa o contrato; o braço B (contrato em Configurar chat) é um teste em conversa separado: $N1_DIR/instrucao-superficie-contrato.txt."
   echo "Próximo: crie na Zapia o hook de Gmail de uso único com o texto de $N1_DIR/instrucao-hook-notebook.txt (ou, sem hook, cole $N1_DIR/instrucao-zapia.txt); depois: bash scripts/termux/prova_n1.sh conferir"
   [ "$DIV" -eq 0 ] || { echo "RESULTADO: $DIV divergência(s)." >&2; exit 2; }
   exit 0

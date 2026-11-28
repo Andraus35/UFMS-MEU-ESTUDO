@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #224; SHA 1c68515ee512ffd11c5f4d03502c15d02e0559b3
-- Frente ativa: **RM-09 / PR #225**; branch `ccr-d9bf8777-f447e2`; base main; fase review.
+- Último merge comprovado: PR #225; SHA c9edfedd686dd9693c802b6d98137badd90073c7
+- Frente ativa: **RM-09 / PR #226**; branch `ccr-d9bf8777-f447e2`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.
@@ -14,6 +14,8 @@
 <!-- GOVERNANCE-CHECKPOINT:END -->
 
 
+
+**PONTO DE RETOMADA (28/11/2026, noite, lote N1-RODADA-4-CORRECOES, PR #226 draft):** #224 e #225 mesclados (`1c68515`, `c9edfed`). Tarefa 1 da `n1d` feita pelo proprietário (`preparar` e `colocar`, `n1d-*` no `entrada`). Sonda de superfície feita (Gemini Notebook com busca na web; o chat OFERECEU pesquisar, não executou; autorrelato B). Defeitos meus corrigidos no #226: G0 (exigia frase exata), hook v5 (guarda contra aceitar pesquisa na web, 3947 caracteres) e roteiro (o hook cria caderno NOVO: contrato = braço B, teste em conversa). Detalhes: `docs/governanca/E48_N1_RODADA_4_PREPARO.md` e `E59_...`. Falta: CI do head do #226, merge por pedido dele, hook v5 na Zapia, uma issue `SINAL`, conferir com `--gates`, P9 antes de 04/12/2026.
 
 **LEITURA OBRIGATÓRIA (28/11/2026, estado mais novo): `docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md`** (canal provado, rotina de despertar, hook v14, emenda E54, resumo do canal no START; pendências dele e ordem das tarefas; substitui o estado do E52). **Depois do START, abra as pendências por perguntas automatizadas: `docs/governanca/E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md`.**
 
