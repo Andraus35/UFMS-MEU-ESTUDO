@@ -85,5 +85,20 @@ class RetomadaE56Test(unittest.TestCase):
         p8 = next(i for i in WORKFLOW["owner_priorities"] if i["id"] == "P8")
         self.assertIn("VOLTOU ao Claude GitHub App", p8["nota"])
 
+
+class PendenciasE57Test(unittest.TestCase):
+    def test_o_e57_lista_os_blocos_e_as_pendencias_discutidas(self):
+        d = (ROOT / "docs/governanca/E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md").read_text(encoding="utf-8")
+        for trecho in ("Bloco A", "Bloco B", "Bloco C", "Bloco D", "Bloco E", "Mesclar o PR #222", "Review request", "Revogar o anexo", "rodada `n1d`", "2bef6d04",
+                       "branch `claude/", "Filtro de autor", "Ativação perdida", "items", "RODADA-NO-START", "D-26", "secret scanning", "CODEOWNERS", "PJ", "S22-PROVA-MIN",
+                       "Criar a tarefa S22", "RM-08", "(Recomendado)", "PERGUNTAS.json", "AskUserQuestion", "diagnostico-n1-descartavel"):
+            self.assertIn(trecho, d, trecho)
+
+    def test_handoff_e_e56_apontam_para_o_e57(self):
+        h = (ROOT / "memory/HANDOFF.md").read_text(encoding="utf-8")
+        e56 = (ROOT / "docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md").read_text(encoding="utf-8")
+        self.assertIn("E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md", h)
+        self.assertIn("E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md", e56)
+
 if __name__ == "__main__":
     unittest.main()

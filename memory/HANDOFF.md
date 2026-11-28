@@ -15,7 +15,7 @@
 
 
 
-**LEITURA OBRIGATÓRIA (28/11/2026, estado mais novo): `docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md`** (canal provado, rotina de despertar, hook v14, emenda E54, resumo do canal no START; pendências dele e ordem das tarefas; substitui o estado do E52).
+**LEITURA OBRIGATÓRIA (28/11/2026, estado mais novo): `docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md`** (canal provado, rotina de despertar, hook v14, emenda E54, resumo do canal no START; pendências dele e ordem das tarefas; substitui o estado do E52). **Depois do START, abra as pendências por perguntas automatizadas: `docs/governanca/E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md`.**
 
 **LEITURA OBRIGATÓRIA DA PRÓXIMA SESSÃO (28/11/2026): `docs/governanca/E52_RETOMADA_PROXIMA_SESSAO_20261128.md`** (canal de engenharia com a Zapia, hook v10 pendente, despertar dos agentes, rodada Tutor–Coach, atos dele e ordem das tarefas; **dê o prompt completo ao proprietário em toda resposta**: `python scripts/canal_engenharia.py --entrada . --prompt-hook`). Blocos de 25 e 26/11 arquivados sem alteração em `docs/governanca/ARQUIVO_HANDOFF_SESSAO_20261125_26.md`.
 
