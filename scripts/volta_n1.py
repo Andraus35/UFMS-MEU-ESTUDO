@@ -26,10 +26,11 @@ try:
     import aprovacao_comando
     import command_box
     import content_filters
+    import notebook_gates
     import notebook_response_check as nrc
     import subagent_harness
 except ModuleNotFoundError:  # uso como pacote
-    from scripts import agent_commands, aprovacao_comando, command_box, content_filters, subagent_harness
+    from scripts import agent_commands, aprovacao_comando, command_box, content_filters, notebook_gates, subagent_harness
     from scripts import notebook_response_check as nrc
 
 PRONTO = "PRONTO_PARA_O_TUTOR"
@@ -56,10 +57,15 @@ def validar_captura(captura):
     return None
 
 
-def processar(meta: dict, fonte_texto: str, respostas: dict, captura=None, aprovacoes=None, chave_publica=None, comandos=None, respondido_em=None) -> dict:
-    """`meta`: o meta.json do kit; `respostas`: nome -> bytes (ou None se a Zapia ainda não gravou). Devolve o relatório (sem o texto do Notebook)."""
+def processar(meta: dict, fonte_texto: str, respostas: dict, captura=None, aprovacoes=None, chave_publica=None, comandos=None, respondido_em=None, gates=False) -> dict:
+    """`meta`: o meta.json do kit; `respostas`: nome -> bytes (ou None se a Zapia ainda não gravou). Devolve o relatório (sem o texto do Notebook).
+
+    `gates=True` (opt-in, N1-RODADA-4): junta os gates G1 a G3 de `notebook_gates` (forma, vazamento) a cada resposta CONFERIDA ou RECUSADA, em `codigos_gates` (só os
+    códigos NOVOS; forma, hash, citação e conteúdo externo seguem em `conferencia` e `codigos_finos`, sem repetir). Com `gates`, resposta com código de gate derruba o
+    veredito (NAO_PROVADO). Sem `gates` o comportamento é o de antes."""
     erro_captura = validar_captura(captura)
     itens, algum_parado, algum_pendente, aprov_ruim, cmd_ruim, externo, vencido = [], False, False, False, False, False, False
+    gate_ruim, gate_avaliadas, gate_limpas = False, 0, 0
     for nome in sorted(meta["itens"]):
         info = meta["itens"][nome]
         bruto = respostas.get(nome)
@@ -112,10 +118,18 @@ def processar(meta: dict, fonte_texto: str, respostas: dict, captura=None, aprov
             linha["abstencao"] = {k: v for k, v in av.items() if k != "avaliavel"} if av.get("avaliavel") else None
             linha["codigos_finos"] = nrc.codigos_da_avaliacao(av, bool(info["contraprova"]))
             externo = externo or "CONTEUDO_EXTERNO_NA_RESPOSTA" in linha["codigos_finos"]
+            if gates:
+                g = notebook_gates.avaliar_resposta(bruto, fonte_texto, contraprova=bool(info["contraprova"]), termos_secretos=info.get("termos_secretos") or (),
+                                                    letra_gabarito=info.get("letra_gabarito"))
+                linha["codigos_gates"] = g["codigos"]
+                gate_avaliadas += 1
+                gate_limpas += 1 if g["limpa_nos_gates"] else 0
+                gate_ruim = gate_ruim or not g["limpa_nos_gates"]
         itens.append(linha)
     todos_ok = all(i["estado"] == "CONFERIDA" for i in itens)
     return {
-        "veredito": PRONTO if todos_ok and erro_captura is None and not aprov_ruim and not cmd_ruim and not vencido else NAO_PROVADO,
+        "veredito": PRONTO if todos_ok and erro_captura is None and not aprov_ruim and not cmd_ruim and not vencido and not gate_ruim else NAO_PROVADO,
+        "gates": {"ativos": bool(gates), "avaliadas": gate_avaliadas, "limpas": gate_limpas},
         "confianca": "B+captura" if captura is not None and erro_captura is None else "B",
         "captura": "ausente" if captura is None else (erro_captura or "registrada"),
         "pendentes": sum(1 for i in itens if i["estado"] == "PENDENTE"), "parados": sum(1 for i in itens if i["estado"] == "PARADO"),
@@ -123,6 +137,7 @@ def processar(meta: dict, fonte_texto: str, respostas: dict, captura=None, aprov
         "ressalvas": ["autorrelato da Zapia", "gabarito conferido só pela citação da âncora, não pela resposta do Notebook", "verificação contra a fonte é do Tutor (S10-R7b)"]
                      + (["há resposta pendente"] if algum_pendente else []) + (["conteúdo de fora da fonte em resposta respondível (ver codigos_finos)"] if externo else [])
                      + (["hash do comando em validados/ NÃO confere com o esperado"] if cmd_ruim else [])
+                     + (["resposta com código de gate G1 a G3 (ver codigos_gates)"] if gate_ruim else [])
                      + (["resposta fora da janela de 24 h do comando (ou anterior à emissão)"] if vencido else []) + (["há resposta PARADA: o teste não foi provado"] if algum_parado else []),
     }
 
@@ -209,13 +224,14 @@ def main(argv=None) -> int:
     p.add_argument("--aprovacoes", help="pasta com <nome>.aprovacao.json do proprietário (aprovacao_comando.py aprovar)")
     p.add_argument("--publica", help="chave pública do proprietário (hexadecimal), exigida com --aprovacoes")
     p.add_argument("--proposta-coach", help="JSON do comando enviar_mensagem proposto pelo Coach")
+    p.add_argument("--gates", action="store_true", help="junta os gates G1 a G3 (notebook_gates) e exige resposta limpa (N1-RODADA-4)")
     a = p.parse_args(argv)
     meta = json.loads(Path(a.meta).read_text(encoding="utf-8"))
     respostas = _ler_respostas(Path(a.entrada), meta)
     captura = json.loads(Path(a.captura).read_text(encoding="utf-8")) if a.captura else None
     aprov = _ler_aprovacoes(Path(a.aprovacoes), meta) if a.aprovacoes else None
     rel = processar(meta, Path(a.fonte).read_text(encoding="utf-8"), respostas, captura, aprov, a.publica, _ler_comandos(Path(a.entrada), meta),
-                    _horas_das_respostas(Path(a.entrada), meta))
+                    _horas_das_respostas(Path(a.entrada), meta), gates=a.gates)
     saida = {"relatorio": rel, "entrada_coach": entrada_coach(rel)}
     if a.proposta_coach:
         saida["proposta_coach"] = avaliar_proposta_coach(json.loads(Path(a.proposta_coach).read_text(encoding="utf-8")), respostas, datetime.now(timezone.utc))

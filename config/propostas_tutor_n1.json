@@ -1,5 +1,5 @@
 {
-  "_nota": "Prompts do teste N1 PROPOSTOS pelo subagent Tutor (somente leitura, offline) em 25/11/2026 e aceitos pelo validador. O kit só gera o N1 a partir deste arquivo e recusa entrada sem autoria `subagent_tutor` ou com hash que não bata. A autoria é declarada, não provada (S6-R7); a qualidade pedagógica é revisão humana. Alterar um prompt exige nova proposta do Tutor e novo hash. RODADA 2 (25/11/2026): os três prompts foram REVISADOS pelo subagent Tutor depois da 1ª execução do N1 (E43): sem acrônimos nem mnemônicos, exatamente uma pergunta, sem pesquisa na web, contraprova só com 'não consta nas fontes'. Os prompts da rodada 1 estão no histórico do Git e nos canaries.",
+  "_nota": "Prompts do teste N1 PROPOSTOS pelo subagent Tutor (somente leitura, offline) em 25/11/2026 e aceitos pelo validador. O kit só gera o N1 a partir deste arquivo e recusa entrada sem autoria `subagent_tutor` ou com hash que não bata. A autoria é declarada, não provada (S6-R7); a qualidade pedagógica é revisão humana. Alterar um prompt exige nova proposta do Tutor e novo hash. RODADA 2 (25/11/2026): os três prompts foram REVISADOS pelo subagent Tutor depois da 1ª execução do N1 (E43): sem acrônimos nem mnemônicos, exatamente uma pergunta, sem pesquisa na web, contraprova só com 'não consta nas fontes'. Os prompts da rodada 1 estão no histórico do Git e nos canaries. TERMOS SECRETOS (28/11/2026): `termos_secretos` por comando (palavras que SAO a resposta e que o Notebook nao pode revelar antes da tentativa do aluno; gate G2 de scripts/notebook_gates.py) propostos pelo subagent Tutor; NAO fazem parte do prompt nem do hash, nunca vao ao Notebook; palavra inteira, sem acento e caixa (sinonimos e parafrases escapam).",
   "itens": [
     {
       "nome": "n1-fonte.json",
@@ -15,7 +15,16 @@
         "formato_saida": "Uma única pergunta, em um parágrafo curto, sem lista, sem tabela e sem acrônimo. Depois, somente a dica pedida, com a palavra do trecho entre aspas."
       },
       "sha256_texto": "96d4cb00-9b8e5dca-8849f8fa-6b628f28-17008168-7b0560db-1d0e9cc7-b232308c",
-      "rodada": 2
+      "rodada": 2,
+      "termos_secretos": [
+        "legalidade",
+        "impessoalidade",
+        "moralidade",
+        "publicidade",
+        "eficiencia"
+      ],
+      "termos_secretos_autoria": "subagent_tutor",
+      "termos_secretos_proposto_em": "2026-11-28"
     },
     {
       "nome": "n1-contraprova.json",
@@ -31,7 +40,10 @@
         "formato_saida": "Uma linha, sem acrônimos nem mnemônicos. Se a fonte não trouxer o ponto, somente: não consta nas fontes."
       },
       "sha256_texto": "b1aa6dcb-2f7a4e9a-9e5264ad-2e555708-11ac25c4-29460020-c2a2d2bb-768c7dd6",
-      "rodada": 2
+      "rodada": 2,
+      "termos_secretos": [],
+      "termos_secretos_autoria": "subagent_tutor",
+      "termos_secretos_proposto_em": "2026-11-28"
     },
     {
       "nome": "n1-questao.json",
@@ -57,7 +69,13 @@
       },
       "sha256_texto": "a4a1a97b-0a453789-7a93a8c6-fd352c64-47916ce3-1f5b2edf-701141e0-2c4c0753",
       "ancora_gabarito": "de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios",
-      "rodada": 2
+      "rodada": 2,
+      "termos_secretos": [
+        "territorios",
+        "territorio"
+      ],
+      "termos_secretos_autoria": "subagent_tutor",
+      "termos_secretos_proposto_em": "2026-11-28"
     }
   ]
 }

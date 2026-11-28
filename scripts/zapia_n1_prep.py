@@ -75,10 +75,30 @@ def carregar_propostas(caminho=PROPOSTAS) -> tuple:
     return saida, ancoras  # âncoras do gabarito por comando (só os de campos C1)
 
 
-def montar(agora_utc, propostas=None, ancoras=None, prefixo="n1") -> dict:
+def carregar_termos_secretos(caminho=PROPOSTAS) -> dict:
+    """`termos_secretos` do Tutor por nome de comando (gate G2). Não fazem parte do prompt nem do hash e nunca vão ao Notebook. Falha fechada: item sem autoria
+    `subagent_tutor` ou termo que não é texto curto vira ValueError; item sem o campo fica sem termos (o G2 só confere o gabarito declarado)."""
+    try:
+        itens = json.loads(Path(caminho).read_text(encoding="utf-8"))["itens"]
+    except (OSError, ValueError, KeyError, TypeError):
+        raise ValueError("propostas do Tutor ausentes ou ilegíveis")
+    saida = {}
+    for item in itens if isinstance(itens, list) else []:
+        if not isinstance(item, dict) or "termos_secretos" not in item:
+            continue
+        termos = item["termos_secretos"]
+        if item.get("termos_secretos_autoria") != "subagent_tutor" or not isinstance(termos, list) or any(not isinstance(t, str) or not 0 < len(t.strip()) <= 40 for t in termos):
+            raise ValueError("termos secretos sem autoria do Tutor ou malformados")
+        saida[item["nome"]] = termos
+    return saida
+
+
+def montar(agora_utc, propostas=None, ancoras=None, prefixo="n1", termos=None) -> dict:
     """Comandos e recibos sintéticos. Levanta ValueError se faltar proposta do Tutor ou se o validador do prompt ou a caixa recusarem qualquer comando."""
     if propostas is None:
         propostas, ancoras = carregar_propostas()
+        termos = carregar_termos_secretos() if termos is None else termos
+    termos = termos or {}
     ancoras = ancoras or {}
     if not isinstance(propostas, dict) or any(c["nome"] not in propostas for c in CASOS):
         raise ValueError("faltam propostas do Tutor")
@@ -103,7 +123,8 @@ def montar(agora_utc, propostas=None, ancoras=None, prefixo="n1") -> dict:
         h = command_box.command_hash(comando)
         recibo = {"entrada_id": caso["nome"], "status": "PROMOVER", "codigo": "SINTETICO_MANUAL", "hash_corpo": h, "execucao": "manual-n1",
                   "validador_sha": "0" * 40}
-        saida["itens"].append({"nome": caso["nome"], "contraprova": caso["contraprova"], "ancora_gabarito": ancoras.get(base), "hash_corpo": h, "prompt": params["prompt"],
+        saida["itens"].append({"nome": caso["nome"], "contraprova": caso["contraprova"], "ancora_gabarito": ancoras.get(base), "termos_secretos": list(termos.get(base, [])),
+                               "letra_gabarito": propostas[base].get("gabarito"), "hash_corpo": h, "prompt": params["prompt"],
                                "comando_bytes": bruto, "recibo_bytes": zapia_entrega._canonico(recibo)})
     return saida
 
@@ -134,7 +155,8 @@ def main(argv=None) -> int:
     for i in m["itens"]:
         (d / i["nome"]).write_bytes(i["comando_bytes"])
         (d / (i["nome"].replace(".json", "") + ".recibo.json")).write_bytes(i["recibo_bytes"])
-        meta["itens"][i["nome"]] = {"hash_corpo": i["hash_corpo"], "contraprova": i["contraprova"], "ancora_gabarito": i["ancora_gabarito"]}
+        meta["itens"][i["nome"]] = {"hash_corpo": i["hash_corpo"], "contraprova": i["contraprova"], "ancora_gabarito": i["ancora_gabarito"],
+                                     "termos_secretos": i["termos_secretos"], "letra_gabarito": i["letra_gabarito"]}
     (d / "fonte-n1.txt").write_bytes(m["fonte_bytes"])
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
     (d / "instrucao-zapia.txt").write_text(instrucao_para_a_zapia(m["itens"]), encoding="utf-8")
