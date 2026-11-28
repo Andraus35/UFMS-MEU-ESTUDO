@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #226; SHA 283ccbde831ab787c619bd6e46aef4274942c5a0
-- Frente ativa: **RM-09 / PR #227**; branch `ccr-d9bf8777-f447e2`; base main; fase review.
+- Último merge comprovado: PR #227; SHA 29469e727a6e2e4f5efc0c2ba3296db1a7ff89eb
+- Frente ativa: **RM-09 / PR #228**; branch `ccr-d9bf8777-f447e2`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.
@@ -15,7 +15,7 @@
 
 
 
-**PONTO DE RETOMADA (28/11/2026, noite, lote N1D-RESULTADO-E-HOOK-V6, PR #227 draft):** #224, #225 e #226 mesclados (`283ccbd`). A **n1d rodou** (hook novo `74931572`, issue `SINAL` #35, 3 respostas): **`N1_NAO_PROVADO`** (fonte: citação com 1 caractere trocado; contraprova: `PARADO` `SEM_CITACAO`; questão: conferida, G2 deu falso positivo). O #227 registra o resultado (`docs/governanca/E48_N1_RODADA_4.md`, fecha o item `N1-RODADA-4`), traz o hook **v6** e o G2 da questão corrigido, e abre o item `N1-RODADA-5` (n1e). Falta: CI do head, merge por pedido dele, aplicar o hook v6 (criar hook novo, uso único), UMA issue `SINAL` só com a confirmação dele, P9 antes de 04/12/2026, revogar o anexo do `entrada` (ato dele).
+**PONTO DE RETOMADA (28/11/2026, fim do dia, lote PERSISTENCIA-POS-MERGE-227, PR #228 draft):** `main` = `29469e7` (#224 a #227 mesclados; CI da `main` verde). A **n1d** rodou (hook `74931572`, issue `SINAL` #35): **`N1_NAO_PROVADO`**, registrada em `docs/governanca/E48_N1_RODADA_4.md`; item `N1-RODADA-4` fechado; **próximo item: `N1-RODADA-5` (n1e)**. Na `main`: hook do Notebook **v6** (3947 caracteres; contraprova sem citação deixa `citacao_trecho` vazio; cópia caractere por caractere), G0 e G2 corrigidos, `prova_n1.sh conferir` com gates G1 a G3, kit com contrato do chat e sonda. **Para a n1e (atos dele, um por vez, só com a confirmação dele para a issue `SINAL`):** `git pull --ff-only origin main`; `N1_PREFIXO=n1e bash scripts/termux/prova_n1.sh preparar` e `colocar` (comandos NOVOS; NUNCA rodar `preparar` de novo depois do `colocar`); hook NOVO na Zapia que recebe o Gmail (o `74931572` é de uso único e já se consumiu; criar SEM enviar `enabled`; texto v6 renderizado dos hashes de `~/n1/meta.json` com `agendar_rotina.renderizar_hook_notebook`; conferir com `wc -m`); depois UMA issue `SINAL n1e`; conferir com `volta_n1.py --gates` ou `prova_n1.sh conferir`. **Pendências dele:** revogar o anexo do `entrada` (exceção dele; foi anexado para abrir a #35), confirmar o hook `74931572` desativado, P9 antes de 04/12/2026, rubrica das respostas (E59 §3), apagar cadernos de teste. **Armadilhas:** não usar `(#N)` no assunto de commit da branch (falso positivo do `next_task.py`); não criar `E60_N1_RODADA_5.md` antes da n1e (é a entrega do item e o fecharia).
 
 **LEITURA OBRIGATÓRIA (28/11/2026, estado mais novo): `docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md`** (canal provado, rotina de despertar, hook v14, emenda E54, resumo do canal no START; pendências dele e ordem das tarefas; substitui o estado do E52). **Depois do START, abra as pendências por perguntas automatizadas: `docs/governanca/E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md`.**
 

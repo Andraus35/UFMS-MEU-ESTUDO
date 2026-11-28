@@ -2,15 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-28T16:08:22Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #219) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
-      "respostas": [
-        "Merge do #218: conferir CI e mesclar (feito, 8fa05d0)",
-        "Proxima frente: RODADA-NO-START (PR #219)",
-        "Branches antigos do entrada: limpeza pedida, mas a exclusao foi recusada pelo ambiente (fazer pelo navegador)"
-      ]
-    },
-    {
       "registrado_em": "2026-11-28T16:22:27Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #220) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
       "respostas": [
@@ -94,6 +85,14 @@
         "Item N1-RODADA-4: fechar com resultado honesto (N1_NAO_PROVADO) e abrir N1-RODADA-5 para a n1e",
         "Atos do proprietario (hook 74931572, revogar anexo, P9, cadernos): sem preferencia agora",
         "Nova SINAL (n1e): so depois do lote de correcoes"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-28T23:47:24Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #227) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "Merge do #227: Mesclar (head d8f3e68, CI verde)",
+        "Persistir e atualizar o repositorio para a proxima sessao (lote de persistencia pos-merge)"
       ]
     }
   ]
