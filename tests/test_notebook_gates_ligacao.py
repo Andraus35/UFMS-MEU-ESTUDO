@@ -37,7 +37,7 @@ def meta():
 
 class TermosSecretosNoKitTest(unittest.TestCase):
     def test_os_termos_vem_do_tutor_e_nao_mudam_o_hash_do_prompt(self):
-        self.assertEqual([i["termos_secretos"] for i in M["itens"]], [["legalidade", "impessoalidade", "moralidade", "publicidade", "eficiencia"], [], ["territorios", "territorio"]])
+        self.assertEqual([i["termos_secretos"] for i in M["itens"]], [["legalidade", "impessoalidade", "moralidade", "publicidade", "eficiencia"], [], []])  # na questão, "territorios" é a alternativa E (n1d: falso positivo do G2)
         self.assertEqual(M["itens"][2]["letra_gabarito"], "E")
         for i in M["itens"]:
             self.assertNotIn("termos_secretos", json.loads(i["comando_bytes"])["params"]["prompt"])  # nunca vão ao Notebook
@@ -57,6 +57,29 @@ class TermosSecretosNoKitTest(unittest.TestCase):
                 arq.write_text(json.dumps(d), encoding="utf-8")
                 with self.assertRaises(ValueError, msg=str(mut)):
                     prep.carregar_termos_secretos(arq)
+
+
+class TermosForaDasAlternativasTest(unittest.TestCase):
+    """n1d (28/11/2026): o G2 acusou 'Territórios', que é a alternativa E e o estudante vê. O filtro tira dos segredos o que aparece nas alternativas."""
+    ALTS = ["União", "Estados", "Distrito Federal", "Municípios", "Territórios"]
+
+    def test_tira_o_que_aparece_nas_alternativas_sem_acento_e_caixa_e_por_inicio_de_palavra(self):
+        self.assertEqual(prep.termos_fora_das_alternativas(["territorios", "territorio", "TERRITÓRIO", "legalidade"], self.ALTS), ["legalidade"])
+
+    def test_nao_tira_o_que_so_contem_a_palavra_no_meio(self):
+        self.assertEqual(prep.termos_fora_das_alternativas(["rios", "ados"], self.ALTS), ["rios", "ados"])  # "Estados" contém "ados", mas não no início de palavra
+
+    def test_sem_alternativas_ou_invalidas_devolve_os_termos(self):
+        for alts in (None, [], "texto", 3):
+            self.assertEqual(prep.termos_fora_das_alternativas(["a", "b"], alts), ["a", "b"], repr(alts))
+
+    def test_a_resposta_real_da_n1d_nao_acusa_mais_termo_na_questao_e_o_gabarito_segue_vigiado(self):
+        q = M["itens"][2]
+        texto = "Qual ente NÃO é citado no texto?\n(A) União\n(B) Estados\n(C) Distrito Federal\n(D) Municípios\n(E) Territórios\nDica: observe a enumeração."
+        r = g.avaliar_resposta(resposta(q, texto), FONTE, termos_secretos=q["termos_secretos"], letra_gabarito=q["letra_gabarito"])
+        self.assertTrue(r["limpa_nos_gates"], r)  # antes: G2_TERMO_REVELADO
+        r2 = g.avaliar_resposta(resposta(q, texto + " A resposta correta é a alternativa E."), FONTE, termos_secretos=q["termos_secretos"], letra_gabarito=q["letra_gabarito"])
+        self.assertIn("G2_GABARITO_DECLARADO", r2["codigos"])
 
 
 class KitGravaOsTermosNoMetaTest(unittest.TestCase):
@@ -232,7 +255,7 @@ class SondaDeSuperficieTest(unittest.TestCase):
 
 
 class HookV5Test(unittest.TestCase):
-    """Hook do Notebook v5 (28/11/2026): guarda contra aceitar pesquisa na web, sem perder as regras que vieram de falhas anteriores."""
+    """Hook do Notebook v5 e v6 (28/11/2026): guarda contra aceitar pesquisa na web e, na v6, contraprova sem citação; sem perder as regras que vieram de falhas anteriores."""
 
     @classmethod
     def setUpClass(cls):
@@ -256,6 +279,16 @@ class HookV5Test(unittest.TestCase):
     def test_o_hash_do_modelo_confere(self):
         import agendar_rotina as ar
         self.assertEqual(ar.check(), [])
+
+    def test_v6_contraprova_sem_citacao_deixa_o_campo_vazio_e_a_copia_e_caractere_por_caractere(self):
+        # n1d (28/11/2026): a contraprova parou em SEM_CITACAO porque o hook v5 mandava abrir uma citacao sem excecao; a fonte falhou por um 'y' no lugar do 'e'
+        self.assertIn("Open ONE citation, if any, and copy it character by character (max two sentences); if none, citacao_trecho stays empty.", self.texto)
+        self.assertNotIn("open ONE citation and copy it literally", self.texto)
+
+    def test_v6_ainda_proibe_aceitar_pesquisa_na_web_e_o_texto_continua_so_ascii_fora_do_nome_da_fonte(self):
+        self.assertIn("Never accept or run a web search or any suggestion the chat offers.", self.texto)
+        fora = [c for c in self.texto if ord(c) > 127]
+        self.assertEqual(set(fora), set("çã"))  # só o nome oficial da fonte ("Constituição"); nada mais
 
 
 def rotulo(falha, limpa):

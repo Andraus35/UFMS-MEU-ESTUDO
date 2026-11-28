@@ -95,6 +95,17 @@ def carregar_termos_secretos(caminho=PROPOSTAS) -> dict:
     return saida
 
 
+# O campo das alternativas vem do validador (`npv.CAMPOS_QUESTAO[1]`): o kit não carrega texto de prompt nem nome de campo de prompt (ProcedenciaDoTutorTest).
+def termos_fora_das_alternativas(termos, alternativas) -> list:
+    """Termo secreto que aparece NAS ALTERNATIVAS do prompt (C1) não é segredo: o estudante as vê (n1d, 28/11/2026: 'Territórios' é a alternativa E e o G2 acusou falso
+    positivo). Casa por início de palavra, sem acento e caixa ('territorio' cai junto com 'territorios'). Sem alternativas, devolve os termos como estão. Na questão sobra a
+    letra do gabarito (`G2_LETRA_REVELADA`) e a declaração de gabarito (`G2_GABARITO_DECLARADO`)."""
+    if not isinstance(alternativas, (list, tuple)) or not alternativas:
+        return list(termos)
+    texto = " ".join(nrc._norm(a) for a in alternativas if isinstance(a, str))
+    return [t for t in termos if not re.search(r"\b" + re.escape(nrc._norm(t)), texto)]
+
+
 def montar(agora_utc, propostas=None, ancoras=None, prefixo="n1", termos=None) -> dict:
     """Comandos e recibos sintéticos. Levanta ValueError se faltar proposta do Tutor ou se o validador do prompt ou a caixa recusarem qualquer comando."""
     if propostas is None:
@@ -125,7 +136,7 @@ def montar(agora_utc, propostas=None, ancoras=None, prefixo="n1", termos=None) -
         h = command_box.command_hash(comando)
         recibo = {"entrada_id": caso["nome"], "status": "PROMOVER", "codigo": "SINTETICO_MANUAL", "hash_corpo": h, "execucao": "manual-n1",
                   "validador_sha": "0" * 40}
-        saida["itens"].append({"nome": caso["nome"], "contraprova": caso["contraprova"], "ancora_gabarito": ancoras.get(base), "termos_secretos": list(termos.get(base, [])),
+        saida["itens"].append({"nome": caso["nome"], "contraprova": caso["contraprova"], "ancora_gabarito": ancoras.get(base), "termos_secretos": termos_fora_das_alternativas(termos.get(base, []), propostas[base].get(npv.CAMPOS_QUESTAO[1])),
                                "letra_gabarito": propostas[base].get("gabarito"), "hash_corpo": h, "prompt": params["prompt"],
                                "comando_bytes": bruto, "recibo_bytes": zapia_entrega._canonico(recibo)})
     return saida
