@@ -76,13 +76,30 @@ class RetomadaE56Test(unittest.TestCase):
 
     def test_o_e56_traz_estado_pendencias_ordem_e_armadilhas(self):
         d = (ROOT / "docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md").read_text(encoding="utf-8")
-        for trecho in ("4368e00d31f8917f6ed9b3c8dd2867d4759b4b6e", "FILTRO-HASH-CPF", "privado_issues", "claude/adoring-turing-*", "Autor = Andraus35",
-                       "revogar é ato do proprietário", "git merge -s ours", "≤ 3950", "sem diferenças", "N1-RODADA-4", "S22-PROVA-MIN"):
+        for trecho in ("2c1b53db6ddfa11d42350293f91ad7bcc919f77f", "FILTRO-HASH-CPF", "privado_issues", "claude/adoring-turing-*", "Autor = Andraus35",
+                       "Revogar o anexo é ato do proprietário", "git merge -s ours", "≤ 3950", "sem diferenças", "N1-RODADA-4", "S22-PROVA-MIN",
+                       "Por onde começar", "PR #222", "N1_PREFIXO", "Review request", "31/07/2027", "n1d", "E48_N1_RODADA_4_PREPARO.md",
+                       "Decisões do proprietário de 28/11/2026", "aceitar `items` como único sinônimo", "sonda_zapia_issues.sh", "excluídos por ele"):
             self.assertIn(trecho, d, trecho)
 
     def test_p8_registra_que_o_entrada_voltou_ao_app(self):
         p8 = next(i for i in WORKFLOW["owner_priorities"] if i["id"] == "P8")
         self.assertIn("VOLTOU ao Claude GitHub App", p8["nota"])
+
+
+class PendenciasE57Test(unittest.TestCase):
+    def test_o_e57_lista_os_blocos_e_as_pendencias_discutidas(self):
+        d = (ROOT / "docs/governanca/E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md").read_text(encoding="utf-8")
+        for trecho in ("Bloco A", "Bloco B", "Bloco C", "Bloco D", "Bloco E", "Mesclar o PR #222", "Review request", "Revogar o anexo", "rodada `n1d`", "2bef6d04",
+                       "branch `claude/", "Filtro de autor", "Ativação perdida", "items", "RODADA-NO-START", "D-26", "secret scanning", "CODEOWNERS", "PJ", "S22-PROVA-MIN",
+                       "Criar a tarefa S22", "RM-08", "(Recomendado)", "PERGUNTAS.json", "AskUserQuestion", "diagnostico-n1-descartavel"):
+            self.assertIn(trecho, d, trecho)
+
+    def test_handoff_e_e56_apontam_para_o_e57(self):
+        h = (ROOT / "memory/HANDOFF.md").read_text(encoding="utf-8")
+        e56 = (ROOT / "docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md").read_text(encoding="utf-8")
+        self.assertIn("E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md", h)
+        self.assertIn("E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md", e56)
 
 if __name__ == "__main__":
     unittest.main()

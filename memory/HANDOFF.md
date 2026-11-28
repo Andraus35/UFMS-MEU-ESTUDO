@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #220; SHA 1f53718ba704c4356562137543f5a200a03204dd
-- Frente ativa: **RM-09 / PR #221**; branch `claude/new-session-qu2ofh`; base main; fase review.
+- Último merge comprovado: PR #221; SHA 2c1b53db6ddfa11d42350293f91ad7bcc919f77f
+- Frente ativa: **RM-09 / PR #222**; branch `claude/new-session-qu2ofh`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.
@@ -15,7 +15,7 @@
 
 
 
-**LEITURA OBRIGATÓRIA (28/11/2026, estado mais novo): `docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md`** (canal provado, rotina de despertar, hook v14, emenda E54, resumo do canal no START; pendências dele e ordem das tarefas; substitui o estado do E52).
+**LEITURA OBRIGATÓRIA (28/11/2026, estado mais novo): `docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md`** (canal provado, rotina de despertar, hook v14, emenda E54, resumo do canal no START; pendências dele e ordem das tarefas; substitui o estado do E52). **Depois do START, abra as pendências por perguntas automatizadas: `docs/governanca/E57_PENDENCIAS_PARA_ABRIR_NA_PROXIMA_SESSAO.md`.**
 
 **LEITURA OBRIGATÓRIA DA PRÓXIMA SESSÃO (28/11/2026): `docs/governanca/E52_RETOMADA_PROXIMA_SESSAO_20261128.md`** (canal de engenharia com a Zapia, hook v10 pendente, despertar dos agentes, rodada Tutor–Coach, atos dele e ordem das tarefas; **dê o prompt completo ao proprietário em toda resposta**: `python scripts/canal_engenharia.py --entrada . --prompt-hook`). Blocos de 25 e 26/11 arquivados sem alteração em `docs/governanca/ARQUIVO_HANDOFF_SESSAO_20261125_26.md`.
 

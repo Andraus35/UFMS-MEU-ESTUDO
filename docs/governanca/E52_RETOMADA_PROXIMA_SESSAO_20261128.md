@@ -2,6 +2,8 @@
 
 **Natureza:** registro de **continuidade**, não contrato nem prova. Tudo vem da conversa e dos arquivos do repositório; autorrelato da Zapia está marcado (confiança B). **Leia depois do START e antes de agir.** Estado vivo: `state/WORKFLOW.json` e `python scripts/next_task.py`. **Substitui** o E46 §3 (estado do `entrada` e da Zapia) e §7 (ordem das tarefas); o resto do E46 (decisões do N1, prompts do apêndice A) continua válido.
 
+> **AVISO (28/11/2026, fim da sessão):** o estado dos §1 a §4 e §6 está **superado** por `docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md` (leia o E56 primeiro). Continuam válidos os §5 (decisões) e §8 (armadilhas).
+
 ## 1. Onde estamos
 - `main` tem os PRs **#192 a #212** mesclados (último: **#212**, squash `206306492cb6dbc7002bf7e2c26a81ffa86eee11`, CI da main verde). Ciclo ativo: **#213** (draft; lote `RODADA-TUTOR-COACH` mais os ajustes do canal que ela usa). Merge **só por pedido do proprietário citando PR e head**, CI verde no head exato.
 - Frentes: (a) **canal de engenharia** entre o orquestrador e a Zapia (E49), (b) **despertar dos agentes** (E50), (c) **conversa Tutor–Coach** (E51). Nada de dado do aluno entra (estado E0; resultados pessoais `false`).

@@ -247,5 +247,21 @@ class VerificaTokenPrivadoIssuesTests(VerificaTokenPrivadoTests):
         self.assertEqual(r.returncode, 0, r.stdout)
         self.assertIn("Comentar na issue 33", r.stdout)
 
+
+class SondaZapiaIssuesWrapperTest(unittest.TestCase):
+    """Roteiro versionado do proprietário (E54): atualiza o clone e roda a sonda do perfil privado_issues; nunca toca o token."""
+    W = ROOT / "scripts" / "termux" / "sonda_zapia_issues.sh"
+
+    def test_sintaxe_e_conteudo_essencial(self):
+        self.assertEqual(subprocess.run(["bash", "-n", str(self.W)], capture_output=True, text=True).returncode, 0)
+        s = self.W.read_text(encoding="utf-8")
+        for trecho in ("PERFIL=privado_issues", "ISSUE=12", "scripts/termux/verifica_token.sh", "pull -q --ff-only origin main", "SOMENTE LEITURA"):
+            self.assertIn(trecho, s, trecho)
+
+    def test_nao_le_nem_imprime_o_token(self):
+        s = self.W.read_text(encoding="utf-8")
+        for proibido in ("read -r", "read -rs", "TOKEN", "github_pat_", "ghp_", "echo \"$T"):
+            self.assertNotIn(proibido, s, proibido)  # quem pede o token em campo oculto é o verifica_token.sh
+
 if __name__ == "__main__":
     unittest.main()
