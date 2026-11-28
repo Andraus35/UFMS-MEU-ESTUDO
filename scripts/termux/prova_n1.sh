@@ -28,7 +28,7 @@ TMP="$(mktemp -d)"; chmod 700 "$TMP"; trap 'rm -rf "$TMP"' EXIT
 
 if [ "$PASSO" = "preparar" ]; then
   python "$ROOT/scripts/zapia_n1_prep.py" --saida "$N1_DIR" --prefixo "$N1_PREFIXO" >/dev/null || falha "o preparo recusou (validador do prompt ou caixa)."
-  ok "arquivos gerados em $N1_DIR (comandos, recibos, fonte-n1.txt, instrucao-zapia.txt)."
+  ok "arquivos gerados em $N1_DIR (comandos, recibos, fonte-n1.txt, instrucao-zapia.txt, contrato-chat.txt, instrucao-superficie.txt)."
   echo "Próximo: bash scripts/termux/prova_n1.sh colocar"
   exit 0
 fi
@@ -62,6 +62,7 @@ if [ "$PASSO" = "colocar" ]; then
     grava "comandos/validados/$n" "$N1_DIR/$n"
     grava "comandos/recibos/$n" "$N1_DIR/${n%.json}.recibo.json"
   done
+  echo "Antes do hook (E59): cole $N1_DIR/contrato-chat.txt em Configurar chat do caderno e rode o teste de superfície com $N1_DIR/instrucao-superficie.txt; pare se a resposta não for 'não consta nas fontes'."
   echo "Próximo: crie na Zapia o hook de Gmail de uso único com o texto de $N1_DIR/instrucao-hook-notebook.txt (ou, sem hook, cole $N1_DIR/instrucao-zapia.txt); depois: bash scripts/termux/prova_n1.sh conferir"
   [ "$DIV" -eq 0 ] || { echo "RESULTADO: $DIV divergência(s)." >&2; exit 2; }
   exit 0
@@ -83,6 +84,13 @@ fonte = open(d + "/fonte-n1.txt", encoding="utf-8").read()
 codigo = chk.conferir(open(resp, "rb").read(), esperado, fonte, contraprova=bool(item["contraprova"]), ancora_gabarito=item.get("ancora_gabarito"))
 if codigo is None and json.loads(open(resp, encoding="utf-8").read()).get("estado") == "PARADO":
     codigo = "PARADA_REGISTRADA"  # forma válida, mas o teste NÃO foi provado: a Zapia ou o Notebook pararam
+elif codigo is None:
+    # N1-RODADA-4: depois do conferidor, os gates G1 a G3 (forma, vazamento); só CÓDIGOS, nunca o texto. `meta.json` antigo, sem termos, só confere o gabarito declarado
+    import notebook_gates as gates
+    g = gates.avaliar_resposta(open(resp, "rb").read(), fonte, contraprova=bool(item["contraprova"]), termos_secretos=item.get("termos_secretos") or (),
+                               letra_gabarito=item.get("letra_gabarito"))
+    if g["codigos"]:
+        codigo = "GATES:" + ",".join(g["codigos"])
 print(codigo or "OK")
 PY
 )"
@@ -92,6 +100,6 @@ PY
   fi
 done
 echo "== Resumo =="
-echo "Isto confere só a forma, o vínculo por hash, a citação e a contraprova; a fidelidade do Notebook segue sem medida (S10, limites)."
+echo "Isto confere a forma, o vínculo por hash, a citação, a contraprova e os gates G1 a G3 (forma e vazamento); a fidelidade e a qualidade pedagógica seguem sem medida (S10, E59)."
 [ "$DIV" -eq 0 ] && [ "$PENDENTE" -eq 0 ] && { echo "RESULTADO: N1 conferido."; exit 0; }
 echo "RESULTADO: $DIV divergência(s), $PENDENTE pendente(s)." >&2; exit 2
