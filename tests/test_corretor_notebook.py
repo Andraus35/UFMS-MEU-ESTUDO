@@ -157,9 +157,11 @@ class FilaN1Test(unittest.TestCase):
     def test_itens_abertos_do_n1_nao_contam_como_feitos_por_entrega_ja_existente(self):
         wf = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
         itens = {i["id"]: i for i in wf["work_queue"]}
-        for id_ in ("N1-RODADA-4", "S22-PROVA-MIN"):  # N1-DIAG-FONTE passou a ter entrega em 27/11/2026 (E47)
+        for id_ in ("N1-RODADA-5", "S22-PROVA-MIN"):  # N1-DIAG-FONTE (E47) e N1-RODADA-4 (E48_N1_RODADA_4, n1d de 28/11/2026) já têm entrega
             self.assertFalse((ROOT / itens[id_]["deliverable"]).exists(), id_)  # só passam a existir quando o trabalho for feito
+        self.assertTrue((ROOT / itens["N1-RODADA-4"]["deliverable"]).exists())  # fechado com resultado honesto: N1_NAO_PROVADO
         self.assertEqual(itens["N1-RODADA-4"]["depends_on"], ["N1-DIAG-FONTE"])
+        self.assertEqual(itens["N1-RODADA-5"]["depends_on"], ["N1-RODADA-4"])
 
 
 class DocE47Test(unittest.TestCase):

@@ -1284,6 +1284,17 @@
         "decisão do proprietário sobre alterar o filtro"
       ],
       "optional_inputs": []
+    },
+    {
+      "id": "N1-RODADA-5",
+      "title": "Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4)",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E60_N1_RODADA_5.md",
+      "depends_on": [
+        "N1-RODADA-4"
+      ],
+      "blocking_inputs": [],
+      "optional_inputs": []
     }
   ],
   "owner_priorities": [
