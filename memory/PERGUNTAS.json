@@ -64,6 +64,16 @@
         "Confiabilidade: reenvio da issue ENG apos 5 min e conferir texto da Zapia por tamanho e trechos",
         "Anexo do entrada e App: manter ate o fim do lote e revogar depois"
       ]
+    },
+    {
+      "registrado_em": "2026-11-28T17:19:56Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #222) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
+      "respostas": [
+        "Merge do #221: conferir CI e mesclar (feito, 2c1b53d)",
+        "Proxima frente: N1-RODADA-4 (preparo no #222)",
+        "App Claude: revisar e nao aceitar o pedido novo",
+        "Issues ENG/RESP: manter abertas ate o fim do canal"
+      ]
     }
   ]
 }
