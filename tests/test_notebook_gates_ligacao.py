@@ -72,6 +72,24 @@ class KitGravaOsTermosNoMetaTest(unittest.TestCase):
                 if not arq.name.endswith(".recibo.json"):
                     self.assertNotIn("termos_secretos", arq.read_text(encoding="utf-8"))
             self.assertNotIn("legalidade", (Path(tmp) / "instrucao-zapia.txt").read_text(encoding="utf-8").casefold())
+            # contrato do chat e sonda de superfície saem do kit, íntegros e sem nada que vá ao entrada
+            contrato = (Path(tmp) / "contrato-chat.txt").read_text(encoding="utf-8")
+            import hashlib
+            self.assertEqual(hashlib.sha256(contrato.encode("utf-8")).hexdigest(), CONTRATO["sha256"])
+            sonda = (Path(tmp) / "instrucao-superficie.txt").read_text(encoding="utf-8")
+            self.assertIn(g.SONDA_SUPERFICIE, sonda)
+            self.assertIn(CONTRATO["sha256"][:16], sonda)
+
+    def test_contrato_invalido_recusa_o_preparo_inteiro_sem_gravar_nada(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            ruim = Path(tmp) / "c.json"
+            ruim.write_text(json.dumps({**CONTRATO, "sha256": "0" * 64}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                prep.carregar_contrato_chat(ruim)
+            with self.assertRaises(ValueError):
+                prep.carregar_contrato_chat(Path(tmp) / "nao-existe.json")
+            self.assertEqual(prep.carregar_contrato_chat()["sha256"], CONTRATO["sha256"])
 
 
 class VoltaComGatesTest(unittest.TestCase):
