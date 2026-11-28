@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote PERSISTENCIA-POS-MERGE-222 (RM-09): recibo do merge do #222 e retomada atualizada (E56, E57); so documento e estado; sem tocar contrato; sem dado real",
-    "branch": "claude/new-session-qu2ofh",
-    "pr_number": 223,
+    "scope": "Lote GATES-NOTEBOOK (RM-09), frente N1-RODADA-4: gates deterministicos G1 a G4 (forma, vazamento, citacao com suporte, taxa de Wilson) sobre a saida do Gemini Notebook, como verificacao da rodada n1d; arquivos novos scripts/notebook_gates.py e tests/test_notebook_gates.py, sem alterar gates existentes; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
+    "branch": "ccr-d9bf8777-f447e2",
+    "pr_number": 224,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #222 integrado em main no merge commit 811440ed8b26eb035059d8023e6bdab0f4758fb3. Frente única ativa: RM-09 (Lote PERSISTENCIA-POS-MERGE-222 (RM-09): recibo do merge do #222 e retomada atualizada (E56, E57); so documento e estado; sem tocar contrato; sem dado real), branch claude/new-session-qu2ofh, PR #223. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal, credenciais e integrações externas não autorizadas.",
+  "notes": "PR #223 integrado em main no merge commit 8ba39a33e41cc28c127f54d315e8ba55c82fc1f2. Frente única ativa: RM-09 (Lote GATES-NOTEBOOK (RM-09), frente N1-RODADA-4: gates deterministicos G1 a G4 (forma, vazamento, citacao com suporte, taxa de Wilson) sobre a saida do Gemini Notebook, como verificacao da rodada n1d; arquivos novos scripts/notebook_gates.py e tests/test_notebook_gates.py, sem alterar gates existentes; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real), branch ccr-d9bf8777-f447e2, PR #224. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal, credenciais e integrações externas não autorizadas.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 222,
-    "merge_commit_sha": "811440ed8b26eb035059d8023e6bdab0f4758fb3"
+    "pr_number": 223,
+    "merge_commit_sha": "8ba39a33e41cc28c127f54d315e8ba55c82fc1f2"
   },
   "work_queue": [
     {
