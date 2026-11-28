@@ -2,15 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-28T15:14:58Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #217) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
-      "respostas": [
-        "Merge do #216: mesclar (feito, 832944b)",
-        "Lote do canal ENG: tudo junto (#217)",
-        "Proxima frente depois do lote: emenda da S6-R6"
-      ]
-    },
-    {
       "registrado_em": "2026-11-28T15:47:08Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #218) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
       "respostas": [
@@ -94,6 +85,13 @@
         "Atos da n1d: quero prompts, scripts completos e passo a passo, uma tarefa por vez",
         "Seguranca e prazos (P9 em 04/12): quero prompts e scripts para conferencias e implementacoes",
         "RM-08: fechar N1 e P9 primeiro"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-28T22:00:49Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #225) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
+      "respostas": [
+        "Hook v4 sem guarda contra oferta de pesquisa na web: corrigir primeiro (hook v5 e G0) antes de gastar a issue SINAL"
       ]
     }
   ]
