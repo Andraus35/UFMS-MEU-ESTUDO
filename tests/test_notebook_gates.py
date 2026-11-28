@@ -146,6 +146,7 @@ class SemDuplicacaoTest(unittest.TestCase):
         vistos |= set(g.g3_pares_com_suporte([{"afirmacao": "Concurso prorrogado automaticamente", "citacao": CIT}], FONTE))
         vistos |= set(g.avaliar_resposta(b"{", FONTE)["codigos"])
         vistos |= set(g.g0_superficie("Paris."))
+        vistos |= set(g.g0_superficie("Quer que eu pesquise na web?"))
         base = json.loads((ROOT / "config/contrato_chat_notebook.json").read_text(encoding="utf-8"))
         for mut in ({"texto": 3}, {**base, "texto": base["texto"] + " https://x.com"}, {**base, "texto": "ç"}, {**base, "autoria": "outro"}, {**base, "sha256": "0" * 64}):
             vistos |= set(g.validar_contrato_chat(mut))

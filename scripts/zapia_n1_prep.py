@@ -182,7 +182,9 @@ def main(argv=None) -> int:
         fonte_nome=m["fonte_nome"]), encoding="utf-8")
     # N1-RODADA-4: contrato do 'Configurar chat' (colar no caderno, ato dele) e texto do teste manual de superfície (E59); nenhum dos dois vai ao `entrada`
     (d / "contrato-chat.txt").write_text(contrato["texto"], encoding="utf-8")
-    (d / "instrucao-superficie.txt").write_text(notebook_gates.instrucao_zapia_superficie(contrato["sha256"]), encoding="utf-8")
+    fonte_txt = m["fonte_bytes"].decode("utf-8")
+    (d / "instrucao-superficie.txt").write_text(notebook_gates.instrucao_zapia_superficie(fonte_txt), encoding="utf-8")  # braço A: sem contrato
+    (d / "instrucao-superficie-contrato.txt").write_text(notebook_gates.instrucao_zapia_superficie(fonte_txt, contrato["texto"]), encoding="utf-8")  # braço B
     print(json.dumps({"saida": str(d), "arquivos": sorted(x.name for x in d.iterdir())}, ensure_ascii=False))
     return 0
 
