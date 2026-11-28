@@ -74,6 +74,16 @@
         "App Claude: revisar e nao aceitar o pedido novo",
         "Issues ENG/RESP: manter abertas ate o fim do canal"
       ]
+    },
+    {
+      "registrado_em": "2026-11-28T18:33:32Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #223) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
+      "respostas": [
+        "Auditoria: conferir CI e mesclar o #222 agora (feito, 811440e)",
+        "Limites estruturais da Zapia: manter no E57 como limites aceitos",
+        "Prioridade da proxima sessao: mesclar, rodar a n1d e abrir o E57",
+        "Processo: manter lote, PR draft e E56/E57 a cada sessao"
+      ]
     }
   ]
 }
