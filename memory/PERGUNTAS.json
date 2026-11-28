@@ -2,14 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-28T15:47:08Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #218) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
-      "respostas": [
-        "Emenda da S6-R6: aprovar o texto (E54, PR #218)",
-        "Merge do #217: mesclar (feito, 34177be)"
-      ]
-    },
-    {
       "registrado_em": "2026-11-28T16:08:22Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #219) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
       "respostas": [
@@ -92,6 +84,16 @@
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #225) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
       "respostas": [
         "Hook v4 sem guarda contra oferta de pesquisa na web: corrigir primeiro (hook v5 e G0) antes de gastar a issue SINAL"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-28T23:21:08Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #226) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
+      "respostas": [
+        "Lote de correcoes da n1d: hook v6 (contraprova sem citacao e copia literal), G2 da questao, registrar a n1d e corrigir E48/E57; rubrica sobre as 3 respostas fica com o proprietario",
+        "Item N1-RODADA-4: fechar com resultado honesto (N1_NAO_PROVADO) e abrir N1-RODADA-5 para a n1e",
+        "Atos do proprietario (hook 74931572, revogar anexo, P9, cadernos): sem preferencia agora",
+        "Nova SINAL (n1e): so depois do lote de correcoes"
       ]
     }
   ]
