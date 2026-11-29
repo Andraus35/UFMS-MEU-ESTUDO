@@ -18,15 +18,16 @@ class RetomadaProximaSessaoTests(unittest.TestCase):
 
     def test_fila_tem_os_itens_na_ordem_proposta_e_so_a_s11_resta_bloqueada_pela_persistencia(self):
         ids = [i["id"] for i in WORKFLOW["work_queue"]]
+        ids = ids[:ids.index("PP-01")]  # os itens PP-xx (fila da ponte, 29/11/2026) vêm depois do legado
         self.assertEqual(ids[:6], ["S1", "S2", "S3", "S4", "S5", "S8"])
         # S12, S13, S7 e S6 já têm a entrega; C4, o runner e o hook (tarefas de código) vêm antes de S9
         self.assertEqual(ids[6:], ["S12", "S13", "S7", "S6", "C4", "RUNNER", "HOOK", "COMANDOS", "CODEOWNERS", "C3", "S9", "S10", "L1", "S11", "E1", "N2", "Z1", "E2", "HOOK2", "L2", "E3", "E4", "C5R", "V4", "V4F", "C6A", "C6B", "C6C", "C6D", "C5P", "C6", "C5F", "C5G", "E7", "PROJ", "PF", "PREL", "PJ", "RT", "CM", "S14", "GE", "HOOK3", "RS", "AE", "AM", "RG", "HOOK4", "S15", "S16", "S17", "TOP1", "TOP2", "TOP3", "S18", "S19", "HOOKG", "HOOKP", "S20", "HOOKR", "GAP-A", "GAP-A2", "GAP-B", "GAP-C", "GAP-D", "GAP-E", "COR-A", "COR-B", "COR-C", "COR-D", "ZAPIA-F1", "COR-E", "ZAPIA-F2a", "ZAPIA-APL", "ZAPIA-CTX", "ZAPIA-F3", "ZAPIA-EMISSOR", "ZAPIA-SUBAGENTS", "ZAPIA-LIGAR", "S22", "PONTE-NOTEBOOK", "N1-DIAG-FONTE", "N1-RODADA-4", "E45-CORRETOR", "S22-PROVA-MIN", "ENG-V10-HOOK", "ENG-DESPERTAR", "RODADA-NO-START", "FILTRO-HASH-CPF", "N1-RODADA-5"])
         saida = subprocess.run([sys.executable, "scripts/next_task.py"], cwd=ROOT, capture_output=True, text=True, timeout=60)
         fila = json.loads(saida.stdout)["fila"]
         # a S11, o PF e o PREL têm a entrega (19/11/2026); o próximo liberado é o recibo de START (RS), depois do GE e do HOOK3; a E3 e a janela (PJ) esperam o proprietário
-        self.assertIsNone(fila["proximo"])  # n1e (29/11/2026): o N1-RODADA-5 fechou com 2 divergências (E60_N1_RODADA_5); sobram só itens bloqueados;   # N1-DIAG-FONTE tem a entrega (E47, 27/11/2026); E45-CORRETOR tem a entrega (27/11/2026, PR #209); sobram só itens bloqueados pelo proprietário. Antes: proposta do corretor (decisão dele de 26/11/2026), sem insumo bloqueante; S22 tem a entrega (especificação, 25/11/2026); ZAPIA-LIGAR espera PJ, consentimento v4 e P9 (ato do proprietário); PJ, RT e CM esperam o proprietário
-        self.assertEqual(fila["pendentes"], ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN"])  # a entrega destes três só existe quando o trabalho for feito (E47, E48 e resultado da S22)  # HOOKG tem a entrega (E12, 21/11/2026)
-        self.assertEqual([b["id"] for b in fila["bloqueados"]], ["PJ", "ZAPIA-LIGAR", "S22-PROVA-MIN"])  # RODADA-4 está liberada: o diagnóstico (E47) existe
+        self.assertEqual(fila["proximo"]["id"], "PP-02")  # fila da ponte (29/11/2026): hook v7; antes, n1e (29/11/2026): o N1-RODADA-5 fechou com 2 divergências (E60_N1_RODADA_5); sobram só itens bloqueados;   # N1-DIAG-FONTE tem a entrega (E47, 27/11/2026); E45-CORRETOR tem a entrega (27/11/2026, PR #209); sobram só itens bloqueados pelo proprietário. Antes: proposta do corretor (decisão dele de 26/11/2026), sem insumo bloqueante; S22 tem a entrega (especificação, 25/11/2026); ZAPIA-LIGAR espera PJ, consentimento v4 e P9 (ato do proprietário); PJ, RT e CM esperam o proprietário
+        self.assertEqual(fila["pendentes"], ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN"] + [f"PP-{n:02d}" for n in range(1, 13)])  # a entrega destes três só existe quando o trabalho for feito (E47, E48 e resultado da S22)  # HOOKG tem a entrega (E12, 21/11/2026)
+        self.assertEqual([b["id"] for b in fila["bloqueados"]], ["PJ", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PP-01", "PP-07", "PP-11", "PP-12"])  # RODADA-4 está liberada: o diagnóstico (E47) existe
         s10 = next(i for i in WORKFLOW["work_queue"] if i["id"] == "S10")
         self.assertEqual(s10["blocking_inputs"], [])
         self.assertTrue((ROOT / "docs" / "governanca" / "RESPOSTA_RODADA6_ZAPIA_20261117.md").is_file())

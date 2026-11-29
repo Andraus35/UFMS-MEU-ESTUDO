@@ -1295,6 +1295,154 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": []
+    },
+    {
+      "id": "PP-01",
+      "title": "Rotulo formal da n1e (volta_n1 --gates) e emenda do resultado",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E62_N1E_ROTULO_FORMAL.md",
+      "depends_on": [
+        "N1-RODADA-5"
+      ],
+      "blocking_inputs": [
+        "ato do proprietario no Termux: rodar volta_n1.py --gates com o meta.json local e trazer a saida filtrada"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-02",
+      "title": "Hook v7: fonte adicionada so pela lista Fontes; SALVAR_FALHOU so se o texto sumir",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E63_HOOK_V7_CRITERIO_DA_FONTE.md",
+      "depends_on": [
+        "N1-RODADA-5"
+      ],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-03",
+      "title": "Contraprova: estado esperado sem citacao e causa do SEM_CITACAO",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E64_CONTRAPROVA_SEM_CITACAO.md",
+      "depends_on": [
+        "PP-02"
+      ],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-04",
+      "title": "Rodada n1f com o hook v7 (preparo, colocar, hook novo, uma issue SINAL)",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E65_N1_RODADA_6.md",
+      "depends_on": [
+        "PP-02",
+        "PP-03"
+      ],
+      "blocking_inputs": [
+        "atos do proprietario: preparar, colocar, hook novo na Zapia e a issue SINAL com a confirmacao dele"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-05",
+      "title": "Amostra n>=20 por prompt (G4, Wilson >=0,80): decidir hook recorrente ou rodadas repetidas",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E66_AMOSTRA_G4_N1.md",
+      "depends_on": [
+        "PP-04"
+      ],
+      "blocking_inputs": [
+        "decisao do proprietario: hook recorrente com guardas ou rodadas repetidas"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-06",
+      "title": "Rotular 30 a 50 respostas pela rubrica e calibrar a triagem",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E67_CALIBRACAO_DA_TRIAGEM_N1.md",
+      "depends_on": [
+        "PP-04"
+      ],
+      "blocking_inputs": [
+        "rotulos do proprietario (30 a 50 respostas pela rubrica do E59)"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-07",
+      "title": "Prova de leitura do desempenho real no TEC (D-14), so leitura, sem gravar",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E68_PROVA_LEITURA_TEC.md",
+      "depends_on": [],
+      "blocking_inputs": [
+        "ato do proprietario com a Zapia na conta real; resultado individual nao vai ao repositorio"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-08",
+      "title": "Prova de leitura do desempenho real no Qconcursos, so leitura, sem gravar",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E69_PROVA_LEITURA_QCONCURSOS.md",
+      "depends_on": [
+        "PP-07"
+      ],
+      "blocking_inputs": [
+        "ato do proprietario com a Zapia na conta real; resultado individual nao vai ao repositorio"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-09",
+      "title": "Ciclo real F1 a F8 com um resultado consentido (PR-006), com readback",
+      "roadmap_task": "RM-08",
+      "deliverable": "docs/governanca/E70_CICLO_REAL_F1_F8.md",
+      "depends_on": [
+        "ZAPIA-LIGAR",
+        "S22-PROVA-MIN",
+        "PP-06",
+        "PP-07"
+      ],
+      "blocking_inputs": [
+        "resultado real consentido do proprietario e janela do piloto aprovada"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-10",
+      "title": "Testes adversariais ponta a ponta (RM-06 e RM-07): sair de 0/27 cenarios PASS",
+      "roadmap_task": "RM-07",
+      "deliverable": "docs/governanca/E71_ADVERSARIAIS_PONTA_A_PONTA.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-11",
+      "title": "Incorporar a retificacao 168 como fonte separada e fechar o cotejo do consolidado",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E72_INCORPORACAO_RETIFICACAO_168.md",
+      "depends_on": [],
+      "blocking_inputs": [
+        "aprovacao expressa do proprietario para escrever em edital/ (E61)"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-12",
+      "title": "Pendencias do proprietario do N1: revogar o anexo do entrada, rubrica, termos e contrato do Tutor",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E73_PENDENCIAS_DO_PROPRIETARIO_N1.md",
+      "depends_on": [
+        "N1-RODADA-5"
+      ],
+      "blocking_inputs": [
+        "atos do proprietario (revogar o anexo do entrada, revisar termos e contrato do Tutor)"
+      ],
+      "optional_inputs": []
     }
   ],
   "owner_priorities": [

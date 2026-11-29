@@ -36,6 +36,7 @@ class RetomadaE46Test(unittest.TestCase):
 
     def test_as_proximas_tarefas_estao_na_fila_na_ordem_e_com_o_que_as_bloqueia(self):
         ids = [i["id"] for i in WORKFLOW["work_queue"]]
+        ids = ids[:ids.index("PP-01")]  # os itens PP-xx (fila da ponte, 29/11/2026) vêm depois do legado
         fim = ids[-9:-5]  # o último é o N1-RODADA-5 (n1d, 28/11/2026) e os 4 antes dele são do E52
         self.assertEqual(fim, ["N1-DIAG-FONTE", "N1-RODADA-4", "E45-CORRETOR", "S22-PROVA-MIN"])
         fila = {i["id"]: i for i in WORKFLOW["work_queue"]}
