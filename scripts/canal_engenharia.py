@@ -44,6 +44,12 @@ URL_LIVRE = re.compile(r"https?://[^\s\"']+")
 HOSTS_OK = ("notebook.google.com/", "www.tecconcursos.com.br/", "tecconcursos.com.br/")
 PROIBIDO_TEC = re.compile(r"\b(acert\w*|errou|gabarito\w*|desempenho|notas?|percentual|minha resposta|resultados?)\b", re.I)  # palavra inteira: "Anotações" não é "nota"
 TELEFONE_BR = re.compile(r"(?<!\d)\(?\d{2}\)?[ .]?9?\d{4}[- ]\d{4}(?!\d)")  # o filtro geral não pega telefone com hífen; o hook proíbe telefone
+UUID = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![0-9A-Za-z])")  # id de caderno do Notebook
+
+
+def tem_telefone(texto: str) -> bool:
+    """Telefone BR no texto. UUIDs EXATOS (id de caderno) saem antes da busca: eng-0016 (29/11/2026) foi recusada porque `NNNNNN-NNNN` apareceu por acaso dentro de um UUID."""
+    return bool(TELEFONE_BR.search(UUID.sub(" ", texto)))
 
 
 def sha_pedido(pedido: dict) -> str:
@@ -107,7 +113,7 @@ def validar_resposta(resposta, pedido: dict) -> tuple:
     for it in itens:
         if not isinstance(it, dict) or set(it) != {"rotulo", "valor"} or not all(isinstance(it[k], str) for k in it) or len(it["rotulo"]) > 80 or len(it["valor"]) > 300:
             return False, "ITEM"
-        if scan_proibido(it["rotulo"] + " " + it["valor"]) or TELEFONE_BR.search(it["rotulo"] + " " + it["valor"]):
+        if scan_proibido(it["rotulo"] + " " + it["valor"]) or tem_telefone(it["rotulo"] + " " + it["valor"]):
             return False, "SEGREDO_OU_DADO_PESSOAL"
         for u in URL_LIVRE.findall(it["valor"]):
             if not u.split("://", 1)[1].startswith(HOSTS_OK):
