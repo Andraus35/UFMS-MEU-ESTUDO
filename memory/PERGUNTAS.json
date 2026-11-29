@@ -2,32 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-28T21:18:26Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #224) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
-      "respostas": [
-        "Merge do #224: mesclar agora (head fda2040)",
-        "Limites a atacar depois: falso positivo do next_task.py, entailment como triagem opcional, acumular rodadas para o G4",
-        "Próxima frente: fechar a N1-RODADA-4 (kit n1d completo e roteiro ato a ato)"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-28T21:34:16Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #225) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
-      "respostas": [
-        "Merge do #225: mesclar agora (head 60e3f1b)",
-        "Atos da n1d: quero prompts, scripts completos e passo a passo, uma tarefa por vez",
-        "Seguranca e prazos (P9 em 04/12): quero prompts e scripts para conferencias e implementacoes",
-        "RM-08: fechar N1 e P9 primeiro"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-28T22:00:49Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #225) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
-      "respostas": [
-        "Hook v4 sem guarda contra oferta de pesquisa na web: corrigir primeiro (hook v5 e G0) antes de gastar a issue SINAL"
-      ]
-    },
-    {
       "registrado_em": "2026-11-28T23:21:08Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #226) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
       "respostas": [
@@ -81,6 +55,27 @@
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #230) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
       "respostas": [
         "Registro: Sim (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T10:35:57Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "Anexo entrada: Pode dar clone"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T10:35:57Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "P9 token: Guiar agora (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T10:35:57Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "Abrir lote n1e: Abrir e começar (Recomendado)"
       ]
     }
   ]
