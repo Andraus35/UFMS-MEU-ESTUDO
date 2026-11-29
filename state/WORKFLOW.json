@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote HOOK-V7-E-SCRIPTS-TERMUX (RM-09, frente ponte N1): PP-02 hook v7, PP-03 contraprova sem citacao, PP-13 scripts do Termux; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
+    "scope": "Lote CANAL-ENG-N1-EXECUTAR (RM-09, frente canal ENG com a Zapia por issues): operacao n1_executar na lista fechada, hook recorrente e conferencia; aprovada pelo proprietario; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
     "branch": "claude/tutor-coach-zapia-gemini-n1-dbsar3",
-    "pr_number": 234,
+    "pr_number": 235,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #233 integrado em main no merge commit 1e14d50ef10dde783d57daf6fee9179bd034397f. Frente única ativa: RM-09 (Lote HOOK-V7-E-SCRIPTS-TERMUX (RM-09, frente ponte N1): PP-02 hook v7, PP-03 contraprova sem citacao, PP-13 scripts do Termux; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch claude/tutor-coach-zapia-gemini-n1-dbsar3, PR #234. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #234 integrado em main no merge commit 89bcbbf06fb580cfd351d85231389ebd0740e9b9. Frente única ativa: RM-09 (Lote CANAL-ENG-N1-EXECUTAR (RM-09, frente canal ENG com a Zapia por issues): operacao n1_executar na lista fechada, hook recorrente e conferencia; aprovada pelo proprietario; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch claude/tutor-coach-zapia-gemini-n1-dbsar3, PR #235. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 233,
-    "merge_commit_sha": "1e14d50ef10dde783d57daf6fee9179bd034397f"
+    "pr_number": 234,
+    "merge_commit_sha": "89bcbbf06fb580cfd351d85231389ebd0740e9b9"
   },
   "work_queue": [
     {
