@@ -24,6 +24,6 @@
 4. **Questão:** única resposta avaliável; passou na triagem (forma, hash, citação, gates G1 a G3). Um comando limpo **não prova** nada (n=1; fidelidade e pedagogia sem medida, S10 e E59).
 
 ## Hooks e limites
-- O `4860379b` terminou após o primeiro relatório (uso único); a Zapia **não consegue** desativá-lo nem apagá-lo. Confirmar o estado na tela de hooks é ato do proprietário; **não abrir outra issue `SINAL`** enquanto ele estiver habilitado. A issue #36 não deve ser fechada nem comentada por esta sessão.
+- O `4860379b` terminou após o primeiro relatório (uso único). **Correção posterior (auditoria de 29/11/2026):** a listagem da Zapia (autorrelato B) mostra o `4860379b` e o `74931572` **desabilitados, com uso único concluído**; só o ENG `9f622bbf` segue habilitado. Mesmo assim, **não abrir outra issue `SINAL`**. A issue #36 não deve ser fechada nem comentada por esta sessão.
 - Autorrelato (B); uma execução por prompt; fonte de uma frase; não prova fidelidade, estabilidade do hook nem que a guarda contra a web funcione.
 - Esta sessão leu o `entrada` só em leitura (anexo concedido pelo proprietário) e **não escreveu** nele. O anexo continua a ser revogado por ele.
