@@ -2,46 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-28T16:51:38Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #221) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
-      "respostas": [
-        "Merge do #220: conferir CI e mesclar (feito, 1f53718)",
-        "Proximo lote: correcao do perfil privado_issues + FILTRO-HASH-CPF (#221)",
-        "Confiabilidade: reenvio da issue ENG apos 5 min e conferir texto da Zapia por tamanho e trechos",
-        "Anexo do entrada e App: manter ate o fim do lote e revogar depois"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-28T17:19:56Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #222) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
-      "respostas": [
-        "Merge do #221: conferir CI e mesclar (feito, 2c1b53d)",
-        "Proxima frente: N1-RODADA-4 (preparo no #222)",
-        "App Claude: revisar e nao aceitar o pedido novo",
-        "Issues ENG/RESP: manter abertas ate o fim do canal"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-28T18:33:32Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #223) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
-      "respostas": [
-        "Auditoria: conferir CI e mesclar o #222 agora (feito, 811440e)",
-        "Limites estruturais da Zapia: manter no E57 como limites aceitos",
-        "Prioridade da proxima sessao: mesclar, rodar a n1d e abrir o E57",
-        "Processo: manter lote, PR draft e E56/E57 a cada sessao"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-28T19:43:10Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #224) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
-      "respostas": [
-        "Limites do lote GATES-NOTEBOOK (#224): ligar G1-G3 ao volta_n1, termos secretos por canário, rubrica humana e calibração, pré-teste da superfície e Configurar chat",
-        "ROADMAP: manter RM-09 ativo (RM-08 segue bloqueado)",
-        "FILA: rodar a n1d depois do merge, com gates ligados",
-        "Merge do #224: após o lote completo"
-      ]
-    },
-    {
       "registrado_em": "2026-11-28T21:18:26Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #224) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py).",
       "respostas": [
@@ -93,6 +53,34 @@
         "P9: dar por feita (tokens validade 31/07/2027; sonda do zapia token em 28/11) e confirmar zapia_dados com verifica_token perfil privado",
         "Workflow FAPEC com falha cronica: investigar em lote proprio",
         "Proxima frente apos o #228: governanca antes da n1e (next_task falso positivo, template do checkpoint, script que renderiza o hook)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T09:53:37Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #230) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "Merge #229: Esperar CI e mesclar (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T09:53:38Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #230) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "Lote (b): Começar o lote (b) (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T09:53:38Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #230) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "Sonda FAPEC: Registrar observação nova (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T09:53:38Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #230) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "Registro: Sim (Recomendado)"
       ]
     }
   ]
