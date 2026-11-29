@@ -1,0 +1,35 @@
+{
+  "h4": true,
+  "h2": true,
+  "motivos": [],
+  "eventos": [
+    "SessionStart",
+    "UserPromptSubmit",
+    "Stop"
+  ],
+  "decisoes_do_stop": [
+    "R2"
+  ],
+  "num_turns": 5,
+  "custo_usd": 0.1010192,
+  "registro": [
+    {
+      "evento": "SessionStart",
+      "decisao": "resumo",
+      "tem_last_assistant_message": false,
+      "tamanho_texto": null
+    },
+    {
+      "evento": "UserPromptSubmit",
+      "decisao": "resumo-curto",
+      "tem_last_assistant_message": false,
+      "tamanho_texto": null
+    },
+    {
+      "evento": "Stop",
+      "decisao": "R2",
+      "tem_last_assistant_message": true,
+      "tamanho_texto": 270
+    }
+  ]
+}

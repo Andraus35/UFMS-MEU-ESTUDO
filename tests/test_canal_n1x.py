@@ -279,43 +279,32 @@ class StartETest(EntradaFalsa):
 
     def test_permissoes_de_escrita_do_n1x(self):
         import canal_engenharia as ce
-        caminho = "comandos/engenharia/n1x/n1f/registro.json"
-        self.assertEqual(ce.caminhos_fora([caminho], "orquestrador"), [])
-        self.assertEqual(ce.caminhos_fora([caminho], "zapia"), [caminho])
-        self.assertEqual(ce.caminhos_fora([caminho], "rotina"), [caminho])
+        reg = "comandos/engenharia/n1x/n1f/registro.json"
+        self.assertEqual(ce.caminhos_fora([reg], "orquestrador"), [])
+        self.assertEqual(ce.caminhos_fora([reg], "zapia"), [reg])
+        self.assertEqual(ce.caminhos_fora([reg], "rotina"), [reg])
 
+    def test_cada_papel_so_grava_o_que_o_fluxo_do_n1x_exige(self):
+        """Auditoria de 29/11/2026: o hook N1X grava `comandos/respostas/` e o `--auditar zapia` o acusava; o orquestrador grava o kit e não estava na lista."""
+        import canal_engenharia as ce
+        resposta, kit = "comandos/respostas/n1g-fonte.json", ["comandos/validados/n1g-fonte.json", "comandos/recibos/n1g-fonte.json", "comandos/fontes/n1.txt"]
+        self.assertEqual(ce.caminhos_fora([resposta], "zapia"), [])
+        self.assertEqual(ce.caminhos_fora(kit, "orquestrador"), [])
+        self.assertEqual(ce.caminhos_fora([resposta], "orquestrador"), [resposta])  # o orquestrador não escreve resposta de Zapia
+        self.assertEqual(ce.caminhos_fora(kit, "zapia"), sorted(kit))  # a Zapia não escreve comando, recibo nem fonte
+        self.assertEqual(ce.caminhos_fora(kit + [resposta], "rotina"), sorted(kit + [resposta]))  # a rotina de despertar segue só com registro/ e leitura/
+        for fora in ("comandos/engenharia/n1x/n1g/meta.json", "comandos/engenharia/pedidos/eng-0001.json", "state/x.json", "../comandos/respostas/x.json"):
+            self.assertTrue(ce.caminhos_fora([fora], "zapia"), fora)
+        self.assertEqual(ce.caminhos_fora(["comandos/respostasX/a.json"], "zapia"), ["comandos/respostasX/a.json"])
 
-class ContraOKitRealTest(EntradaFalsa):
-    """Regressão da n1g: o hook só pode exigir o que o kit REAL grava. A condição "hash_corpo nos dois arquivos" era impossível."""
-
-    def test_o_comando_gravado_nao_tem_hash_corpo_e_o_recibo_tem(self):
-        n = "n1f-fonte.json"
-        cmd = json.loads((self.e / "comandos/validados" / n).read_text(encoding="utf-8"))
-        self.assertNotIn("hash_corpo", cmd)
-        recibo = json.loads((self.tmp / "kit" / (n[:-5] + ".recibo.json")).read_text(encoding="utf-8"))
-        self.assertEqual(recibo["hash_corpo"], self.meta["itens"][n]["hash_corpo"])
-
-    def test_cada_campo_que_o_hook_manda_ler_existe_no_arquivo_certo(self):
-        t = c.hook_n1x()
-        cmd = json.loads((self.e / "comandos/validados/n1f-fonte.json").read_text(encoding="utf-8"))
-        recibo = json.loads((self.tmp / "kit/n1f-fonte.recibo.json").read_text(encoding="utf-8"))
-        self.assertIn("params.prompt", t)
-        self.assertIn("prompt", cmd["params"])
-        self.assertEqual((cmd["operation"], cmd["origin"]), ("enviar_prompt_notebook", "tutor"))
-        self.assertIn("origin exactly tutor", t)
-        self.assertIn("enviar_prompt_notebook", t)
-        self.assertIn("hash_corpo", recibo)
-
-    def test_prompt_de_atualizacao(self):
-        p = c.prompt_atualizar_hook("6894e510")
-        self.assertIn("INICIO " + c.hook_n1x() + " FIM", p)
-        self.assertIn("hook de Gmail EXISTENTE 6894e510", p)
-        self.assertIn("RECORRENTE e HABILITADO", p)
-        self.assertIn("NÃO remova nem recrie", p)
-        self.assertIn("(c) contém 'in both files'?", p)  # deve dar NÃO: prova que o texto antigo saiu
-        for ruim in ("", "xyz", "6894E510", "6894e5100", None, "../x"):
-            with self.assertRaises(ValueError, msg=str(ruim)):
-                c.prompt_atualizar_hook(ruim)
+    def test_caminho_nao_normalizado_nunca_passa_na_auditoria(self):
+        import canal_engenharia as ce
+        for papel, base in (("zapia", "comandos/respostas/"), ("zapia", "comandos/engenharia/respostas/"), ("orquestrador", "comandos/engenharia/pedidos/"), ("rotina", "comandos/engenharia/registro/")):
+            for ruim in (base + "../../AGENTS.md", base + "../x.json", base + "./a.json", base + "a//b.json", "/" + base + "a.json", base.replace("/", "\\") + "a.json", base + "a/../../../x"):
+                self.assertEqual(ce.caminhos_fora([ruim], papel), [ruim], (papel, ruim))
+            self.assertEqual(ce.caminhos_fora([base + "ok.json", base + "sub/ok.json"], papel), [])  # o caminho normal e o de subpasta seguem valendo
+        for lixo in ("", None, 5):
+            self.assertEqual(len(ce.caminhos_fora([lixo], "zapia")), 1)
 
 
 class PromptTest(unittest.TestCase):

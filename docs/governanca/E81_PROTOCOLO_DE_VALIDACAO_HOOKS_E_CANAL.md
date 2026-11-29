@@ -50,3 +50,5 @@
 5. PP-14, PP-11 e PP-17 (aprovados), um PR por vez. PP-05, PP-06, P11, P12 e PP-09 dependem dele e de volume.
 6. Decisões dele: manter ou desativar o ASK (a Zapia não lembra da execução que parou: `eng-0018`); texto do ASK com 3565 caracteres gravados contra 3604 gerados; limpeza dos cadernos descartáveis; revogar o anexo do `entrada` (ato dele).
 **Não vale refazer:** perguntar à Zapia o motivo de uma parada (não lembra).
+
+**Auditoria de fim de sessão (29/11/2026):** `AUDITORIA_FIM_DE_SESSAO_20261129.md` lista 18 achados (o que foi corrigido, o que ficou na fila e o que depende do proprietário) e a ordem que a próxima sessão herda: `CANAL-H3-OBSERVAR` (E82), `CANAL-C5-C6` (E83), depois PP-14, PP-11, PP-17 e PP-10. A fila viva está em `state/WORKFLOW.json`.

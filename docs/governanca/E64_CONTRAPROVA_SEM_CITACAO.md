@@ -1,6 +1,6 @@
 # E64 (PP-03): contraprova sem citação, estado esperado e causa do `SEM_CITACAO` (29/11/2026)
 
-**Natureza:** entrega de engenharia do item `PP-03`. **Não prova** a ponte: o texto novo do hook ainda não rodou na Zapia (só a `n1f`, item `PP-04`, ato do proprietário). Zapia e Notebook seguem como autorrelato (confiança B).
+**Natureza:** entrega de engenharia do item `PP-03`. **Não prova** a ponte: o texto novo do hook rodou na Zapia na `n1f` (a contraprova parou com `PROMPT_INVALIDO`, outro código) e na `n1g` pelo N1X (a contraprova **passou**, n = 1; E65). A regra "keep RESPONDIDO" **não está provada como a causa** da diferença. Zapia e Notebook seguem como autorrelato (confiança B).
 
 ## Estado esperado da contraprova
 A contraprova pergunta algo que a fonte **não** traz. A resposta correta é **não ter citação**. Estado esperado do arquivo em `comandos/respostas/`:

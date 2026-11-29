@@ -2,13 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-29T14:44:46Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: None — None.",
-      "respostas": [
-        "Abrir SINAL: Confirmo, eu abro pelo Termux (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-11-29T14:57:21Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
       "respostas": [
@@ -69,6 +62,13 @@
       "estado": "Estado lido agora: ciclo ativo RM-09 / PR #234; head e0dc512; proximo item: PP-10",
       "respostas": [
         "1) Esperar a CI do e0dc512 (feito: verde, run 2608). 2) Anexo do entrada: manter ate a n1f (revogar e ato dele). 3) Baratos: PP-10 adversariais (outra frente: exige mesclar o #234 antes)."
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T22:54:08Z",
+      "estado": "Estado lido agora: ciclo ativo RM-09 / PR #235; proximo item: CANAL-H3-OBSERVAR",
+      "respostas": [
+        "Mesclar #235 so com o Mesclar dele citando head. Criar canal ASK. Frente: PP-14, depois PP-11 e PP-17 (aprovados, um PR por vez), PP-10 por ultimo. Anexo do entrada: revogar e ato dele. Pedida e feita a auditoria de fim de sessao."
       ]
     }
   ]

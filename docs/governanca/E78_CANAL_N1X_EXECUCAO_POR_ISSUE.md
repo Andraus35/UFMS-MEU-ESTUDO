@@ -1,6 +1,6 @@
 # E78: canal N1X, a Zapia executa um comando N1 acordada por uma issue (29/11/2026)
 
-**Natureza:** entrega de engenharia, **não prova** de nada externo. Nada aqui foi colocado na Zapia; o hook novo **não existe** até o proprietário colar o prompt dele uma vez. Zapia e Notebook seguem como autorrelato (confiança B).
+**Natureza:** entrega de engenharia, **não prova** de nada externo. **Estado (29/11/2026, autorrelato B):** o hook `6894e510` foi criado pelo proprietário, recorrente e habilitado, e **executou a `n1g` (3 de 3 conferidas, n = 1; E65)** depois de uma correção do texto (ver "Defeito achado"). O prompt de atualização do hook é `python scripts/canal_n1x.py --prompt-atualizar <id>`. Zapia e Notebook seguem como autorrelato (confiança B).
 
 ## Pedido do proprietário (29/11/2026)
 Não copiar e colar entre a Zapia e o Claude: o orquestrador conversa com a Zapia **pelas issues do `entrada`** e recebe o resultado pelo repositório. Aprovação expressa dele: ampliar a lista fechada do canal com **uma** operação, "executar um comando N1 já validado em caderno descartável, sem apagar, compartilhar nem pesquisar na web".
@@ -15,9 +15,12 @@ O hook ENG (`9f622bbf`, v14) tem ~3927 caracteres de um teto de 4000; a execuç�
 4. O orquestrador lê o `entrada` e confere **offline** (`prova_n1.sh conferir` ou `volta_n1`), como na n1e.
 
 ## Como o texto é montado (e por que não envelhece)
-`scripts/canal_n1x.py` **deriva** o texto do modelo `HOOK_NOTEBOOK` (v7) por 9 trocas conferidas uma a uma; trecho não encontrado exatamente uma vez falha **alto**. Depois exige 12 guardas herdadas (sem pesquisa na web, sem ler o corpo do e-mail, conta Google, cópia literal e outras) e os critérios do v7 (`criterio_da_fonte_v7` e `criterio_da_contraprova_v7` de `agendar_rotina`). Se alguém mudar o modelo e a guarda sumir, o N1X **não gera texto**. Texto atual: 3852 caracteres (teto 3950), sem nenhum hash fixo: serve a qualquer rodada, porque o hash vem do recibo e é conferido de novo em código.
+`scripts/canal_n1x.py` **deriva** o texto do modelo `HOOK_NOTEBOOK` (v7) por 9 trocas conferidas uma a uma; trecho não encontrado exatamente uma vez falha **alto**. Depois exige 12 guardas herdadas (sem pesquisa na web, sem ler o corpo do e-mail, conta Google, cópia literal e outras) e os critérios do v7 (`criterio_da_fonte_v7` e `criterio_da_contraprova_v7` de `agendar_rotina`). Se alguém mudar o modelo e a guarda sumir, o N1X **não gera texto**. Texto na criação: 3852 caracteres; **atual, depois da correção: 3889** (teto 3950), sem nenhum hash fixo: serve a qualquer rodada, porque o hash vem do recibo e é conferido de novo em código.
 
-## Colagem única (ato do proprietário, só depois do merge)
+## Defeito achado na 1ª execução (29/11/2026) e corrigido
+A 1ª versão do texto mandava conferir que o `hash_corpo` fosse "o mesmo texto nos dois arquivos" (recibo e comando), mas **o comando em `validados/` não tem `hash_corpo`**: só o recibo tem (o hash é calculado por código sobre o comando). A Zapia parou, corretamente, e nada foi gravado. Agora o texto exige só o campo do recibo e copia o valor; a integridade do comando é conferida **depois, por código** (`comando_integro` em `canal_n1x.conferir_rodada`). Texto atual: **3889 caracteres**. Regressão em `tests/test_canal_n1x.py` (`ContraOKitRealTest`), contra o kit real.
+
+## Colagem única (feita; ato do proprietário)
 `python scripts/canal_n1x.py --prompt-hook` imprime o prompt completo. Ele pede um hook **novo e recorrente**, filtro `[Andraus35/ufms-meu-estudo-entrada] N1X`, sem mexer em outro hook, e manda a Zapia ler de volta id, filtros, recorrência, tamanho, pontas e quatro SIM/NÃO (`wait 10 s`, `No citation is not an error`, `One command per activation` devem dar SIM; `Execute only once` deve dar NÃO).
 
 ## Limites e o que NÃO está provado

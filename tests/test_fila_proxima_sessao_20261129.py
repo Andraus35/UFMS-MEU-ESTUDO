@@ -1,0 +1,102 @@
+"""Auditoria de fim de sessão (29/11/2026): a fila que a próxima sessão herda. Ordem decidida pelo proprietário e persistência dos títulos arquivados."""
+import copy
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import next_task  # noqa: E402
+
+WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
+FILA = {i["id"]: i for i in WORKFLOW["work_queue"]}
+IDS = [i["id"] for i in WORKFLOW["work_queue"]]
+
+
+def proximo_com_entregas(extras):
+    """Simula o `next_task`: uma raiz temporária onde existem as entregas já feitas mais as de `extras`."""
+    with tempfile.TemporaryDirectory() as d:
+        for i in WORKFLOW["work_queue"]:
+            if (ROOT / i["deliverable"]).is_file() or i["id"] in extras:
+                alvo = Path(d) / i["deliverable"]
+                alvo.parent.mkdir(parents=True, exist_ok=True)
+                alvo.write_text("x", encoding="utf-8")
+        r = next_task.queue_status(Path(d), WORKFLOW)
+    return (r["proximo"] or {}).get("id")
+
+
+class OrdemDaProximaSessaoTest(unittest.TestCase):
+    def test_itens_novos_vem_antes_do_pp_01_e_na_ordem(self):
+        k = IDS.index("PP-01")
+        self.assertEqual(IDS[k - 2:k], ["CANAL-H3-OBSERVAR", "CANAL-C5-C6"])
+        self.assertEqual(FILA["CANAL-C5-C6"]["depends_on"], ["CANAL-H3-OBSERVAR"])
+        self.assertEqual(FILA["CANAL-H3-OBSERVAR"]["depends_on"], [])
+        for k_ in ("CANAL-H3-OBSERVAR", "CANAL-C5-C6"):
+            self.assertEqual(FILA[k_]["blocking_inputs"], [])
+            self.assertEqual(FILA[k_]["roadmap_task"], "RM-09")
+            self.assertTrue(re.fullmatch(r"docs/governanca/E8[2-3]_[A-Z0-9_]+\.md", FILA[k_]["deliverable"]))
+            self.assertFalse((ROOT / FILA[k_]["deliverable"]).exists())  # a entrega só existe quando o trabalho for feito
+
+    def test_a_sequencia_da_proxima_sessao_segue_a_ordem_decidida(self):
+        self.assertEqual(proximo_com_entregas(set()), "CANAL-H3-OBSERVAR")
+        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR"}), "CANAL-C5-C6")
+        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "CANAL-C5-C6"}), "PP-14")  # PP-11, PP-17 e PP-10 ficam sequenciados depois
+
+    def test_aprovacoes_de_29_11_estao_registradas_no_bloqueio_e_so_o_pp_14_esta_livre(self):
+        self.assertEqual(FILA["PP-14"]["blocking_inputs"], [])
+        for k in ("PP-11", "PP-17", "PP-10"):
+            self.assertTrue(FILA[k]["blocking_inputs"], k)
+            self.assertIn("29/11/2026", FILA[k]["blocking_inputs"][0], k)
+        self.assertIn("aprovado por ele", FILA["PP-11"]["blocking_inputs"][0])
+        self.assertIn("aprovado por ele", FILA["PP-17"]["blocking_inputs"][0])
+        self.assertIn(".claude/", FILA["PP-17"]["blocking_inputs"][0])
+        self.assertIn("edital/", FILA["PP-11"]["blocking_inputs"][0])
+
+    def test_pp_10_aguarda_os_tres_e_a_ordem_fica_na_fila(self):
+        self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está no bloqueio
+        self.assertIn("PP-14, PP-11 e PP-17", FILA["PP-10"]["blocking_inputs"][0])
+
+    def test_p10_esta_feito_e_o_escopo_ativo_nao_nega_o_que_foi_tocado(self):
+        p10 = next(o for o in WORKFLOW["owner_priorities"] if o["id"] == "P10")
+        self.assertEqual(p10["estado"], "feito")
+        escopo = WORKFLOW["active"]["scope"]
+        self.assertIn(".claude/", escopo)
+        self.assertIn("pedido expresso", escopo)
+        for falso in ("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", "n1_executar"):
+            self.assertNotIn(falso, escopo)
+
+    def test_workflow_tem_folga_para_a_proxima_sessao(self):
+        tamanho = len((ROOT / "state/WORKFLOW.json").read_bytes())
+        self.assertLess(tamanho, 64 * 1024 - 2000, tamanho)
+
+
+class ArquivoDeTitulosTest(unittest.TestCase):
+    ARQ = (ROOT / "docs/governanca/ARQUIVO_TITULOS_WORKFLOW_20261129B.md").read_text(encoding="utf-8")
+
+    def test_todo_titulo_encurtado_tem_o_texto_integral_no_arquivo(self):
+        marcados = [i for i in WORKFLOW["work_queue"] if i["title"].endswith("[arq-20261129b]")]
+        self.assertGreaterEqual(len(marcados), 20)
+        secoes = dict(re.findall(r"### (\S+)\n\n(.*?)\n(?=\n###|\Z)", self.ARQ, flags=re.S))
+        for i in marcados:
+            self.assertIn(i["id"], secoes, i["id"])
+            prefixo = i["title"][: -len(" … [arq-20261129b]")]
+            self.assertTrue(secoes[i["id"]].strip().startswith(prefixo), i["id"])
+            self.assertGreater(len(secoes[i["id"]].strip()), len(prefixo), i["id"])
+
+    def test_nenhuma_secao_do_arquivo_ficou_orfa_ou_duplicada(self):
+        ids_secao = re.findall(r"^### (\S+)$", self.ARQ, flags=re.M)
+        self.assertEqual(len(ids_secao), len(set(ids_secao)))
+        marcados = {i["id"] for i in WORKFLOW["work_queue"] if i["title"].endswith("[arq-20261129b]")}
+        self.assertEqual(set(ids_secao), marcados)
+
+    def test_itens_arquivados_ja_estao_feitos(self):
+        for i in WORKFLOW["work_queue"]:
+            if i["title"].endswith("[arq-20261129b]"):
+                self.assertTrue((ROOT / i["deliverable"]).is_file(), i["id"])  # só se arquiva o que já foi entregue
+
+
+if __name__ == "__main__":
+    unittest.main()

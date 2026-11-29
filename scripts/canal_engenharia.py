@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import posixpath
 import re
 import sys
 from pathlib import Path
@@ -135,8 +136,9 @@ TITULO_RESP = re.compile(r"RESP (eng-[0-9]{4})")
 # o orquestrador grava pedidos/. Qualquer outro caminho sob comandos/engenharia, ou fora dele, é violação detectada por `caminhos_fora`.
 PERMITIDOS_ESCRITA = {
     "rotina": ("comandos/engenharia/registro/", "comandos/engenharia/leitura/"),
-    "zapia": ("comandos/engenharia/respostas/",),
-    "orquestrador": ("comandos/engenharia/pedidos/", "comandos/engenharia/registro/", "comandos/engenharia/leitura/", "comandos/engenharia/n1x/", "comandos/engenharia/PARAR"),
+    "zapia": ("comandos/engenharia/respostas/", "comandos/respostas/"),  # `comandos/respostas/` é onde o hook N1X grava a resposta de um comando N1 (E78); antes o `--auditar zapia` a acusaria
+    "orquestrador": ("comandos/engenharia/pedidos/", "comandos/engenharia/registro/", "comandos/engenharia/leitura/", "comandos/engenharia/n1x/", "comandos/engenharia/PARAR",
+                     "comandos/validados/", "comandos/recibos/", "comandos/fontes/"),  # os três últimos: o kit sintético de uma rodada N1 (o que `prova_n1.sh colocar` grava)
 }
 
 
@@ -149,7 +151,13 @@ def extrair_id_resp(titulo):
 def caminhos_fora(caminhos, papel):
     """Caminhos alterados que o `papel` NÃO pode gravar (lista vazia = nenhuma violação). Pura, sem git."""
     ok = PERMITIDOS_ESCRITA[papel]
-    return sorted(c for c in caminhos if not any(c == p or c.startswith(p) for p in ok))
+
+    def permitido(c):
+        # caminho não normalizado (.., //, ./, barra inicial, contrabarra, vazio) nunca vale: "comandos/respostas/../../x" casaria o prefixo e escaparia da pasta
+        if not isinstance(c, str) or not c or "\\" in c or posixpath.normpath(c) != c or c.startswith("/"):
+            return False
+        return any(c == p or c.startswith(p) for p in ok)
+    return sorted(c for c in caminhos if not permitido(c))
 
 
 def _cursor(entrada, agente):

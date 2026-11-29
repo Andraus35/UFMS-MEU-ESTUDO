@@ -50,5 +50,5 @@ Veredito do código: `PRONTO_PARA_O_TUTOR` (3 conferidas, 0 pendentes, 0 paradas
 - Se o hook `4c1226fd` foi desabilitado depois do uso único (autorrelato pendente); a #37 não deve ser fechada nem comentada por esta sessão sem pedido.
 - Estabilidade: uma execução por prompt.
 
-## Próximo passo sugerido (decisão do proprietário)
-Obter o motivo literal do `PROMPT_INVALIDO` (uma colagem curta na Zapia, ou aprovar uma operação de pergunta no canal) antes de repetir a rodada; se o prompt da contraprova estiver contraditório, revisar com o Tutor (nova proposta e novo hash) e rodar a `n1g` pelo canal N1X.
+## Próximo passo (SUPERADO em 29/11/2026: a `n1g` pelo N1X passou e o ASK não explica paradas; ver a seção da `n1g` e o E81)
+~~Obter o motivo literal do `PROMPT_INVALIDO` (uma colagem curta na Zapia, ou aprovar uma operação de pergunta no canal) antes de repetir a rodada; se o prompt da contraprova estiver contraditório, revisar com o Tutor (nova proposta e novo hash) e rodar a `n1g` pelo canal N1X.~~
