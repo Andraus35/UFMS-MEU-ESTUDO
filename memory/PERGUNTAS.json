@@ -5,13 +5,6 @@
       "registrado_em": "2026-11-29T14:44:46Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: None — None.",
       "respostas": [
-        "Hook antigo 74931572: Hook novo com filtro 'SINAL n1e' (Recomendado)"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-29T14:44:46Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: None — None.",
-      "respostas": [
         "Abrir SINAL: Confirmo, eu abro pelo Termux (Recomendado)"
       ]
     },
@@ -69,6 +62,13 @@
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #233) em 'em_andamento'; próximo item da fila: None — None.",
       "respostas": [
         "Persistir fila: Lote novo no work_queue do WORKFLOW (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T17:41:10Z",
+      "estado": "Estado lido agora: ciclo ativo RM-09 / PR #234; head e0dc512; proximo item: PP-10",
+      "respostas": [
+        "1) Esperar a CI do e0dc512 (feito: verde, run 2608). 2) Anexo do entrada: manter ate a n1f (revogar e ato dele). 3) Baratos: PP-10 adversariais (outra frente: exige mesclar o #234 antes)."
       ]
     }
   ]
