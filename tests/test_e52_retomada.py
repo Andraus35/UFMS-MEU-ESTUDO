@@ -59,7 +59,7 @@ class RetomadaE52Test(unittest.TestCase):
     def test_o_proximo_item_liberado_e_o_do_n1_e_os_novos_ficam_bloqueados(self):
         saida = subprocess.run([sys.executable, "scripts/next_task.py"], cwd=ROOT, capture_output=True, text=True, timeout=60)
         fila = json.loads(saida.stdout)["fila"]
-        self.assertEqual(fila["proximo"]["id"], "PP-02")  # a n1e fechou o N1-RODADA-5 (E60_N1_RODADA_5, 29/11/2026); o próximo liberado é o hook v7 da fila da ponte
+        self.assertEqual(fila["proximo"]["id"], "PP-03")  # PP-02 entregue (E63, 29/11/2026); a n1e fechou o N1-RODADA-5 (E60_N1_RODADA_5, 29/11/2026); o próximo liberado é o hook v7 da fila da ponte
         self.assertNotIn("ENG-V10-HOOK", [b["id"] for b in fila["bloqueados"]])  # provado (E53)
 
     def test_o_workflow_cabe_no_limite_do_start(self):

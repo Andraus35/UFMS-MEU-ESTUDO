@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renderiza o texto do hook de Gmail (modelo versionado HOOK_NOTEBOOK, v6) a partir do `meta.json` de um kit N1, offline.
+"""Renderiza o texto do hook de Gmail (modelo versionado HOOK_NOTEBOOK, v7) a partir do `meta.json` de um kit N1, offline.
 
 Não gera comandos, nonce nem hash novos: só lê `meta.json` (nome e `hash_corpo` de cada comando) e aplica o modelo do repositório.
 Por isso NÃO substitui `prova_n1.sh preparar` (que cria nonce e hashes) e nunca deve ser seguido de um novo `preparar` depois de `colocar`.
