@@ -48,7 +48,7 @@ class SettingsTest(unittest.TestCase):
         self.assertEqual(len(grupos), 2)  # o grupo original (perguntas e entrega final) e o do hook geral (E12-B)
         self.assertIn("claude_context_guard.py", grupos[1]["hooks"][0]["command"])
         hooks = grupos[0]["hooks"]
-        self.assertEqual(len(hooks), 2)  # o de perguntas e o de entrega final (até 20/11/2026)
+        self.assertEqual(len(hooks), 3)  # perguntas, entrega final e o do canal de engenharia (E80, aprovado em 29/11/2026)
         h = hooks[0]
         self.assertEqual(h["type"], "command")
         self.assertIn('"$CLAUDE_PROJECT_DIR/.claude/hooks/perguntas_boas_praticas.py"', h["command"])
