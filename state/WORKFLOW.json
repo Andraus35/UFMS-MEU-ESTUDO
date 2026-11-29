@@ -191,7 +191,7 @@
     },
     {
       "id": "S8",
-      "title": "Especificação da rotina diária do Coach e dos lembretes (PR-007): uma mensagem por dia, lembrete só de atividade pendente, Radar só no GitHub e limites do plano da Zapia",
+      "title": "Especificação da rotina diária do Coach e dos lembretes (PR-007): uma … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/especificacoes/S8_ROTINA_COACH.md",
       "depends_on": [
@@ -206,7 +206,7 @@
     },
     {
       "id": "S12",
-      "title": "Especificação do ciclo de retenção e recuperação na prova: aprender, fixar, revisar, corrigir, calibrar, simular, fase final e dia da prova (pensar pelo agente, provar pelos gates)",
+      "title": "Especificação do ciclo de retenção e recuperação na prova: aprender, f … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/especificacoes/S12_CICLO_RETENCAO_RECUPERACAO_PROVA.md",
       "depends_on": [
@@ -221,7 +221,7 @@
     },
     {
       "id": "S13",
-      "title": "Especificação da integração dos conceitos cognitivos: Coach com módulo de prova, taxonomia de erros em três prefixos, assistência H0 a H5 e retenção entre sessões distintas",
+      "title": "Especificação da integração dos conceitos cognitivos: Coach com módulo … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/especificacoes/S13_INTEGRACAO_CONCEITOS_COGNITIVOS.md",
       "depends_on": [
@@ -234,7 +234,7 @@
     },
     {
       "id": "S7",
-      "title": "Especificação da persistência privada e do escritor (P4 a P9, PR-003, PR-010): como a Zapia grava por comando assinado, reconstrução, revogação e testes adversariais",
+      "title": "Especificação da persistência privada e do escritor (P4 a P9, PR-003, … [arq-20261129]",
       "roadmap_task": "RM-08",
       "deliverable": "docs/especificacoes/S7_PERSISTENCIA_ESCRITOR.md",
       "depends_on": [
@@ -250,7 +250,7 @@
     },
     {
       "id": "S6",
-      "title": "Especificação da execução e do canal de comandos do Tutor e do Coach (OPEN-09): onde rodam, como leem o harness e como emitem comando assinado à Zapia",
+      "title": "Especificação da execução e do canal de comandos do Tutor e do Coach ( … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/especificacoes/S6_EXECUCAO_CANAL.md",
       "depends_on": [
@@ -266,7 +266,7 @@
     },
     {
       "id": "C4",
-      "title": "Validador da caixa de comandos e tabela de operações por origem (S6-R7, R8, R12), derivada de agents/ e do esquema de comandos",
+      "title": "Validador da caixa de comandos e tabela de operações por origem (S6-R7 … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/command_box.py",
       "depends_on": [
@@ -277,7 +277,7 @@
     },
     {
       "id": "RUNNER",
-      "title": "Adaptador HTTP do portão de promoção (promotion_runner.py), com cliente injetado e testes offline, que o fluxo da C2 chama",
+      "title": "Adaptador HTTP do portão de promoção (promotion_runner.py), com client … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/promotion_runner.py",
       "depends_on": [
@@ -299,7 +299,7 @@
     },
     {
       "id": "COMANDOS",
-      "title": "Liga a caixa de comandos (command_box) ao runner: validar comandos/ e promover para validados, com testes offline e mutações; fecha a lacuna do runner antes da C5",
+      "title": "Liga a caixa de comandos (command_box) ao runner: validar comandos/ e … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/command_box_runner.py",
       "depends_on": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "CODEOWNERS",
-      "title": "CODEOWNERS dos arquivos de contrato (AGENTS.md, PRODUCT.md, agents/, gateway de ferramentas, .github/, .claude/, settings.json), com teste de cobertura; a branch protection é ato do proprietário",
+      "title": "CODEOWNERS dos arquivos de contrato (AGENTS.md, PRODUCT.md, agents/, g … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": ".github/CODEOWNERS",
       "depends_on": [
@@ -334,7 +334,7 @@
     },
     {
       "id": "S9",
-      "title": "Especificação da leitura direta das plataformas (PR-017, PR-016, D-14, D-15, D-22): candidato escolhido pelo proprietário, a Zapia lê com a sessão dele, a provar sem credencial ao modelo",
+      "title": "Especificação da leitura direta das plataformas (PR-017, PR-016, D-14, … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/especificacoes/S9_LEITURA_PLATAFORMAS.md",
       "depends_on": [
@@ -349,7 +349,7 @@
     },
     {
       "id": "S10",
-      "title": "Especificação do Notebook como ferramenta do Tutor (PR-012, OPEN-03, OPEN-05, OPEN-07, OPEN-10): prompt do Tutor, rascunho do Gemini, citação aberta e verificação",
+      "title": "Especificação do Notebook como ferramenta do Tutor (PR-012, OPEN-03, O … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/especificacoes/S10_NOTEBOOK_TUTOR.md",
       "depends_on": [
@@ -375,7 +375,7 @@
     },
     {
       "id": "S11",
-      "title": "Especificação do ciclo ponta a ponta e do piloto (PR-006, PR-008; GP-4, GP-5): recomendação, execução humana, resultado, reavaliação, com dado real consentido",
+      "title": "Especificação do ciclo ponta a ponta e do piloto (PR-006, PR-008; GP-4 … [arq-20261129]",
       "roadmap_task": "RM-08",
       "deliverable": "docs/especificacoes/S11_CICLO_PILOTO.md",
       "depends_on": [
@@ -403,7 +403,7 @@
     },
     {
       "id": "N2",
-      "title": "Validador offline do prompt do Tutor ao Notebook (S10-R3; fecha o PR-002): campos fechados, limite de 2000 caracteres, filtro de dado pessoal e segredo, com contraprovas e mutações",
+      "title": "Validador offline do prompt do Tutor ao Notebook (S10-R3; fecha o PR-0 … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/notebook_prompt_validator.py",
       "depends_on": [
@@ -414,7 +414,7 @@
     },
     {
       "id": "Z1",
-      "title": "Prompt do teste da exportação do TEC pela Zapia (S9-R1, R8, R9): um passo só, com a frase AUTORIZO TEC-EXPORT-1 do proprietário; a Zapia relata como a exportação chega, o formato real e o que ela traz, só com cabeçalhos; arquivo bruto nunca no repositório",
+      "title": "Prompt do teste da exportação do TEC pela Zapia (S9-R1, R8, R9): um passo só, com a frase AUTORIZO T … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/PROMPT_TESTE_EXPORTACAO_TEC_ZAPIA_20261118.md",
       "depends_on": [
@@ -475,7 +475,7 @@
     },
     {
       "id": "E4",
-      "title": "Emenda do D-21 (Outlook conectado por necessidade do proprietário): D-28 no PRODUCT.md, sem autorizar leitura de e-mail; exige pedido de merge explícito do proprietário",
+      "title": "Emenda do D-21 (Outlook conectado por necessidade do proprietário): D- … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E4_EMENDA_D21_OUTLOOK_20261118.md",
       "depends_on": [],
@@ -499,7 +499,7 @@
     },
     {
       "id": "V4",
-      "title": "Texto do consentimento v4 proposto (inclui o app Claude, leitura somente de projeções), para o proprietário aprovar e registrar; não registra nada e não habilita a flag",
+      "title": "Texto do consentimento v4 proposto (inclui o app Claude, leitura somen … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E5_CONSENTIMENTO_V4_PROPOSTA_20261118.md",
       "depends_on": [
@@ -580,7 +580,7 @@
     },
     {
       "id": "C6",
-      "title": "C6, janela curta: liga só private_flow_promotion_enabled (a do público nunca liga), por PR próprio com aprovação expressa do proprietário; o fluxo só (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "C6, janela curta: liga só private_flow_promotion_enabled (a do público nunca liga), por PR próprio c … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E6_C6_LIGA_FLAG_DO_FLUXO_20261118.md",
       "depends_on": [
@@ -615,7 +615,7 @@
     },
     {
       "id": "E7",
-      "title": "Fecha a janela da C6 (flag do fluxo volta a false) e registra a prova real da segunda metade da C5; vale depois da reinstalação do fluxo (ATUALIZAR) e da retirada do acesso de leitura a entrada do app",
+      "title": "Fecha a janela da C6 (flag do fluxo volta a false) e registra a prova … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E7_FECHAMENTO_JANELA_C6_20261118.md",
       "depends_on": [
@@ -628,7 +628,7 @@
     },
     {
       "id": "PROJ",
-      "title": "Gerador offline de projeções para as sessões do app Claude (decisão do proprietário de 18/11/2026): função pura que recebe registros do histórico já (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "Gerador offline de projeções para as sessões do app Claude (decisão do proprietário de 18/11/2026): … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/projection_generator.py",
       "depends_on": [
@@ -639,7 +639,7 @@
     },
     {
       "id": "PF",
-      "title": "Pré-voo do piloto (S11-R2): script somente leitura, tudo ou nada, com leituras injetadas: duas flags false em repouso, hash do fluxo igual ao modelo (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "Pré-voo do piloto (S11-R2): script somente leitura, tudo ou nada, com leituras injetadas: duas flags … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
       "roadmap_task": "RM-08",
       "deliverable": "scripts/piloto_preflight.py",
       "depends_on": [
@@ -650,7 +650,7 @@
     },
     {
       "id": "PREL",
-      "title": "Relatório do ciclo e semáforo do piloto (S11-R10, R11, R13): script que monta o relatório sem dado pessoal (contagens, SHAs, hashes, níveis, as oito (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "Relatório do ciclo e semáforo do piloto (S11-R10, R11, R13): script que monta o relatório sem dado p … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
       "roadmap_task": "RM-08",
       "deliverable": "scripts/piloto_relatorio.py",
       "depends_on": [
@@ -699,7 +699,7 @@
     },
     {
       "id": "S14",
-      "title": "Especificação do runtime operacional do harness (regra do proprietário de 19/11/2026: LLM livre na cognição, condicionado nas leituras e entregas por (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "Especificação do runtime operacional do harness (regra do proprietário de 19/11/2026: LLM livre na c … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
       "roadmap_task": "RM-07",
       "deliverable": "docs/especificacoes/S14_RUNTIME_OPERACIONAL.md",
       "depends_on": [
@@ -736,7 +736,7 @@
     },
     {
       "id": "RS",
-      "title": "Recibo de START verificável (S14-R2, R3): o broker emite o recibo (SHA, papel, hashes) e o verificador recalcula no repositório no SHA fixado; recusa (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "Recibo de START verificável (S14-R2, R3): o broker emite o recibo (SHA, papel, hashes) e o verificad … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
       "roadmap_task": "RM-07",
       "deliverable": "scripts/start_receipt.py",
       "depends_on": [
@@ -758,7 +758,7 @@
     },
     {
       "id": "AM",
-      "title": "Relatório da auditoria por amostra e critério de pausa (S14-R14): função das entradas, rubrica fechada, relatório sem dado pessoal; a proposta de periodicidade é ajustável pelo proprietário",
+      "title": "Relatório da auditoria por amostra e critério de pausa (S14-R14): funç … [arq-20261129]",
       "roadmap_task": "RM-07",
       "deliverable": "scripts/audit_sample.py",
       "depends_on": [
@@ -1171,7 +1171,7 @@
     },
     {
       "id": "PONTE-NOTEBOOK",
-      "title": "Teste N1 da ponte Tutor, Zapia e Gemini Notebook (S10-R11): kit sintético offline (comandos, contraprova, conferência da resposta); execução real é ato do proprietário; detalhe no E40",
+      "title": "Teste N1 da ponte Tutor, Zapia e Gemini Notebook (S10-R11): kit sintét … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/zapia_n1_prep.py",
       "depends_on": [
@@ -1184,7 +1184,7 @@
     },
     {
       "id": "N1-DIAG-FONTE",
-      "title": "Diagnóstico do passo 'adicionar fonte' do Notebook integrado ao Gemini: a Zapia executa o teste manual e relata a tela literal (E46, apêndice A)",
+      "title": "Diagnóstico do passo 'adicionar fonte' do Notebook integrado ao Gemini … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E47_DIAGNOSTICO_FONTE_NOTEBOOK.md",
       "depends_on": [
@@ -1197,7 +1197,7 @@
     },
     {
       "id": "N1-RODADA-4",
-      "title": "Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7); a rodada é medida pelos gates G1 a G4 (scripts/notebook_gates.py)",
+      "title": "Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E48_N1_RODADA_4.md",
       "depends_on": [
@@ -1208,7 +1208,7 @@
     },
     {
       "id": "E45-CORRETOR",
-      "title": "Proposta do corretor fora do modelo com a API oficial do NotebookLM Enterprise, modelo de ameaça e corretor simulado; sem credencial; emenda da D-26 só por decisão dele",
+      "title": "Proposta do corretor fora do modelo com a API oficial do NotebookLM En … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E45_CORRETOR_API_OFICIAL_NOTEBOOK.md",
       "depends_on": [
@@ -1248,7 +1248,7 @@
     },
     {
       "id": "ENG-DESPERTAR",
-      "title": "Acordar os agentes (E50): issue RESP (D) ou /fire (C), rotina na web com config/rotina_despertar_prompt.txt; provar a cadeia",
+      "title": "Acordar os agentes (E50): issue RESP (D) ou /fire (C), rotina na web c … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E54_PROVA_DESPERTAR_ROTINA.md",
       "depends_on": [
@@ -1287,7 +1287,7 @@
     },
     {
       "id": "N1-RODADA-5",
-      "title": "Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4)",
+      "title": "Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E60_N1_RODADA_5.md",
       "depends_on": [
@@ -1441,6 +1441,61 @@
       ],
       "blocking_inputs": [
         "atos do proprietario (revogar o anexo do entrada, revisar termos e contrato do Tutor)"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-13",
+      "title": "Versionar os 3 scripts do Termux (pedido_hook, partes_hook, diag_salvar) com testes",
+      "roadmap_task": "RM-09",
+      "deliverable": "scripts/termux/partes_hook.sh",
+      "depends_on": [
+        "PP-02"
+      ],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-14",
+      "title": "Mascarar e-mails pessoais nos docs do repositorio publico sem quebrar hook nem canal",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E74_MASCARAMENTO_DE_EMAILS.md",
+      "depends_on": [],
+      "blocking_inputs": [
+        "decisao do proprietario: mascarar ou aceitar o risco (andraus.dev e souza.merchan em 6 docs)"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-15",
+      "title": "Provar a sonda FAPEC na CI (workflow_dispatch ou proximo cron)",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E75_PROVA_SONDA_FAPEC_NA_CI.md",
+      "depends_on": [],
+      "blocking_inputs": [
+        "pedido do proprietario para disparar a sonda ou esperar o proximo cron"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-16",
+      "title": "Verificar protecao da main, CODEOWNERS e secret scanning no GitHub",
+      "roadmap_task": "RM-00",
+      "deliverable": "docs/governanca/E76_PROTECOES_DO_REPOSITORIO.md",
+      "depends_on": [],
+      "blocking_inputs": [
+        "acesso do proprietario as configuracoes do repositorio"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PP-17",
+      "title": "Corrigir o estado gravado em PERGUNTAS.json (hook e script juntos)",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E77_ESTADO_DAS_PERGUNTAS.md",
+      "depends_on": [],
+      "blocking_inputs": [
+        "aprovacao expressa do proprietario para tocar .claude/"
       ],
       "optional_inputs": []
     }

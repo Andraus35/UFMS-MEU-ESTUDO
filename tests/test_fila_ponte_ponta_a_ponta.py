@@ -1,4 +1,4 @@
-"""Fila PP-01 a PP-12 (29/11/2026): o que não ficou provado na ponte Tutor–Coach–Zapia–Notebook, na `work_queue` do WORKFLOW."""
+"""Fila PP-01 a PP-17 (29/11/2026): o que não ficou provado na ponte Tutor–Coach–Zapia–Notebook, na `work_queue` do WORKFLOW."""
 import copy
 import json
 import re
@@ -7,24 +7,24 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
-PP = [f"PP-{n:02d}" for n in range(1, 13)]
-DELIVERABLE = re.compile(r"^docs/governanca/E(?:6[2-9]|7[0-3])_[A-Z0-9_]+\.md$")
-DO_PROPRIETARIO = {"PP-01", "PP-04", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-11", "PP-12"}  # exigem ato ou decisão dele
-SO_DA_SESSAO = {"PP-02", "PP-03", "PP-10"}  # a sessão resolve sozinha
+PP = [f"PP-{n:02d}" for n in range(1, 18)]
+DELIVERABLE = re.compile(r"^(?:docs/governanca/E(?:6[2-9]|7[0-7])_[A-Z0-9_]+\.md|scripts/termux/[a-z0-9_]+\.sh)$")
+DO_PROPRIETARIO = {"PP-01", "PP-04", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-11", "PP-12", "PP-14", "PP-15", "PP-16", "PP-17"}  # exigem ato ou decisão dele
+SO_DA_SESSAO = {"PP-02", "PP-03", "PP-10", "PP-13"}  # a sessão resolve sozinha
 
 
 def validar(queue):
     """Devolve a lista de problemas da fila PP; vazia quando a estrutura está correta."""
     erros, ids = [], [i["id"] for i in queue]
     if ids[-len(PP):] != PP:
-        erros.append("os 12 itens PP-01 a PP-12 precisam ser os últimos, em ordem")
+        erros.append("os 17 itens PP-01 a PP-17 precisam ser os últimos, em ordem")
     posicao = {id_: n for n, id_ in enumerate(ids)}
     entregas = [i["deliverable"] for i in queue]
     for item in queue:
         if not item["id"].startswith("PP-"):
             continue
         if not DELIVERABLE.match(item["deliverable"]):
-            erros.append(f"{item['id']}: entrega fora do padrão E62 a E73")
+            erros.append(f"{item['id']}: entrega fora do padrão (E62 a E77 ou scripts/termux)")
         if entregas.count(item["deliverable"]) != 1:
             erros.append(f"{item['id']}: entrega repetida na fila")
         for dep in item["depends_on"]:
