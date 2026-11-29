@@ -38,8 +38,9 @@ class E10Tests(unittest.TestCase):
         settings = json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
         comandos = [h["command"] for g in settings["hooks"]["Stop"] for h in g["hooks"]]
         proprios = [c for c in comandos if "claude_context_guard.py" not in c]  # o hook geral entrou na E12-B
-        self.assertEqual(len(proprios), 2)
+        self.assertEqual(len(proprios), 3)  # perguntas, entrega final e o hook do canal de engenharia (E80, aprovado pelo proprietário em 29/11/2026)
         self.assertTrue(any("entrega_final.py" in c for c in comandos))
+        self.assertTrue(any("canal_obrigatorio.py" in c for c in comandos))
         self.assertIn("não altera .claude/settings.json", TEXTO)
 
     def test_o_hook_continua_so_lendo(self):

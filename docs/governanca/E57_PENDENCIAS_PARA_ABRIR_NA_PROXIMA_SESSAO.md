@@ -1,5 +1,7 @@
 # E57: decisões, limites e necessidades pendentes, a abrir como perguntas na próxima sessão (28/11/2026)
 
+> **LEGADO (29/11/2026): substituído em grande parte por `E81_PROTOCOLO_DE_VALIDACAO_HOOKS_E_CANAL.md` (triagem da próxima sessão) e pela fila `state/WORKFLOW.json`.** Vários itens abaixo estão feitos ou mudaram (por exemplo A3 e B1, e todo o bloco B depois da n1d a n1g). Use este arquivo só como histórico de perguntas; **não** o trate como estado.
+
 **Natureza:** lista de **pendências**, não contrato nem prova. Pedido do proprietário (28/11/2026): "todas decisões, limites e necessidades que discutimos e que estiverem pendentes devem ser abertas na próxima sessão". **Como usar:** depois do START e do E56 §0, a sessão abre estas pendências com `AskUserQuestion` (até 4 perguntas por rodada, na ordem dos blocos; cada pergunta com a opção recomendada primeiro, marcada "(Recomendado)"), **sem repetir o que `memory/PERGUNTAS.json` já registra como respondido** e sem afirmar nada além do que o E56 e o GitHub mostram. As respostas vão para `memory/PERGUNTAS.json` (`python scripts/registrar_perguntas.py`) e para o HANDOFF.
 
 ## Bloco A: fechar o ciclo aberto (abrir primeiro)

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import posixpath
 import re
 import sys
 from pathlib import Path
@@ -44,6 +45,12 @@ URL_LIVRE = re.compile(r"https?://[^\s\"']+")
 HOSTS_OK = ("notebook.google.com/", "www.tecconcursos.com.br/", "tecconcursos.com.br/")
 PROIBIDO_TEC = re.compile(r"\b(acert\w*|errou|gabarito\w*|desempenho|notas?|percentual|minha resposta|resultados?)\b", re.I)  # palavra inteira: "Anotações" não é "nota"
 TELEFONE_BR = re.compile(r"(?<!\d)\(?\d{2}\)?[ .]?9?\d{4}[- ]\d{4}(?!\d)")  # o filtro geral não pega telefone com hífen; o hook proíbe telefone
+UUID = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![0-9A-Za-z])")  # id de caderno do Notebook
+
+
+def tem_telefone(texto: str) -> bool:
+    """Telefone BR no texto. UUIDs EXATOS (id de caderno) saem antes da busca: eng-0016 (29/11/2026) foi recusada porque `NNNNNN-NNNN` apareceu por acaso dentro de um UUID."""
+    return bool(TELEFONE_BR.search(UUID.sub(" ", texto)))
 
 
 def sha_pedido(pedido: dict) -> str:
@@ -107,7 +114,7 @@ def validar_resposta(resposta, pedido: dict) -> tuple:
     for it in itens:
         if not isinstance(it, dict) or set(it) != {"rotulo", "valor"} or not all(isinstance(it[k], str) for k in it) or len(it["rotulo"]) > 80 or len(it["valor"]) > 300:
             return False, "ITEM"
-        if scan_proibido(it["rotulo"] + " " + it["valor"]) or TELEFONE_BR.search(it["rotulo"] + " " + it["valor"]):
+        if scan_proibido(it["rotulo"] + " " + it["valor"]) or tem_telefone(it["rotulo"] + " " + it["valor"]):
             return False, "SEGREDO_OU_DADO_PESSOAL"
         for u in URL_LIVRE.findall(it["valor"]):
             if not u.split("://", 1)[1].startswith(HOSTS_OK):
@@ -129,8 +136,9 @@ TITULO_RESP = re.compile(r"RESP (eng-[0-9]{4})")
 # o orquestrador grava pedidos/. Qualquer outro caminho sob comandos/engenharia, ou fora dele, é violação detectada por `caminhos_fora`.
 PERMITIDOS_ESCRITA = {
     "rotina": ("comandos/engenharia/registro/", "comandos/engenharia/leitura/"),
-    "zapia": ("comandos/engenharia/respostas/",),
-    "orquestrador": ("comandos/engenharia/pedidos/", "comandos/engenharia/registro/", "comandos/engenharia/leitura/", "comandos/engenharia/PARAR"),
+    "zapia": ("comandos/engenharia/respostas/", "comandos/respostas/"),  # `comandos/respostas/` é onde o hook N1X grava a resposta de um comando N1 (E78); antes o `--auditar zapia` a acusaria
+    "orquestrador": ("comandos/engenharia/pedidos/", "comandos/engenharia/registro/", "comandos/engenharia/leitura/", "comandos/engenharia/n1x/", "comandos/engenharia/PARAR",
+                     "comandos/validados/", "comandos/recibos/", "comandos/fontes/"),  # os três últimos: o kit sintético de uma rodada N1 (o que `prova_n1.sh colocar` grava)
 }
 
 
@@ -143,7 +151,13 @@ def extrair_id_resp(titulo):
 def caminhos_fora(caminhos, papel):
     """Caminhos alterados que o `papel` NÃO pode gravar (lista vazia = nenhuma violação). Pura, sem git."""
     ok = PERMITIDOS_ESCRITA[papel]
-    return sorted(c for c in caminhos if not any(c == p or c.startswith(p) for p in ok))
+
+    def permitido(c):
+        # caminho não normalizado (.., //, ./, barra inicial, contrabarra, vazio) nunca vale: "comandos/respostas/../../x" casaria o prefixo e escaparia da pasta
+        if not isinstance(c, str) or not c or "\\" in c or posixpath.normpath(c) != c or c.startswith("/"):
+            return False
+        return any(c == p or c.startswith(p) for p in ok)
+    return sorted(c for c in caminhos if not permitido(c))
 
 
 def _cursor(entrada, agente):
@@ -238,7 +252,14 @@ def conferir(entrada: Path, id_: str) -> dict:
         resposta = json.loads((base / "respostas" / f"{id_}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {"id": id_, "veredito": "RECUSADA", "codigo": "ILEGIVEL"}
-    ok, cod = validar_resposta(resposta, pedido)
+    if pedido.get("operacao") == "explicar_parada":  # canal de pergunta (E79): mesma conferência do E49 mais os limites próprios da operação
+        try:
+            import canal_pergunta as _pergunta
+        except ModuleNotFoundError:
+            from scripts import canal_pergunta as _pergunta
+        ok, cod = _pergunta.validar_resposta(resposta, pedido)
+    else:
+        ok, cod = validar_resposta(resposta, pedido)
     r = {"id": id_, "veredito": "ACEITA" if ok else "RECUSADA", "codigo": cod, "pedido_sha256": sha_pedido(pedido)}
     if isinstance(resposta, dict) and "items" in resposta and "itens" not in resposta:
         r["chave_alias"] = "items"  # observabilidade: a resposta usou o sinônimo

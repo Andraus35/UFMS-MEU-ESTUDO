@@ -20,8 +20,10 @@ except ModuleNotFoundError:
 
 try:
     import canal_engenharia as _canal
+    import canal_n1x as _n1x
 except ModuleNotFoundError:
     from scripts import canal_engenharia as _canal
+    from scripts import canal_n1x as _n1x
 
 ROLES = frozenset({"tutor", "coach", "engineer", "auditor"})
 ROLE_MODE = {"tutor": "study", "coach": "study",
@@ -97,6 +99,15 @@ LIMITE_CANAL = ("resumo lido de um clone local do `entrada`, sem prova do HEAD r
 MAX_IDS_CANAL = 100
 
 
+def _n1x_resumo(base):
+    """Rodadas N1X persistidas no `entrada` (E78): veredito e códigos por comando, nunca o texto do Notebook. Falha vira `disponivel: False`, sem derrubar o canal ENG."""
+    try:
+        e = _n1x.estado(base)
+        return {"disponivel": True, "rodadas": dict(sorted(e["rodadas"].items())[:MAX_IDS_CANAL]), "sem_meta_persistida": e["sem_meta_persistida"][:MAX_IDS_CANAL]}
+    except Exception as exc:  # noqa: BLE001
+        return {"disponivel": False, "motivo": "falha ao ler as rodadas N1X (%s)" % type(exc).__name__}
+
+
 def canal_resumo(entrada):
     """Resumo SOMENTE LEITURA do canal de engenharia (E49) para o START: ids e códigos, nunca o conteúdo das respostas. Qualquer falha vira `disponivel: False`."""
     try:
@@ -110,6 +121,7 @@ def canal_resumo(entrada):
                 "aceitas": sorted(e["aceitas"])[:MAX_IDS_CANAL],
                 "aceitas_mas_paradas": dict(sorted(e["aceitas_mas_paradas"].items())[:MAX_IDS_CANAL]),
                 "recusadas": dict(sorted(e["recusadas"].items())[:MAX_IDS_CANAL]),
+                "n1x": _n1x_resumo(base),
                 "limite": LIMITE_CANAL}
     except Exception as exc:  # noqa: BLE001 — o START não pode cair por causa do canal
         return {"disponivel": False, "motivo": "falha ao ler o canal (%s)" % type(exc).__name__, "limite": LIMITE_CANAL}

@@ -67,7 +67,7 @@ class PrioridadesDoProprietarioTests(unittest.TestCase):
         """P10 a P12 (29/11/2026): atos do proprietário ordenados pelo número de itens que destravam, do maior para o menor."""
         novas = [i for i in PRI if i["id"] in ("P10", "P11", "P12")]
         self.assertEqual([i["id"] for i in novas], ["P10", "P11", "P12"])
-        self.assertTrue(all(i["estado"] == "pendente" for i in novas))
+        self.assertEqual([i["estado"] for i in novas], ["feito", "pendente", "pendente"])  # P10 (n1f) feito em 29/11/2026; P11 e P12 seguem pendentes
         self.assertEqual([len(i["destrava_itens"]) for i in novas], [4, 3, 3])  # P11 e P12 empatam em 3; o desempate segue a cadeia do ciclo real
         for i in novas:
             self.assertTrue(set(i["destrava_itens"]) <= FILA, i["id"])

@@ -1,6 +1,6 @@
 # E63 (PP-02): hook v7, critério "fonte adicionada" só pela lista Fontes (29/11/2026)
 
-**Natureza:** entrega de engenharia do item `PP-02`. **Não prova** a ponte nem que a v7 funciona no Notebook: o texto novo **ainda não foi colocado na Zapia** nem rodou (isso é a rodada `n1f`, ato do proprietário, item `PP-04`). Tudo o que a Zapia e o Notebook fazem segue como autorrelato (confiança B).
+**Natureza:** entrega de engenharia do item `PP-02`. **Não prova** a ponte nem que a v7 funciona no Notebook: o texto foi colocado na Zapia e rodou na `n1f` (hook de uso único `4c1226fd`) e, na versão do canal N1X, na `n1g` (E65), **sempre com n = 1 por prompt**. Tudo o que a Zapia e o Notebook fazem segue como autorrelato (confiança B).
 
 ## Problema (E60)
 Na `n1e` o `n1e-fonte` parou com `SALVAR_FALHOU` antes de qualquer pergunta. O arquivo gravado no `entrada` (lido em leitura nesta sessão, commit `9c92430`) confirma: `estado` `PARADO`, `codigo_parada` `SALVAR_FALHOU`, `texto_literal` e `citacao_trecho` vazios. Um diagnóstico manual da Zapia, sem hook (autorrelato, uma execução), disse o contrário: o texto estava na lista Fontes, estável, o cabeçalho mostrava "0 fonte", o chat mostrava "1 fonte" e a resposta citava a fonte.

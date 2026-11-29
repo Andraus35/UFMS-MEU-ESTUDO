@@ -72,7 +72,7 @@ class SettingsTest(unittest.TestCase):
     def test_dois_hooks_stop_sincronos_o_de_entrega_final_com_prazo_para_a_suite(self):
         cfg = json.loads(SETTINGS.read_text(encoding="utf-8"))
         hooks = cfg["hooks"]["Stop"][0]["hooks"]
-        self.assertEqual(len(hooks), 2)
+        self.assertEqual(len(hooks), 3)  # perguntas, entrega final e canal de engenharia (E80, 29/11/2026)
         h = hooks[1]
         self.assertEqual(h["type"], "command")
         self.assertIn('"$CLAUDE_PROJECT_DIR/.claude/hooks/entrega_final.py"', h["command"])

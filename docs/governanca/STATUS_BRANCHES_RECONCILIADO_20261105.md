@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #233; SHA 1e14d50ef10dde783d57daf6fee9179bd034397f
-- Frente ativa: **RM-09 / PR #234**; branch `claude/tutor-coach-zapia-gemini-n1-dbsar3`; base main; fase review.
+- Último merge comprovado: PR #234; SHA 89bcbbf06fb580cfd351d85231389ebd0740e9b9
+- Frente ativa: **RM-09 / PR #235**; branch `claude/tutor-coach-zapia-gemini-n1-dbsar3`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.

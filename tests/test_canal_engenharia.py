@@ -263,6 +263,25 @@ class ConformidadeEndurecidaTest(unittest.TestCase):
             self.assertEqual(self.resp(p, [{"rotulo": "x", "valor": ruim}]), (False, "SEGREDO_OU_DADO_PESSOAL"), ruim)
         self.assertEqual(self.resp(p, [{"rotulo": "x", "valor": "caderno (id 108839670; 2605 questões); 17.86%"}]), (True, None))
 
+    def test_uuid_de_caderno_com_digitos_em_sequencia_nao_e_telefone_mas_telefone_ao_lado_continua(self):
+        # eng-0016 (29/11/2026): o primeiro grupo de um UUID deu "NNNNNN-NNNN" e a resposta inteira foi recusada por engano
+        p = self.pedido()
+        uuids = ("cf123456-7890-4abc-9def-0123456789ab", "ab123456-1234-4abc-8def-0123456789ab", "12345678-1234-4abc-8def-012345678901")
+        for u in uuids:
+            self.assertEqual(self.resp(p, [{"rotulo": "caderno", "valor": u + " — Caderno de teste 2026 1 teste"}]), (True, None), u)
+            self.assertFalse(ce.tem_telefone(u), u)
+        for ruim in (uuids[0] + " fone 67 99999-1234", "67 99999-1234 " + uuids[1], uuids[2] + " (67) 3345-6789"):
+            self.assertEqual(self.resp(p, [{"rotulo": "x", "valor": ruim}]), (False, "SEGREDO_OU_DADO_PESSOAL"), ruim)
+
+    def test_so_uuid_exato_sai_da_busca_de_telefone(self):
+        u = "cf123456-7890-4abc-9def-0123456789ab"
+        self.assertTrue(ce.tem_telefone("tel 6799999-1234"))
+        self.assertTrue(ce.tem_telefone("fone 67 99999-1234"))
+        self.assertTrue(ce.tem_telefone(u[:-1] + " 67 99999-1234"))  # UUID incompleto não é UUID: nada é removido
+        self.assertTrue(ce.tem_telefone("x" + u + " 67 99999-1234"))  # colado a letras não é UUID exato; e o telefone ao lado segue pego
+        self.assertFalse(ce.tem_telefone(u))
+        self.assertFalse(ce.tem_telefone(""))
+
     def test_hook_traz_a_forma_exata_da_resposta_e_os_parametros_das_operacoes(self):
         t = ce.hook_engenharia(REPO)
         for trecho in ('"itens":[{"rotulo":', "never items, label or value", "params.novo_titulo", "params.caderno_id",
