@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote SONDA-FAPEC-LINHA-DE-BASE (RM-09): observacao de 29/11 no registro das fontes e sonda que compara com a mais recente; sem ler PDFs, sem alterar chunks do edital; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
+    "scope": "Lote N1-RODADA-5 (RM-09, frente N1): n1e registrada em E60_N1_RODADA_5.md (2 divergencias, nao prova a ponte), fila do N1 fechada; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
     "branch": "ccr-15f7bdcf-5197eg",
-    "pr_number": 230,
+    "pr_number": 231,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #229 integrado em main no merge commit 54f00abb74f71e09b509cd970aa33121e8444931. Frente única ativa: RM-09 (Lote SONDA-FAPEC-LINHA-DE-BASE (RM-09): observacao de 29/11 no registro das fontes e sonda que compara com a mais recente; sem ler PDFs, sem alterar chunks do edital; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real), branch ccr-15f7bdcf-5197eg, PR #230. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #230 integrado em main no merge commit debaf7ed46a95cfafc40bfe616b205794a9f498b. Frente única ativa: RM-09 (Lote N1-RODADA-5 (RM-09, frente N1): preparo da n1e com hook v6 e kit n1e; para antes de qualquer ato externo do proprietario; sem criar E60_N1_RODADA_5.md antes da n1e; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real), branch ccr-15f7bdcf-5197eg, PR #231. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 229,
-    "merge_commit_sha": "54f00abb74f71e09b509cd970aa33121e8444931"
+    "pr_number": 230,
+    "merge_commit_sha": "debaf7ed46a95cfafc40bfe616b205794a9f498b"
   },
   "work_queue": [
     {
