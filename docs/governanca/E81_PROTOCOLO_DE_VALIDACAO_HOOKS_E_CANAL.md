@@ -8,9 +8,9 @@
 | Gate | Critério (evidência) | Estado em 29/11/2026 |
 |---|---|---|
 | H1 | Teste unitário do hook como processo (R1, R2, exceções, falha aberta) | **VALIDADO**: 17 testes, suíte completa verde |
-| H2 | **Ao vivo**: uma mensagem final com pedido de colagem é **bloqueada** pelo harness e o motivo volta à sessão | **NÃO DEMONSTRADO**: 2 tentativas (29/11/2026), a 2ª já com a pasta de trabalho no repositório, passaram **sem bloqueio**. Hipótese da pasta de trabalho **não se confirmou**; o `settings.json` do projeto pode não ser lido no ambiente de nuvem |
+| H2 | **Com o Claude Code real**: o `Stop` entrega `last_assistant_message`, o hook bloqueia (R2) e o harness respeita (o turno continua) | **VALIDADO com o harness real (3 execuções de `claude -p` 2.1.332, 29/11/2026):** `Stop` com `last_assistant_message`, decisão `R2`, turno continuou (`num_turns` 2, 5 e 5; sem bloqueio daria 1) e, na 1ª, um 2º `Stop` com `permite`. Repetível: `python scripts/validar_hooks_harness.py --executar` (custa ~US$ 0,10). **Não vale para ESTA sessão longa:** o Claude Code tira um instantâneo dos hooks no início da sessão, e o hook foi acrescentado depois (21:18); por isso as 2 tentativas ao vivo nela passaram sem bloqueio |
 | H3 | **Ao vivo**: R1 bloqueia o fim do turno com resposta da Zapia sem conferência, até o `registro/` existir | A provar quando a próxima resposta da Zapia chegar (`eng-0018`) |
-| H4 | O SessionStart imprime regra e estado do canal na próxima sessão | A provar na próxima sessão (a configuração é lida no início) |
+| H4 | `SessionStart` e `UserPromptSubmit` rodam e imprimem a regra e o estado do canal | **VALIDADO com o harness real (mesmas 3 execuções):** `SessionStart` e `UserPromptSubmit` registrados no diagnóstico. A regra agora também vai a **cada mensagem do proprietário** (`--resumo-curto` no `UserPromptSubmit`), sem depender só do início da sessão. Observável na próxima sessão em `~/.claude/canal_obrigatorio.log` e na linha `[E80 canal-obrigatorio ATIVO]` no contexto |
 
 ## Gates do canal ponta a ponta (agentes → Zapia → Gemini → agentes)
 | Gate | Critério (evidência) | Estado |
@@ -40,10 +40,10 @@
 5. Só com H e C validados: mesclar #235 e abrir PP-14.
 
 ## Fechamento da sessão de 29/11/2026 e triagem da próxima sessão
-**Provado (autorrelato B, conferido por código):** canal ENG, ASK e N1X sem colagem (exceto criar ou atualizar hooks); `n1g` 3 de 3 conferidas pelo N1X (n = 1). **Não provado:** hook obrigatório do Claude Code ao vivo (H2 duas vezes sem bloqueio; H3 e H4 não observados); C5 (prompt emitido pelo Tutor ponta a ponta); C6 (despertar pelo `RESP` do N1X); estabilidade (n ≥ 20, PP-05); fidelidade pedagógica.
+**Provado (autorrelato B, conferido por código):** canal ENG, ASK e N1X sem colagem (exceto criar ou atualizar hooks); `n1g` 3 de 3 conferidas pelo N1X (n = 1). **Não provado:** o hook obrigatório **dentro desta sessão** (instantâneo de hooks no início; vale na próxima) e H3 (R1 ao vivo, só em teste unitário e na fiação); C5 (prompt emitido pelo Tutor ponta a ponta); C6 (despertar pelo `RESP` do N1X); estabilidade (n ≥ 20, PP-05); fidelidade pedagógica.
 
 **Próxima sessão, em ordem:**
-1. **Primeiro:** conferir se o SessionStart imprime a regra do canal no início (H4). Se imprimir, o Stop está ligado e o problema é a heurística da R2; se não, o `settings.json` do projeto não é lido no ambiente de nuvem e o caminho passa a ser outro (hook em nível de usuário).
+1. **Primeiro:** confirmar, **dentro da sessão nova**, que o hook está carregado: a linha `[E80 canal-obrigatorio ATIVO]` aparece no contexto a cada mensagem do proprietário e `~/.claude/canal_obrigatorio.log` ganha linhas `SessionStart`, `UserPromptSubmit` e `Stop`. A fiação já foi provada com o harness real (H2 e H4); o que falta é só ver isso numa sessão que **comece** com o hook no `settings.json`. Se não aparecer, rodar `python scripts/validar_hooks_harness.py --executar` e comparar.
 2. Mesclar o #235 (só por pedido expresso dele, citando PR e head, CI verde no head exato); depois o recibo no primeiro commit da tarefa seguinte.
 3. C5: nova emissão de prompt pelo Tutor (subagente) passando pelo validador e pela caixa, pelo N1X, até o relatório do Tutor e a entrada do Coach.
 4. C6: despertar pelo `RESP` do N1X (editar a rotina na web com PR do texto, **ou** o N1X abrir `RESP eng-NNNN`).

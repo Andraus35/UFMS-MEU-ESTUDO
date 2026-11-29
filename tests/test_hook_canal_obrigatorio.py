@@ -150,7 +150,93 @@ class ResumoETest(Base):
         self.assertIn("clone do entrada ausente", out)
 
 
+class LastAssistantMessageTest(Base):
+    """H2 determinístico: o Stop entrega `last_assistant_message`; o hook não pode depender do transcript já conter a última mensagem."""
+
+    def test_usa_o_campo_do_evento_sem_transcript(self):
+        code, out = self.roda({"last_assistant_message": "Cole na Zapia isto."})
+        self.assertEqual(json.loads(out)["decision"], "block")
+        self.assertEqual(self.roda({"last_assistant_message": "Abri a issue ASK eng-0018."}), (0, ""))
+
+    def test_o_campo_vale_mais_que_um_transcript_desatualizado(self):
+        velho = self.transcript("tudo certo")  # transcript sem a última mensagem (corrida do harness)
+        code, out = self.roda({"transcript_path": velho, "last_assistant_message": "Cole na Zapia isto."})
+        self.assertEqual(json.loads(out)["decision"], "block")
+        limpo = self.transcript("Cole na Zapia isto.")  # transcript com pedido antigo; a mensagem final do evento é limpa
+        self.assertEqual(self.roda({"transcript_path": limpo, "last_assistant_message": "Feito pelo canal."}), (0, ""))
+
+    def test_excecoes_valem_no_campo_do_evento(self):
+        self.assertEqual(self.roda({"last_assistant_message": "CANAL_INDISPONIVEL: x\nCole na Zapia isto."}), (0, ""))
+        self.assertEqual(self.roda({"last_assistant_message": "Cole na Zapia:\n<<<INÍCIO PARTE 1/3>>>\nx\n<<<FIM PARTE 1/3>>>"}), (0, ""))
+
+    def test_campo_com_tipo_errado_cai_no_transcript(self):
+        t = self.transcript("Cole na Zapia isto.")
+        code, out = self.roda({"transcript_path": t, "last_assistant_message": 5})
+        self.assertEqual(json.loads(out)["decision"], "block")
+
+
+class DiagnosticoTest(Base):
+    def roda_com_log(self, dados=None, args=()):
+        log = self.tmp / "d.log"
+        env = {**os.environ, "CLAUDE_PROJECT_DIR": str(ROOT), "UFMS_ENTRADA_CLONE": str(self.e), "CANAL_OBRIGATORIO_LOG": str(log)}
+        r = subprocess.run([sys.executable, str(HOOK), *args], input=json.dumps(dados or {}), capture_output=True, text=True, env=env, timeout=30)
+        return r, log
+
+    def test_sem_variavel_nada_e_gravado(self):
+        self.assertEqual(self.roda({"last_assistant_message": "oi"}), (0, ""))
+        self.assertEqual(list(self.tmp.glob("*.log")), [])
+
+    def test_registro_so_com_metadados_e_nunca_o_texto(self):
+        r, log = self.roda_com_log({"last_assistant_message": "SEGREDO-DA-CONVERSA-9 Cole na Zapia isto.", "session_id": "s", "hook_event_name": "Stop"})
+        reg = json.loads(log.read_text(encoding="utf-8").splitlines()[-1])
+        self.assertEqual((reg["evento"], reg["decisao"], reg["tem_last_assistant_message"]), ("Stop", "R2", True))
+        self.assertGreater(reg["tamanho_texto"], 10)
+        self.assertIn("last_assistant_message", reg["chaves"])
+        self.assertNotIn("SEGREDO-DA-CONVERSA-9", log.read_text(encoding="utf-8"))
+        self.assertNotIn("session_id\": \"s", log.read_text(encoding="utf-8"))  # só os NOMES das chaves, nunca valores
+
+    def test_cada_evento_deixa_uma_linha(self):
+        _, log = self.roda_com_log(args=("--resumo",))
+        self.roda_com_log(args=("--resumo-curto",))
+        self.roda_com_log({"last_assistant_message": "ok"})
+        eventos = [json.loads(l)["evento"] for l in log.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(eventos, ["SessionStart", "UserPromptSubmit", "Stop"])
+
+    def test_log_em_caminho_impossivel_nao_derruba_o_hook(self):
+        env = {**os.environ, "CLAUDE_PROJECT_DIR": str(ROOT), "UFMS_ENTRADA_CLONE": str(self.e), "CANAL_OBRIGATORIO_LOG": "/proc/nao/pode/gravar.log"}
+        r = subprocess.run([sys.executable, str(HOOK)], input=json.dumps({"last_assistant_message": "Cole na Zapia isto."}), capture_output=True, text=True, env=env, timeout=30)
+        self.assertEqual(r.returncode, 0)
+        self.assertEqual(json.loads(r.stdout)["decision"], "block")  # a decisão não depende do registro
+
+
+class ResumoCurtoTest(Base):
+    def test_uma_linha_com_regra_e_estado(self):
+        self.pedido_e_resposta("eng-0052", resposta=False)
+        code, out = self.roda(args=("--resumo-curto",))
+        self.assertEqual(code, 0)
+        self.assertEqual(len(out.splitlines()), 1)
+        for trecho in ("[E80 canal-obrigatorio ATIVO]", "pelo canal de engenharia", "aguardando=['eng-0052']", "a_conferir=[]"):
+            self.assertIn(trecho, out)
+
+    def test_sem_clone_nao_cai(self):
+        code, out = self.roda(args=("--resumo-curto",), entrada=str(self.tmp / "nada"))
+        self.assertEqual(code, 0)
+        self.assertIn("clone do entrada ausente", out)
+
+
 class ConfiguracaoTest(unittest.TestCase):
+    def test_settings_liga_userpromptsubmit_e_o_registro_de_diagnostico(self):
+        cfg = json.loads(SETTINGS.read_text(encoding="utf-8"))
+        ups = [x for g in cfg["hooks"]["UserPromptSubmit"] for x in g["hooks"] if "canal_obrigatorio.py" in x["command"]]
+        self.assertEqual(len(ups), 1)
+        self.assertIn("--resumo-curto", ups[0]["command"])
+        todos = [x["command"] for ev in ("SessionStart", "UserPromptSubmit", "Stop") for g in cfg["hooks"][ev] for x in g["hooks"] if "canal_obrigatorio.py" in x["command"]]
+        self.assertEqual(len(todos), 3)
+        for c in todos:
+            self.assertIn('CANAL_OBRIGATORIO_LOG="$HOME/.claude/canal_obrigatorio.log"', c)
+
+
+class ConfiguracaoAntigaTest(unittest.TestCase):
     def test_settings_liga_o_hook_no_stop_e_no_sessionstart(self):
         cfg = json.loads(SETTINGS.read_text(encoding="utf-8"))
         stop = [x for g in cfg["hooks"]["Stop"] for x in g["hooks"] if "canal_obrigatorio.py" in x["command"]]
@@ -162,8 +248,14 @@ class ConfiguracaoTest(unittest.TestCase):
 
     def test_hook_so_le_sem_rede_nem_escrita_nem_token(self):
         fonte = HOOK.read_text(encoding="utf-8")
-        for proibido in ("urllib", "requests", "socket", "http://", "https://", "write_text", "write_bytes", 'open(', "GITHUB_TOKEN", "merge_pull_request", '"git", "push"', "subprocess"):
+        for proibido in ("urllib", "requests", "socket", "http://", "https://", "write_text", "write_bytes", "GITHUB_TOKEN", "merge_pull_request", '"git", "push"', "subprocess"):
             self.assertNotIn(proibido, fonte, proibido)
+        # a ÚNICA escrita é o registro de diagnóstico, dentro de `_diag`, em modo anexar e só com CANAL_OBRIGATORIO_LOG
+        self.assertEqual(fonte.count('.open("a"'), 1)
+        self.assertEqual(fonte.count("open("), 1)
+        i = fonte.index("def _diag"); j = fonte.index("def _clone")
+        self.assertIn('.open("a"', fonte[i:j])
+        self.assertIn('os.environ.get("CANAL_OBRIGATORIO_LOG")', fonte[i:j])
 
 
 if __name__ == "__main__":

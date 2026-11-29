@@ -11,7 +11,7 @@
           },
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/canal_obrigatorio.py\" --resumo",
+            "command": "CANAL_OBRIGATORIO_LOG=\"$HOME/.claude/canal_obrigatorio.log\" python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/canal_obrigatorio.py\" --resumo",
             "timeout": 15
           }
         ]
@@ -24,6 +24,11 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/claude_context_guard.py\" UserPromptSubmit",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "CANAL_OBRIGATORIO_LOG=\"$HOME/.claude/canal_obrigatorio.log\" python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/canal_obrigatorio.py\" --resumo-curto",
+            "timeout": 15
           }
         ]
       }
@@ -56,7 +61,7 @@
           },
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/canal_obrigatorio.py\"",
+            "command": "CANAL_OBRIGATORIO_LOG=\"$HOME/.claude/canal_obrigatorio.log\" python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/canal_obrigatorio.py\"",
             "timeout": 15,
             "statusMessage": "Conferindo o uso do canal de engenharia..."
           }
