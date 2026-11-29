@@ -2,24 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-28T23:47:24Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #227) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
-      "respostas": [
-        "Merge do #227: Mesclar (head d8f3e68, CI verde)",
-        "Persistir e atualizar o repositorio para a proxima sessao (lote de persistencia pos-merge)"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-29T00:33:07Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #228) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
-      "respostas": [
-        "Correcoes de documento (E56/E52 velhos, E57 A1, E59 v5->v6, HANDOFF a 96,7%): aplicar todas no #228",
-        "P9: dar por feita (tokens validade 31/07/2027; sonda do zapia token em 28/11) e confirmar zapia_dados com verifica_token perfil privado",
-        "Workflow FAPEC com falha cronica: investigar em lote proprio",
-        "Proxima frente apos o #228: governanca antes da n1e (next_task falso positivo, template do checkpoint, script que renderiza o hook)"
-      ]
-    },
-    {
       "registrado_em": "2026-11-29T09:53:37Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #230) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
       "respostas": [
@@ -73,6 +55,20 @@
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
       "respostas": [
         "P9 conferida: zapia_dados CONFERE (privado) e zapia token CONFERE (privado_issues), autorrelato por captura de tela"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T14:44:46Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: None — None.",
+      "respostas": [
+        "Hook antigo 74931572: Hook novo com filtro 'SINAL n1e' (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T14:44:46Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: None — None.",
+      "respostas": [
+        "Abrir SINAL: Confirmo, eu abro pelo Termux (Recomendado)"
       ]
     }
   ]

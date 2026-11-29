@@ -57,7 +57,7 @@ class RetomadaE52Test(unittest.TestCase):
     def test_o_proximo_item_liberado_e_o_do_n1_e_os_novos_ficam_bloqueados(self):
         saida = subprocess.run([sys.executable, "scripts/next_task.py"], cwd=ROOT, capture_output=True, text=True, timeout=60)
         fila = json.loads(saida.stdout)["fila"]
-        self.assertEqual(fila["proximo"]["id"], "N1-RODADA-5")  # a n1d fechou o N1-RODADA-4 com N1_NAO_PROVADO (E48_N1_RODADA_4)
+        self.assertIsNone(fila["proximo"])  # a n1e fechou o N1-RODADA-5 (E60_N1_RODADA_5, 29/11/2026): sobram só itens bloqueados pelo proprietário
         self.assertNotIn("ENG-V10-HOOK", [b["id"] for b in fila["bloqueados"]])  # provado (E53)
 
     def test_o_workflow_cabe_no_limite_do_start(self):

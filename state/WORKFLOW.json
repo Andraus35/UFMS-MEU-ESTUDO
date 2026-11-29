@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote N1-RODADA-5 (RM-09, frente N1): preparo da n1e com hook v6 e kit n1e; para antes de qualquer ato externo do proprietario; sem criar E60_N1_RODADA_5.md antes da n1e; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
+    "scope": "Lote N1-RODADA-5 (RM-09, frente N1): n1e registrada em E60_N1_RODADA_5.md (2 divergencias, nao prova a ponte), fila do N1 fechada; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
     "branch": "ccr-15f7bdcf-5197eg",
     "pr_number": 231,
     "base": "main",
