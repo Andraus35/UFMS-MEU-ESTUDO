@@ -244,7 +244,14 @@ def conferir(entrada: Path, id_: str) -> dict:
         resposta = json.loads((base / "respostas" / f"{id_}.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {"id": id_, "veredito": "RECUSADA", "codigo": "ILEGIVEL"}
-    ok, cod = validar_resposta(resposta, pedido)
+    if pedido.get("operacao") == "explicar_parada":  # canal de pergunta (E79): mesma conferência do E49 mais os limites próprios da operação
+        try:
+            import canal_pergunta as _pergunta
+        except ModuleNotFoundError:
+            from scripts import canal_pergunta as _pergunta
+        ok, cod = _pergunta.validar_resposta(resposta, pedido)
+    else:
+        ok, cod = validar_resposta(resposta, pedido)
     r = {"id": id_, "veredito": "ACEITA" if ok else "RECUSADA", "codigo": cod, "pedido_sha256": sha_pedido(pedido)}
     if isinstance(resposta, dict) and "items" in resposta and "itens" not in resposta:
         r["chave_alias"] = "items"  # observabilidade: a resposta usou o sinônimo
