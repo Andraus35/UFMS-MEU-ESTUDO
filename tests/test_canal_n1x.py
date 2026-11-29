@@ -81,7 +81,8 @@ class HookTest(unittest.TestCase):
     def test_um_comando_por_acionamento_e_hash_copiado_do_recibo(self):
         self.assertIn("Run only that one command.", self.t)
         self.assertIn("hash_corpo (copied from the receipt)", self.t)
-        self.assertIn("is the same text in both files (compare the text, do not compute anything)", self.t)
+        self.assertIn("Proceed only if the receipt has a hash_corpo field (the command file has none: code recomputes it later, offline; do not compute anything)", self.t)
+        self.assertNotIn("in both files", self.t)  # n1g (29/11/2026): o comando em validados/ NÃO tem hash_corpo; a Zapia parou por esta condição impossível
         self.assertNotRegex(self.t, r"[0-9a-f]{64}")  # nenhum hash fixo no texto: ele serve a qualquer rodada
         self.assertIn("origin exactly tutor", self.t)
 
@@ -282,6 +283,39 @@ class StartETest(EntradaFalsa):
         self.assertEqual(ce.caminhos_fora([caminho], "orquestrador"), [])
         self.assertEqual(ce.caminhos_fora([caminho], "zapia"), [caminho])
         self.assertEqual(ce.caminhos_fora([caminho], "rotina"), [caminho])
+
+
+class ContraOKitRealTest(EntradaFalsa):
+    """Regressão da n1g: o hook só pode exigir o que o kit REAL grava. A condição "hash_corpo nos dois arquivos" era impossível."""
+
+    def test_o_comando_gravado_nao_tem_hash_corpo_e_o_recibo_tem(self):
+        n = "n1f-fonte.json"
+        cmd = json.loads((self.e / "comandos/validados" / n).read_text(encoding="utf-8"))
+        self.assertNotIn("hash_corpo", cmd)
+        recibo = json.loads((self.tmp / "kit" / (n[:-5] + ".recibo.json")).read_text(encoding="utf-8"))
+        self.assertEqual(recibo["hash_corpo"], self.meta["itens"][n]["hash_corpo"])
+
+    def test_cada_campo_que_o_hook_manda_ler_existe_no_arquivo_certo(self):
+        t = c.hook_n1x()
+        cmd = json.loads((self.e / "comandos/validados/n1f-fonte.json").read_text(encoding="utf-8"))
+        recibo = json.loads((self.tmp / "kit/n1f-fonte.recibo.json").read_text(encoding="utf-8"))
+        self.assertIn("params.prompt", t)
+        self.assertIn("prompt", cmd["params"])
+        self.assertEqual((cmd["operation"], cmd["origin"]), ("enviar_prompt_notebook", "tutor"))
+        self.assertIn("origin exactly tutor", t)
+        self.assertIn("enviar_prompt_notebook", t)
+        self.assertIn("hash_corpo", recibo)
+
+    def test_prompt_de_atualizacao(self):
+        p = c.prompt_atualizar_hook("6894e510")
+        self.assertIn("INICIO " + c.hook_n1x() + " FIM", p)
+        self.assertIn("hook de Gmail EXISTENTE 6894e510", p)
+        self.assertIn("RECORRENTE e HABILITADO", p)
+        self.assertIn("NÃO remova nem recrie", p)
+        self.assertIn("(c) contém 'in both files'?", p)  # deve dar NÃO: prova que o texto antigo saiu
+        for ruim in ("", "xyz", "6894E510", "6894e5100", None, "../x"):
+            with self.assertRaises(ValueError, msg=str(ruim)):
+                c.prompt_atualizar_hook(ruim)
 
 
 class PromptTest(unittest.TestCase):

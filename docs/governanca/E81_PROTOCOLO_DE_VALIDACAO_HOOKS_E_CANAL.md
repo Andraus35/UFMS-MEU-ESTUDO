@@ -17,8 +17,8 @@
 |---|---|---|
 | C1 | Zapia executa no Gemini um comando N1 **e** a resposta é conferida por código | **PARCIAL**: n1f (E65): fonte e questão conferidas, contraprova `PARADO` `PROMPT_INVALIDO`; **n=1, não prova a ponte** |
 | C2 | Canal ENG ida e volta sem colagem | **VALIDADO** (autorrelato B): `eng-0016` e `eng-0017` (pedido e issue pelo orquestrador, resposta e `RESP` pela Zapia); anteriores `eng-0005`, `eng-0009` a `eng-0015` |
-| C3 | Hook ASK existe na Zapia (relato com id, recorrente, 3604 caracteres, SIM/NÃO certos) **e** `eng-0018` respondido e conferido | **NÃO VALIDADO**: sem resposta em mais de 8 min; criação não confirmada |
-| C4 | Hook N1X existe na Zapia (3852 caracteres, recorrente) **e** um comando N1X executado sem colagem e conferido por `canal_n1x.conferir_rodada` | **NÃO VALIDADO**: hook não confirmado |
+| C3 | Hook ASK existe na Zapia **e** `eng-0018` respondido e conferido | **VALIDADO** (autorrelato B, conferido por código): hook `5f3b9d88` (3565 caracteres gravados contra 3604 gerados: o marcador `{{credential:…}}` foi consumido; o hook funciona mesmo assim). `eng-0018` aceito em cerca de 1 min. **Resultado:** a resposta foi `sem registro` nos 3 itens: a Zapia **não lembra** da execução que parou, então o ASK não explica o `PROMPT_INVALIDO` |
+| C4 | Hook N1X existe na Zapia **e** um comando N1X executado sem colagem e conferido | **FALHOU na 1ª tentativa por defeito do texto (meu):** hook `6894e510` (3852 caracteres, igual ao gerado) parou porque o texto exigia `hash_corpo` "nos dois arquivos", e o comando em `validados/` não tem esse campo (só o recibo). Corrigido em `canal_n1x.py` com teste de regressão contra o kit real; **falta atualizar o hook na Zapia e repetir a `n1g`** |
 | C5 | Rodada em que o **prompt vem do Tutor (agente)**, passa pelo validador e pela caixa, vai pelo N1X, volta e entra no relatório do Tutor e na entrada do Coach (`volta_n1`) | **NÃO VALIDADO**: os prompts da n1f são de `config/propostas_tutor_n1.json` (25/11), não de uma emissão nova do Tutor |
 | C6 | O orquestrador é **acordado** pelo `RESP` (rotina E50) e confere sozinho | A provar: o título `RESP eng-NNNN` do ASK é aceito pela rotina; o `RESP <nome>` do N1X **não é** (limite abaixo) |
 | C7 | A contraprova passa: `RESPONDIDO`, "não consta nas fontes", citação vazia | **NÃO VALIDADO**: parou com `PROMPT_INVALIDO` na n1f; causa desconhecida |
@@ -27,7 +27,7 @@
 1. **Hooks da Zapia só nascem por colagem do proprietário** (ASK e N1X; a Zapia só cria/atualiza hooks por pedido dele). É o único passo manual permitido pelo hook E80.
 2. **Rotina de despertar só reconhece `RESP eng-NNNN`** (texto pinado por hash no E50). O N1X abre `RESP <nome>`. Fechar exige PR do texto da rotina **e** edição dela na web pelo proprietário. Alternativa sem mudar a rotina: o N1X passar a abrir `RESP eng-NNNN` com um id de pedido próprio.
 3. **Heurística da R2 do E80** pega as formas comuns de pedir colagem; frase diferente passa.
-4. **A Zapia pode não ter memória da execução que parou** (o ASK pode voltar `sem registro`).
+4. **A Zapia não tem memória da execução que parou**: **confirmado** em `eng-0018` (`sem registro` nos 3 itens). Para diagnosticar paradas, só a tela do caderno (`notebook_relatar_tela`) e as respostas gravadas; o ASK não ajuda.
 5. **E-mail do GitHub:** a atividade da própria conta pode não notificar; até aqui funcionou (ENG, SINAL n1f), com 2 de 6 ativações perdidas.
 6. **n = 1 por prompt**; G4 exige n ≥ 20 por prompt para liberar qualquer um (PP-05).
 7. Anexo do `entrada` ativo com escrita nesta sessão: revogar é ato do proprietário ao fim.

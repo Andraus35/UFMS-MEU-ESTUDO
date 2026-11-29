@@ -71,7 +71,7 @@ def hook_n1x(repo: str = REPO_ENTRADA, credencial: str = CREDENCIAL, root: Path 
     t = _troca(t, "Commands to run, in this order, as name=hash_corpo: {COMANDOS}. For each one: Step 0 (idempotency)", "Run only that one command. Step 0 (idempotency)")
     t = _troca(t, "report 'ja respondido' for that name and go on.", "report 'ja respondido' and stop.")
     t = _troca(t, "Proceed only if the receipt field hash_corpo is exactly the same text as that hash (compare the text, do not compute anything), the command is",
-               "Proceed only if hash_corpo is the same text in both files (compare the text, do not compute anything) and the command is")
+               "Proceed only if the receipt has a hash_corpo field (the command file has none: code recomputes it later, offline; do not compute anything) and the command is")
     t = _troca(t, "write nothing for that command, do not retry, report which and go on.", "write nothing, do not retry, report which and stop.")
     t = _troca(t, "write the PARADO response with a codigo_parada naming it and go on to the next command.", "write the PARADO response with a codigo_parada naming it.")
     t = _troca(t, "entrada_id <name>, hash_corpo,", "entrada_id <name>, hash_corpo (copied from the receipt),")
@@ -173,12 +173,27 @@ def estado(entrada) -> dict:
     return {"rodadas": rodadas, "sem_meta_persistida": sorted(todos - set(persistidas))}
 
 
+def prompt_atualizar_hook(hook_id: str, repo: str = REPO_ENTRADA, conta: str = "souza.merchan@gmail.com", root: Path = ROOT) -> str:
+    """Prompt completo para a Zapia ATUALIZAR o texto do hook N1X existente (mesmos filtros, recorrente). Reprodutível por código."""
+    if not isinstance(hook_id, str) or not re.fullmatch(r"[0-9a-f]{8}", hook_id):
+        raise ValueError("id do hook fora do padrão (8 caracteres hexadecimais)")
+    t = hook_n1x(repo, root=root)
+    return (
+        f"Atualize o hook de Gmail EXISTENTE {hook_id} (conta {conta}): troque a tarefa dele EXATAMENTE pelo texto entre INICIO e FIM, sem editar. Mantenha a conta, os filtros "
+        f'(senders = notifications@github.com e subject_contains = "[{repo}] {FILTRO}"), RECORRENTE e HABILITADO. Não crie outro hook, rotina nem lembrete e não execute a tarefa agora. '
+        f"Se não conseguir atualizar, NÃO remova nem recrie: diga o motivo literal. Depois de salvar, mostre lido de volta: o ID, os filtros, se é recorrente, se está habilitado, o total de caracteres "
+        f"(esperado {len(t)}) e os primeiros e últimos 40 caracteres, e responda SIM ou NÃO: (a) contém 'the command file has none'? (b) contém 'wait 10 s'? (c) contém 'in both files'? "
+        f"(d) contém 'Execute only once'?\nINICIO {t} FIM"
+    )
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--prompt-hook", action="store_true", help="imprime o prompt para a Zapia criar o hook N1X (uma colagem, uma vez)")
     g.add_argument("--hook", action="store_true", help="imprime só o texto da tarefa do hook")
+    g.add_argument("--prompt-atualizar", metavar="ID_DO_HOOK", help="imprime o prompt para a Zapia ATUALIZAR o hook N1X existente")
     g.add_argument("--campainha", metavar="NOME", help="título da issue que acorda o hook (ex.: n1f-fonte)")
     g.add_argument("--estado", action="store_true", help="projeção das rodadas persistidas no entrada (exige --entrada)")
     g.add_argument("--conferir-rodada", metavar="PREFIXO", help="confere a rodada pelo que está gravado no entrada (exige --entrada)")
@@ -189,6 +204,8 @@ def main(argv=None) -> int:
             print(prompt_criar_hook())
         elif a.hook:
             print(hook_n1x())
+        elif a.prompt_atualizar:
+            print(prompt_atualizar_hook(a.prompt_atualizar))
         elif a.estado or a.conferir_rodada:
             if not a.entrada:
                 raise ValueError("--entrada é obrigatório")
