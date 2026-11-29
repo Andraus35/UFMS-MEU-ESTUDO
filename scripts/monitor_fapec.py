@@ -40,19 +40,26 @@ def assess_portal_html(html,registry):
     visible=VisibleText()
     visible.feed(html)
     normalized=normalize(" ".join(visible.fragments))
-    expected=normalize(registry["publication_observations"][0]["listing_label"])
+    # A linha de base é a observação MAIS RECENTE do registro: itens já observados não disparam aviso; item novo ou contagem diferente, sim.
+    baseline=registry["publication_observations"][-1]
+    labels=[i["label"] for i in baseline.get("listing_items_observed", [])] or [baseline["listing_label"]]
+    expected_labels=[normalize(x) for x in labels]
     contest=normalize("CONCURSO PÚBLICO PARA INGRESSO NA CARREIRA DE TÉCNICO-ADMINISTRATIVOS EM EDUCAÇÃO DA FUNDAÇÃO UNIVERSIDADE FEDERAL DE MATO GROSSO DO SUL")
     if not normalized or contest not in normalized:
         return {"status":"unverifiable","reason":"Página não confirma a identidade do concurso","publication_candidate":False}
-    if expected not in normalized:
+    if any(x not in normalized for x in expected_labels):
         return {"status":"needs_manual_review","reason":"A publicação inicial não coincide com o registro de origem","publication_candidate":True}
     # Marcas só apontam candidatas a conferir, nunca confirmam retificações.
-    words=set(normalized.split())
+    # Rótulos já registrados (ex.: "RETIFICAÇÃO DO EDITAL ... Nº 152") não contam como marca nova.
+    residual=normalized
+    for x in expected_labels:
+        residual=residual.replace(x," ")
+    words=set(residual.split())
     marker_words={"retificacao","retificacoes","retifica","retificado","errata",
                   "corrigido","correcao","comunicado","esclarecimento"}
     candidates=sorted(words.intersection(marker_words))
     download_count=len(re.findall(r"\bDOWNLOAD\b"," ".join(visible.fragments),re.I))
-    expected_downloads=registry["publication_observations"][0]["listing_count_observed"]
+    expected_downloads=baseline["listing_count_observed"]
     if candidates or download_count!=expected_downloads:
         return {"status":"needs_manual_review",
                 "reason":"Possível mudança nas publicações do concurso no portal",

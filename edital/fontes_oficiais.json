@@ -26,6 +26,35 @@
       "verified_amendment_found": false,
       "coverage": "somente esta página naquele momento; não prova ausência de outros atos",
       "status": "observed_listing_not_remote_pdf_hash_verified"
+    },
+    {
+      "observed_date": "2026-11-29",
+      "source": "FAPEC – página do concurso técnico-administrativo UFMS 2026",
+      "page_url": "https://portal.concurso.fundacaofapec.org.br/edital/ver/22",
+      "listing_date": "2026-10-30",
+      "listing_label": "EDITAL PROGEP/UFMS N. º 001/2026 - EDITAL DE ABERTURA (CONSOLIDADO COM RETIFICAÇÕES)",
+      "listing_count_observed": 3,
+      "listing_items_observed": [
+        {
+          "date": "2026-11-25",
+          "label": "EDITAL PROGEP/UFMS Nº 171 - RESULTADO DAS SOLICITAÇÕES DE ISENÇÃO DATAXA DE PAGAMENTO"
+        },
+        {
+          "date": "2026-11-17",
+          "label": "EDITAL PROGEP/UFMS Nº 168 - RETIFICAÇÃO DO EDITAL PROGEP/UFMS Nº 152"
+        },
+        {
+          "date": "2026-10-30",
+          "label": "EDITAL PROGEP/UFMS  N. º 001/2026 - EDITAL DE ABERTURA (CONSOLIDADO COM RETIFICAÇÕES)"
+        }
+      ],
+      "listing_mentions_retification": true,
+      "download_filename_observed": null,
+      "download_bytes_sha256": null,
+      "remote_pdf_equivalence": "unverified",
+      "verified_amendment_found": false,
+      "coverage": "somente os rótulos da listagem da página naquele momento; os PDFs não foram lidos nem verificados; a listagem menciona retificação, mas o efeito sobre o edital canônico do repositório NÃO foi avaliado; não prova ausência de outros atos",
+      "status": "observed_listing_not_remote_pdf_hash_verified"
     }
   ],
   "open_alerts": [
