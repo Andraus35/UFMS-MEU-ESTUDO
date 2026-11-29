@@ -5,8 +5,8 @@ Substitui o prompt de retomada: qualquer sessão executa `python scripts/next_ta
 (1) a situação real do PR registrado em `state/WORKFLOW.json`, deduzida do histórico Git;
 (2) o próximo item da fila persistida `work_queue` do mesmo arquivo, com o que fazer.
 
-Limite: a detecção de merge procura "(#N)" no assunto dos commits recentes de `main` (padrão do squash
-do GitHub). É prova local forte, não substitui a confirmação autenticada no GitHub quando houver dúvida.
+Limite: a detecção de merge procura "(#N)" no assunto dos commits recentes de `origin/main` (ou de `main`; só
+sem nenhum dos dois, do HEAD), padrão do squash do GitHub. Commits da branch de trabalho não contam. É prova local forte, não substitui a confirmação autenticada no GitHub quando houver dúvida.
 """
 from __future__ import annotations
 
@@ -28,13 +28,23 @@ def _git(root: Path, *args: str) -> str | None:
     return out.stdout if out.returncode == 0 else None
 
 
+def _main_refs(root: Path) -> list[str]:
+    """Refs de main que existem, em ordem de preferência; HEAD só se nenhuma existir (assunto de commit de branch não é squash)."""
+    refs = [r for r in ("refs/remotes/origin/main", "refs/heads/main") if _git(root, "rev-parse", "--verify", "-q", r) is not None]
+    return refs or ["HEAD"]
+
+
 def cycle_status(root: Path, workflow: dict) -> dict:
     active = workflow["active"]
     pr = active.get("pr_number")
     base = {"pr": pr, "tarefa": active.get("task_id"), "branch": active.get("branch")}
     if pr is None:
         return {**base, "estado": "em_andamento", "acao": "Tarefa ativa sem PR: abrir o PR draft da branch registrada."}
-    log = _git(root, "log", "--first-parent", "-n", "60", "--format=%H%x09%s")
+    log = None
+    for ref in _main_refs(root):
+        log = _git(root, "log", "--first-parent", "-n", "60", "--format=%H%x09%s", ref)
+        if log is not None:
+            break
     if log is None:
         return {**base, "estado": "indeterminado",
                 "acao": "Histórico Git indisponível: confirmar no GitHub se o PR registrado foi mesclado."}

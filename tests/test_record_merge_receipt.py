@@ -41,6 +41,22 @@ class ReceiptTests(unittest.TestCase):
             fora = lambda t: rec.BLOCK_RE.sub("", t)  # noqa: E731
             self.assertEqual(fora(novo), fora(antigo))
 
+    def test_checkpoint_gerado_nao_tem_as_frases_falsas(self):
+        out = rec.plan(self.root, self.args())
+        for rel in rec.DOCS:
+            bloco = rec.BLOCK_RE.search(out[rel]).group(2)
+            for frase in rec.FALSAS:
+                self.assertNotIn(frase, bloco)
+            self.assertIn(rec.PERSIST_LINE, bloco)
+            self.assertIn(rec.EXEC_LINE, bloco)
+        self.assertNotIn("integrações externas", json.loads(out["state/WORKFLOW.json"])["notes"])
+
+    def test_rejeita_checkpoint_sem_a_linha_de_capacidade(self):
+        p = self.root / "memory/HANDOFF.md"
+        p.write_text(p.read_text(encoding="utf-8").replace("- Persistência pessoal desabilitada;", "- Outra coisa;", 1), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            rec.plan(self.root, self.args())
+
     def test_rejeita_pr_que_nao_e_o_ativo(self):
         with self.assertRaises(ValueError):
             rec.plan(self.root, self.args(merged_pr=self.pr + 40))

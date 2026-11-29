@@ -19,6 +19,15 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ("ROADMAP.md", "memory/HANDOFF.md", "docs/governanca/STATUS_BRANCHES_RECONCILIADO_20261105.md")
 BLOCK_RE = re.compile(r"(<!-- GOVERNANCE-CHECKPOINT:START -->)(.*?)(<!-- GOVERNANCE-CHECKPOINT:END -->)", re.S)
 MERGE_RE = re.compile(r"Último merge comprovado: PR #\d+; SHA [0-9a-f]{40}")
+# Linhas de capacidade do checkpoint: texto fixo e verdadeiro, gerado aqui (não copiado de um checkpoint antigo).
+PERSIST_RE = re.compile(r"^- Persistência pessoal desabilitada;.*$", re.M)
+EXEC_RE = re.compile(r"^- (?:Alterações por API GitHub; hooks locais.*|Gates e hooks locais:.*)$", re.M)
+PERSIST_LINE = ("- Persistência pessoal desabilitada; sem dados pessoais nem credenciais no repositório. Zapia, Notebook, hook de "
+                "Gmail e `entrada` não são declarados implantados por este checkpoint: só constam como autorrelato conferido por código, "
+                "e o que não foi conferido fica registrado como não verificado no HANDOFF.")
+EXEC_LINE = ("- Gates e hooks locais: o resultado vale só para a sessão que os executou e fica registrado no commit e na CI; "
+             "este checkpoint não afirma execução nem a dispensa. A CI não substitui hooks locais.")
+FALSAS = ("hooks locais não executados", "sem dados pessoais, credenciais, replay real ou integrações externas")
 ACTIVE_RE = re.compile(r"Frente ativa: \*\*[^*\n]+\*\*; branch `[^`\n]*`; base main; fase \w+\.")
 
 
@@ -35,8 +44,7 @@ def plan(root: Path, a) -> dict:
                     "pr_number": a.new_pr, "base": "main", "phase": "review"}
     wf["notes"] = (f"PR #{a.merged_pr} integrado em main no merge commit {a.merged_sha}. Frente única ativa: {a.new_task} "
                    f"({a.new_scope}), branch {a.new_branch}, PR #{a.new_pr}. CURRENT E0, zero eventos/resultados; "
-                   "PROGRESS intocado. Repositório público; persistência pessoal, credenciais e integrações externas "
-                   "não autorizadas.")
+                   "PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.")
     out = {"state/WORKFLOW.json": json.dumps(wf, ensure_ascii=False, indent=2) + "\n"}
     merge_line = f"Último merge comprovado: PR #{a.merged_pr}; SHA {a.merged_sha}"
     active_line = f"Frente ativa: **{a.new_task} / PR #{a.new_pr}**; branch `{a.new_branch}`; base main; fase review."
@@ -46,9 +54,11 @@ def plan(root: Path, a) -> dict:
         if len(blocks) != 1:
             raise ValueError(f"{rel}: bloco GOVERNANCE-CHECKPOINT ausente ou duplicado")
         inner = blocks[0][1]
-        if len(MERGE_RE.findall(inner)) != 1 or len(ACTIVE_RE.findall(inner)) != 1:
+        if (len(MERGE_RE.findall(inner)) != 1 or len(ACTIVE_RE.findall(inner)) != 1
+                or len(PERSIST_RE.findall(inner)) != 1 or len(EXEC_RE.findall(inner)) != 1):
             raise ValueError(f"{rel}: linhas do checkpoint ausentes ou duplicadas")
         inner = ACTIVE_RE.sub(lambda _: active_line, MERGE_RE.sub(lambda _: merge_line, inner))
+        inner = EXEC_RE.sub(lambda _: EXEC_LINE, PERSIST_RE.sub(lambda _: PERSIST_LINE, inner))
         text = BLOCK_RE.sub(lambda m: m.group(1) + inner + m.group(3), text, count=1)
         out[rel] = text
     return out
