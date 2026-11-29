@@ -158,7 +158,7 @@
     },
     {
       "id": "S4",
-      "title": "Especificação da operação: ferramentas, agentes, repositório e leitura das plataformas (testar as opções A a F)",
+      "title": "Especificação da operação: ferramentas, agentes, repositório … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/especificacoes/S4_OPERACAO.md",
       "depends_on": [
@@ -175,7 +175,7 @@
     },
     {
       "id": "S5",
-      "title": "Especificação do harness da Zapia: START pelo repositório, papel, comandos válidos, negar por padrão e relato com prova",
+      "title": "Especificação do harness da Zapia: START pelo repositório, p … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/especificacoes/S5_ZAPIA.md",
       "depends_on": [
@@ -288,7 +288,7 @@
     },
     {
       "id": "HOOK",
-      "title": "Hook Stop de perguntas de fim de rodada versionado em .claude/settings.json, com script e teste de contrato",
+      "title": "Hook Stop de perguntas de fim de rodada versionado em .claud … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": ".claude/settings.json",
       "depends_on": [
@@ -1235,7 +1235,7 @@
     },
     {
       "id": "ENG-V10-HOOK",
-      "title": "Aplicar o hook ENG v10 na Zapia (canal_engenharia.py --prompt-hook) e provar tec_listar_cadernos (eng-0008); E52",
+      "title": "Aplicar o hook ENG v10 na Zapia (canal_engenharia.py --promp … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E53_PROVA_TEC_PELO_CANAL.md",
       "depends_on": [
@@ -1263,7 +1263,7 @@
     },
     {
       "id": "RODADA-NO-START",
-      "title": "Resumo do canal no START do broker e subagentes reais na rodada Tutor-Coach (PR de contrato); E51",
+      "title": "Resumo do canal no START do broker e subagentes reais na rod … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E55_RODADA_TUTOR_COACH_NO_START.md",
       "depends_on": [
@@ -1276,7 +1276,7 @@
     },
     {
       "id": "FILTRO-HASH-CPF",
-      "title": "Falso positivo de CPF em hashes (~0,7%) no scan_text: decidir e corrigir com contraprova; E52 §7",
+      "title": "Falso positivo de CPF em hashes (~0,7%) no scan_text: decidi … [arq-20261129]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E56_FILTRO_CPF_EM_HASHES.md",
       "depends_on": [],
@@ -1505,7 +1505,7 @@
       "rank": 1,
       "id": "P1",
       "ato": "Trazer a resposta da Zapia à Z1 (o prompt já foi enviado por ele em 18/11, com a frase AUTORIZO TEC-EXPORT-1 escrita por ele; relato dele; a resposta ainda não chegou), editada sem dado pessoal",
-      "destrava": "Mostra se a Zapia alcança o relatório do TEC; define o formato real da L2 e é o insumo da decisão do risco diário",
+      "destrava": "Mostra se a Zapia alcança o relatório do TEC; define o formato real da … [arq-20261129]",
       "destrava_itens": [
         "L2",
         "E3"
@@ -1513,13 +1513,13 @@
       "depende_de": [],
       "esforco": "minutos",
       "estado": "feito",
-      "nota": "Resposta da Z1 trazida em 18/11/2026 (rodadas 7 e 8): a Zapia não executou a exportação; ver docs/governanca/RESPOSTA_RODADAS7_8_ZAPIA_Z1_20261118.md"
+      "nota": "Resposta da Z1 trazida em 18/11/2026 (rodadas 7 e 8): a Zapi … [arq-20261129]"
     },
     {
       "rank": 2,
       "id": "P2",
       "ato": "Decidir se aceita o risco do TEC para 1 pedido por dia (a aceitação registrada cobre só o teste da Z1), depois do resultado da Z1",
-      "destrava": "Libera ou descarta a E3, a operação que o Tutor e o Coach usam para pedir o relatório; a E3 também exige a aprovação explícita dele em agents/",
+      "destrava": "Libera ou descarta a E3, a operação que o Tutor e o Coach usam para pe … [arq-20261129]",
       "destrava_itens": [
         "E3"
       ],
@@ -1528,7 +1528,7 @@
       ],
       "esforco": "uma decisão",
       "estado": "feito",
-      "nota": "Aceitou o risco do TEC para 1 pedido por dia em 18/11/2026; a Zapia declara que nao participa sem permissao dos termos; E3 segue bloqueada pela aprovacao dele em agents/"
+      "nota": "Aceitou o risco do TEC para 1 pedido por dia em 18/11/2026; … [arq-20261129]"
     },
     {
       "rank": 3,
@@ -1541,7 +1541,7 @@
       "depende_de": [],
       "esforco": "um roteiro com frases de autorização",
       "estado": "feito",
-      "nota": "C3 rodada pelo proprietário em 18/11/2026 (relato com capturas); depois corrigida em duas rodadas (ações local_only e listagem de segredos pela API)"
+      "nota": "C3 rodada pelo proprietário em 18/11/2026 (relato com captur … [arq-20261129]"
     },
     {
       "rank": 4,
@@ -1554,7 +1554,7 @@
       "depende_de": [],
       "esforco": "ler e aprovar um texto",
       "estado": "feito",
-      "nota": "Texto do consentimento v4 aprovado e registrado em 18/11/2026 (consentir-v4, leitura de volta, relato com captura)"
+      "nota": "Texto do consentimento v4 aprovado e registrado em 18/11/202 … [arq-20261129]"
     },
     {
       "rank": 5,
@@ -1583,7 +1583,7 @@
       ],
       "esforco": "aprovação em PR",
       "estado": "feito",
-      "nota": "C6 cumprida em janela curta (PR #132) e fechada pelo PR #135 (E7); religar é PR de janela com aprovação expressa"
+      "nota": "C6 cumprida em janela curta (PR #132) e fechada pelo PR #135 … [arq-20261129]"
     },
     {
       "rank": 7,
@@ -1598,7 +1598,7 @@
       ],
       "esforco": "um roteiro com uma frase",
       "estado": "feito",
-      "nota": "Relato do proprietário em 19/11/2026, com captura: prepara_entrada.sh, etapa 4, ATUALIZAR; fluxo trocado (hash d2cad256cbd9 para b092dd9ba636, SHA fixado f3f756b6f522), código de saída 0, leitura de volta conferida; o repositório não lê entrada, então não é prova independente"
+      "nota": "Relato do proprietário em 19/11/2026, com captura: prepara_e … [arq-20261129]"
     },
     {
       "rank": 8,
@@ -1626,7 +1626,50 @@
       "depende_de": [],
       "esforco": "minutos, no GitHub",
       "estado": "feito",
-      "nota": "Decisão do proprietário em 20/11/2026: renova antes do piloto. Feito por confirmação do proprietário em 21/11/2026 (autorrelato, sem ver token): zapia_dados e zapia token expiram em 31/07/2027; segredo do fluxo trocado, token da Zapia entregue pelo formulário seguro, verifica_token e sondar sem divergência, tokens antigos revogados. | 29/11/2026: o aviso de 04/12/2026 do E52 §6.5 referia-se ao token antigo, já substituído (sonda real do `zapia token` em 28/11: validade 2027-07-31, E54); falta confirmar o `zapia_dados` (`PERFIL=privado verifica_token.sh`)."
+      "nota": "Decisão do proprietário em 20/11/2026: renova antes do pilot … [arq-20261129]"
+    },
+    {
+      "rank": 10,
+      "id": "P10",
+      "ato": "Rodar a n1f (preparar, colocar, hook novo, uma issue SINAL) depois do PP-02 e do PP-03",
+      "destrava": "Abre PP-05, PP-06 e o ciclo real PP-09",
+      "destrava_itens": [
+        "PP-04",
+        "PP-05",
+        "PP-06",
+        "PP-09"
+      ],
+      "depende_de": [],
+      "esforco": "5 atos",
+      "estado": "pendente"
+    },
+    {
+      "rank": 11,
+      "id": "P11",
+      "ato": "Pedir a leitura do desempenho real no TEC, so leitura e sem gravar (D-14)",
+      "destrava": "Prova o F4; libera PP-08 e PP-09",
+      "destrava_itens": [
+        "PP-07",
+        "PP-08",
+        "PP-09"
+      ],
+      "depende_de": [],
+      "esforco": "1 pedido",
+      "estado": "pendente"
+    },
+    {
+      "rank": 12,
+      "id": "P12",
+      "ato": "Aprovar a janela do piloto (PJ) citando PR e head; o atalho Mesclar nao vale",
+      "destrava": "Abre o ZAPIA-LIGAR e o ciclo real PP-09",
+      "destrava_itens": [
+        "PJ",
+        "ZAPIA-LIGAR",
+        "PP-09"
+      ],
+      "depende_de": [],
+      "esforco": "1 aprovacao",
+      "estado": "pendente"
     }
   ],
   "owner_priorities_note": "Prioridade persistente (decisão do proprietário, 18/11/2026): ordem dos atos e decisões dele que mais destravam trabalho. A sessão lembra a lista no início e a atualiza quando um item for feito (estado feito); não é fila de engenharia e não cria branch nem PR."
