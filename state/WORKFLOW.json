@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote N1-RODADA-5 (RM-09, frente N1): n1e registrada em E60_N1_RODADA_5.md (2 divergencias, nao prova a ponte), fila do N1 fechada; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
+    "scope": "Lote FAPEC-RETIFICACAO-168 (RM-09, frente edital): registro da analise da retificacao no 168 e do consolidado; so documento; sem alterar EDITAL_UFMS_152_2026.md, edital/chunks nem fontes_oficiais.json; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
     "branch": "ccr-15f7bdcf-5197eg",
-    "pr_number": 231,
+    "pr_number": 232,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #230 integrado em main no merge commit debaf7ed46a95cfafc40bfe616b205794a9f498b. Frente única ativa: RM-09 (Lote N1-RODADA-5 (RM-09, frente N1): preparo da n1e com hook v6 e kit n1e; para antes de qualquer ato externo do proprietario; sem criar E60_N1_RODADA_5.md antes da n1e; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real), branch ccr-15f7bdcf-5197eg, PR #231. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #231 integrado em main no merge commit 42d2391c49b5dcaaced48f617e6b80e4126e32dc. Frente única ativa: RM-09 (Lote FAPEC-RETIFICACAO-168 (RM-09, frente edital): registro da analise da retificacao no 168 e do consolidado; so documento; sem alterar EDITAL_UFMS_152_2026.md, edital/chunks nem fontes_oficiais.json; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch ccr-15f7bdcf-5197eg, PR #232. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 230,
-    "merge_commit_sha": "debaf7ed46a95cfafc40bfe616b205794a9f498b"
+    "pr_number": 231,
+    "merge_commit_sha": "42d2391c49b5dcaaced48f617e6b80e4126e32dc"
   },
   "work_queue": [
     {

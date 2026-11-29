@@ -2,20 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-29T09:53:37Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #230) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
-      "respostas": [
-        "Merge #229: Esperar CI e mesclar (Recomendado)"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-29T09:53:38Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #230) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
-      "respostas": [
-        "Lote (b): Começar o lote (b) (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-11-29T09:53:38Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #230) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
       "respostas": [
@@ -69,6 +55,20 @@
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: None — None.",
       "respostas": [
         "Abrir SINAL: Confirmo, eu abro pelo Termux (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T14:57:21Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
+      "respostas": [
+        "Merge #231: Mesclar"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T14:57:21Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
+      "respostas": [
+        "Lote FAPEC: Só registrar a análise (Recomendado)"
       ]
     }
   ]
