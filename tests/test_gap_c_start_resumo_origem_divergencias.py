@@ -158,9 +158,12 @@ class Gc3DivergenciasDocumentaisTests(unittest.TestCase):
         self.assertNotIn("O arquivo enviado NÃO está no repositório", self.ler("memory/HANDOFF.md"))
 
     def test_handoff_rotula_o_paragrafo_de_estado_como_historico_datado(self):
-        h = self.ler("memory/HANDOFF.md")
+        # 29/11/2026: o parágrafo foi arquivado SEM alteração (ARQUIVO_HANDOFF_SESSAO_20261121.md) para o HANDOFF voltar ao orçamento de bytes; o que o teste protege
+        # (o estado velho nunca aparece como vigente, só como histórico datado) vale para o HANDOFF e para o arquivo juntos.
+        h = self.ler("memory/HANDOFF.md") + self.ler("docs/governanca/ARQUIVO_HANDOFF_SESSAO_20261121.md")
         self.assertIn("**Estado histórico (fim da sessão de 21/11/2026)", h)
         self.assertNotIn("**Estado (21/11/2026, fim da sessão; ler isto primeiro).**", h)
+        self.assertIn("ARQUIVO_HANDOFF_SESSAO_20261121.md", self.ler("memory/HANDOFF.md"))  # o HANDOFF aponta para onde o parágrafo foi
 
     def test_roadmap_explica_proxima_rm08_x_frente_rm09(self):
         r = self.ler("ROADMAP.md")
