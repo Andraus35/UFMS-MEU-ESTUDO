@@ -9,8 +9,8 @@
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.
-- Persistência pessoal desabilitada; sem dados pessoais, credenciais, replay real ou integrações externas.
-- Alterações por API GitHub; hooks locais não executados nesta sessão. A CI não substitui hooks locais.
+- Persistência pessoal desabilitada; sem dados pessoais nem credenciais no repositório. Zapia, Notebook, hook de Gmail e `entrada` não são declarados implantados por este checkpoint: só constam como autorrelato conferido por código, e o que não foi conferido fica registrado como não verificado no HANDOFF.
+- Gates e hooks locais: o resultado vale só para a sessão que os executou e fica registrado no commit e na CI; este checkpoint não afirma execução nem a dispensa. A CI não substitui hooks locais.
 <!-- GOVERNANCE-CHECKPOINT:END -->
 
 ## Frente ativa × próxima tarefa
