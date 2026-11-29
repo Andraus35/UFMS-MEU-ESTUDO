@@ -5,13 +5,6 @@
       "registrado_em": "2026-11-29T14:57:21Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
       "respostas": [
-        "Merge #231: Mesclar"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-29T14:57:21Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
-      "respostas": [
         "Lote FAPEC: Só registrar a análise (Recomendado)"
       ]
     },
@@ -69,6 +62,13 @@
       "estado": "Estado lido agora: ciclo ativo RM-09 / PR #235; proximo item: CANAL-H3-OBSERVAR",
       "respostas": [
         "Mesclar #235 so com o Mesclar dele citando head. Criar canal ASK. Frente: PP-14, depois PP-11 e PP-17 (aprovados, um PR por vez), PP-10 por ultimo. Anexo do entrada: revogar e ato dele. Pedida e feita a auditoria de fim de sessao."
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T23:19:10Z",
+      "estado": "Estado lido agora: ciclo ativo RM-09 / PR #235; proximo item: CANAL-H3-OBSERVAR",
+      "respostas": [
+        "Mesclar #235 ja (com o head novo). ASK mantido como esta. C6: N1X abre RESP eng-NNNN. PP-14 mascara so o decorativo; textos funcionais dos hooks ficam em lista de excecoes."
       ]
     }
   ]

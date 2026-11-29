@@ -1307,7 +1307,7 @@
     },
     {
       "id": "CANAL-C5-C6",
-      "title": "Canal ponta a ponta: prompt emitido pelo Tutor ate o Coach pelo N1X (C5) e despertar pelo RESP do N1X (C6; editar a rotina e ato dele)",
+      "title": "Canal ponta a ponta: prompt emitido pelo Tutor ate o Coach pelo N1X (C5) e despertar (C6): o N1X passa a abrir RESP eng-NNNN (decisao dele 29/11)",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E83_CANAL_C5_C6.md",
       "depends_on": [
@@ -1479,7 +1479,7 @@
     },
     {
       "id": "PP-14",
-      "title": "Mascarar e-mails pessoais nos docs do repositorio publico sem quebrar hook nem canal",
+      "title": "Mascarar e-mails DECORATIVOS nos docs do repositorio publico; textos funcionais dos hooks ficam em lista de excecoes (decisao dele 29/11)",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E74_MASCARAMENTO_DE_EMAILS.md",
       "depends_on": [],

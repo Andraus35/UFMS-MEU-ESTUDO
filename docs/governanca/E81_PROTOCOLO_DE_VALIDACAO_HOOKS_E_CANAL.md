@@ -25,7 +25,7 @@
 
 ## Limites conhecidos (cada um com o caminho para fechar)
 1. **Hooks da Zapia só nascem por colagem do proprietário** (ASK e N1X; a Zapia só cria/atualiza hooks por pedido dele). É o único passo manual permitido pelo hook E80.
-2. **Rotina de despertar só reconhece `RESP eng-NNNN`** (texto pinado por hash no E50). O N1X abre `RESP <nome>`. Fechar exige PR do texto da rotina **e** edição dela na web pelo proprietário. Alternativa sem mudar a rotina: o N1X passar a abrir `RESP eng-NNNN` com um id de pedido próprio.
+2. **Rotina de despertar só reconhece `RESP eng-NNNN`** (texto pinado por hash no E50). O N1X abre `RESP <nome>`. **Decisão do proprietário (29/11/2026): o N1X passa a abrir `RESP eng-NNNN`**, sem mexer na rotina da web; implica mudar o texto do hook N1X (um id de pedido por comando, ligado ao nome do comando) e uma atualização curta do hook `6894e510` na Zapia. Fica no item `CANAL-C5-C6`.
 3. **Heurística da R2 do E80** pega as formas comuns de pedir colagem; frase diferente passa.
 4. **A Zapia não tem memória da execução que parou**: **confirmado** em `eng-0018` (`sem registro` nos 3 itens). Para diagnosticar paradas, só a tela do caderno (`notebook_relatar_tela`) e as respostas gravadas; o ASK não ajuda.
 5. **E-mail do GitHub:** a atividade da própria conta pode não notificar; até aqui funcionou (ENG, SINAL n1f), com 2 de 6 ativações perdidas.
@@ -52,3 +52,9 @@
 **Não vale refazer:** perguntar à Zapia o motivo de uma parada (não lembra).
 
 **Auditoria de fim de sessão (29/11/2026):** `AUDITORIA_FIM_DE_SESSAO_20261129.md` lista 18 achados (o que foi corrigido, o que ficou na fila e o que depende do proprietário) e a ordem que a próxima sessão herda: `CANAL-H3-OBSERVAR` (E82), `CANAL-C5-C6` (E83), depois PP-14, PP-11, PP-17 e PP-10. A fila viva está em `state/WORKFLOW.json`.
+
+## Decisões do proprietário nas perguntas automatizadas de 29/11/2026 (persistidas)
+1. **Merge do #235:** ele mandará "Mesclar" citando PR e head; cada commit novo muda o head e exige citar o head novo.
+2. **Hook ASK `5f3b9d88`: manter ativo como está.** O texto gravado de 3565 caracteres (contra 3604 validados) fica como divergência conhecida (E79, capacidades da Zapia); o ASK não explica paradas (a Zapia não lembra), serve só a perguntas fechadas.
+3. **Despertar (C6): o N1X abre `RESP eng-NNNN`** (limite 2 acima); a rotina da web não é alterada.
+4. **PP-14: mascarar só o decorativo.** Os e-mails dentro dos textos funcionais dos hooks colados na Zapia **ficam** e entram numa lista de exceções documentada no E74; mascarar os hooks exigiria nova colagem.
