@@ -1,5 +1,7 @@
 # E52: ponto de retomada da sessão de 27 e 28/11/2026 (canal de engenharia, despertar dos agentes, rodada Tutor–Coach)
 
+> **SUBSTITUÍDO (29/11/2026):** já superado pelo E56 e pelo bloco PONTO DE RETOMADA de `memory/HANDOFF.md`. Em particular, o §6 item 5 (token "que cai na P9, aviso de 04/12") ficou **desatualizado**: o `zapia token` tem validade 2027-07-31 (E54, sonda real de 28/11) e a P9 está feita; falta só confirmar o `zapia_dados`.
+
 **Natureza:** registro de **continuidade**, não contrato nem prova. Tudo vem da conversa e dos arquivos do repositório; autorrelato da Zapia está marcado (confiança B). **Leia depois do START e antes de agir.** Estado vivo: `state/WORKFLOW.json` e `python scripts/next_task.py`. **Substitui** o E46 §3 (estado do `entrada` e da Zapia) e §7 (ordem das tarefas); o resto do E46 (decisões do N1, prompts do apêndice A) continua válido.
 
 > **AVISO (28/11/2026, fim da sessão):** o estado dos §1 a §4 e §6 está **superado** por `docs/governanca/E56_RETOMADA_PROXIMA_SESSAO_20261128_B.md` (leia o E56 primeiro). Continuam válidos os §5 (decisões) e §8 (armadilhas).
@@ -35,7 +37,7 @@ Canal e Notebook pela Zapia (D-26, D-27); prompts do N1 vêm do Tutor; Gmail da 
 2. **Decidir o despertar:** `Issues: Read and write` no token da Zapia (D), ou token `/fire` no cofre dela (C), ou nenhum.
 3. **Criar a rotina na web** (gatilho GitHub, evento **issue aberta**, repositórios principal e `entrada`, prompt do arquivo acima) e **instalar o Claude GitHub App no `entrada`** (a documentação não diz se funciona em repositório privado).
 4. **S22:** se quiser, "Criar a tarefa S22" com horário.
-5. **Token da Zapia reaproveitado:** a Zapia nova usa o token **antigo** `github_ufms_repo_token`, que cai na **P9 (aviso de 04/12/2026)**; ao dar `Issues: Read and write` (ou ao renovar), crie **um token fino novo** só para o `entrada` e guarde no cofre da Zapia. Sem isso a leitura e a escrita do canal param em 04/12.
+5. **Token da Zapia reaproveitado:** a Zapia nova usa o token **antigo** `github_ufms_repo_token`, que cai na **P9 (aviso de 04/12/2026)**; ao dar `Issues: Read and write` (ou ao renovar), crie **um token fino novo** só para o `entrada` e guarde no cofre da Zapia. Sem isso a leitura e a escrita do canal param em 04/12. **[SUPERADO em 29/11/2026: o `zapia token` tem validade 2027-07-31 (E54, sonda real de 28/11) e a P9 está feita; o alarme de 04/12 caducou. Falta só confirmar o `zapia_dados` com `PERFIL=privado verifica_token.sh`.]**
 6. Revogar o anexo do `entrada` ao fim; apagar ou manter os cadernos de teste do Notebook (nunca "REVISAO UFMS DIREITO ADM" nem "AUDITORIA"; há dois "diagnostico-n1-descartavel": `cff90194` com 2 fontes e `3ed6adfe` com 0); P9 (tokens, aviso de 04/12), janela PJ, consentimento v4 e reinstalar o fluxo seguem pendentes (ver HANDOFF e `next_task.py`).
 
 ## 7. Trabalho da próxima sessão (uma tarefa por vez, merge antes de mudar de frente)

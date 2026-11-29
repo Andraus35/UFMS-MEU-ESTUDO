@@ -1423,7 +1423,7 @@
       "depende_de": [],
       "esforco": "minutos, no GitHub",
       "estado": "feito",
-      "nota": "Decisão do proprietário em 20/11/2026: renova antes do piloto. Feito por confirmação do proprietário em 21/11/2026 (autorrelato, sem ver token): zapia_dados e zapia token expiram em 31/07/2027; segredo do fluxo trocado, token da Zapia entregue pelo formulário seguro, verifica_token e sondar sem divergência, tokens antigos revogados."
+      "nota": "Decisão do proprietário em 20/11/2026: renova antes do piloto. Feito por confirmação do proprietário em 21/11/2026 (autorrelato, sem ver token): zapia_dados e zapia token expiram em 31/07/2027; segredo do fluxo trocado, token da Zapia entregue pelo formulário seguro, verifica_token e sondar sem divergência, tokens antigos revogados. | 29/11/2026: o aviso de 04/12/2026 do E52 §6.5 referia-se ao token antigo, já substituído (sonda real do `zapia token` em 28/11: validade 2027-07-31, E54); falta confirmar o `zapia_dados` (`PERFIL=privado verifica_token.sh`)."
     }
   ],
   "owner_priorities_note": "Prioridade persistente (decisão do proprietário, 18/11/2026): ordem dos atos e decisões dele que mais destravam trabalho. A sessão lembra a lista no início e a atualiza quando um item for feito (estado feito); não é fila de engenharia e não cria branch nem PR."

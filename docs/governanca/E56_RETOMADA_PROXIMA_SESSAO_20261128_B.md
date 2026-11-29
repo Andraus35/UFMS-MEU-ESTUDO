@@ -1,5 +1,7 @@
 # E56: ponto de retomada no fim da sessão de 28/11/2026 (leia depois do START; é onde a próxima sessão COMEÇA)
 
+> **SUBSTITUÍDO (29/11/2026):** o estado vivo está no bloco PONTO DE RETOMADA de `memory/HANDOFF.md` e em `state/WORKFLOW.json`. Este texto descreve o fim do dia 28/11 **antes** da n1d: "próximo item `N1-RODADA-4`", "rodar a n1d" e "mesclar o #223" já foram cumpridos (a n1d deu `N1_NAO_PROVADO`, ver `E48_N1_RODADA_4.md`; o próximo item é `N1-RODADA-5`).
+
 **Natureza:** registro de **continuidade**, não contrato nem prova. Estado vivo e fonte única: `state/WORKFLOW.json` e `python scripts/next_task.py`. **Substitui** o estado do E52 (§1 a §4 e §6); o resto do E52 (armadilhas, decisões) continua válido. Rode sempre o START (`python scripts/bootstrap.py --mode engineering`, `python scripts/single_flow_gate.py --check`) e **confirme no GitHub** o estado do PR antes de afirmá-lo.
 
 ## 0. Por onde começar (nesta ordem)
