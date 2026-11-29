@@ -68,10 +68,14 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         p10 = next(o for o in WORKFLOW["owner_priorities"] if o["id"] == "P10")
         self.assertEqual(p10["estado"], "feito")
         escopo = WORKFLOW["active"]["scope"]
-        self.assertIn(".claude/", escopo)
-        self.assertIn("pedido expresso", escopo)
-        for falso in ("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", "n1_executar"):
-            self.assertNotIn(falso, escopo)
+        if escopo.startswith("Lote CANAL-H3-C5-C6"):
+            # PR #236 (E82/E83): não toca .claude/; o escopo tem de dizer isso e nada mais falso (o #235 tocou .claude/ e o escopo dele dizia o contrário: A6)
+            self.assertIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
+        else:
+            self.assertIn(".claude/", escopo)
+            self.assertIn("pedido expresso", escopo)
+            self.assertNotIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
+        self.assertNotIn("n1_executar", escopo)
 
     def test_workflow_tem_folga_para_a_proxima_sessao(self):
         tamanho = len((ROOT / "state/WORKFLOW.json").read_bytes())
