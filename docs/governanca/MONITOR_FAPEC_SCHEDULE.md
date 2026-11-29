@@ -50,3 +50,9 @@ Um acionamento manual `workflow_dispatch` comprova somente a execução manual; 
 - Qualquer publicação candidata requer obtenção dos bytes oficiais, SHA-256, verificação da origem e revisão humana em etapa separada.
 - Nenhum resultado pessoal, token, secret, mensagem Zapia/Telegram ou escrita externa é utilizado.
 - A CI central é offline; não deve executar `--live`.
+
+## Linha de base da sonda e falha diária (29/11/2026, PR #230)
+
+- **Causa das falhas dos runs 1 a 23 do workflow agendado:** o workflow não estava quebrado. A sonda comparava a página com a observação de 04/11/2026 (1 publicação) e, desde então, o portal passou a listar 3 (resultado das isenções nº 171 de 25/11, retificação nº 168 do edital nº 152 de 17/11 e o edital de abertura consolidado com retificações de 30/10). A sonda saía com código 2 (`needs_manual_review`) todos os dias, até a linha de base ser atualizada.
+- **Mudança:** `edital/fontes_oficiais.json` ganhou a observação de 29/11/2026 (rótulos e datas lidos da página; PDFs **não** lidos, `remote_pdf_equivalence: unverified`, `verified_amendment_found: false`) e `scripts/monitor_fapec.py` compara com a observação **mais recente**: rótulo já registrado não dispara; item novo, contagem diferente, rótulo conhecido ausente ou palavra de retificação fora dos rótulos conhecidos continuam disparando.
+- **O que NÃO foi verificado:** o conteúdo dos PDFs e o efeito da retificação nº 168 sobre o edital canônico e os chunks do repositório. A listagem **menciona** retificação; `edital/INDEX.md` segue valendo: retificações não estão incorporadas automaticamente. A revisão dos PDFs é ato do proprietário e abre trabalho próprio.

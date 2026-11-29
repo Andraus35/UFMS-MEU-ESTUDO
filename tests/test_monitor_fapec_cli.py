@@ -25,11 +25,16 @@ CANONICAL_FILES = (
 )
 
 
+BASELINE_ITEMS = (
+    "<p>25/11/2026</p><p>EDITAL PROGEP/UFMS Nº 171 - RESULTADO DAS SOLICITAÇÕES DE ISENÇÃO DATAXA DE PAGAMENTO</p><a>DOWNLOAD</a>"
+    "<p>17/11/2026</p><p>EDITAL PROGEP/UFMS Nº 168 - RETIFICAÇÃO DO EDITAL PROGEP/UFMS Nº 152</p><a>DOWNLOAD</a>"
+    "<p>30/10/2026</p><p>EDITAL PROGEP/UFMS  N. º 001/2026 - EDITAL DE ABERTURA (CONSOLIDADO COM RETIFICAÇÕES)</p><a>DOWNLOAD</a>"
+)
+
+
 def page(extra="", contest=CONTEST):
-    return (
-        "<html><body><p>" + contest + "</p><p>30/10/2026</p><p>"
-        + OPENING + "</p><a>DOWNLOAD</a>" + extra + "</body></html>"
-    )
+    """Página com a linha de base mais recente do registro (observação de 29/11/2026, 3 itens)."""
+    return "<html><body><p>" + contest + "</p>" + BASELINE_ITEMS + extra + "</body></html>"
 
 
 def digest(path):

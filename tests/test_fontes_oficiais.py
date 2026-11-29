@@ -31,7 +31,7 @@ class FontesOficiaisTests(unittest.TestCase):
 
     def test_fonte_original_e_alerta_presentes(self):
         obs,amendments,alerts=validate(ROOT)
-        self.assertEqual((obs,amendments,alerts),(1,0,1))
+        self.assertEqual((obs,amendments,alerts),(2,0,1))
         self.assertEqual(self.registry["open_alerts"][0]["appeal_date_text"],
                          "11 e 12/01/2027")
         self.assertEqual(self.registry["open_alerts"][0]["result_date_text"],
