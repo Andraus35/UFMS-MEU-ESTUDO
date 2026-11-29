@@ -44,7 +44,9 @@ class RetomadaE52Test(unittest.TestCase):
 
     def test_a_fila_tem_os_tres_itens_novos_com_bloqueio_e_dependencia(self):
         fila = {i["id"]: i for i in WORKFLOW["work_queue"]}
-        self.assertEqual([i["id"] for i in WORKFLOW["work_queue"]][-5:-1], ["ENG-V10-HOOK", "ENG-DESPERTAR", "RODADA-NO-START", "FILTRO-HASH-CPF"])  # o último é o N1-RODADA-5 (n1d, 28/11/2026)
+        legado = [i["id"] for i in WORKFLOW["work_queue"]]
+        legado = legado[:legado.index("PP-01")]  # os itens PP-xx (fila da ponte, 29/11/2026) vêm depois do legado
+        self.assertEqual(legado[-5:-1], ["ENG-V10-HOOK", "ENG-DESPERTAR", "RODADA-NO-START", "FILTRO-HASH-CPF"])  # o último é o N1-RODADA-5 (n1d, 28/11/2026)
         self.assertTrue((ROOT / fila["ENG-V10-HOOK"]["deliverable"]).exists())  # E53 (28/11/2026): provado
         self.assertEqual(fila["ENG-DESPERTAR"]["depends_on"], ["ENG-V10-HOOK"])
         self.assertEqual(fila["RODADA-NO-START"]["depends_on"], ["ENG-DESPERTAR"])
@@ -57,7 +59,7 @@ class RetomadaE52Test(unittest.TestCase):
     def test_o_proximo_item_liberado_e_o_do_n1_e_os_novos_ficam_bloqueados(self):
         saida = subprocess.run([sys.executable, "scripts/next_task.py"], cwd=ROOT, capture_output=True, text=True, timeout=60)
         fila = json.loads(saida.stdout)["fila"]
-        self.assertIsNone(fila["proximo"])  # a n1e fechou o N1-RODADA-5 (E60_N1_RODADA_5, 29/11/2026): sobram só itens bloqueados pelo proprietário
+        self.assertEqual(fila["proximo"]["id"], "PP-02")  # a n1e fechou o N1-RODADA-5 (E60_N1_RODADA_5, 29/11/2026); o próximo liberado é o hook v7 da fila da ponte
         self.assertNotIn("ENG-V10-HOOK", [b["id"] for b in fila["bloqueados"]])  # provado (E53)
 
     def test_o_workflow_cabe_no_limite_do_start(self):

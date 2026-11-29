@@ -2,20 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-29T10:35:57Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
-      "respostas": [
-        "Abrir lote n1e: Abrir e começar (Recomendado)"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-29T10:56:53Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
-      "respostas": [
-        "P9 conferida: zapia_dados CONFERE (privado) e zapia token CONFERE (privado_issues), autorrelato por captura de tela"
-      ]
-    },
-    {
       "registrado_em": "2026-11-29T14:44:46Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #231) em 'em_andamento'; próximo item da fila: None — None.",
       "respostas": [
@@ -69,6 +55,20 @@
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
       "respostas": [
         "Próximo N1: Diagnóstico manual do 'Salvar' no Notebook (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T15:39:27Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #233) em 'em_andamento'; próximo item da fila: None — None.",
+      "respostas": [
+        "Merge #232: Mesclar"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T15:39:27Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #233) em 'em_andamento'; próximo item da fila: None — None.",
+      "respostas": [
+        "Persistir fila: Lote novo no work_queue do WORKFLOW (Recomendado)"
       ]
     }
   ]
