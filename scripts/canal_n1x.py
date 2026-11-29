@@ -12,6 +12,8 @@ quebre a derivação falha ALTO. Offline, sem rede, sem credencial.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -20,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import agendar_rotina  # noqa: E402
 import canal_engenharia as ce  # noqa: E402
+import volta_n1  # noqa: E402
 from zapia_n1_prep import FONTE_ARQUIVO, FONTE_NOME  # noqa: E402
 
 REPO_ENTRADA = ce.REPO_ENTRADA
@@ -99,6 +102,77 @@ def prompt_criar_hook(repo: str = REPO_ENTRADA, conta: str = "souza.merchan@gmai
     )
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Persistência e projeção DETERMINÍSTICAS entre sessões (E78). O estado de uma rodada N1X mora no `entrada` (privado), nunca na memória do chat:
+#   comandos/engenharia/n1x/<prefixo>/meta.json      o kit da rodada (hashes, âncoras, termos): gravado UMA vez pelo orquestrador depois do `preparar`
+#   comandos/engenharia/n1x/<prefixo>/registro.json  a conferência (só códigos e SHA-256 dos bytes lidos), gravada pelo orquestrador
+# Sem relógio, sem rede, sem texto do Notebook: a mesma entrada dá sempre o mesmo registro.
+N1X_DIR = "comandos/engenharia/n1x"
+PREFIXO_RX = re.compile(r"^n1[a-z0-9]{1,3}$")
+PAPEIS = ("fonte", "contraprova", "questao")
+
+
+def _sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def _ler(caminho: Path):
+    try:
+        return caminho.read_bytes() if caminho.is_file() and not caminho.is_symlink() else None
+    except OSError:
+        return None
+
+
+def conferir_rodada(entrada, prefixo: str) -> dict:
+    """Conferência OFFLINE e reprodutível de uma rodada pelo que está gravado no `entrada`. Devolve só códigos e SHA-256; o texto do Notebook nunca sai daqui."""
+    if not isinstance(prefixo, str) or not PREFIXO_RX.fullmatch(prefixo):
+        raise ValueError("prefixo fora do padrão (n1f)")
+    base = Path(entrada)
+    raiz = base / N1X_DIR / prefixo
+    bruto_meta = _ler(raiz / "meta.json")
+    if bruto_meta is None:
+        return {"prefixo": prefixo, "veredito": "SEM_META", "itens": {}, "limite": "kit da rodada não está persistido em n1x/<prefixo>/meta.json"}
+    try:
+        meta = json.loads(bruto_meta.decode("utf-8"))
+        nomes = sorted(meta["itens"])
+    except (ValueError, UnicodeDecodeError, KeyError, TypeError):
+        return {"prefixo": prefixo, "veredito": "META_ILEGIVEL", "itens": {}, "meta_sha256": _sha(bruto_meta)}
+    fonte_bytes = _ler(base / "comandos" / "fontes" / FONTE_ARQUIVO)
+    if fonte_bytes is None:
+        return {"prefixo": prefixo, "veredito": "SEM_FONTE", "itens": {}, "meta_sha256": _sha(bruto_meta)}
+    respostas = {n: _ler(base / "comandos" / "respostas" / n) for n in nomes}
+    comandos = {n: _ler(base / "comandos" / "validados" / n) for n in nomes}
+    rel = volta_n1.processar(meta, fonte_bytes.decode("utf-8"), respostas, comandos=comandos, gates=True)
+    itens = {}
+    for linha in rel["relatorio_tutor"]:
+        n = linha["comando"]
+        item = {"estado": linha["estado"], "conferencia": linha["conferencia"], "codigos_finos": linha.get("codigos_finos", []), "codigos_gates": linha.get("codigos_gates", []), "comando_integro": linha.get("comando_integro"),
+                "resposta_sha256": _sha(respostas[n]) if respostas.get(n) else None}
+        if linha["estado"] == "PARADO":  # o código de parada é um token fechado (A-Z, 0-9, _): seguro de persistir
+            try:
+                item["codigo_parada"] = json.loads(respostas[n].decode("utf-8")).get("codigo_parada")
+            except (ValueError, UnicodeDecodeError, AttributeError):
+                item["codigo_parada"] = None
+        itens[n] = item
+    return {"prefixo": prefixo, "veredito": rel["veredito"], "confianca": rel["confianca"], "pendentes": rel["pendentes"], "parados": rel["parados"],
+            "meta_sha256": _sha(bruto_meta), "fonte_sha256": _sha(fonte_bytes), "itens": itens, "ressalvas": rel["ressalvas"]}
+
+
+def estado(entrada) -> dict:
+    """Projeção para o START da próxima sessão: por rodada com meta persistida, o veredito e os códigos; e as rodadas com comandos em validados/ mas sem meta."""
+    base = Path(entrada)
+    raiz = base / N1X_DIR
+    persistidas = sorted(p.name for p in raiz.iterdir() if p.is_dir() and PREFIXO_RX.fullmatch(p.name)) if raiz.is_dir() else []
+    rodadas = {}
+    for pre in persistidas:
+        r = conferir_rodada(base, pre)
+        rodadas[pre] = {"veredito": r["veredito"], "pendentes": r.get("pendentes"), "parados": r.get("parados"),
+                        "itens": {n.removesuffix(".json"): (i["conferencia"] or i["estado"]) + (":" + str(i["codigo_parada"]) if i.get("codigo_parada") else "") for n, i in r["itens"].items()}}
+    validados = base / "comandos" / "validados"
+    todos = {m.group(1) for p in (validados.glob("n1*-*.json") if validados.is_dir() else []) if (m := re.fullmatch(r"(n1[a-z0-9]{1,3})-(?:fonte|contraprova|questao)\.json", p.name))}
+    return {"rodadas": rodadas, "sem_meta_persistida": sorted(todos - set(persistidas))}
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -106,12 +180,19 @@ def main(argv=None) -> int:
     g.add_argument("--prompt-hook", action="store_true", help="imprime o prompt para a Zapia criar o hook N1X (uma colagem, uma vez)")
     g.add_argument("--hook", action="store_true", help="imprime só o texto da tarefa do hook")
     g.add_argument("--campainha", metavar="NOME", help="título da issue que acorda o hook (ex.: n1f-fonte)")
+    g.add_argument("--estado", action="store_true", help="projeção das rodadas persistidas no entrada (exige --entrada)")
+    g.add_argument("--conferir-rodada", metavar="PREFIXO", help="confere a rodada pelo que está gravado no entrada (exige --entrada)")
+    ap.add_argument("--entrada", help="clone local do repositório entrada")
     a = ap.parse_args(argv)
     try:
         if a.prompt_hook:
             print(prompt_criar_hook())
         elif a.hook:
             print(hook_n1x())
+        elif a.estado or a.conferir_rodada:
+            if not a.entrada:
+                raise ValueError("--entrada é obrigatório")
+            print(json.dumps(estado(a.entrada) if a.estado else conferir_rodada(a.entrada, a.conferir_rodada), ensure_ascii=False, indent=2, sort_keys=True))
         else:
             print(campainha(a.campainha))
     except ValueError as exc:

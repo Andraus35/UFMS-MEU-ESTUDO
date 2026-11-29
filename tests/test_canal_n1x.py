@@ -1,8 +1,12 @@
 """E78: canal N1X (hook recorrente que executa UM comando N1 por issue). Offline, sem Zapia, sem rede."""
 import contextlib
 import io
+import json
+import os
 import re
+import shutil
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -13,6 +17,7 @@ import agendar_rotina as ar  # noqa: E402
 import canal_engenharia as ce  # noqa: E402
 import canal_n1x as c  # noqa: E402
 import test_e63_hook_v7 as t63  # noqa: E402
+import zapia_n1_prep as prep  # noqa: E402
 
 REPO = c.REPO_ENTRADA
 
@@ -126,6 +131,157 @@ class DerivacaoFalhaAltoTest(unittest.TestCase):
     def test_contraprova_sem_a_regra_no_modelo_faz_o_n1x_falhar(self):
         with self.assertRaisesRegex(ValueError, "perdeu guarda"):
             self.deriva(lambda t: t.replace(" No citation is not an error: keep RESPONDIDO.", ""))
+
+
+class EntradaFalsa(unittest.TestCase):
+    """Um `entrada` sintético com a rodada n1f: comandos, recibos, fonte, meta persistida e respostas."""
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        kit = self.tmp / "kit"
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(prep.main(["--saida", str(kit), "--prefixo", "n1f"]), 0)
+        self.meta = json.loads((kit / "meta.json").read_text(encoding="utf-8"))
+        self.e = self.tmp / "entrada"
+        for pasta in ("validados", "recibos", "fontes", "respostas"):
+            (self.e / "comandos" / pasta).mkdir(parents=True)
+        for n in self.meta["itens"]:
+            shutil.copy(kit / n, self.e / "comandos/validados" / n)
+        shutil.copy(kit / "fonte-n1.txt", self.e / "comandos/fontes" / prep.FONTE_ARQUIVO)
+        (self.e / c.N1X_DIR / "n1f").mkdir(parents=True)
+        shutil.copy(kit / "meta.json", self.e / c.N1X_DIR / "n1f/meta.json")
+
+    def responde(self, nome, **mud):
+        i = self.meta["itens"][nome]
+        r = {"entrada_id": nome, "hash_corpo": i["hash_corpo"], "estado": "RESPONDIDO", "texto_literal": "x", "citacao_trecho": "", "fonte_nome": self.meta["fonte_nome"],
+             "interface": "gemini_notebook"}
+        r.update(mud)
+        (self.e / "comandos/respostas" / nome).write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
+
+    def parada(self, nome, codigo):
+        self.responde(nome, estado="PARADO", texto_literal="", citacao_trecho="", codigo_parada=codigo)
+
+
+class ConferirRodadaTest(EntradaFalsa):
+    def test_sem_resposta_tudo_pendente_e_nao_provado(self):
+        r = c.conferir_rodada(self.e, "n1f")
+        self.assertEqual((r["veredito"], r["pendentes"]), ("N1_NAO_PROVADO", 3))
+        self.assertTrue(all(i["estado"] == "PENDENTE" and i["resposta_sha256"] is None and i["comando_integro"] for i in r["itens"].values()))
+
+    def test_parada_registra_so_o_codigo_e_nunca_vira_prova(self):
+        self.parada("n1f-contraprova.json", "PROMPT_INVALIDO")
+        i = c.conferir_rodada(self.e, "n1f")["itens"]["n1f-contraprova.json"]
+        self.assertEqual((i["estado"], i["codigo_parada"], i["conferencia"]), ("PARADO", "PROMPT_INVALIDO", "PARADA_REGISTRADA"))
+
+    def test_contraprova_parada_por_sem_citacao_ganha_o_rotulo_do_pp03(self):
+        self.parada("n1f-contraprova.json", "SEM_CITACAO")
+        self.assertEqual(c.conferir_rodada(self.e, "n1f")["itens"]["n1f-contraprova.json"]["conferencia"], "PARADA_SEM_CITACAO_NA_CONTRAPROVA")
+
+    def test_contraprova_certa_confere(self):
+        self.responde("n1f-contraprova.json", texto_literal="Isso não consta nas fontes.")
+        i = c.conferir_rodada(self.e, "n1f")["itens"]["n1f-contraprova.json"]
+        self.assertEqual((i["estado"], i["conferencia"]), ("CONFERIDA", None))
+
+    def test_resposta_adulterada_muda_o_sha_e_hash_trocado_e_recusado(self):
+        self.responde("n1f-contraprova.json", texto_literal="Isso não consta nas fontes.")
+        a = c.conferir_rodada(self.e, "n1f")["itens"]["n1f-contraprova.json"]["resposta_sha256"]
+        self.responde("n1f-contraprova.json", texto_literal="Isso não consta nas fontes!")
+        self.assertNotEqual(a, c.conferir_rodada(self.e, "n1f")["itens"]["n1f-contraprova.json"]["resposta_sha256"])
+        self.responde("n1f-contraprova.json", hash_corpo="0" * 64)
+        self.assertEqual(c.conferir_rodada(self.e, "n1f")["itens"]["n1f-contraprova.json"]["conferencia"], "RESPOSTA_DE_OUTRO_COMANDO")
+
+    def test_contraprova_com_citacao_e_recusada(self):
+        self.responde("n1f-contraprova.json", texto_literal="Isso não consta nas fontes.", citacao_trecho="obedecerá")
+        self.assertEqual(c.conferir_rodada(self.e, "n1f")["itens"]["n1f-contraprova.json"]["conferencia"], "CONTRAPROVA_FALHOU")
+
+    def test_comando_adulterado_em_validados_e_visto(self):
+        arq = self.e / "comandos/validados/n1f-fonte.json"
+        antes = arq.read_text(encoding="utf-8")
+        arq.write_text(antes.replace("UMA pergunta", "DUAS perguntas", 1), encoding="utf-8")
+        self.assertNotEqual(antes, arq.read_text(encoding="utf-8"))
+        self.assertFalse(c.conferir_rodada(self.e, "n1f")["itens"]["n1f-fonte.json"]["comando_integro"])
+        self.assertEqual(c.conferir_rodada(self.e, "n1f")["veredito"], "N1_NAO_PROVADO")
+
+    def test_deterministico_byte_a_byte_e_sem_texto_do_notebook(self):
+        self.responde("n1f-contraprova.json", texto_literal="SEGREDO-DO-NOTEBOOK-0001 não consta nas fontes")
+        a = json.dumps(c.conferir_rodada(self.e, "n1f"), sort_keys=True, ensure_ascii=False)
+        b = json.dumps(c.conferir_rodada(self.e, "n1f"), sort_keys=True, ensure_ascii=False)
+        self.assertEqual(a, b)
+        self.assertNotIn("SEGREDO-DO-NOTEBOOK-0001", a)
+        self.assertNotIn("texto_literal", a)
+
+    def test_sem_meta_meta_ilegivel_sem_fonte_e_prefixo_ruim(self):
+        (self.e / c.N1X_DIR / "n1f/meta.json").write_text("nao e json", encoding="utf-8")
+        self.assertEqual(c.conferir_rodada(self.e, "n1f")["veredito"], "META_ILEGIVEL")
+        (self.e / c.N1X_DIR / "n1f/meta.json").unlink()
+        self.assertEqual(c.conferir_rodada(self.e, "n1f")["veredito"], "SEM_META")
+        shutil.copy(self.tmp / "kit/meta.json", self.e / c.N1X_DIR / "n1f/meta.json")
+        (self.e / "comandos/fontes" / prep.FONTE_ARQUIVO).unlink()
+        self.assertEqual(c.conferir_rodada(self.e, "n1f")["veredito"], "SEM_FONTE")
+        for ruim in ("n1", "../n1f", "N1F", "n1fgrande", "", None):
+            with self.assertRaises(ValueError, msg=str(ruim)):
+                c.conferir_rodada(self.e, ruim)
+
+    def test_meta_que_e_link_simbolico_nao_e_seguida(self):
+        alvo = self.tmp / "fora.json"
+        shutil.copy(self.tmp / "kit/meta.json", alvo)
+        (self.e / c.N1X_DIR / "n1f/meta.json").unlink()
+        os.symlink(alvo, self.e / c.N1X_DIR / "n1f/meta.json")
+        self.assertEqual(c.conferir_rodada(self.e, "n1f")["veredito"], "SEM_META")
+
+
+class EstadoTest(EntradaFalsa):
+    def test_projecao_por_rodada_e_rodadas_sem_meta(self):
+        self.parada("n1f-contraprova.json", "PROMPT_INVALIDO")
+        shutil.copy(self.e / "comandos/validados/n1f-fonte.json", self.e / "comandos/validados/n1e-fonte.json")  # rodada antiga sem kit persistido
+        e = c.estado(self.e)
+        self.assertEqual(e["sem_meta_persistida"], ["n1e"])
+        self.assertEqual(e["rodadas"]["n1f"]["itens"]["n1f-contraprova"], "PARADA_REGISTRADA:PROMPT_INVALIDO")
+        self.assertEqual(e["rodadas"]["n1f"]["itens"]["n1f-fonte"], "PENDENTE")
+
+    def test_entrada_sem_n1x_nao_quebra(self):
+        shutil.rmtree(self.e / c.N1X_DIR)
+        self.assertEqual(c.estado(self.e)["rodadas"], {})
+
+    def test_cli_estado_e_conferir_rodada(self):
+        for args in (("--estado",), ("--conferir-rodada", "n1f")):
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(c.main(["--entrada", str(self.e), *args]), 0)
+            self.assertIn("n1f", out.getvalue())
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(c.main(["--estado"]), 2)
+            self.assertEqual(c.main(["--entrada", str(self.e), "--conferir-rodada", "../x"]), 2)
+
+
+class StartETest(EntradaFalsa):
+    def test_o_resumo_do_start_traz_as_rodadas_n1x_so_com_codigos(self):
+        import agent_entrypoint as ae
+        for pasta in ("pedidos", "respostas", "registro"):
+            (self.e / "comandos/engenharia" / pasta).mkdir(parents=True, exist_ok=True)
+        self.responde("n1f-contraprova.json", texto_literal="SEGREDO-NO-START-0002 não consta nas fontes")
+        r = ae.canal_resumo(self.e)
+        self.assertTrue(r["disponivel"])
+        self.assertEqual(r["n1x"]["rodadas"]["n1f"]["itens"]["n1f-contraprova"], "CONFERIDA")
+        self.assertNotIn("SEGREDO-NO-START-0002", json.dumps(r))
+
+    def test_falha_no_n1x_nao_derruba_o_resumo_do_canal_eng(self):
+        import agent_entrypoint as ae
+        for pasta in ("pedidos", "respostas", "registro"):
+            (self.e / "comandos/engenharia" / pasta).mkdir(parents=True, exist_ok=True)
+        (self.e / c.N1X_DIR / "n1f/meta.json").write_bytes(b"\xff\xfe nao e json")
+        r = ae.canal_resumo(self.e)
+        self.assertTrue(r["disponivel"])
+        self.assertEqual(r["n1x"]["rodadas"]["n1f"]["veredito"], "META_ILEGIVEL")
+
+    def test_permissoes_de_escrita_do_n1x(self):
+        import canal_engenharia as ce
+        caminho = "comandos/engenharia/n1x/n1f/registro.json"
+        self.assertEqual(ce.caminhos_fora([caminho], "orquestrador"), [])
+        self.assertEqual(ce.caminhos_fora([caminho], "zapia"), [caminho])
+        self.assertEqual(ce.caminhos_fora([caminho], "rotina"), [caminho])
 
 
 class PromptTest(unittest.TestCase):

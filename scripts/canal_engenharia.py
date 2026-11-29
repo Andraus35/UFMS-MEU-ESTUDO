@@ -130,7 +130,7 @@ TITULO_RESP = re.compile(r"RESP (eng-[0-9]{4})")
 PERMITIDOS_ESCRITA = {
     "rotina": ("comandos/engenharia/registro/", "comandos/engenharia/leitura/"),
     "zapia": ("comandos/engenharia/respostas/",),
-    "orquestrador": ("comandos/engenharia/pedidos/", "comandos/engenharia/registro/", "comandos/engenharia/leitura/", "comandos/engenharia/PARAR"),
+    "orquestrador": ("comandos/engenharia/pedidos/", "comandos/engenharia/registro/", "comandos/engenharia/leitura/", "comandos/engenharia/n1x/", "comandos/engenharia/PARAR"),
 }
 
 
