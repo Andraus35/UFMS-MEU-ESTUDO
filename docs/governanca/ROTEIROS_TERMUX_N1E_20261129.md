@@ -1,5 +1,7 @@
 # Roteiros do Termux e prompts da n1e, reconstituídos do chat (29/11/2026)
 
+> **Atualização (PP-13):** `partes_hook.sh`, `diag_salvar.sh` e `pedido_hook.sh` estão **versionados com testes** em `scripts/termux/` (tamanho e prefixo da rodada saem dos arquivos; o `pedido_hook.sh` é **reconstruído**, o original nunca foi gravado; a pergunta (c) da cópia antiga citava uma frase que não consta do hook). Este documento fica como histórico da n1e; use os scripts do repositório.
+
 **Natureza:** cópia **de segurança** de scripts e prompts que a sessão de 29/11/2026 entregou ao proprietário **só pelo chat**. **Não são código do projeto**: não têm teste no repositório, não foram executados a partir daqui e podem diferir byte a byte do que está no `~/n1` do Termux dele. A versão com teste vira o item **PP-13** da fila (`scripts/termux/partes_hook.sh`). Nenhum contém segredo; todos rodam offline e só leem `~/n1/meta.json`, `~/n1/hook-v6.txt` ou `~/n1/fonte-n1.txt`. **Nunca rodar `prova_n1.sh preparar` depois do `colocar`** (muda nonce e hash).
 
 **Aviso de método (lição desta sessão):** ao gravar texto com acentos graves por heredoc sem aspas, o shell executa o que está entre eles. Gravar documentos com a ferramenta de arquivo, ou usar heredoc com delimitador entre aspas (`<<'EOF'`).
