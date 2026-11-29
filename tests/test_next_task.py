@@ -52,6 +52,25 @@ class NextTaskTests(unittest.TestCase):
         self.init_git("feat: coisa (#50)", "feat: outra (#15)")
         self.assertEqual(next_task.compute(self.root)["ciclo"]["estado"], "em_andamento")
 
+    def test_commit_de_branch_com_numero_no_assunto_nao_conta_como_squash(self):
+        # Contraprova do falso positivo: "(#5)" num commit da branch de trabalho não é o squash em main.
+        self.init_git("base")
+        git(self.root, "checkout", "-q", "-b", "feat/x")
+        (self.root / "g.txt").write_text("g")
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-q", "-m", "trabalho do lote (#5)")
+        c = next_task.compute(self.root)["ciclo"]
+        self.assertEqual(c["estado"], "em_andamento")
+        self.assertNotIn("merge_sha", c)
+
+    def test_squash_em_main_continua_detectado_estando_na_branch(self):
+        self.init_git("base", "feat: coisa (#5)")
+        git(self.root, "checkout", "-q", "-b", "feat/x")
+        (self.root / "g.txt").write_text("g")
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-q", "-m", "mais trabalho")
+        self.assertEqual(next_task.compute(self.root)["ciclo"]["estado"], "encerrado_recibo_pendente")
+
     def test_sem_git_fica_indeterminado(self):
         self.assertEqual(next_task.compute(self.root)["ciclo"]["estado"], "indeterminado")
 
