@@ -8,20 +8,20 @@
 | Gate | Critério (evidência) | Estado em 29/11/2026 |
 |---|---|---|
 | H1 | Teste unitário do hook como processo (R1, R2, exceções, falha aberta) | **VALIDADO**: 17 testes, suíte completa verde |
-| H2 | **Ao vivo**: uma mensagem final com pedido de colagem é **bloqueada** pelo harness e o motivo volta à sessão | **A PROVAR agora** (teste com frase sentinela, abaixo) |
+| H2 | **Ao vivo**: uma mensagem final com pedido de colagem é **bloqueada** pelo harness e o motivo volta à sessão | **NÃO DEMONSTRADO**: 2 tentativas (29/11/2026), a 2ª já com a pasta de trabalho no repositório, passaram **sem bloqueio**. Hipótese da pasta de trabalho **não se confirmou**; o `settings.json` do projeto pode não ser lido no ambiente de nuvem |
 | H3 | **Ao vivo**: R1 bloqueia o fim do turno com resposta da Zapia sem conferência, até o `registro/` existir | A provar quando a próxima resposta da Zapia chegar (`eng-0018`) |
 | H4 | O SessionStart imprime regra e estado do canal na próxima sessão | A provar na próxima sessão (a configuração é lida no início) |
 
 ## Gates do canal ponta a ponta (agentes → Zapia → Gemini → agentes)
 | Gate | Critério (evidência) | Estado |
 |---|---|---|
-| C1 | Zapia executa no Gemini um comando N1 **e** a resposta é conferida por código | **PARCIAL**: n1f (E65): fonte e questão conferidas, contraprova `PARADO` `PROMPT_INVALIDO`; **n=1, não prova a ponte** |
+| C1 | Zapia executa no Gemini um comando N1 **e** a resposta é conferida por código | **VALIDADO para n = 1 (autorrelato B):** n1f (fonte e questão) e **`n1g` 3 de 3 conferidas pelo N1X** (E65). **Não prova a ponte:** n = 1 por prompt, G4 exige n ≥ 20 |
 | C2 | Canal ENG ida e volta sem colagem | **VALIDADO** (autorrelato B): `eng-0016` e `eng-0017` (pedido e issue pelo orquestrador, resposta e `RESP` pela Zapia); anteriores `eng-0005`, `eng-0009` a `eng-0015` |
 | C3 | Hook ASK existe na Zapia **e** `eng-0018` respondido e conferido | **VALIDADO** (autorrelato B, conferido por código): hook `5f3b9d88` (3565 caracteres gravados contra 3604 gerados: o marcador `{{credential:…}}` foi consumido; o hook funciona mesmo assim). `eng-0018` aceito em cerca de 1 min. **Resultado:** a resposta foi `sem registro` nos 3 itens: a Zapia **não lembra** da execução que parou, então o ASK não explica o `PROMPT_INVALIDO` |
-| C4 | Hook N1X existe na Zapia **e** um comando N1X executado sem colagem e conferido | **FALHOU na 1ª tentativa por defeito do texto (meu):** hook `6894e510` (3852 caracteres, igual ao gerado) parou porque o texto exigia `hash_corpo` "nos dois arquivos", e o comando em `validados/` não tem esse campo (só o recibo). Corrigido em `canal_n1x.py` com teste de regressão contra o kit real; **falta atualizar o hook na Zapia e repetir a `n1g`** |
+| C4 | Hook N1X existe na Zapia **e** um comando N1X executado sem colagem e conferido | **VALIDADO** (autorrelato B, conferido por código): hook `6894e510` (3889 caracteres, atualizado depois do defeito do `hash_corpo`) executou `n1g-fonte`, `n1g-contraprova` e `n1g-questao`, cerca de 2 a 3 min cada, todas `CONFERIDA`; registro em `entrada` `ab99d4d` |
 | C5 | Rodada em que o **prompt vem do Tutor (agente)**, passa pelo validador e pela caixa, vai pelo N1X, volta e entra no relatório do Tutor e na entrada do Coach (`volta_n1`) | **NÃO VALIDADO**: os prompts da n1f são de `config/propostas_tutor_n1.json` (25/11), não de uma emissão nova do Tutor |
 | C6 | O orquestrador é **acordado** pelo `RESP` (rotina E50) e confere sozinho | A provar: o título `RESP eng-NNNN` do ASK é aceito pela rotina; o `RESP <nome>` do N1X **não é** (limite abaixo) |
-| C7 | A contraprova passa: `RESPONDIDO`, "não consta nas fontes", citação vazia | **NÃO VALIDADO**: parou com `PROMPT_INVALIDO` na n1f; causa desconhecida |
+| C7 | A contraprova passa: `RESPONDIDO`, "não consta nas fontes", citação vazia | **PASSOU 1 vez (n = 1)** na `n1g-contraprova` pelo N1X; parou com `PROMPT_INVALIDO` na n1f (hook de uso único). Causa da diferença desconhecida; estabilidade não provada |
 
 ## Limites conhecidos (cada um com o caminho para fechar)
 1. **Hooks da Zapia só nascem por colagem do proprietário** (ASK e N1X; a Zapia só cria/atualiza hooks por pedido dele). É o único passo manual permitido pelo hook E80.
@@ -38,3 +38,15 @@
 3. **Eu:** C3 (`eng-0018`, reenvio da campainha só com o OK dele), depois C4 e C7 (nova proposta do Tutor para a contraprova e `n1g` pelo N1X), depois C5.
 4. **Ele:** editar a rotina na web (limite 2) se quiser o despertar também para o N1X.
 5. Só com H e C validados: mesclar #235 e abrir PP-14.
+
+## Fechamento da sessão de 29/11/2026 e triagem da próxima sessão
+**Provado (autorrelato B, conferido por código):** canal ENG, ASK e N1X sem colagem (exceto criar ou atualizar hooks); `n1g` 3 de 3 conferidas pelo N1X (n = 1). **Não provado:** hook obrigatório do Claude Code ao vivo (H2 duas vezes sem bloqueio; H3 e H4 não observados); C5 (prompt emitido pelo Tutor ponta a ponta); C6 (despertar pelo `RESP` do N1X); estabilidade (n ≥ 20, PP-05); fidelidade pedagógica.
+
+**Próxima sessão, em ordem:**
+1. **Primeiro:** conferir se o SessionStart imprime a regra do canal no início (H4). Se imprimir, o Stop está ligado e o problema é a heurística da R2; se não, o `settings.json` do projeto não é lido no ambiente de nuvem e o caminho passa a ser outro (hook em nível de usuário).
+2. Mesclar o #235 (só por pedido expresso dele, citando PR e head, CI verde no head exato); depois o recibo no primeiro commit da tarefa seguinte.
+3. C5: nova emissão de prompt pelo Tutor (subagente) passando pelo validador e pela caixa, pelo N1X, até o relatório do Tutor e a entrada do Coach.
+4. C6: despertar pelo `RESP` do N1X (editar a rotina na web com PR do texto, **ou** o N1X abrir `RESP eng-NNNN`).
+5. PP-14, PP-11 e PP-17 (aprovados), um PR por vez. PP-05, PP-06, P11, P12 e PP-09 dependem dele e de volume.
+6. Decisões dele: manter ou desativar o ASK (a Zapia não lembra da execução que parou: `eng-0018`); texto do ASK com 3565 caracteres gravados contra 3604 gerados; limpeza dos cadernos descartáveis; revogar o anexo do `entrada` (ato dele).
+**Não vale refazer:** perguntar à Zapia o motivo de uma parada (não lembra).

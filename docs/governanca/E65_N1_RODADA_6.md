@@ -30,6 +30,17 @@ Feita **sem o proprietário copiar nada**, pelo hook ENG `9f622bbf`, pedidos gra
 - **Limite do canal:** não existe operação "perguntar o motivo"; a lista fechada tem `notebook_listar`, `notebook_relatar_tela`, `notebook_renomear` e duas do TEC.
 - Os cadernos descartáveis acumulam (vários vazios de 28 e 29/11). Apagar é decisão do proprietário; o canal não apaga.
 
+## Rodada `n1g` pelo canal N1X (29/11/2026, autorrelato B): 3 de 3 conferidas, n = 1
+Mesma fonte e **mesmos prompts da n1f** (kit novo, nonce e hashes novos), executada pelo hook recorrente `6894e510` (E78), **um comando por vez**, sem o proprietário copiar nada. Gravada no `entrada` (kit `73e8829`; registro `ab99d4d`, em `comandos/engenharia/n1x/n1g/`).
+| Comando | Respondida às (UTC) | Conferência |
+|---|---|---|
+| `n1g-fonte` | 21:53:47 | `CONFERIDA`, sem códigos de aviso nem de gate |
+| `n1g-contraprova` | 21:58:35 | `CONFERIDA`: "não consta nas fontes", citação vazia |
+| `n1g-questao` | 22:01:24 | `CONFERIDA`, sem códigos de aviso nem de gate |
+Veredito do código: `PRONTO_PARA_O_TUTOR` (3 conferidas, 0 pendentes, 0 paradas, comandos íntegros). **Não prova a ponte:** n = 1 por prompt (G4 exige n ≥ 20), autorrelato da Zapia e do Notebook, e fidelidade pedagógica sem medida.
+- **O `PROMPT_INVALIDO` da n1f não se repetiu** com o mesmo prompt de contraprova. Logo, o defeito **provavelmente não estava no prompt**; pode ter sido o texto do hook de uso único da n1f ou variação entre execuções (**as duas são hipóteses**).
+- **1ª tentativa do N1X falhou por defeito do texto do hook (meu):** exigia `hash_corpo` "nos dois arquivos", mas só o recibo o tem. Corrigido e coberto por teste de regressão contra o kit real (ver E78 e E81).
+
 ## Persistência para a próxima sessão
 `entrada`, commit `99d451e`: `comandos/engenharia/n1x/n1f/meta.json` (kit) e `registro.json` (códigos e SHA-256 dos bytes lidos; sem texto do Notebook). `python scripts/canal_n1x.py --entrada <clone> --estado` e `--conferir-rodada n1f` reproduzem o veredito byte a byte; o resumo do canal do START (`agent_entrypoint.canal_resumo`) mostra as rodadas N1X (`n1x`). Limite: o clone local é lido sem prova do HEAD remoto.
 
