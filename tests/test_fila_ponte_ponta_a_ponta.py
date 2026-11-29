@@ -11,6 +11,7 @@ PP = [f"PP-{n:02d}" for n in range(1, 18)]
 DELIVERABLE = re.compile(r"^(?:docs/governanca/E(?:6[2-9]|7[0-7])_[A-Z0-9_]+\.md|scripts/termux/[a-z0-9_]+\.sh)$")
 DO_PROPRIETARIO = {"PP-01", "PP-04", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-11", "PP-12", "PP-14", "PP-15", "PP-16", "PP-17"}  # exigem ato ou decisão dele
 SO_DA_SESSAO = {"PP-02", "PP-03", "PP-10", "PP-13"}  # a sessão resolve sozinha
+FEITOS = {"PP-02", "PP-03", "PP-13"}  # entrega existe: E63 (hook v7), E64 (contraprova sem citacao) e scripts/termux/partes_hook.sh; ao fechar um item, acrescentar aqui
 
 
 def validar(queue):
@@ -56,9 +57,11 @@ class FilaPonteTests(unittest.TestCase):
         self.assertEqual(fila["PP-08"]["depends_on"], ["PP-07"])
 
     def test_nenhuma_entrega_existe_antes_do_trabalho(self):
-        for id_ in PP:  # a entrega só passa a existir quando o trabalho for feito; ao fechar um item, tirar daqui
+        for id_ in PP:  # a entrega só passa a existir quando o trabalho for feito; ao fechar um item, acrescentar a FEITOS
             item = next(i for i in WORKFLOW["work_queue"] if i["id"] == id_)
-            if (ROOT / item["deliverable"]).exists():
+            if id_ in FEITOS:
+                self.assertTrue((ROOT / item["deliverable"]).exists(), id_)
+            elif (ROOT / item["deliverable"]).exists():
                 self.fail(f"{id_}: entrega já existe; atualizar este teste ao fechar o item")
 
     def test_o_workflow_continua_no_limite_do_start(self):

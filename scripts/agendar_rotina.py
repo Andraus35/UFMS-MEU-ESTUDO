@@ -139,6 +139,33 @@ def hash_texto(texto: str) -> str:
     return hashlib.sha256(texto.encode("utf-8")).hexdigest()
 
 
+def criterio_da_fonte_v7(t: str) -> list:
+    """Hook v7 (E63): a fonte conta como adicionada SÓ pela lista Fontes (texto presente após ~10 s); SALVAR_FALHOU só se o texto faltar ou sumir; o contador do
+    cabeçalho e a citação do chat não entram. O critério da v6 ("o chat cita a fonte") gerou parada falsa na n1e e não pode voltar."""
+    erros = []
+    for velho in ("the chat answer cites it", "'Inserir' not kept"):
+        if velho in t:
+            erros.append(f"critério da fonte da v6 ainda presente: {velho}")
+    for exigido in ("its text is in the Fontes list", "ignore the header counter and the chat", "wait 10 s", "SALVAR_FALHOU only if"):
+        if exigido not in t:
+            erros.append(f"critério da fonte da v7 ausente: {exigido}")
+    if t.count("SALVAR_FALHOU") != 1:
+        erros.append("SALVAR_FALHOU deve aparecer uma só vez, na condição 'only if'")
+    return erros
+
+
+def criterio_da_contraprova_v7(t: str) -> list:
+    """Hook v7 (E64, PP-03): sem citação o estado continua RESPONDIDO com `citacao_trecho` vazio; a ausência de citação não é erro nem parada.
+    O código SEM_CITACAO não existe no hook: a Zapia o inventou como parada (n1d e n1e)."""
+    erros = []
+    for exigido in ("if none, citacao_trecho stays empty.", "No citation is not an error: keep RESPONDIDO."):
+        if exigido not in t:
+            erros.append(f"regra da contraprova sem citação ausente: {exigido}")
+    if "SEM_CITACAO" in t:
+        erros.append("SEM_CITACAO não pode constar do hook (a falta de citação não é parada)")
+    return erros
+
+
 def check(root: Path = ROOT) -> list:
     """Consistência dos modelos de instrução: hash conferido, URLs completos e literais, sem `commands`, sem credencial nem token."""
     erros = []
@@ -161,6 +188,8 @@ def check(root: Path = ROOT) -> list:
                 erros.append(f"{chave}: URL literal ausente: {url}")
         if chave == HOOK_NOTEBOOK and "https://api.github.com/repos/{REPO}/contents/comandos/fontes/{FONTE_ARQUIVO}" not in t:
             erros.append(f"{chave}: URL literal ausente: comandos/fontes")
+        if chave == HOOK_NOTEBOOK:
+            erros.extend(f"{chave}: {e}" for e in criterio_da_fonte_v7(t) + criterio_da_contraprova_v7(t))
         if "commands/" in t:
             erros.append(f"{chave}: caminho traduzido (commands)")
         if re.search(r"ghp_|github_pat_|Bearer\s+[A-Za-z0-9]", t):

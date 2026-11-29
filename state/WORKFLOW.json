@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote FILA-PONTE-PONTA-A-PONTA (RM-09, frente fila): 16 itens PP-01 a PP-16 na work_queue do WORKFLOW com dependencias e evidencias; so estado e testes da fila; sem codigo de produto; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
-    "branch": "ccr-15f7bdcf-5197eg",
-    "pr_number": 233,
+    "scope": "Lote HOOK-V7-E-SCRIPTS-TERMUX (RM-09, frente ponte N1): PP-02 hook v7, PP-03 contraprova sem citacao, PP-13 scripts do Termux; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
+    "branch": "claude/tutor-coach-zapia-gemini-n1-dbsar3",
+    "pr_number": 234,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #232 integrado em main no merge commit 49ee65da29e25e2b51535a488613dc9e526ae427. Frente única ativa: RM-09 (Lote FILA-PONTE-PONTA-A-PONTA (RM-09, frente fila): 16 itens PP-01 a PP-16 na work_queue do WORKFLOW com dependencias e evidencias; so estado e testes da fila; sem codigo de produto; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch ccr-15f7bdcf-5197eg, PR #233. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #233 integrado em main no merge commit 1e14d50ef10dde783d57daf6fee9179bd034397f. Frente única ativa: RM-09 (Lote HOOK-V7-E-SCRIPTS-TERMUX (RM-09, frente ponte N1): PP-02 hook v7, PP-03 contraprova sem citacao, PP-13 scripts do Termux; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch claude/tutor-coach-zapia-gemini-n1-dbsar3, PR #234. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 232,
-    "merge_commit_sha": "49ee65da29e25e2b51535a488613dc9e526ae427"
+    "pr_number": 233,
+    "merge_commit_sha": "1e14d50ef10dde783d57daf6fee9179bd034397f"
   },
   "work_queue": [
     {

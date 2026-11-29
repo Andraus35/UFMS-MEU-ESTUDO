@@ -81,7 +81,7 @@ def processar(meta: dict, fonte_texto: str, respostas: dict, captura=None, aprov
             except (ValueError, UnicodeDecodeError, AttributeError):
                 estado = None
             if codigo is None and estado == "PARADO":
-                linha.update(estado="PARADO", conferencia="PARADA_REGISTRADA")
+                linha.update(estado="PARADO", conferencia=nrc.PARADA_SEM_CITACAO_NA_CONTRAPROVA if nrc.parada_sem_citacao_na_contraprova(bruto, bool(info["contraprova"])) else "PARADA_REGISTRADA")
                 algum_parado = True
             else:
                 linha.update(estado="CONFERIDA" if codigo is None else "RECUSADA", conferencia=codigo)
