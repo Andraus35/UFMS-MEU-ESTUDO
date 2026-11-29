@@ -83,7 +83,7 @@ esperado = {"nome": nome, "hash_corpo": item["hash_corpo"], "fonte_nome": meta["
 fonte = open(d + "/fonte-n1.txt", encoding="utf-8").read()
 codigo = chk.conferir(open(resp, "rb").read(), esperado, fonte, contraprova=bool(item["contraprova"]), ancora_gabarito=item.get("ancora_gabarito"))
 if codigo is None and json.loads(open(resp, encoding="utf-8").read()).get("estado") == "PARADO":
-    codigo = "PARADA_REGISTRADA"  # forma válida, mas o teste NÃO foi provado: a Zapia ou o Notebook pararam
+    codigo = chk.PARADA_SEM_CITACAO_NA_CONTRAPROVA if chk.parada_sem_citacao_na_contraprova(open(resp, "rb").read(), bool(item["contraprova"])) else "PARADA_REGISTRADA"  # forma válida, mas o teste NÃO foi provado: a Zapia ou o Notebook pararam; contraprova parada por falta de citação é parada falsa (E64)
 elif codigo is None:
     # N1-RODADA-4: depois do conferidor, os gates G1 a G3 (forma, vazamento); só CÓDIGOS, nunca o texto. `meta.json` antigo, sem termos, só confere o gabarito declarado
     import notebook_gates as gates

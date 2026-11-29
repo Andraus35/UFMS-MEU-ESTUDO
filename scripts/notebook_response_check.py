@@ -82,6 +82,22 @@ def codigos_da_avaliacao(av: dict, contraprova: bool) -> list:
     return cod
 
 
+PARADA_SEM_CITACAO_NA_CONTRAPROVA = "PARADA_SEM_CITACAO_NA_CONTRAPROVA"
+
+
+def parada_sem_citacao_na_contraprova(resposta_bytes, contraprova: bool) -> bool:
+    """PP-03 (E64): a contraprova NÃO tem citação (a fonte não traz a resposta); o estado esperado é RESPONDIDO, com "nao consta nas fontes" e `citacao_trecho` vazio.
+    Parada com `codigo_parada` SEM_CITACAO nela é parada FALSA do hook ou da Zapia (o código não existe no hook e a ausência de citação não é erro). Só rotula: o veredito
+    segue NÃO provado, porque a Zapia não respondeu. Só lê a forma da resposta; nunca o texto."""
+    if not contraprova:
+        return False
+    try:
+        r = json.loads(bytes(resposta_bytes).decode("utf-8"))
+    except (ValueError, UnicodeDecodeError, TypeError):
+        return False
+    return isinstance(r, dict) and r.get("estado") == "PARADO" and r.get(CAMPO_PARADA) == "SEM_CITACAO"
+
+
 def conferir(resposta_bytes, esperado: dict, fonte_texto: str, contraprova: bool = False, ancora_gabarito: str | None = None):
     """`esperado`: {nome, hash_corpo, fonte_nome}. Devolve None se a resposta pode seguir ao Tutor, senão um código.
 
