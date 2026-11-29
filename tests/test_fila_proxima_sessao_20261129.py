@@ -14,13 +14,15 @@ import next_task  # noqa: E402
 WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
 FILA = {i["id"]: i for i in WORKFLOW["work_queue"]}
 IDS = [i["id"] for i in WORKFLOW["work_queue"]]
+SIMULADOS = {"CANAL-H3-OBSERVAR", "CANAL-C5-C6"}  # a sequência é simulada do zero, mesmo depois de a entrega real existir (E82 existe desde 29/11/2026)
 
 
 def proximo_com_entregas(extras):
     """Simula o `next_task`: uma raiz temporária onde existem as entregas já feitas mais as de `extras`."""
     with tempfile.TemporaryDirectory() as d:
         for i in WORKFLOW["work_queue"]:
-            if (ROOT / i["deliverable"]).is_file() or i["id"] in extras:
+            existe = (ROOT / i["deliverable"]).is_file() and i["id"] not in SIMULADOS  # os itens simulados só existem se vierem em `extras`
+            if existe or i["id"] in extras:
                 alvo = Path(d) / i["deliverable"]
                 alvo.parent.mkdir(parents=True, exist_ok=True)
                 alvo.write_text("x", encoding="utf-8")
@@ -38,7 +40,10 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
             self.assertEqual(FILA[k_]["blocking_inputs"], [])
             self.assertEqual(FILA[k_]["roadmap_task"], "RM-09")
             self.assertTrue(re.fullmatch(r"docs/governanca/E8[2-3]_[A-Z0-9_]+\.md", FILA[k_]["deliverable"]))
-            self.assertFalse((ROOT / FILA[k_]["deliverable"]).exists())  # a entrega só existe quando o trabalho for feito
+            if k_ == "CANAL-C5-C6":
+                self.assertFalse((ROOT / FILA[k_]["deliverable"]).exists())  # a entrega só existe quando o trabalho for feito (E83)
+            else:
+                self.assertTrue((ROOT / FILA[k_]["deliverable"]).is_file())  # E82 entregue em 29/11/2026
 
     def test_a_sequencia_da_proxima_sessao_segue_a_ordem_decidida(self):
         self.assertEqual(proximo_com_entregas(set()), "CANAL-H3-OBSERVAR")
