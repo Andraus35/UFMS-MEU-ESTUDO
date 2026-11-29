@@ -22,14 +22,22 @@ Veredito: `N1_NAO_PROVADO` (1 parada). Comandos íntegros nos três (hash recalc
 2. **`SEM_CITACAO` não repetiu**, mas a contraprova **parou por outro código**, `PROMPT_INVALIDO`, que **não consta de nenhuma versão do hook** (a Zapia o inventou, como o `SEM_CITACAO`). O prompt da contraprova diz "cite o trecho literal do caput" e, na mesma peça, manda responder **sem citação** quando a fonte não traz o ponto: pode ter parecido contraditório. **Hipótese, sem captura** do raciocínio dela.
 3. O hook v7 mandava `keep RESPONDIDO` sem citação; mesmo assim a contraprova não respondeu. A regra da E64 **não foi suficiente** nesta execução (ou o motivo foi o prompt, ponto 2).
 
+## Investigação do `PROMPT_INVALIDO` pelo canal de engenharia (29/11/2026, autorrelato B)
+Feita **sem o proprietário copiar nada**, pelo hook ENG `9f622bbf`, pedidos gravados e conferidos em `comandos/engenharia/`:
+- **`eng-0016` (`notebook_listar`):** a Zapia respondeu em cerca de 1 minuto (issue `ENG` #38; ela abriu a `RESP`). **A conferência recusou** a resposta com `SEGREDO_OU_DADO_PESSOAL`. Mascarando o trecho que casou (`999999-9999`), era um **falso positivo do regex de telefone dentro de um UUID de caderno**. Corrigido em `scripts/canal_engenharia.py` (`tem_telefone` tira só UUID exato antes de procurar; telefone ao lado, colado ou em UUID incompleto continua pego; 2 testes novos). Com a correção a resposta foi **aceita**; o conteúdo segue sendo dado não confiável.
+- **Lista:** 25 cadernos; 9 de 29/11. Candidato da contraprova, **por posição** (a n1f roda fonte, contraprova e questão nessa ordem e a lista vem do mais novo ao mais antigo): o "Notebook sem título" na 2ª posição. **Hipótese minha**, não confirmada pela Zapia.
+- **`eng-0017` (`notebook_relatar_tela` desse caderno):** aceita. A tela mostrou **0 fontes e tela em branco** ("Vamos iniciar seu notebook…"). Compatível com a contraprova ter parado **logo depois de criar o caderno, antes de pôr a fonte**, ou seja, antes de colar o prompt. **Não prova** que o caderno seja o da contraprova nem o motivo do `PROMPT_INVALIDO`: o canal só mostra a tela, não o raciocínio da Zapia.
+- **Limite do canal:** não existe operação "perguntar o motivo"; a lista fechada tem `notebook_listar`, `notebook_relatar_tela`, `notebook_renomear` e duas do TEC.
+- Os cadernos descartáveis acumulam (vários vazios de 28 e 29/11). Apagar é decisão do proprietário; o canal não apaga.
+
 ## Persistência para a próxima sessão
 `entrada`, commit `99d451e`: `comandos/engenharia/n1x/n1f/meta.json` (kit) e `registro.json` (códigos e SHA-256 dos bytes lidos; sem texto do Notebook). `python scripts/canal_n1x.py --entrada <clone> --estado` e `--conferir-rodada n1f` reproduzem o veredito byte a byte; o resumo do canal do START (`agent_entrypoint.canal_resumo`) mostra as rodadas N1X (`n1x`). Limite: o clone local é lido sem prova do HEAD remoto.
 
 ## Não verificado
 - Fidelidade pedagógica das respostas (G4, rubrica do E59); só a forma, a citação e os gates G1 a G3.
-- Por que a contraprova parou: o relato textual da Zapia sobre o `PROMPT_INVALIDO` não foi pedido.
+- Por que a contraprova parou: o relato textual da Zapia sobre o `PROMPT_INVALIDO` não foi obtido (o canal ENG não tem operação para isso; ver a seção da investigação).
 - Se o hook `4c1226fd` foi desabilitado depois do uso único (autorrelato pendente); a #37 não deve ser fechada nem comentada por esta sessão sem pedido.
 - Estabilidade: uma execução por prompt.
 
 ## Próximo passo sugerido (decisão do proprietário)
-Investigar `PROMPT_INVALIDO` (pedir à Zapia o motivo literal por issue, no canal) antes de repetir a rodada; se o prompt da contraprova estiver contraditório, revisar com o Tutor (nova proposta e novo hash) e rodar a `n1g` pelo canal N1X.
+Obter o motivo literal do `PROMPT_INVALIDO` (uma colagem curta na Zapia, ou aprovar uma operação de pergunta no canal) antes de repetir a rodada; se o prompt da contraprova estiver contraditório, revisar com o Tutor (nova proposta e novo hash) e rodar a `n1g` pelo canal N1X.
