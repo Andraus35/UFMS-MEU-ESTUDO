@@ -26,7 +26,7 @@ Objetivo: saber se o chat do caderno **responde de fora da fonte** (busca na web
 
 ## 5. Como a `n1d` usa tudo isso (atos dele; corrigido em 28/11/2026)
 1. **Braço A:** rodar a sonda sem contrato; seguir se vier `[]` ou `G0_OFERTA_DE_WEB`; parar se vier `G0_RESPONDEU_FORA_DA_FONTE`.
-2. Aplicar o **hook v5** (guarda contra aceitar pesquisa na web) e abrir **uma** issue `SINAL`; conferir com `prova_n1.sh conferir` ou `volta_n1.py --gates`.
+2. Aplicar o hook novo (a n1d usou o **v5**, com a guarda contra pesquisa na web; a n1e usa o **v6**, que também deixa `citacao_trecho` vazio na contraprova) e abrir **uma** issue `SINAL`; conferir com `prova_n1.sh conferir` ou `volta_n1.py --gates`.
 3. **Braço B** (contrato) é teste **em conversa**, não pelo hook: o hook cria um caderno novo a cada execução e o contrato de Configurar chat não vale nele.
 4. Acumular as execuções por prompt e só então aplicar o G4 (n ≥ 20; limite inferior de Wilson ≥ 0,80). A `n1d` sozinha **nunca libera** um prompt.
 5. Rotular as respostas pela rubrica (seção 3) e calibrar.

@@ -1,5 +1,7 @@
 # E46: ponto de retomada da sessão de 25 e 26/11/2026 (N1, hook, pesquisa e próximas tarefas)
 
+> **SUBSTITUÍDO (29/11/2026):** histórico das rodadas n1, n1b e n1c. A n1d foi registrada em `E48_N1_RODADA_4.md`; o hook `2bef6d04` citado aqui **não existe** na Zapia que recebe o Gmail (foi criado o `74931572`).
+
 **Natureza:** registro de **continuidade**, não contrato nem prova. Tudo abaixo vem da conversa e dos arquivos do repositório; o que é autorrelato da Zapia está marcado. **Leia depois do START e antes de agir.** Estado vivo: `state/WORKFLOW.json` e `python scripts/next_task.py`.
 
 ## 1. Onde estamos

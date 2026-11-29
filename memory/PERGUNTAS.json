@@ -2,25 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-28T16:08:22Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #219) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
-      "respostas": [
-        "Merge do #218: conferir CI e mesclar (feito, 8fa05d0)",
-        "Proxima frente: RODADA-NO-START (PR #219)",
-        "Branches antigos do entrada: limpeza pedida, mas a exclusao foi recusada pelo ambiente (fazer pelo navegador)"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-28T16:22:27Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #220) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
-      "respostas": [
-        "Fase 1: mesclar #219 e abrir lote de reconciliacao (#220)",
-        "FILTRO-HASH-CPF: isentar campos de hash (lote proprio, texto a aprovar)",
-        "Rotina e App: manter branches e registrar a mudanca da P8",
-        "Atos do proprietario agora: sonda do token, excluir 4 branches, conferir filtro de autor, revisar permissoes do App"
-      ]
-    },
-    {
       "registrado_em": "2026-11-28T16:51:38Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #221) em 'em_andamento'; próximo item da fila: N1-RODADA-4 — Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook existente, uma issue SINAL só depois da confirmação dele (E46 §7).",
       "respostas": [
@@ -94,6 +75,24 @@
         "Item N1-RODADA-4: fechar com resultado honesto (N1_NAO_PROVADO) e abrir N1-RODADA-5 para a n1e",
         "Atos do proprietario (hook 74931572, revogar anexo, P9, cadernos): sem preferencia agora",
         "Nova SINAL (n1e): so depois do lote de correcoes"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-28T23:47:24Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #227) em 'encerrado_recibo_pendente'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "Merge do #227: Mesclar (head d8f3e68, CI verde)",
+        "Persistir e atualizar o repositorio para a proxima sessao (lote de persistencia pos-merge)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-29T00:33:07Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #228) em 'em_andamento'; próximo item da fila: N1-RODADA-5 — Rodada n1e: hook v6 (contraprova sem citacao, copia literal), kit n1e e uma issue SINAL so com a confirmacao dele; conferir com --gates; resultado da n1d: N1_NAO_PROVADO (E48_N1_RODADA_4).",
+      "respostas": [
+        "Correcoes de documento (E56/E52 velhos, E57 A1, E59 v5->v6, HANDOFF a 96,7%): aplicar todas no #228",
+        "P9: dar por feita (tokens validade 31/07/2027; sonda do zapia token em 28/11) e confirmar zapia_dados com verifica_token perfil privado",
+        "Workflow FAPEC com falha cronica: investigar em lote proprio",
+        "Proxima frente apos o #228: governanca antes da n1e (next_task falso positivo, template do checkpoint, script que renderiza o hook)"
       ]
     }
   ]

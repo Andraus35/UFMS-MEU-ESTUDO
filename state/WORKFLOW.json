@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote N1D-RESULTADO-E-HOOK-V6 (RM-09), frente N1-RODADA-4: registro honesto da n1d (N1_NAO_PROVADO) com fechamento do item e novo item N1-RODADA-5, hook v6 (contraprova sem citacao e copia literal), G2 da questao sem falso positivo e correcao de E48 e E57; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
+    "scope": "Lote PERSISTENCIA-POS-MERGE-227 (RM-09): recibo do merge do #227 e ponto de retomada da n1e; somente documento e estado; sem codigo, sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real",
     "branch": "ccr-d9bf8777-f447e2",
-    "pr_number": 227,
+    "pr_number": 228,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #226 integrado em main no merge commit 283ccbde831ab787c619bd6e46aef4274942c5a0. Frente única ativa: RM-09 (Lote N1D-RESULTADO-E-HOOK-V6 (RM-09), frente N1-RODADA-4: registro honesto da n1d (N1_NAO_PROVADO) com fechamento do item e novo item N1-RODADA-5, hook v6 (contraprova sem citacao e copia literal), G2 da questao sem falso positivo e correcao de E48 e E57; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real), branch ccr-d9bf8777-f447e2, PR #227. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal, credenciais e integrações externas não autorizadas.",
+  "notes": "PR #227 integrado em main no merge commit 29469e727a6e2e4f5efc0c2ba3296db1a7ff89eb. Frente única ativa: RM-09 (Lote PERSISTENCIA-POS-MERGE-227 (RM-09): recibo do merge do #227 e ponto de retomada da n1e; somente documento e estado; sem codigo, sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado real), branch ccr-d9bf8777-f447e2, PR #228. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal, credenciais e integrações externas não autorizadas.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 226,
-    "merge_commit_sha": "283ccbde831ab787c619bd6e46aef4274942c5a0"
+    "pr_number": 227,
+    "merge_commit_sha": "29469e727a6e2e4f5efc0c2ba3296db1a7ff89eb"
   },
   "work_queue": [
     {
@@ -1423,7 +1423,7 @@
       "depende_de": [],
       "esforco": "minutos, no GitHub",
       "estado": "feito",
-      "nota": "Decisão do proprietário em 20/11/2026: renova antes do piloto. Feito por confirmação do proprietário em 21/11/2026 (autorrelato, sem ver token): zapia_dados e zapia token expiram em 31/07/2027; segredo do fluxo trocado, token da Zapia entregue pelo formulário seguro, verifica_token e sondar sem divergência, tokens antigos revogados."
+      "nota": "Decisão do proprietário em 20/11/2026: renova antes do piloto. Feito por confirmação do proprietário em 21/11/2026 (autorrelato, sem ver token): zapia_dados e zapia token expiram em 31/07/2027; segredo do fluxo trocado, token da Zapia entregue pelo formulário seguro, verifica_token e sondar sem divergência, tokens antigos revogados. | 29/11/2026: o aviso de 04/12/2026 do E52 §6.5 referia-se ao token antigo, já substituído (sonda real do `zapia token` em 28/11: validade 2027-07-31, E54); falta confirmar o `zapia_dados` (`PERFIL=privado verifica_token.sh`)."
     }
   ],
   "owner_priorities_note": "Prioridade persistente (decisão do proprietário, 18/11/2026): ordem dos atos e decisões dele que mais destravam trabalho. A sessão lembra a lista no início e a atualiza quando um item for feito (estado feito); não é fila de engenharia e não cria branch nem PR."
