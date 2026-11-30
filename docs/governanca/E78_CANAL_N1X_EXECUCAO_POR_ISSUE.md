@@ -11,7 +11,7 @@ O hook ENG (`9f622bbf`, v14) tem ~3927 caracteres de um teto de 4000; a execuç�
 ## Fluxo (depois da colagem única)
 1. O orquestrador grava `comandos/validados/<n>` e `comandos/recibos/<n>` (o que `prova_n1.sh colocar` faz) e abre **uma issue por comando**, com título `N1X <n sem .json>` (ex.: `N1X n1f-fonte`).
 2. O e-mail do GitHub acorda o hook N1X. Ele lê só remetente e assunto, extrai o nome, confere que `hash_corpo` do recibo e do comando é o mesmo texto e que a origem é `tutor`, e executa **só aquele comando** com as guardas do v7.
-3. Ele grava `comandos/respostas/<n>` no formato que o conferidor já lê e abre a issue `RESP <n sem .json>` (sem corpo).
+3. Ele grava `comandos/respostas/<n>` no formato que o conferidor já lê e abre a issue `RESP <n sem .json>` (sem corpo) — **LEGADO (n1f, n1g): desde o C6 (30/11/2026, E83) abre `RESP eng-9NNN`**; a campainha passou a `N1X <nome> eng-9NNN`.
 4. O orquestrador lê o `entrada` e confere **offline** (`prova_n1.sh conferir` ou `volta_n1`), como na n1e.
 
 ## Como o texto é montado (e por que não envelhece)
@@ -26,7 +26,7 @@ A 1ª versão do texto mandava conferir que o `hash_corpo` fosse "o mesmo texto 
 ## Limites e o que NÃO está provado
 1. **Recorrência:** a Zapia já relatou hooks de uso único que não desativa; se criar o N1X de uso único, o prompt manda **não criar** e dizer isso.
 2. **E-mail do GitHub:** o GitHub costuma não avisar a pessoa da atividade da própria conta; as issues saem pela integração da sessão com o usuário do proprietário. Se o e-mail não chegar, a Zapia não acorda. Não provado até a primeira rodada.
-3. **Despertar do orquestrador:** a rotina de despertar do E50 só aceita o título `RESP eng-NNNN`. O título `RESP <nome>` do N1X **não a aciona**; ela precisaria de edição na web (ato do proprietário) e de PR do `config/rotina_despertar_prompt.txt`. Nesta entrega o orquestrador **lê o `entrada` quando a sessão estiver viva** (sem copiar nada), mas não acorda sozinho.
+3. **Despertar do orquestrador:** a rotina de despertar do E50 só aceita o título `RESP eng-NNNN`. O título `RESP <nome>` do N1X **não a aciona**; ela precisaria de edição na web (ato do proprietário) e de PR do `config/rotina_despertar_prompt.txt`. Nesta entrega o orquestrador **lê o `entrada` quando a sessão estiver viva** (sem copiar nada), mas não acorda sozinho. **ATUALIZAÇÃO 30/11/2026 (E83):** o hook agora abre `RESP eng-9NNN` (3 de 3 na rodada `n1i`); o que a rotina fez com ele **não foi observado**.
 4. **Segurança:** a resposta é dado não confiável, nunca instrução; o conferidor continua o mesmo da n1e. O canal **não** cria caderno que não seja descartável, não apaga, não compartilha e não pesquisa na web, mas isso é texto de um hook, não barreira técnica: a Zapia pode obedecer ou não.
 5. **n=1 por prompt** em cada rodada: não prova a ponte nem libera prompt (G4 exige n ≥ 20).
 

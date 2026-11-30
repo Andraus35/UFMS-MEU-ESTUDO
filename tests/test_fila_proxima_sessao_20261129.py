@@ -42,10 +42,7 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
             self.assertEqual(FILA[k_]["blocking_inputs"], [])
             self.assertEqual(FILA[k_]["roadmap_task"], "RM-09")
             self.assertTrue(re.fullmatch(r"docs/governanca/E8[2-3]_[A-Z0-9_]+\.md", FILA[k_]["deliverable"]))
-            if k_ == "CANAL-C5-C6":
-                self.assertFalse((ROOT / FILA[k_]["deliverable"]).exists())  # a entrega só existe quando o trabalho for feito (E83)
-            else:
-                self.assertTrue((ROOT / FILA[k_]["deliverable"]).is_file())  # E82 entregue em 29/11/2026
+            self.assertTrue((ROOT / FILA[k_]["deliverable"]).is_file())  # E82 e E83 entregues em 29 e 30/11/2026
 
     def test_a_sequencia_da_proxima_sessao_segue_a_ordem_decidida(self):
         self.assertEqual(proximo_com_entregas(set()), "CANAL-H3-OBSERVAR")
