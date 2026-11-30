@@ -12,6 +12,8 @@
 
 **Lote do bloco 4 (PR #240):** head verificado `a77b87101e60e98771063f9e84add07c45308ee9`, CI verde (runs 141833965514 e 141833994375); auditoria `python scripts/passagem_auditoria.py --check` aprovada nas quatro fases no repositório real. Falta o **merge**, só por pedido expresso dele citando PR e head, com CI verde no head exato (um commit de documentação posterior muda o head: cite o vigente).
 
+**Respostas dele (30/11/2026, PR #240):** (1) Code Owners: **ligar com bypass para ele**, ato dele em Settings; depois reler com `python scripts/protecoes_repo.py --ler` e atualizar o E76. (2) **Ligar o Dependabot de segurança** (ato dele); 0 aprovações de PR fica como está. (3) E-mail no histórico do git: **aceito**, sem reescrita. (4) O que não foi observado com o modelo real: **observar no uso real**, sem rodada paga.
+
 ## 2. Atos do proprietário (nada disto a sessão resolve sozinha)
 Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável da pasta de trabalho virar `/home/user`); **P11** (leitura do desempenho real no TEC, só leitura); **P12** (janela do piloto; o atalho "Mesclar" não vale); **PP-01** (rótulo formal da n1e, Termux); revisar termos e contrato do Tutor (PP-12); rubrica de 30 a 50 respostas (PP-06); acesso às configurações do repositório (PP-16); pedido para disparar a sonda FAPEC (PP-15); pedido expresso "Criar a tarefa S22" e um horário.
 
