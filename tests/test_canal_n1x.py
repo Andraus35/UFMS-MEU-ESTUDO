@@ -370,6 +370,36 @@ class PromptTest(unittest.TestCase):
             self.assertIn(frase, self.p)  # a (d) deve dar NÃO: prova que não é o hook de uso único
 
 
+class MensagensAtualizarTest(unittest.TestCase):
+    """C6: as 3 mensagens para atualizar o hook N1X (o chat da Zapia não aceita ~4600 caracteres de uma vez)."""
+
+    def test_cada_mensagem_cabe_no_chat_e_as_partes_remontam_o_texto_do_hook(self):
+        m = c.mensagens_atualizar("6894e510")
+        self.assertEqual(len(m), 3)
+        for k, msg in enumerate(m, 1):
+            self.assertLess(len(msg), 4000)
+            self.assertIn(f"<<<INÍCIO PARTE {k}/3>>>", msg)
+            self.assertIn(f"<<<FIM PARTE {k}/3>>>", msg)
+        partes = [re.search(r"<<<INÍCIO PARTE \d/3>>>\n(.*)\n<<<FIM PARTE", x, re.S).group(1) for x in m]
+        self.assertEqual(" ".join(partes), c.hook_n1x())
+
+    def test_a_ultima_mensagem_atualiza_o_hook_existente_sem_criar_outro(self):
+        ultima = c.mensagens_atualizar("6894e510")[2]
+        self.assertIn("ATUALIZE o hook de Gmail EXISTENTE 6894e510", ultima)
+        self.assertIn(f"exatamente {len(c.hook_n1x())} caracteres", ultima)
+        self.assertIn("NÃO remova nem recrie", ultima)
+        self.assertIn("RECORRENTE e HABILITADO", ultima)
+        self.assertNotIn("crie UM hook", ultima)
+
+    def test_sem_marcador_de_credencial_que_a_zapia_consome(self):  # a Zapia consome {{...}} (E79); o texto do hook nunca pode ter
+        self.assertNotIn("{{", "".join(c.mensagens_atualizar("6894e510")))
+
+    def test_id_ruim_e_recusado(self):
+        for ruim in ("", "6894E510", "6894e51", "x" * 8, None, 5):
+            with self.assertRaises(ValueError, msg=str(ruim)):
+                c.mensagens_atualizar(ruim)
+
+
 class CliTest(unittest.TestCase):
     def roda(self, *args):
         out, err = io.StringIO(), io.StringIO()

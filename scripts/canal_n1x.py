@@ -224,6 +224,31 @@ def prompt_atualizar_hook(hook_id: str, repo: str = REPO_ENTRADA, conta: str = "
     )
 
 
+def mensagens_atualizar(hook_id: str, repo: str = REPO_ENTRADA, conta: str = "souza.merchan@gmail.com", root: Path = ROOT) -> list:
+    """As 3 mensagens para colar na Zapia (o chat dela não aceita ~4600 caracteres de uma vez; o prompt único tem mais): as duas primeiras só guardam, a terceira monta e
+    ATUALIZA o hook N1X existente. O divisor é o do ASK (`canal_pergunta.dividir_em_3`: corta em espaço simples e as partes remontam o texto). Reprodutível por código."""
+    import canal_pergunta as cp
+    if not isinstance(hook_id, str) or not re.fullmatch(r"[0-9a-f]{8}", hook_id):
+        raise ValueError("id do hook fora do padrão (8 caracteres hexadecimais)")
+    t = hook_n1x(repo, root=root)
+    partes = cp.dividir_em_3(t)
+    cab = {
+        1: "Vou te enviar uma instrução em 3 mensagens (PARTE 1/3, 2/3 e 3/3). Nas partes 1 e 2: apenas GUARDE o texto entre os marcadores, sem editar, sem resumir e SEM alterar nada. Responda só 'PARTE 1/3 recebida' (ou 2/3). Não faça mais nada até a PARTE 3.",
+        2: "PARTE 2/3: apenas GUARDE o texto entre os marcadores, sem editar e SEM alterar nada. Responda só 'PARTE 2/3 recebida'.",
+        3: (f"Esta é a PARTE 3/3. Agora MONTE a instrução juntando as partes 1, 2 e 3 na ordem, com UM espaço entre elas, sem acrescentar nem remover nada. Confira que o texto montado tem exatamente {len(t)} caracteres. "
+            f"Se não tiver, PARE e relate quantos tem. Se tiver, ATUALIZE o hook de Gmail EXISTENTE {hook_id} (conta {conta}): troque a tarefa dele EXATAMENTE por esse texto montado. Mantenha a conta, os filtros "
+            f'(senders = notifications@github.com e subject_contains = "[{repo}] {FILTRO}"), RECORRENTE e HABILITADO. Não crie outro hook, rotina nem lembrete e não execute a tarefa agora. Se não conseguir atualizar, '
+            "NÃO remova nem recrie: diga o motivo literal. Depois de salvar, mostre lido de volta: o ID, os filtros, se é recorrente, se está habilitado, o total de caracteres e os primeiros e últimos 40 caracteres do "
+            "texto salvo, e responda SIM ou NÃO: (a) contém 'the command file has none'? (b) contém 'wait 10 s'? (c) contém 'plus <id>'? (d) contém 'in both files'? (e) contém 'Execute only once'? "
+            "Esperado: (a) SIM, (b) SIM, (c) SIM, (d) NÃO, (e) NÃO. Não envie e-mail nem abra issue."),
+    }
+    msgs = []
+    for k in (1, 2, 3):
+        corpo = f"<<<INÍCIO PARTE {k}/3>>>\n{partes[k - 1]}\n<<<FIM PARTE {k}/3>>>\n"
+        msgs.append((corpo + "\n" + cab[k] + "\n") if k == 3 else (cab[k] + "\n\n" + corpo))
+    return msgs
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -233,6 +258,7 @@ def main(argv=None) -> int:
     g.add_argument("--prompt-atualizar", metavar="ID_DO_HOOK", help="imprime o prompt para a Zapia ATUALIZAR o hook N1X existente")
     g.add_argument("--campainha", metavar="NOME", help="título da issue que acorda o hook (ex.: n1i-fonte; exige --eng-id)")
     g.add_argument("--ids-da-rodada", metavar="PREFIXO", help="ids eng-9NNN da rodada, um por comando (exige --primeiro; faixa eng-9000 a eng-9999)")
+    g.add_argument("--mensagens-atualizar", metavar="ID_DO_HOOK", help="as 3 mensagens para colar na Zapia e ATUALIZAR o hook N1X (separadas por uma linha =====)")
     g.add_argument("--estado", action="store_true", help="projeção das rodadas persistidas no entrada (exige --entrada)")
     g.add_argument("--conferir-rodada", metavar="PREFIXO", help="confere a rodada pelo que está gravado no entrada (exige --entrada)")
     ap.add_argument("--entrada", help="clone local do repositório entrada")
@@ -246,6 +272,8 @@ def main(argv=None) -> int:
             print(hook_n1x())
         elif a.prompt_atualizar:
             print(prompt_atualizar_hook(a.prompt_atualizar))
+        elif a.mensagens_atualizar:
+            print("\n=====\n".join(mensagens_atualizar(a.mensagens_atualizar)))
         elif a.estado or a.conferir_rodada:
             if not a.entrada:
                 raise ValueError("--entrada é obrigatório")
