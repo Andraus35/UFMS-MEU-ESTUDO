@@ -2,21 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-30T13:46:53Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #241) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "241",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Abrir o bloco 3 pelo PP-11 (PR 241, draft)",
-        "PP-11: so fonte oficial, citando pagina e trecho",
-        "Prompt da proxima sessao: gerar versao atualizada e passar na auditoria"
-      ]
-    },
-    {
       "registrado_em": "2026-11-30T14:22:15Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #241) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -158,6 +143,22 @@
         "Próximo lote: PEND-01, ponto de entrada dos gates",
         "Canal da Zapia: manter o anexo de escrita ao entrada até a Ponte (PP-12)",
         "Limites não provados: observar no uso real, sem rodada paga (PEND-06)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T23:02:40Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-01 — [P0 CRITICA] Ponto de entrada dos gates, teste ponta a ponta e ressalvas C1, C4, C17, C24.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "245",
+        "estado": "em_andamento",
+        "proximo": "PEND-01"
+      },
+      "respostas": [
+        "Práticas no PEND-01: capacidade assinada, plano antes do dado externo, quarentena do conteúdo externo, corretor de credencial e atacante adaptativo",
+        "Gravar a pesquisa como documento: sim (E99, pois E91 é a entrega do PEND-01)",
+        "Contrato: ligar já ao fluxo real (não cobre agents/, AGENTS.md, PRODUCT.md)",
+        "E71: PASS só com os 4 critérios do G5.1"
       ]
     }
   ]
