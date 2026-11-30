@@ -28,6 +28,8 @@
 
 **Limite do guard de contexto: 55% (pedido dele em 30/11/2026).** `.claude/context-guard.json` passou a ter `threshold: 0.55` (o padrão do script segue 0,5 para outros projetos); teste com 52% e 54% sem armar e 56% armando. **Não observado:** o limite de 55% no `claude` real (o de 50% foi observado ao vivo nesta sessão); documentos antigos (E84, este registro) ainda citam 50%. A mudança entrou no PR #243 (bloco 5) **sem ser da mesma frente**; ela é decisão dele e não conta como PP-10.
 
+**Respostas dele (30/11/2026, PR #243):** selar de novo o prompt; ordem no #243: **primeiro ajustar os testes que travam títulos (e arquivar), depois o PP-10**; ele revisa os 8 efeitos da retificação nº 168 **antes da próxima sessão** (ato dele; eu promovo depois); ele **liga agora** Code Owners com bypass e o Dependabot (ato dele em Settings). **Releitura às 16:28Z de 30/11: nenhuma proteção mudou ainda** (revisão de Code Owners não exigida, Dependabot desligado); reler com `python scripts/protecoes_repo.py --ler` quando ele avisar que ligou e atualizar o E76.
+
 ## 2. Atos do proprietário (nada disto a sessão resolve sozinha)
 Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável da pasta de trabalho virar `/home/user`); **P11** (leitura do desempenho real no TEC, só leitura); **P12** (janela do piloto; o atalho "Mesclar" não vale); **PP-01** (rótulo formal da n1e, Termux); revisar termos e contrato do Tutor (PP-12); rubrica de 30 a 50 respostas (PP-06); acesso às configurações do repositório (PP-16); pedido para disparar a sonda FAPEC (PP-15); pedido expresso "Criar a tarefa S22" e um horário.
 
