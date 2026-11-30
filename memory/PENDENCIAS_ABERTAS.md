@@ -14,6 +14,8 @@
 
 **Respostas dele (30/11/2026, PR #240):** (1) Code Owners: **ligar com bypass para ele**, ato dele em Settings; depois reler com `python scripts/protecoes_repo.py --ler` e atualizar o E76. (2) **Ligar o Dependabot de segurança** (ato dele); 0 aprovações de PR fica como está. (3) E-mail no histórico do git: **aceito**, sem reescrita. (4) O que não foi observado com o modelo real: **observar no uso real**, sem rodada paga.
 
+**Respostas dele sobre sequência e limites (30/11/2026):** depois do merge do #240, seguir o **bloco 3 pelo PP-11** (PP-15 espera o pedido dele); entregar um **roteiro único dos atos dele** (P11, P12, PP-01, limiares da Ponte, PP-05) depois do merge; elevar a Ponte a n>=20 **só depois dos blocos 4, 3 e 5 e dos atos dele**; **manter o anexo do `entrada` até a Ponte** (revogar segue sendo ato dele).
+
 ## 2. Atos do proprietário (nada disto a sessão resolve sozinha)
 Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável da pasta de trabalho virar `/home/user`); **P11** (leitura do desempenho real no TEC, só leitura); **P12** (janela do piloto; o atalho "Mesclar" não vale); **PP-01** (rótulo formal da n1e, Termux); revisar termos e contrato do Tutor (PP-12); rubrica de 30 a 50 respostas (PP-06); acesso às configurações do repositório (PP-16); pedido para disparar a sonda FAPEC (PP-15); pedido expresso "Criar a tarefa S22" e um horário.
 
