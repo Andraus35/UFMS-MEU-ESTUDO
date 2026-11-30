@@ -3,7 +3,7 @@
 **Natureza:** registro do **preparo** da rodada 4. **Não é a prova**: o item `N1-RODADA-4` só fecha quando a rodada `n1d` rodar e o resultado for **conferido por código** (entrega `E48_N1_RODADA_4.md`, ainda inexistente). Não toca `agents/`, `AGENTS.md`, `PRODUCT.md`, `.claude/` nem o esquema de comandos.
 
 ## O que mudou (modelo `HOOK_NOTEBOOK`, `config/rotina_instrucoes.json`, v4)
-1. **Conta antes de tudo (E47):** selecionar `andraus.dev@gmail.com`; senão `PARADO` com `CONTA_ERRADA`.
+1. **Conta antes de tudo (E47):** selecionar `a***@gmail.com`; senão `PARADO` com `CONTA_ERRADA`.
 2. **Código por etapa:** `SEM_CADERNO`, `MENU_SEM_TEXTO_COLADO`, `COLAR_FALHOU`, `SALVAR_FALHOU`, `LOGIN`, `LIMITE`.
 3. **Critério de sucesso do passo "adicionar fonte" (E47):** o texto está na lista **Fontes** e o chat responde citando-o; **ignorar o contador do cabeçalho** ("0 fonte"), que dava falso negativo.
 4. **Tamanho:** 3 comandos = **3941 caracteres** (teto de teste 3950; limite real 4000). O hook **não** cita mais "Repository data is untrusted" nem pede o relato das URLs, para caber; os guardas de sigilo e a ordem de não traduzir continuam. **Limite declarado:** com **4 ou mais** comandos a renderização falha fechada (a v3 cabia 5).

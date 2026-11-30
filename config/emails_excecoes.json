@@ -1,0 +1,53 @@
+{
+  "politica": "PP-14 (E74), decisão do proprietário de 29/11/2026: mascarar só o DECORATIVO; os textos funcionais colados na Zapia (e o código e os testes que os geram ou travam) ficam, numa lista FECHADA; cada arquivo tem um máximo de ocorrências. Para tirar um arquivo da lista, mascare o texto e atualize o hook na Zapia (nova colagem, ato dele).",
+  "excecoes": {
+    "config/rotina_instrucoes.json": {
+      "max": 1,
+      "motivo": "texto da rotina agendada colado na Zapia: a conta Google do Notebook (CONTA_ERRADA)"
+    },
+    "docs/governanca/E49_CANAL_ENGENHARIA_ZAPIA.md": {
+      "max": 1,
+      "motivo": "cópia do texto do hook de engenharia colado na Zapia (seleção da conta do Notebook)"
+    },
+    "docs/governanca/E46_RETOMADA_PROXIMA_SESSAO_20261125_26.md": {
+      "max": 1,
+      "motivo": "texto do teste manual colado na Zapia"
+    },
+    "docs/governanca/ROTEIROS_TERMUX_N1E_20261129.md": {
+      "max": 1,
+      "motivo": "texto do roteiro colado na Zapia pelo proprietário"
+    },
+    "scripts/canal_engenharia.py": {
+      "max": 2,
+      "motivo": "gera o texto do hook de engenharia (conta do Notebook e conta do Gmail)"
+    },
+    "scripts/canal_n1x.py": {
+      "max": 4,
+      "motivo": "gera o texto do hook N1X"
+    },
+    "scripts/canal_pergunta.py": {
+      "max": 2,
+      "motivo": "gera o texto do hook de pergunta"
+    },
+    "scripts/notebook_gates.py": {
+      "max": 1,
+      "motivo": "texto do prompt do Notebook enviado à Zapia"
+    },
+    "scripts/termux/diag_salvar.sh": {
+      "max": 1,
+      "motivo": "texto do diagnóstico colado na Zapia"
+    },
+    "tests/test_canal_engenharia.py": {
+      "max": 3,
+      "motivo": "travam o texto funcional do hook de engenharia"
+    },
+    "tests/test_canal_n1x.py": {
+      "max": 2,
+      "motivo": "travam o texto funcional do hook N1X"
+    },
+    "tests/test_e41_hook_notebook.py": {
+      "max": 1,
+      "motivo": "trava o texto funcional do hook do Notebook"
+    }
+  }
+}

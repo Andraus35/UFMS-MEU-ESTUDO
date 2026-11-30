@@ -11,7 +11,7 @@ PP = [f"PP-{n:02d}" for n in range(1, 18)]
 DELIVERABLE = re.compile(r"^(?:docs/governanca/E(?:6[2-9]|7[0-7])_[A-Z0-9_]+\.md|scripts/termux/[a-z0-9_]+\.sh)$")
 DO_PROPRIETARIO = {"PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-11", "PP-12", "PP-15", "PP-16"}  # exigem ato ou decisão dele (PP-04 feito; PP-11 aprovado, mas sequenciado depois do Bloco 4; PP-14 e PP-17 aprovados e livres: PP-17 sai desta lista em 30/11/2026)
 SO_DA_SESSAO = {"PP-02", "PP-03", "PP-13", "PP-14", "PP-17"}  # a sessão resolve sozinha (o PP-10 é da sessão, mas o proprietário o sequenciou depois dos Blocos 4 e 3)
-FEITOS = {"PP-02", "PP-03", "PP-04", "PP-13"}  # entrega existe: E63 (hook v7), E64 (contraprova sem citacao) e scripts/termux/partes_hook.sh; ao fechar um item, acrescentar aqui
+FEITOS = {"PP-02", "PP-03", "PP-04", "PP-13", "PP-14"}  # entrega existe: E63 (hook v7), E64 (contraprova sem citacao), E74 (PP-14, e-mails) e scripts/termux/partes_hook.sh; ao fechar um item, acrescentar aqui
 
 
 def validar(queue):
