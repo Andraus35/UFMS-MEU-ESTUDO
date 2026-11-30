@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote HOOKS-SESSAO-VALIDAR (RM-09, frente hooks de sessao): correcoes dos hooks de perguntas e do guard de contexto com contraprova, observacao ao vivo e claude real (E84); toca .claude/hooks/ e scripts/claude_context_guard.py por autorizacao expressa do proprietario (30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal",
+    "scope": "Lote CANAL-C6 (RM-09, frente canal ENG com a Zapia): o N1X passa a abrir RESP eng-9NNN (E83); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
     "branch": "ccr-16273bac-c22bid",
-    "pr_number": 237,
+    "pr_number": 238,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #236 integrado em main no merge commit e6be63acfeb546298663bb06b0335267d62a5b52. Frente única ativa: RM-09 (Lote HOOKS-SESSAO-VALIDAR (RM-09, frente hooks de sessao): correcoes dos hooks de perguntas e do guard de contexto com contraprova, observacao ao vivo e claude real (E84); toca .claude/hooks/ e scripts/claude_context_guard.py por autorizacao expressa do proprietario (30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal), branch ccr-16273bac-c22bid, PR #237. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #237 integrado em main no merge commit a794436ef991732c7238e75fe8a12c46a7ebbd3c. Frente única ativa: RM-09 (Lote CANAL-C6 (RM-09, frente canal ENG com a Zapia): o N1X passa a abrir RESP eng-9NNN (E83); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch ccr-16273bac-c22bid, PR #238. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 236,
-    "merge_commit_sha": "e6be63acfeb546298663bb06b0335267d62a5b52"
+    "pr_number": 237,
+    "merge_commit_sha": "a794436ef991732c7238e75fe8a12c46a7ebbd3c"
   },
   "work_queue": [
     {
@@ -1326,6 +1326,19 @@
         "HOOKS-SESSAO-VALIDAR"
       ],
       "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PONTE-PROVA",
+      "title": "Provar a ponte agentes internos (Tutor, Coach) -> Zapia -> Gemini Notebook de modo EFETIVO (ciclo ponta a ponta sem colagem: Tutor emite, validador e caixa, N1X, Notebook, conferencia por codigo, relatorio do Tutor e entrada consumida pelo Coach), EFICAZ (n>=20 por prompt, Wilson>=0,80 e triagem calibrada pela rubrica do E59) e EFICIENTE (tempo por comando, taxa de paradas por codigo e atos do proprietario por rodada, com limiares aprovados por ele); meta: gate C8 do E81",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E85_PROVA_DA_PONTE.md",
+      "depends_on": [
+        "CANAL-C5-C6"
+      ],
+      "blocking_inputs": [
+        "so depois de PP-05 (amostra n>=20) e PP-06 (rotulos), que ficam no fim da fila; decisao do proprietario: limiares de eficiencia (tempo por comando, taxa de paradas, atos por rodada) e a escolha do PP-05 (hook recorrente ou rodadas repetidas)"
+      ],
       "optional_inputs": []
     },
     {

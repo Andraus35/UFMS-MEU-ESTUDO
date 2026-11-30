@@ -23,35 +23,57 @@ REPO = c.REPO_ENTRADA
 
 
 class AssuntoTest(unittest.TestCase):
-    def test_extrai_o_nome_do_assunto_do_github(self):
-        for papel in ("fonte", "contraprova", "questao"):
-            self.assertEqual(c.extrair_nome(f"[{REPO}] N1X n1f-{papel}", REPO), f"n1f-{papel}.json")
-            self.assertEqual(c.extrair_nome(f"[{REPO}] N1X n1f-{papel} (Issue #37)", REPO), f"n1f-{papel}.json")
-        self.assertEqual(c.extrair_nome(f"[{REPO}] N1X n1-fonte", REPO), "n1-fonte.json")
+    def test_extrai_o_nome_e_o_id_do_assunto_do_github(self):
+        for i, papel in enumerate(("fonte", "contraprova", "questao")):
+            self.assertEqual(c.extrair_pedido(f"[{REPO}] N1X n1i-{papel} eng-900{i}", REPO), (f"n1i-{papel}.json", f"eng-900{i}"))
+            self.assertEqual(c.extrair_pedido(f"[{REPO}] N1X n1i-{papel} eng-900{i} (Issue #37)", REPO), (f"n1i-{papel}.json", f"eng-900{i}"))
+            self.assertEqual(c.extrair_nome(f"[{REPO}] N1X n1i-{papel} eng-900{i}", REPO), f"n1i-{papel}.json")
+        self.assertEqual(c.extrair_nome(f"[{REPO}] N1X n1-fonte eng-9999", REPO), "n1-fonte.json")
 
     def test_assunto_fora_do_padrao_e_recusado(self):
-        for ruim in ("", None, f"[{REPO}] N1X n1f-outra", f"[{REPO}] N1X n1f-fonte.json", f"[{REPO}] N1X ../n1f-fonte", f"[{REPO}] n1x n1f-fonte", f"[{REPO}] N1X n1fgrande-fonte",
-                     f"[{REPO}] N1X n1f-fonte extra", f"[outro/repo] N1X n1f-fonte", f"[{REPO}] SINAL n1f", f"[{REPO}] ENG eng-0016", f"[{REPO}] N1X N1F-fonte",
-                     f"[{REPO}] N1X n1f-fonte (Issue #)", f"[{REPO}] N1X n1f-fonte\nN1X n1f-questao"):
+        for ruim in ("", None, f"[{REPO}] N1X n1f-fonte", f"[{REPO}] N1X n1f-fonte (Issue #37)",  # forma antiga, sem id: o hook novo não a aceita
+                     f"[{REPO}] N1X n1f-outra eng-9001", f"[{REPO}] N1X n1f-fonte.json eng-9001", f"[{REPO}] N1X ../n1f-fonte eng-9001", f"[{REPO}] n1x n1f-fonte eng-9001",
+                     f"[{REPO}] N1X n1fgrande-fonte eng-9001", f"[{REPO}] N1X n1f-fonte eng-9001 extra", f"[outro/repo] N1X n1f-fonte eng-9001", f"[{REPO}] SINAL n1f",
+                     f"[{REPO}] ENG eng-0016", f"[{REPO}] N1X N1F-fonte eng-9001", f"[{REPO}] N1X n1f-fonte eng-9001 (Issue #)", f"[{REPO}] N1X n1f-fonte eng-9001\nN1X n1f-questao eng-9002",
+                     f"[{REPO}] N1X n1f-fonte eng-0016", f"[{REPO}] N1X n1f-fonte eng-8999", f"[{REPO}] N1X n1f-fonte eng-90012", f"[{REPO}] N1X n1f-fonte eng-900"):
             self.assertIsNone(c.extrair_nome(ruim, REPO), ruim)
+            self.assertIsNone(c.extrair_pedido(ruim, REPO), ruim)
 
     def test_campainha_e_extracao_se_correspondem(self):
         for nome in ("n1f-fonte", "n1f-contraprova", "n1f-questao"):
-            self.assertEqual(c.extrair_nome(f"[{REPO}] {c.campainha(nome)} (Issue #1)", REPO), nome + ".json")
+            self.assertEqual(c.extrair_pedido(f"[{REPO}] {c.campainha(nome, 'eng-9005')} (Issue #1)", REPO), (nome + ".json", "eng-9005"))
         for ruim in ("n1f-fonte.json", "x", "", None, 5, "n1f-fonte; rm", "n1f-outra"):
             with self.assertRaises(ValueError, msg=str(ruim)):
-                c.campainha(ruim)
+                c.campainha(ruim, "eng-9005")
+        for ruim_id in ("eng-0016", "eng-8999", "eng-90055", "", None, "eng-9005\n", "ENG-9005"):  # fora da faixa reservada (colidiria com ENG e ASK) ou mal formado
+            with self.assertRaises(ValueError, msg=str(ruim_id)):
+                c.campainha("n1f-fonte", ruim_id)
 
     def test_o_filtro_nao_acorda_os_outros_hooks(self):
-        titulo = f"[{REPO}] {c.campainha('n1f-fonte')}"
-        self.assertNotIn("ENG", titulo)  # o hook ENG filtra por "[repo] ENG"
+        titulo = f"[{REPO}] {c.campainha('n1f-fonte', 'eng-9001')}"
+        self.assertIn("eng-9001", titulo)  # o id aparece no assunto: o hook ENG filtra por "[repo] ENG" e o ASK por "[repo] ASK", então este assunto não os acorda
+        self.assertNotIn("ENG ", titulo)
+        self.assertNotIn("ASK ", titulo)
         self.assertNotIn("SINAL", titulo)  # o hook de uso único filtra por "[repo] SINAL n1x"
         self.assertIsNone(ce.extrair_id(titulo, REPO))
 
-    def test_titulo_resp(self):
+    def test_titulo_resp_da_rotina_de_despertar(self):
+        self.assertEqual(c.extrair_id_resp("RESP eng-9001"), "eng-9001")
+        for ruim in ("RESP eng-0016", "RESP n1f-fonte", "resp eng-9001", "RESP eng-9001 x", "RESP eng-900", "", None):
+            self.assertIsNone(c.extrair_id_resp(ruim), ruim)
+
+    def test_titulo_resp_legado_das_rodadas_antigas(self):
         self.assertEqual(c.extrair_nome_resp("RESP n1f-fonte"), "n1f-fonte.json")
         for ruim in ("RESP eng-0016", "RESP n1f-fonte.json", "resp n1f-fonte", "RESP n1f-fonte x", "", None):
             self.assertIsNone(c.extrair_nome_resp(ruim), ruim)
+
+    def test_ids_da_rodada_na_faixa_reservada(self):
+        self.assertEqual(c.ids_da_rodada("n1i", 9001), {"n1i-fonte": "eng-9001", "n1i-contraprova": "eng-9002", "n1i-questao": "eng-9003"})
+        for ruim in (8999, 0, 19, 9998, 10000, True, None, "9001"):
+            with self.assertRaises(ValueError, msg=str(ruim)):
+                c.ids_da_rodada("n1i", ruim)
+        with self.assertRaises(ValueError):
+            c.ids_da_rodada("x", 9001)
 
 
 class HookTest(unittest.TestCase):
@@ -91,7 +113,9 @@ class HookTest(unittest.TestCase):
             self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/{pasta}/<name>", self.t)
         self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/fontes/n1.txt", self.t)
         self.assertIn(f"POST https://api.github.com/repos/{REPO}/issues", self.t)
-        self.assertIn("'RESP ' plus <name> without .json, and no body", self.t)
+        self.assertIn("'RESP ' plus <id>, and no body", self.t)  # C6: abre RESP eng-9NNN, o título que a rotina de despertar reconhece
+        self.assertNotIn("without .json, and no body", self.t)
+        self.assertIn("then a space and eng-9 plus 3 digits", self.t)
         self.assertNotIn("commands/", self.t)
         self.assertNotRegex(self.t, r"ghp_|github_pat_|Bearer\s+[A-Za-z0-9]")
 
@@ -169,6 +193,21 @@ class ConferirRodadaTest(EntradaFalsa):
         r = c.conferir_rodada(self.e, "n1f")
         self.assertEqual((r["veredito"], r["pendentes"]), ("N1_NAO_PROVADO", 3))
         self.assertTrue(all(i["estado"] == "PENDENTE" and i["resposta_sha256"] is None and i["comando_integro"] for i in r["itens"].values()))
+
+    def test_ids_da_rodada_ligam_cada_comando_ao_seu_pedido_eng(self):  # C6
+        (self.e / c.N1X_DIR / "n1f/ids.json").write_text(json.dumps(c.ids_da_rodada("n1f", 9001)), encoding="utf-8")
+        itens = c.conferir_rodada(self.e, "n1f")["itens"]
+        self.assertEqual({n: i["pedido_eng"] for n, i in itens.items()}, {"n1f-fonte.json": "eng-9001", "n1f-contraprova.json": "eng-9002", "n1f-questao.json": "eng-9003"})
+
+    def test_ids_invalidos_nao_viram_pedido_eng(self):  # contraprova: id de ENG, repetido ou arquivo ilegível
+        for ruim in ('{"n1f-fonte": "eng-0016"}', '{"n1f-fonte": "eng-9001", "n1f-questao": "eng-9001"}', "nao e json", "[]"):
+            (self.e / c.N1X_DIR / "n1f/ids.json").write_text(ruim, encoding="utf-8")
+            self.assertTrue(all("pedido_eng" not in i for i in c.conferir_rodada(self.e, "n1f")["itens"].values()), ruim)
+
+    def test_rodada_sem_ids_json_continua_valendo(self):  # n1f e n1g não têm ids.json
+        r = c.conferir_rodada(self.e, "n1f")
+        self.assertEqual(r["pendentes"], 3)
+        self.assertTrue(all("pedido_eng" not in i for i in r["itens"].values()))
 
     def test_parada_registra_so_o_codigo_e_nunca_vira_prova(self):
         self.parada("n1f-contraprova.json", "PROMPT_INVALIDO")
@@ -331,6 +370,36 @@ class PromptTest(unittest.TestCase):
             self.assertIn(frase, self.p)  # a (d) deve dar NÃO: prova que não é o hook de uso único
 
 
+class MensagensAtualizarTest(unittest.TestCase):
+    """C6: as 3 mensagens para atualizar o hook N1X (o chat da Zapia não aceita ~4600 caracteres de uma vez)."""
+
+    def test_cada_mensagem_cabe_no_chat_e_as_partes_remontam_o_texto_do_hook(self):
+        m = c.mensagens_atualizar("6894e510")
+        self.assertEqual(len(m), 3)
+        for k, msg in enumerate(m, 1):
+            self.assertLess(len(msg), 4000)
+            self.assertIn(f"<<<INÍCIO PARTE {k}/3>>>", msg)
+            self.assertIn(f"<<<FIM PARTE {k}/3>>>", msg)
+        partes = [re.search(r"<<<INÍCIO PARTE \d/3>>>\n(.*)\n<<<FIM PARTE", x, re.S).group(1) for x in m]
+        self.assertEqual(" ".join(partes), c.hook_n1x())
+
+    def test_a_ultima_mensagem_atualiza_o_hook_existente_sem_criar_outro(self):
+        ultima = c.mensagens_atualizar("6894e510")[2]
+        self.assertIn("ATUALIZE o hook de Gmail EXISTENTE 6894e510", ultima)
+        self.assertIn(f"exatamente {len(c.hook_n1x())} caracteres", ultima)
+        self.assertIn("NÃO remova nem recrie", ultima)
+        self.assertIn("RECORRENTE e HABILITADO", ultima)
+        self.assertNotIn("crie UM hook", ultima)
+
+    def test_sem_marcador_de_credencial_que_a_zapia_consome(self):  # a Zapia consome {{...}} (E79); o texto do hook nunca pode ter
+        self.assertNotIn("{{", "".join(c.mensagens_atualizar("6894e510")))
+
+    def test_id_ruim_e_recusado(self):
+        for ruim in ("", "6894E510", "6894e51", "x" * 8, None, 5):
+            with self.assertRaises(ValueError, msg=str(ruim)):
+                c.mensagens_atualizar(ruim)
+
+
 class CliTest(unittest.TestCase):
     def roda(self, *args):
         out, err = io.StringIO(), io.StringIO()
@@ -339,14 +408,20 @@ class CliTest(unittest.TestCase):
         return rc, out.getvalue(), err.getvalue()
 
     def test_campainha_hook_e_prompt(self):
-        self.assertEqual(self.roda("--campainha", "n1f-fonte")[:2], (0, "N1X n1f-fonte\n"))
+        self.assertEqual(self.roda("--campainha", "n1i-fonte", "--eng-id", "eng-9001")[:2], (0, "N1X n1i-fonte eng-9001\n"))
+        rc, out, _ = self.roda("--ids-da-rodada", "n1i", "--primeiro", "9001")
+        self.assertEqual((rc, json.loads(out)["n1i-questao"]), (0, "eng-9003"))
         self.assertEqual(self.roda("--hook")[1].strip(), c.hook_n1x())
         self.assertIn("INICIO", self.roda("--prompt-hook")[1])
 
     def test_nome_ruim_e_recusado(self):
-        rc, out, err = self.roda("--campainha", "n1f-outra")
+        rc, out, err = self.roda("--campainha", "n1f-outra", "--eng-id", "eng-9001")
         self.assertEqual((rc, out), (2, ""))
         self.assertIn("RECUSADO", err)
+        rc, out, err = self.roda("--campainha", "n1f-fonte", "--eng-id", "eng-0016")  # id de ENG: colidiria
+        self.assertEqual((rc, out), (2, ""))
+        rc, out, err = self.roda("--campainha", "n1f-fonte")  # sem id
+        self.assertEqual((rc, out), (2, ""))
 
 
 if __name__ == "__main__":

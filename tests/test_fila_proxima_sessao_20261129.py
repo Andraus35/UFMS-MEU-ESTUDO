@@ -33,7 +33,7 @@ def proximo_com_entregas(extras):
 class OrdemDaProximaSessaoTest(unittest.TestCase):
     def test_itens_novos_vem_antes_do_pp_01_e_na_ordem(self):
         k = IDS.index("PP-01")
-        self.assertEqual(IDS[k - 3:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"])  # 30/11/2026: os hooks de sessão antes do C6
+        self.assertEqual(IDS[k - 4:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PONTE-PROVA"])  # 30/11/2026: os hooks de sessão antes do C6; PONTE-PROVA (E85) é o fecho da ponte, depois de PP-05 e PP-06
         self.assertEqual(FILA["CANAL-C5-C6"]["depends_on"], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["depends_on"], ["CANAL-H3-OBSERVAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["deliverable"], "docs/governanca/E84_HOOKS_DE_SESSAO_VALIDADOS.md")
@@ -42,10 +42,18 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
             self.assertEqual(FILA[k_]["blocking_inputs"], [])
             self.assertEqual(FILA[k_]["roadmap_task"], "RM-09")
             self.assertTrue(re.fullmatch(r"docs/governanca/E8[2-3]_[A-Z0-9_]+\.md", FILA[k_]["deliverable"]))
-            if k_ == "CANAL-C5-C6":
-                self.assertFalse((ROOT / FILA[k_]["deliverable"]).exists())  # a entrega só existe quando o trabalho for feito (E83)
-            else:
-                self.assertTrue((ROOT / FILA[k_]["deliverable"]).is_file())  # E82 entregue em 29/11/2026
+            self.assertTrue((ROOT / FILA[k_]["deliverable"]).is_file())  # E82 e E83 entregues em 29 e 30/11/2026
+
+    def test_ponte_prova_esta_na_fila_com_os_tres_criterios_e_o_bloqueio_dele(self):  # pedido do proprietário, 30/11/2026
+        i = FILA["PONTE-PROVA"]
+        self.assertEqual(i["deliverable"], "docs/governanca/E85_PROVA_DA_PONTE.md")
+        self.assertFalse((ROOT / i["deliverable"]).exists())  # só existe quando a ponte for provada
+        for criterio in ("EFETIVO", "EFICAZ", "EFICIENTE"):
+            self.assertIn(criterio, i["title"])
+        self.assertIn("n>=20", i["title"])
+        self.assertEqual(i["depends_on"], ["CANAL-C5-C6"])  # PP-05 e PP-06 ficam no fim da fila (coesão documental): entram no bloqueio
+        self.assertTrue(i["blocking_inputs"] and "PP-05" in i["blocking_inputs"][0] and "PP-06" in i["blocking_inputs"][0] and "limiares" in i["blocking_inputs"][0])
+        self.assertLess(IDS.index("PONTE-PROVA"), IDS.index("PP-01"))
 
     def test_a_sequencia_da_proxima_sessao_segue_a_ordem_decidida(self):
         self.assertEqual(proximo_com_entregas(set()), "CANAL-H3-OBSERVAR")
@@ -71,7 +79,7 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         p10 = next(o for o in WORKFLOW["owner_priorities"] if o["id"] == "P10")
         self.assertEqual(p10["estado"], "feito")
         escopo = WORKFLOW["active"]["scope"]
-        if escopo.startswith("Lote CANAL-H3-C5-C6"):
+        if escopo.startswith(("Lote CANAL-H3-C5-C6", "Lote CANAL-C6")):  # PR #238 (C6) também não toca .claude/
             # PR #236 (E82/E83): não toca .claude/; o escopo tem de dizer isso e nada mais falso (o #235 tocou .claude/ e o escopo dele dizia o contrário: A6)
             self.assertIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
         else:
