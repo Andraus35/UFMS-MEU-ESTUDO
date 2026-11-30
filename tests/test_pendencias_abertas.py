@@ -41,6 +41,10 @@ class PendenciasAbertasTest(unittest.TestCase):
         for trecho in ("n = 1", "autorrelato", "despertar", "não observados", "claude_context_guard_install.py", "SINAL", "62,9 KB"):
             self.assertIn(trecho, DOC, trecho)
 
+    def test_regra_permanente_de_entregar_o_prompt_no_chat(self):  # pedido dele de 30/11/2026
+        self.assertIn("entregue ao proprietário o prompt da próxima sessão", DOC)
+        self.assertIn("Entregar o prompt ao proprietário no chat", DOC)
+
     def test_so_vale_com_arquivos_que_existem(self):
         for caminho in re.findall(r"`((?:docs|state|scripts|memory)/[A-Za-z0-9_./-]+\.(?:md|json|py))`", DOC):
             if "E90_PASSAGEM_AUDITORIA" in caminho or "<" in caminho:
