@@ -52,7 +52,7 @@ Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável 
 
 ## 4. Riscos e saneamento
 - **Só no container (perde-se ao reclamar):** `~/.claude/settings.json` (plano B; regenerável com `python scripts/hooks_usuario_plano_b.py --apply`) e `~/.claude/handoffs/` (prompt selado). Nada disso é fonte de verdade.
-- **`state/WORKFLOW.json` com 61,7 KB de 63,5 KB** (limite do START; 30/11, depois do arquivo `ARQUIVO_TITULOS_WORKFLOW_20261130B.md`): ao precisar de espaço, arquivar títulos de itens já feitos (`ARQUIVO_TITULOS_WORKFLOW_*.md`, texto integral preservado; os testes leem o integral por `fila_helper.titulo_integral`).
+- **`state/WORKFLOW.json` com 61,7 KB de 63,5 KB** (limite do START; estava com 62,9 KB e 63,3 KB antes; 30/11, depois do arquivo `ARQUIVO_TITULOS_WORKFLOW_20261130B.md`): ao precisar de espaço, arquivar títulos de itens já feitos (`ARQUIVO_TITULOS_WORKFLOW_*.md`, texto integral preservado; os testes leem o integral por `fila_helper.titulo_integral`).
 - **`entrada` (privado):** 3 branches `claude/adoring-turing-*` e **54 issues abertas** (ASK 2, ENG 21, N1X 10, RESP 18, SINAL 3): triagem é decisão dele; **não abrir issue `SINAL`; não fechar nem comentar a #36**.
 - **Repositório:** as branches `archive/pre-saneamento-20261105/*` são arquivo intencional; `deferred_pull_requests` e P1 a P10 ficam no WORKFLOW porque gate e testes os leem.
 - **Hooks da Zapia (autorrelato B):** ENG `9f622bbf`, ASK `5f3b9d88` (mantido por decisão dele), N1X `6894e510` (atualizado em 30/11, 3933 caracteres); `4860379b` e `74931572` desabilitados. Nunca pôr marcadores `{{…}}` em texto de hook.
