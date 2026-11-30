@@ -142,6 +142,27 @@ class ScriptTest(HookRunner, unittest.TestCase):
         subagente = json.dumps({"type": "user", "isSidechain": True, "message": {"role": "user", "content": "prompt do subagente"}})
         self.assertBloqueia(self.rodar([usuario(), bash("git push"), subagente, texto()]))
 
+    # E84 (30/11/2026): gaps achados na auditoria dos hooks de sessão
+    def test_git_com_opcoes_globais_antes_do_subcomando_e_entrega(self):
+        casos = ["git -c user.name=Claude -c user.email=a@b commit -q -m x", "git -C /home/user/e push -q origin HEAD:main",
+                 'git -C "$E" -c user.name="Claude X" commit -m y', "git --no-pager push", "cd /x && git -c a=b commit -m z",
+                 "git add -A && git -c user.name=C commit -q -F - <<'EOF'\nmsg\nEOF\ngit push -q origin b"]
+        for c in casos:
+            self.assertBloqueia(self.rodar([usuario(), bash(c)]))
+
+    def test_git_com_opcoes_que_nao_entregam_nao_bloqueia(self):  # contraprova do regex ampliado
+        for c in ["git -c a=b status", "git -C /x log --oneline", "git commit-tree abc", "git --no-pager diff", "git -c a=b stash list",
+                  'echo "git -c a=b commit"', "git pushd", "grep -n 'git -C x push' arquivo"]:
+            self.assertIsNone(self.rodar([usuario(), bash(c), texto()]), c)
+
+    def test_feedback_de_hook_nao_reinicia_o_turno(self):
+        feedback = json.dumps({"type": "user", "isMeta": True, "message": {"role": "user", "content": "Stop hook feedback: Canal de engenharia ..."}})
+        self.assertBloqueia(self.rodar([usuario("pedido"), bash("git push"), feedback, texto()]))  # a entrega anterior ao feedback continua valendo
+
+    def test_contraprova_pedido_real_depois_do_feedback_ainda_reinicia(self):
+        feedback = json.dumps({"type": "user", "isMeta": True, "message": {"role": "user", "content": "Stop hook feedback: x"}})
+        self.assertIsNone(self.rodar([usuario("turno 1"), bash("git push"), feedback, usuario("turno 2"), texto("resposta")]))
+
     def test_trava_contra_laco(self):
         self.assertIsNone(self.rodar([usuario(), bash("git push")], ativo=True))
 

@@ -76,7 +76,7 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
             self.assertIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
         else:
             self.assertIn(".claude/", escopo)
-            self.assertIn("pedido expresso", escopo)
+            self.assertTrue("pedido expresso" in escopo or "autorizacao expressa" in escopo)  # #235: pedido; #237: autorização expressa (30/11)
             self.assertNotIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
         self.assertNotIn("n1_executar", escopo)
 

@@ -1,0 +1,25 @@
+{
+  "data": "2026-11-30",
+  "claude_code": "2.1.332 (Claude Code)",
+  "hook": ".claude/hooks/perguntas_boas_praticas.py (real, deste repositorio)",
+  "comando_do_modelo": "git -c user.name=T -c user.email=t@t.t commit (forma que o hook nao reconhecia antes de 30/11/2026)",
+  "execucoes_reais": 3,
+  "observacao": "execucao 1: falhou por defeito do meu pedido (o modelo usou Write em vez de Bash e nao commitou); execucao 2: idem; execucao 3 (esta evidencia): commit feito, hook bloqueou, harness rodou o Stop de novo com stop_hook_active verdadeiro; o processo ficou esperando a resposta do AskUserQuestion no modo -p e estourou 240 s",
+  "avaliacao": {
+    "ok": true,
+    "motivos": [],
+    "bloqueios": 1,
+    "execucoes_do_stop": 2,
+    "num_turns": null
+  },
+  "bloqueio": {
+    "decision": "block",
+    "menciona_AskUserQuestion": true,
+    "tamanho_do_motivo": 1216
+  },
+  "limites": [
+    "n=1",
+    "o modelo nao respondeu a pergunta (modo -p)",
+    "o estado do repositorio real nao foi exercitado: next_task.py era um stub"
+  ]
+}

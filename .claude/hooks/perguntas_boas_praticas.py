@@ -30,7 +30,9 @@ import sys
 from pathlib import Path
 
 _ASK = re.compile(r'"name"\s*:\s*"AskUserQuestion"')
-_GIT = re.compile(r"(?:^|[;&|(]|\n)\s*(?:cd\s+\S+\s*&&\s*)?git\s+(?:commit|push)\b")
+# `git commit`/`git push` com opções globais antes do subcomando (`git -c user.name=X commit`, `git -C "$DIR" push`, `git --no-pager push`): 30/11/2026, E84
+_OPCAO_GIT = r"""(?:-[cC]\s+(?:[^\s"']|"[^"]*"|'[^']*')+\s+|--[\w-]+(?:=\S+)?\s+)*"""
+_GIT = re.compile(r"(?:^|[;&|(]|\n)\s*(?:cd\s+\S+\s*&&\s*)?git\s+" + _OPCAO_GIT + r"(?:commit|push)(?![\w-])")
 _MCP_ENTREGA = frozenset({"create_pull_request", "merge_pull_request", "push_files", "create_or_update_file",
                           "update_pull_request", "delete_file"})
 
@@ -57,6 +59,8 @@ def _entrega_na_linha(linha):
 
 def _eh_pedido_do_usuario(entrada):
     if entrada.get("type") != "user" or entrada.get("isSidechain"):
+        return False
+    if entrada.get("isMeta"):  # o feedback de um hook Stop volta como entrada `user` com isMeta: não é pedido do usuário e não reinicia o turno (E84)
         return False
     conteudo = (entrada.get("message") or {}).get("content")
     if isinstance(conteudo, str):

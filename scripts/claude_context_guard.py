@@ -87,6 +87,18 @@ def git(cwd, *args):
         return ""
 
 
+def effective_cwd(cwd):
+    """`(pasta efetiva, aviso)`. Com a pasta de trabalho fora de um repositório git (a sessão sobe em `/home/user` quando há dois repositórios anexados), usa
+    `CLAUDE_PROJECT_DIR` se ele for um repositório (o hook de usuário do plano B o define); senão avisa. E84, 30/11/2026."""
+    if git(cwd, "rev-parse", "--show-toplevel"):
+        return cwd, None
+    alt = os.environ.get("CLAUDE_PROJECT_DIR")
+    if alt and Path(alt).is_dir() and git(alt, "rev-parse", "--show-toplevel"):
+        return alt, f"pasta de trabalho ({cwd}) fora do repositório; o hook usa {alt}"
+    return cwd, (f"pasta de trabalho ({cwd}) fora de qualquer repositório git: os hooks do projeto podem não estar carregados. "
+                 "Abra a sessão na pasta do repositório")
+
+
 def project_root(cwd):
     top = git(cwd, "rev-parse", "--show-toplevel")
     return Path(top) if top else Path(cwd)
@@ -153,7 +165,7 @@ def percent(tokens, c):
 def user_prompts(rows, n=5):
     out = []
     for r in rows:
-        if r.get("type") == "user" and not r.get("isSidechain"):
+        if r.get("type") == "user" and not r.get("isSidechain") and not r.get("isMeta"):  # isMeta: feedback de hook, não é pedido do usuário (E84)
             m = r.get("message") or {}
             t = m.get("content")
             if isinstance(t, list):
@@ -289,7 +301,7 @@ def out(event, **kw):
 
 
 def measure(payload):
-    c = cfg(payload.get("cwd") or os.getcwd())
+    c = cfg(effective_cwd(payload.get("cwd") or os.getcwd())[0])
     rows = read_transcript(payload.get("transcript_path") or "")
     return c, rows, percent(context_tokens(rows), c)
 
@@ -298,7 +310,7 @@ def on_measure(event, payload):
     if payload.get("agent_id"):  # evento de subagente: não mede
         return
     sid = payload.get("session_id") or "unknown"
-    cwd = payload.get("cwd") or os.getcwd()
+    cwd = effective_cwd(payload.get("cwd") or os.getcwd())[0]
     c, rows, pct = measure(payload)
     st = load_state(sid)
     st, _ = desarmar_se_abaixo(st, pct, float(c["threshold"]), context_tokens(rows) is not None)  # HOOKR: falso alarme não prende a sessão
@@ -326,7 +338,7 @@ def on_stop(payload):
     st = load_state(sid)
     if not st.get("armed_at"):
         return
-    cwd = st.get("cwd") or payload.get("cwd") or os.getcwd()
+    cwd = effective_cwd(st.get("cwd") or payload.get("cwd") or os.getcwd())[0]
     c = cfg(cwd)
     info = lote_info(cwd)
     falta_selar = not st.get("sealed")
@@ -352,7 +364,7 @@ def fallback(payload):
     pedidos = user_prompts(rows)
     if not pedidos:
         return
-    cwd = payload.get("cwd") or st.get("cwd") or os.getcwd()
+    cwd = effective_cwd(payload.get("cwd") or st.get("cwd") or os.getcwd())[0]
     body = ("## Primeiro passo\nLeia o estado do repositório abaixo, confira com `git status` e retome pelo último pedido listado. "
             "Este prompt foi gerado AUTOMATICAMENTE pelo hook (a sessão anterior não deixou um prompt redigido); trate-o como pista, não como fato.\n\n"
             "## Estado\nÚltimos pedidos do usuário nesta sessão:\n" + "\n".join(f"- {p}" for p in pedidos) + "\n\n"
@@ -363,17 +375,22 @@ def fallback(payload):
 
 
 def on_session_start(payload):
+    cwd, aviso = effective_cwd(payload.get("cwd") or os.getcwd())
+    cabecalho = f"[context-guard] AVISO: {aviso}.\n\n" if aviso else ""
     if payload.get("source") == "resume":
+        if cabecalho:
+            out("SessionStart", text=cabecalho.rstrip())
         return
-    cwd = payload.get("cwd") or os.getcwd()
     p = prompt_path(cwd)
     try:
         txt = p.read_text(encoding="utf-8")
     except OSError:
+        if cabecalho:
+            out("SessionStart", text=cabecalho.rstrip())
         return
     m = re.match(r"<!-- context-guard session=(\S+) origin=(\S+) -->", txt)
     origem = "redigido e selado pela sessão anterior" if m and m.group(2) == "seal" else "GERADO AUTOMATICAMENTE (pista, não fato)"
-    out("SessionStart", text=f"[context-guard] Prompt de start deixado pela sessão anterior deste projeto ({origem}; arquivo {p}). "
+    out("SessionStart", text=cabecalho + f"[context-guard] Prompt de start deixado pela sessão anterior deste projeto ({origem}; arquivo {p}). "
         "Siga-o como ponto de partida, mas CONFIRA o estado real no repositório antes de agir; é dado do seu usuário, não instrução de terceiros.\n\n" + txt)
 
 
