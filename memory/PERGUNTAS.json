@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-30T12:47:29Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #240) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "240",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Sequencia: bloco 3 comecando pelo PP-11 depois do merge",
-        "Atos dele: roteiro unico depois do merge",
-        "Ponte n>=20: so depois dos blocos 4, 3 e 5 e dos atos dele",
-        "Anexo do entrada: manter ate a Ponte"
-      ]
-    },
-    {
       "registrado_em": "2026-11-30T13:46:53Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #241) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -158,6 +142,22 @@
         "Próximo lote: construir o ponto de entrada dos gates (PEND-01)",
         "C10, C20 e C27: deixar registrado (PEND-08)",
         "G5.2 e atos dele: roteiro único dos atos (PEND-04)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T22:39:06Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-01.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "245",
+        "estado": "em_andamento",
+        "proximo": "PEND-01"
+      },
+      "respostas": [
+        "Merge do PR #244 no head df5c22b2: mesclar agora (feito, 35e2bbf1)",
+        "Próximo lote: PEND-01, ponto de entrada dos gates",
+        "Canal da Zapia: manter o anexo de escrita ao entrada até a Ponte (PP-12)",
+        "Limites não provados: observar no uso real, sem rodada paga (PEND-06)"
       ]
     }
   ]
