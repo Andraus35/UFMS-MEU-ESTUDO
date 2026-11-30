@@ -71,7 +71,7 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         p10 = next(o for o in WORKFLOW["owner_priorities"] if o["id"] == "P10")
         self.assertEqual(p10["estado"], "feito")
         escopo = WORKFLOW["active"]["scope"]
-        if escopo.startswith("Lote CANAL-H3-C5-C6"):
+        if escopo.startswith(("Lote CANAL-H3-C5-C6", "Lote CANAL-C6")):  # PR #238 (C6) também não toca .claude/
             # PR #236 (E82/E83): não toca .claude/; o escopo tem de dizer isso e nada mais falso (o #235 tocou .claude/ e o escopo dele dizia o contrário: A6)
             self.assertIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
         else:
