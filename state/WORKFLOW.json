@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote CANAL-C6 (RM-09, frente canal ENG com a Zapia): o N1X passa a abrir RESP eng-9NNN (E83); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
+    "scope": "Lote UNIFICAR-FILA (RM-09, planejamento): fila, ROADMAP e backlog unificados em 5 blocos validados inteiros (Ponte, Ciclo Real, Fonte e Edital, Governanca e Privacidade, Qualidade Adversarial), com gates por evidencia a aprovar por ele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
     "branch": "ccr-16273bac-c22bid",
-    "pr_number": 238,
+    "pr_number": 239,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #237 integrado em main no merge commit a794436ef991732c7238e75fe8a12c46a7ebbd3c. Frente única ativa: RM-09 (Lote CANAL-C6 (RM-09, frente canal ENG com a Zapia): o N1X passa a abrir RESP eng-9NNN (E83); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch ccr-16273bac-c22bid, PR #238. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #238 integrado em main no merge commit 0163b1e83009bb3cb85279b4c8ec701b9ebfc746. Frente única ativa: RM-09 (Lote UNIFICAR-FILA (RM-09, planejamento): fila, ROADMAP e backlog unificados em 5 blocos validados inteiros (Ponte, Ciclo Real, Fonte e Edital, Governanca e Privacidade, Qualidade Adversarial), com gates por evidencia a aprovar por ele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch ccr-16273bac-c22bid, PR #239. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 237,
-    "merge_commit_sha": "a794436ef991732c7238e75fe8a12c46a7ebbd3c"
+    "pr_number": 238,
+    "merge_commit_sha": "0163b1e83009bb3cb85279b4c8ec701b9ebfc746"
   },
   "work_queue": [
     {
