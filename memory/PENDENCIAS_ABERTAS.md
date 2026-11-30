@@ -5,9 +5,9 @@
 **Regra permanente (30/11/2026): ao fim de todo procedimento de passagem entre sessões, entregue ao proprietário o prompt da próxima sessão, completo, no chat.**
 
 ## 1. Decisões e perguntas adiadas (o guard suspendeu as perguntas automáticas aos 51% de contexto)
-1. Mesclar o PR **#239** (unificação da fila) no head vigente; o merge só sai por pedido expresso dele, citando PR e head, com CI verde nesse head exato.
-2. Aprovar os **gates** de `state/BLOCOS.json` (propostas por evidência), a ordem **4, 3, 5** e o **CM no bloco 2**.
-3. Depois do merge e da CI da `main`: abrir o PR do bloco 4. **Pedido novo dele (30/11): item `PASSAGEM-AUDITORIA`** (seção 5) é o primeiro da fila.
+1. ~~Mesclar o PR **#239**~~ **RESOLVIDO (30/11/2026):** mesclado em `main` = `12d3c509b7f19828392fa6b9b8272016db21ab7c`, CI verde (run 2689), confirmado no GitHub.
+2. ~~Aprovar os **gates** de `state/BLOCOS.json`, a ordem **4, 3, 5** e o **CM no bloco 2**~~ **RESOLVIDO (30/11/2026):** aprovados expressamente por ele na pergunta automatizada da sessão do PR #240.
+3. ~~Depois do merge e da CI da `main`: abrir o PR do bloco 4~~ **FEITO:** PR draft #240 (lote do bloco 4). **Pedido novo dele (30/11): item `PASSAGEM-AUDITORIA`** (seção 5) é o primeiro da fila.
 4. Limiares de eficiência da Ponte (tempo por comando, taxa de paradas, atos por rodada) e a escolha do PP-05 (hook recorrente ou rodadas repetidas): **dele**; nenhum valor foi inventado.
 
 ## 2. Atos do proprietário (nada disto a sessão resolve sozinha)
