@@ -1329,6 +1329,17 @@
       "optional_inputs": []
     },
     {
+      "id": "PASSAGEM-AUDITORIA",
+      "title": "Hook de contexto: o fechamento so sela depois de AUDITORIA por codigo (docs e gates, pendencias, limites e riscos em memory/PENDENCIAS_ABERTAS.md, saneamento); pedido dele 30/11",
+      "roadmap_task": "RM-00",
+      "deliverable": "docs/governanca/E90_PASSAGEM_AUDITORIA.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "toca claude_context_guard.py e .claude/ (aprovado no pedido dele); so depois do merge do #239"
+      ]
+    },
+    {
       "id": "PONTE-PROVA",
       "title": "Provar a ponte agentes internos (Tutor, Coach) -> Zapia -> Gemini Notebook de modo EFETIVO (ciclo ponta a ponta sem colagem: Tutor emite, validador e caixa, N1X, Notebook, conferencia por codigo, relatorio do Tutor e entrada consumida pelo Coach), EFICAZ (n>=20 por prompt, Wilson>=0,80 e triagem calibrada pela rubrica do E59) e EFICIENTE (tempo por comando, taxa de paradas por codigo e atos do proprietario por rodada, com limiares aprovados por ele); meta: gate C8 do E81",
       "roadmap_task": "RM-09",

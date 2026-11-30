@@ -33,7 +33,7 @@ def proximo_com_entregas(extras):
 class OrdemDaProximaSessaoTest(unittest.TestCase):
     def test_itens_novos_vem_antes_do_pp_01_e_na_ordem(self):
         k = IDS.index("PP-01")
-        self.assertEqual(IDS[k - 4:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PONTE-PROVA"])  # 30/11/2026: os hooks de sessão antes do C6; PONTE-PROVA (E85) é o fecho da ponte, depois de PP-05 e PP-06
+        self.assertEqual(IDS[k - 5:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PONTE-PROVA"])  # 30/11/2026: os hooks de sessão antes do C6; PONTE-PROVA (E85) é o fecho da ponte, depois de PP-05 e PP-06
         self.assertEqual(FILA["CANAL-C5-C6"]["depends_on"], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["depends_on"], ["CANAL-H3-OBSERVAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["deliverable"], "docs/governanca/E84_HOOKS_DE_SESSAO_VALIDADOS.md")
@@ -59,7 +59,7 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         self.assertEqual(proximo_com_entregas(set()), "CANAL-H3-OBSERVAR")
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR"}), "HOOKS-SESSAO-VALIDAR")
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"}), "CANAL-C5-C6")
-        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}), "PP-14")  # PP-11, PP-17 e PP-10 ficam sequenciados depois
+        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}), "PASSAGEM-AUDITORIA")  # pedido dele de 30/11: o hook de contexto vem antes do PP-14; PP-11 e PP-10 esperam os blocos
 
     def test_aprovacoes_de_29_11_estao_registradas_e_a_ordem_dos_blocos_vale(self):  # 30/11/2026: ordem dele por blocos (4, 3, 5)
         self.assertEqual(FILA["PP-14"]["blocking_inputs"], [])

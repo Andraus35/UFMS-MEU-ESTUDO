@@ -2,67 +2,127 @@
   "schema_version": 1,
   "natureza": "Plano: agrupa as micro tarefas de state/WORKFLOW.json em 5 blocos validados inteiros (decisao do proprietario de 30/11/2026). Nao e estado de ciclo: o item ativo, a branch e o PR continuam so em state/WORKFLOW.json. Os gates sao PROPOSTAS por evidencia (testes, CI, leitura de volta) a aprovar por ele no PR da unificacao; nenhum limiar numerico foi inventado.",
   "regra_do_lote": "Um bloco e um lote: micro tarefas coesas da mesma frente, uma por vez, no mesmo PR draft; o bloco so e 'validado' quando a entrega de validacao existe e cada gate tem evidencia. Mesclar antes de mudar de bloco (AGENTS.md).",
-  "ordem_aprovada": ["B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B5-QUALIDADE-ADVERSARIAL", "B1-PONTE", "B2-CICLO-REAL"],
+  "ordem_aprovada": [
+    "B4-GOVERNANCA-PRIVACIDADE",
+    "B3-FONTE-EDITAL",
+    "B5-QUALIDADE-ADVERSARIAL",
+    "B1-PONTE",
+    "B2-CICLO-REAL"
+  ],
   "ordem_nota": "Decisao dele (30/11/2026): blocos 4, 3 e 5 primeiro; Ponte (1) e Ciclo Real (2) avancam quando os atos e as decisoes dele chegarem (roteiro unico dos atos depois do bloco 4).",
   "blocos": [
     {
       "id": "B4-GOVERNANCA-PRIVACIDADE",
       "ordem": 1,
       "titulo": "Governanca e privacidade do repositorio publico (RM-00)",
-      "roadmap": ["RM-00"],
-      "itens": ["PP-14", "PP-17", "PP-16"],
+      "roadmap": [
+        "RM-00"
+      ],
+      "itens": [
+        "PASSAGEM-AUDITORIA",
+        "PP-14",
+        "PP-17",
+        "PP-16"
+      ],
       "gate": [
         "G4.1: nenhum e-mail pessoal em documento publico fora de uma lista FECHADA de excecoes (os textos funcionais dos hooks colados na Zapia, decisao dele de 29/11), travada por teste com contraprova (PP-14)",
         "G4.2: o hook de perguntas e o script gravam e leem o mesmo estado em PERGUNTAS.json, com testes e contraprova; observado no claude real (PP-17)",
-        "G4.3: protecao da main, CODEOWNERS e secret scanning conferidos no GitHub e registrados com data e leitura de volta; o que so ele alcanca fica como autorrelato dele (PP-16)"
+        "G4.3: protecao da main, CODEOWNERS e secret scanning conferidos no GitHub e registrados com data e leitura de volta; o que so ele alcanca fica como autorrelato dele (PP-16)",
+        "G4.4: o fechamento de sessao do hook de contexto so sela depois de auditoria por codigo (documentos e gates verdes, pendencias, limites e riscos persistidos em memory/PENDENCIAS_ABERTAS.md, saneamento), com contraprova e rodada no claude real (PASSAGEM-AUDITORIA)"
       ],
       "validacao": "docs/governanca/E88_BLOCO_GOVERNANCA_VALIDADO.md",
-      "depende_de_atos_dele": ["PP-16: acesso as configuracoes do repositorio"]
+      "depende_de_atos_dele": [
+        "PP-16: acesso as configuracoes do repositorio"
+      ]
     },
     {
       "id": "B3-FONTE-EDITAL",
       "ordem": 2,
       "titulo": "Fonte oficial e edital (RM-01)",
-      "roadmap": ["RM-01"],
-      "itens": ["PP-11", "PP-15"],
+      "roadmap": [
+        "RM-01"
+      ],
+      "itens": [
+        "PP-11",
+        "PP-15"
+      ],
       "gate": [
         "G3.1: retificacao nº 168 incorporada como fonte SEPARADA em edital/ (E61, autorizado por ele) e o cotejo do consolidado fechado: cada divergencia listada com pagina e trecho, com testes (PP-11)",
         "G3.2: a sonda FAPEC executada na CI (workflow_dispatch ou cron) com a conclusao lida de volta; mudanca observada registrada e nunca presumida (PP-15)"
       ],
       "validacao": "docs/governanca/E87_BLOCO_FONTE_EDITAL_VALIDADO.md",
-      "depende_de_atos_dele": ["PP-15: pedir o disparo da sonda ou esperar o proximo cron"]
+      "depende_de_atos_dele": [
+        "PP-15: pedir o disparo da sonda ou esperar o proximo cron"
+      ]
     },
     {
       "id": "B5-QUALIDADE-ADVERSARIAL",
       "ordem": 3,
       "titulo": "Qualidade adversarial ponta a ponta (RM-06 e RM-07)",
-      "roadmap": ["RM-06", "RM-07"],
-      "itens": ["PP-10"],
+      "roadmap": [
+        "RM-06",
+        "RM-07"
+      ],
+      "itens": [
+        "PP-10"
+      ],
       "gate": [
         "G5.1: cada cenario marcado PASS tem teste canonico ponta a ponta e evidencia (um teste unitario correlato leva so a PARTIAL, nunca a PASS); o relatorio publica quantos PASS, PARTIAL e sem teste, sem meta numerica inventada",
         "G5.2: reauditoria independente do RM-07 (tipo X): sem auditor externo o bloco fica 'executado', nao 'validado'"
       ],
       "validacao": "docs/governanca/E89_BLOCO_QUALIDADE_ADVERSARIAL_VALIDADO.md",
-      "depende_de_atos_dele": ["G5.2: auditor independente"]
+      "depende_de_atos_dele": [
+        "G5.2: auditor independente"
+      ]
     },
     {
       "id": "B1-PONTE",
       "ordem": 4,
       "titulo": "Ponte agentes internos -> Zapia -> Gemini Notebook (gate C8 do E81)",
-      "roadmap": ["RM-09"],
-      "itens": ["PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-12"],
+      "roadmap": [
+        "RM-09"
+      ],
+      "itens": [
+        "PONTE-PROVA",
+        "PP-01",
+        "PP-05",
+        "PP-06",
+        "PP-12"
+      ],
       "gate": [
         "C8 (E81): ponte provada de modo EFETIVO (ciclo ponta a ponta sem colagem, ate o Coach consumir a entrada), EFICAZ (n>=20 por prompt, Wilson>=0,80, triagem calibrada pela rubrica do E59) e EFICIENTE (tempo por comando, taxa de paradas por codigo e atos dele por rodada, com limiares aprovados por ele)"
       ],
       "validacao": "docs/governanca/E85_PROVA_DA_PONTE.md",
-      "depende_de_atos_dele": ["PP-01: rotulo da n1e no Termux", "PP-05: hook recorrente ou rodadas repetidas", "PP-06: rotulos de 30 a 50 respostas", "PP-12: revogar o anexo do entrada, revisar termos e contrato do Tutor", "limiares de eficiencia"]
+      "depende_de_atos_dele": [
+        "PP-01: rotulo da n1e no Termux",
+        "PP-05: hook recorrente ou rodadas repetidas",
+        "PP-06: rotulos de 30 a 50 respostas",
+        "PP-12: revogar o anexo do entrada, revisar termos e contrato do Tutor",
+        "limiares de eficiencia"
+      ]
     },
     {
       "id": "B2-CICLO-REAL",
       "ordem": 5,
       "titulo": "Ciclo real de estudo com dados consentidos (RM-02 a RM-05, RM-08, RM-10)",
-      "roadmap": ["RM-02", "RM-03", "RM-04", "RM-05", "RM-08", "RM-10"],
-      "itens": ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PP-07", "PP-08", "PP-09"],
+      "roadmap": [
+        "RM-02",
+        "RM-03",
+        "RM-04",
+        "RM-05",
+        "RM-08",
+        "RM-10"
+      ],
+      "itens": [
+        "PJ",
+        "RT",
+        "CM",
+        "ZAPIA-LIGAR",
+        "S22-PROVA-MIN",
+        "PP-07",
+        "PP-08",
+        "PP-09"
+      ],
       "gate": [
         "G2.1: janela do piloto (PJ) aprovada por ele citando PR e head e depois fechada; o atalho Mesclar nao vale",
         "G2.2: leitura real do desempenho no TEC (PP-07) e no Qconcursos (PP-08), so leitura, sem gravar; resultado individual nunca vai ao repositorio publico",
@@ -70,7 +130,13 @@
         "G2.4: RM-02 a RM-05, RM-08 e RM-10 so podem sair de 'implementado_nao_homologado' ou 'bloqueado' com a evidencia real deste ciclo"
       ],
       "validacao": "docs/governanca/E86_BLOCO_CICLO_REAL_VALIDADO.md",
-      "depende_de_atos_dele": ["P11: pedir a leitura do TEC", "P12: aprovar a janela do piloto (PJ)", "resultado real consentido", "pedido expresso 'Criar a tarefa S22' e um horario", "CM: identidade propria do agente e CODEOWNERS"]
+      "depende_de_atos_dele": [
+        "P11: pedir a leitura do TEC",
+        "P12: aprovar a janela do piloto (PJ)",
+        "resultado real consentido",
+        "pedido expresso 'Criar a tarefa S22' e um horario",
+        "CM: identidade propria do agente e CODEOWNERS"
+      ]
     }
   ]
 }
