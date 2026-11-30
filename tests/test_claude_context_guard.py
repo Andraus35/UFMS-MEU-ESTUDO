@@ -615,5 +615,66 @@ class InstaladorTests(Base):
         self.assertEqual(p.read_text(), "{quebrado")
 
 
+class PastaForaDoRepositorioETests(Base):
+    """E84 (30/11/2026): a sessão sobe em /home/user quando há dois repositórios anexados; o filtro do fallback ignora feedback de hook."""
+
+    def setUp(self):
+        super().setUp()
+        self.fora = Path(self.tmp.name) / "fora"  # pasta sem git
+        self.fora.mkdir()
+        self.env.pop("CLAUDE_PROJECT_DIR", None)
+
+    def hook_em(self, pasta, event, env=None, extra=None):
+        payload = {"session_id": "s1", "cwd": str(pasta), "transcript_path": str(self.tr), **(extra or {})}
+        r = subprocess.run([sys.executable, str(SCRIPT), event], input=json.dumps(payload), capture_output=True, text=True, env={**self.env, **(env or {})})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout) if r.stdout.strip() else None
+
+    def texto(self, saida):
+        return saida["hookSpecificOutput"]["additionalContext"]
+
+    def test_pasta_fora_de_repositorio_avisa_no_start_e_no_resume(self):
+        self.transcript(1000)
+        for fonte in ("startup", "resume"):
+            t = self.texto(self.hook_em(self.fora, "SessionStart", extra={"source": fonte}))
+            self.assertIn("fora de qualquer repositório git", t)
+            self.assertIn("Abra a sessão na pasta do repositório", t)
+
+    def test_pasta_dentro_do_repositorio_nao_avisa(self):  # contraprova
+        self.transcript(1000)
+        self.assertIsNone(self.hook_em(self.proj, "SessionStart", extra={"source": "resume"}))
+        self.assertIsNone(self.hook_em(self.proj, "SessionStart", extra={"source": "startup"}))
+
+    def test_project_dir_do_plano_b_vale_quando_a_pasta_esta_fora(self):
+        self.transcript(1000)
+        t = self.texto(self.hook_em(self.fora, "SessionStart", env={"CLAUDE_PROJECT_DIR": str(self.proj)}, extra={"source": "resume"}))
+        self.assertIn("fora do repositório", t)
+        self.assertNotIn("fora de qualquer repositório git", t)
+        self.assertIn(str(self.proj), t)
+
+    def test_project_dir_que_nao_e_repositorio_nao_vale(self):  # contraprova
+        self.transcript(1000)
+        t = self.texto(self.hook_em(self.fora, "SessionStart", env={"CLAUDE_PROJECT_DIR": str(self.fora)}, extra={"source": "resume"}))
+        self.assertIn("fora de qualquer repositório git", t)
+
+    def test_config_do_projeto_vale_mesmo_com_a_pasta_fora(self):
+        (self.proj / ".claude").mkdir()
+        (self.proj / ".claude" / "context-guard.json").write_text(json.dumps({"threshold": 0.1, "window_tokens": 200000}), encoding="utf-8")
+        self.transcript(30_000)  # 15% de 200k: só passa do limite se a config do projeto (10%) for lida
+        self.assertIsNone(self.hook_em(self.fora, "UserPromptSubmit"))  # sem o repositório, vale o padrão de 50%
+        o = self.hook_em(self.fora, "UserPromptSubmit", env={"CLAUDE_PROJECT_DIR": str(self.proj), "CONTEXT_GUARD_WINDOW": "200000"})
+        self.assertIn("COMECE AGORA", self.texto(o))
+
+    def test_fallback_ignora_feedback_de_hook_e_guarda_o_pedido_real(self):
+        rows = [{"type": "user", "message": {"content": "pedido real do usuario"}},
+                {"type": "user", "isMeta": True, "message": {"content": "Stop hook feedback: Canal de engenharia: ..."}},
+                {"type": "assistant", "message": {"usage": {"input_tokens": 10, "cache_read_input_tokens": 990}}}]
+        self.tr.write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+        self.run_hook("SessionEnd")
+        txt = self.prompt_files()[0].read_text(encoding="utf-8")
+        self.assertIn("pedido real do usuario", txt)
+        self.assertNotIn("Stop hook feedback", txt)
+
+
 if __name__ == "__main__":
     unittest.main()
