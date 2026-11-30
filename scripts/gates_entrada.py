@@ -41,7 +41,7 @@ except ModuleNotFoundError:  # pragma: no cover - uso como pacote
 MAX_PROPOSTA_BYTES = 65536
 TTL_SEGUNDOS = 60
 EXECUTADO, RECUSADO, REPETIDO = "EXECUTADO", "RECUSADO", "REPETIDO"
-CODIGOS = ("PROPOSTA_INVALIDA", "PROPOSTA_GRANDE_DEMAIS", "PLANO_AUSENTE", "PLANO_TARDIO", "FORA_DO_PLANO", "DESTINO_FORA_DO_PLANO",
+CODIGOS = ("PROPOSTA_INVALIDA", "PROPOSTA_GRANDE_DEMAIS", "PLANO_AUSENTE", "PLANO_TARDIO", "FORA_DO_PLANO", "DESTINO_FORA_DO_PLANO", "CHAVE_FORA_DO_PLANO",
            "VERIFICADOR_RECUSOU", "CAPACIDADE_NEGADA", "GATEWAY_RECUSOU")
 
 
@@ -182,6 +182,8 @@ def _decidir(proposta, contexto, corretor, adaptador, verificadores, gateway):
         return _recusa("FORA_DO_PLANO", "plano")
     if cmd["destination"] not in plano["destinos"]:
         return _recusa("DESTINO_FORA_DO_PLANO", "plano")
+    if "chaves" in plano and cmd["idempotency_key"] not in plano["chaves"]:  # plano com lista fechada de comandos (plano_declarado): o resto é recusado
+        return _recusa("CHAVE_FORA_DO_PLANO", "plano")
     for verificador in (verificadores_reais(contexto) if verificadores is None else verificadores):
         codigo = verificador(proposta, contexto)
         if codigo:

@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-30T15:24:43Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #242) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "242",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Mesclar 241 no head 7d7bd6c (feito, 9908d08d)",
-        "Gate G3.3 aprovado",
-        "Efeitos sem aviso na busca (E1, E2, E4, E6): aceitar o limite",
-        "Proximo: bloco 5 pelo PP-10 arquivando titulos antes"
-      ]
-    },
-    {
       "registrado_em": "2026-11-30T16:02:43Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #243) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -156,6 +140,22 @@
         "Chaves do Corretor: segredo da ação do entrada (ato dele cadastrar; nunca o modelo)",
         "Ledger do gateway: reaproveitar comandos/ledger/ do runner",
         "AGENTS.md, PRODUCT.md e agents/*.md: só depois de ligar o fluxo, com o texto exato no PR"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T23:49:35Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-01 — [P0 CRITICA] Ponto de entrada dos gates, teste ponta a ponta e ressalvas C1, C4, C17, C24.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "245",
+        "estado": "em_andamento",
+        "proximo": "PEND-01"
+      },
+      "respostas": [
+        "Ação do entrada: eu preparo o texto e o roteiro, ele aplica (ato dele)",
+        "AVISO da entrega bloqueia o efeito: manter, efeito exige ACEITA",
+        "Texto livre falso não declarado: registrar como limite (não gateável)",
+        "Merge do #245: esperar a ligação e os documentos (um lote coeso)"
       ]
     }
   ]
