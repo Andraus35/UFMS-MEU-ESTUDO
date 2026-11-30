@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B5-QUALIDADE-ADVERSARIAL (RM-06 e RM-07): PP-10 (testes adversariais ponta a ponta, sem meta numerica inventada); G5.2 depende de auditor independente; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
+    "scope": "Lote B5-QUALIDADE-ADVERSARIAL (RM-06 e RM-07): PP-10 (testes adversariais ponta a ponta; PARTIAL ou sem teste onde nao houver teste canonico); G5.2 depende de auditor externo; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
     "branch": "claude/passagem-auditoria-bloco-4-mgfacd",
-    "pr_number": 242,
+    "pr_number": 243,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #241 integrado em main no merge commit 9908d08d67d7ba93e8d12232a3f16dc316448978. Frente única ativa: RM-09 (Lote B5-QUALIDADE-ADVERSARIAL (RM-06 e RM-07): PP-10 (testes adversariais ponta a ponta, sem meta numerica inventada); G5.2 depende de auditor independente; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #242. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #242 integrado em main no merge commit 06c7e2e88ad195ae74ac55bd512e7c20fe1c01ad. Frente única ativa: RM-09 (Lote B5-QUALIDADE-ADVERSARIAL (RM-06 e RM-07): PP-10 (testes adversariais ponta a ponta; PARTIAL ou sem teste onde nao houver teste canonico); G5.2 depende de auditor externo; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #243. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 241,
-    "merge_commit_sha": "9908d08d67d7ba93e8d12232a3f16dc316448978"
+    "pr_number": 242,
+    "merge_commit_sha": "06c7e2e88ad195ae74ac55bd512e7c20fe1c01ad"
   },
   "work_queue": [
     {
