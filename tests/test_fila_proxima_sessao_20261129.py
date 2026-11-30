@@ -61,19 +61,19 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"}), "CANAL-C5-C6")
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}), "PP-14")  # PP-11, PP-17 e PP-10 ficam sequenciados depois
 
-    def test_aprovacoes_de_29_11_estao_registradas_no_bloqueio_e_so_o_pp_14_esta_livre(self):
+    def test_aprovacoes_de_29_11_estao_registradas_e_a_ordem_dos_blocos_vale(self):  # 30/11/2026: ordem dele por blocos (4, 3, 5)
         self.assertEqual(FILA["PP-14"]["blocking_inputs"], [])
-        for k in ("PP-11", "PP-17", "PP-10"):
-            self.assertTrue(FILA[k]["blocking_inputs"], k)
-            self.assertIn("29/11/2026", FILA[k]["blocking_inputs"][0], k)
-        self.assertIn("aprovado por ele", FILA["PP-11"]["blocking_inputs"][0])
-        self.assertIn("aprovado por ele", FILA["PP-17"]["blocking_inputs"][0])
-        self.assertIn(".claude/", FILA["PP-17"]["blocking_inputs"][0])
+        self.assertEqual(FILA["PP-17"]["blocking_inputs"], [])  # aprovado em 29/11 (toca .claude/): livre depois do PP-14, no mesmo bloco 4
+        self.assertEqual(FILA["PP-17"]["depends_on"], ["PP-14"])
+        self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-17"]["optional_inputs"][0])
+        self.assertIn(".claude/", FILA["PP-17"]["optional_inputs"][0])
+        self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-11"]["blocking_inputs"][0])
+        self.assertIn("Bloco 4", FILA["PP-11"]["blocking_inputs"][0])
         self.assertIn("edital/", FILA["PP-11"]["blocking_inputs"][0])
 
-    def test_pp_10_aguarda_os_tres_e_a_ordem_fica_na_fila(self):
-        self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está no bloqueio
-        self.assertIn("PP-14, PP-11 e PP-17", FILA["PP-10"]["blocking_inputs"][0])
+    def test_pp_10_aguarda_os_blocos_4_e_3(self):
+        self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está no bloqueio e em state/BLOCOS.json
+        self.assertIn("Blocos 4 e 3", FILA["PP-10"]["blocking_inputs"][0])
 
     def test_p10_esta_feito_e_o_escopo_ativo_nao_nega_o_que_foi_tocado(self):
         p10 = next(o for o in WORKFLOW["owner_priorities"] if o["id"] == "P10")

@@ -1463,7 +1463,7 @@
       "deliverable": "docs/governanca/E71_ADVERSARIAIS_PONTA_A_PONTA.md",
       "depends_on": [],
       "blocking_inputs": [
-        "ordem dele (29/11/2026): so depois de PP-14, PP-11 e PP-17"
+        "ordem dele de 30/11/2026 (blocos): so depois dos Blocos 4 e 3 validados (E88 e E87)"
       ],
       "optional_inputs": []
     },
@@ -1474,7 +1474,7 @@
       "deliverable": "docs/governanca/E72_INCORPORACAO_RETIFICACAO_168.md",
       "depends_on": [],
       "blocking_inputs": [
-        "aprovado por ele em 29/11/2026; so depois do merge do PP-14 (ordem dele: PP-14, PP-11, PP-17; um PR por vez); escreve em edital/ (E61)"
+        "aprovado por ele em 29/11/2026; ordem dele de 30/11 (blocos): so depois do Bloco 4 validado (E88: PP-14, PP-17, PP-16); escreve em edital/ (E61)"
       ],
       "optional_inputs": []
     },
@@ -1538,18 +1538,20 @@
       "title": "Corrigir o estado gravado em PERGUNTAS.json (hook e script juntos)",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E77_ESTADO_DAS_PERGUNTAS.md",
-      "depends_on": [],
-      "blocking_inputs": [
-        "aprovado por ele em 29/11/2026; so depois do merge do PP-11 (ordem dele: PP-14, PP-11, PP-17; um PR por vez); toca .claude/"
+      "depends_on": [
+        "PP-14"
       ],
-      "optional_inputs": []
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "aprovado por ele em 29/11/2026; toca .claude/ (autorizado); depois do PP-14 (bloco 4, ordem dele de 30/11)"
+      ]
     }
   ],
   "owner_priorities": [
     {
       "rank": 1,
       "id": "P1",
-      "ato": "Trazer a resposta da Zapia à Z1 (o prompt já foi enviado por ele em 18/11, com a frase AUTORIZO TEC-EXPORT-1 escrita por ele; relato dele; a resposta ainda não chegou), editada sem dado pessoal",
+      "ato": "Trazer a resposta da Zapia à Z1 (o prompt já foi enviado por ele em 18/11, com a frase AUTORIZO TEC-EXPORT-1 escrita por ele; rela … [arq-20261130]",
       "destrava": "Mostra se a Zapia alcança o relatório do TEC; define o formato real da … [arq-20261129]",
       "destrava_itens": [
         "L2",
@@ -1648,7 +1650,7 @@
     {
       "rank": 8,
       "id": "P8",
-      "ato": "Remover ufms-meu-estudo-entrada do Claude GitHub App (https://github.com/apps/claude/installations/select_target); a leitura foi concedida só para o diagnóstico",
+      "ato": "Remover ufms-meu-estudo-entrada do Claude GitHub App (https://github.com/apps/claude/installations/select_target); a leitura foi c … [arq-20261130]",
       "destrava": "Fecha a exceção de acesso antes de o piloto trazer resultado real para a fila; nunca valeu para dados",
       "destrava_itens": [
         "E7"
@@ -1663,7 +1665,7 @@
     {
       "rank": 9,
       "id": "P9",
-      "ato": "Renovar zapia_dados e zapia token antes do piloto (vencimento relatado em 18/12/2026; aviso de renovação em 04/12/2026, S14-R15); o pré-voo exige validade maior que a janela de 24 h mais 7 dias",
+      "ato": "Renovar zapia_dados e zapia token antes do piloto (vencimento relatado em 18/12/2026; aviso de renovação em 04/12/2026, S14-R15); … [arq-20261130]",
       "destrava": "Sem a renovação o piloto esbarra na margem do pré-voo e o hook de entrega final expira em 18/12/2026",
       "destrava_itens": [
         "PJ"
