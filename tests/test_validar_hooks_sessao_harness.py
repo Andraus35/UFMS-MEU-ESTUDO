@@ -75,6 +75,26 @@ class GuardTest(unittest.TestCase):
         self.assertFalse(v.avaliar_guard(self.ESTADO, [])["ok"])
 
 
+class PerguntasPersistidoTest(unittest.TestCase):
+    """PP-17: avaliação pura da rodada real em que o estado vem do script e o hook não pode repetir a pergunta."""
+
+    def test_hook_rodou_e_nao_bloqueou(self):
+        r = v.avaliar_perguntas_persistido("", ENT)
+        self.assertTrue(r["ok"], r)
+
+    def test_bloqueio_apesar_do_registro_falha(self):  # contraprova
+        r = v.avaliar_perguntas_persistido(BLOQ, ENT)
+        self.assertFalse(r["ok"])
+        self.assertTrue(any("não reconheceu o mesmo estado" in m for m in r["motivos"]))
+
+    def test_hook_que_nunca_rodou_falha(self):
+        self.assertFalse(v.avaliar_perguntas_persistido("", "")["ok"])
+
+    def test_modo_esta_no_cli(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts/validar_hooks_sessao_harness.py"), "--help"], capture_output=True, text=True, timeout=30)
+        self.assertIn("perguntas-persistido", r.stdout)
+
+
 class PassagemTest(unittest.TestCase):
     """E90: avaliação pura da rodada `--executar passagem` (a rodada real custa tokens e não entra na suíte)."""
     OK = {"pct": 0.01, "armed_at": 1.0, "sealed": True, "entregue": True}

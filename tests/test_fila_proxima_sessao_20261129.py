@@ -14,7 +14,7 @@ import next_task  # noqa: E402
 WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
 FILA = {i["id"]: i for i in WORKFLOW["work_queue"]}
 IDS = [i["id"] for i in WORKFLOW["work_queue"]]
-SIMULADOS = {"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PP-14"}  # a sequência é simulada do zero, mesmo depois de a entrega real existir (E82 existe desde 29/11/2026)
+SIMULADOS = {"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PP-14", "PP-17"}  # a sequência é simulada do zero, mesmo depois de a entrega real existir (E82 existe desde 29/11/2026)
 
 
 def proximo_com_entregas(extras):

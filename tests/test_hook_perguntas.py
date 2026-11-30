@@ -364,8 +364,12 @@ class FronteirasTest(unittest.TestCase):
                          "GH_TOKEN", "DADOS_TOKEN", "shell=True", "eval(", "exec("):
             self.assertNotIn(proibido, fonte)
         self.assertIsNone(re.search(r"open\([^)]*['\"][wax]", fonte))  # nenhuma abertura para escrita
-        self.assertEqual(fonte.count("subprocess.run("), 1)  # só scripts/next_task.py, com tempo limite
-        self.assertIn("timeout=10", fonte)
+        self.assertEqual(fonte.count("subprocess.run("), 0)  # PP-17: quem roda o scripts/next_task.py é o módulo único estado_perguntas
+        modulo = (ROOT / "scripts" / "estado_perguntas.py").read_text(encoding="utf-8")
+        self.assertEqual(modulo.count("subprocess.run("), 1)  # só scripts/next_task.py, com tempo limite
+        self.assertIn("timeout", modulo)
+        for proibido in ("urllib", "socket", "shell=True", ".write_text(", "os.environ["):
+            self.assertNotIn(proibido, modulo)
 
     def test_ordem_da_sequencia_esta_no_texto_do_bloqueio(self):
         fonte = SCRIPT.read_text(encoding="utf-8")

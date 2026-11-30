@@ -81,8 +81,8 @@ class BlocosTest(unittest.TestCase):
         self.assertEqual(d["itens_sem_bloco"], [])
         self.assertEqual([b["id"] for b in d["blocos"]], IDS_BLOCOS)
         self.assertTrue(all(b["validado"] is False for b in d["blocos"]))  # nenhum bloco tem a entrega de validação ainda
-        self.assertEqual(d["blocos"][0]["livres"], [fila["proximo"]["id"]])  # PASSAGEM-AUDITORIA (E90) entregue em 30/11: PP-14 (E74) também entregue: só o PP-17 está livre; PP-16 depende de ato dele
-        self.assertEqual(fila["proximo"]["id"], fila_helper.PROXIMO_ESPERADO)
+        self.assertEqual(d["blocos"][0]["livres"], [])  # E90, E74 e E77 entregues em 30/11: no bloco 4 só resta o PP-16, que depende de ato dele
+        self.assertEqual(fila_helper.id_do_proximo(fila), fila_helper.PROXIMO_ESPERADO)
 
     def test_item_esperando_dependencia_nao_e_livre(self):  # RT depende do PJ, CM do RT: não são "livres" só por não terem bloqueio declarado
         b2 = next(b for b in next_task.compute(ROOT)["blocos"]["blocos"] if b["id"] == "B2-CICLO-REAL")
@@ -93,12 +93,12 @@ class BlocosTest(unittest.TestCase):
     # contraprovas da validação pura
     def test_item_pendente_sem_bloco_reprova(self):
         b = copy.deepcopy(BLOCOS)
-        b["blocos"][0]["itens"].remove("PP-17")
-        self.assertTrue(any("sem bloco: PP-17" in e for e in validar(b, WORKFLOW, fila_helper.PENDENTES_ESPERADOS)))
+        b["blocos"][0]["itens"].remove("PP-16")
+        self.assertTrue(any("sem bloco: PP-16" in e for e in validar(b, WORKFLOW, fila_helper.PENDENTES_ESPERADOS)))
 
     def test_item_em_dois_blocos_reprova(self):
         b = copy.deepcopy(BLOCOS)
-        b["blocos"][1]["itens"].append("PP-17")
+        b["blocos"][1]["itens"].append("PP-16")
         self.assertTrue(any("dois blocos" in e for e in validar(b, WORKFLOW, fila_helper.PENDENTES_ESPERADOS)))
 
     def test_item_inexistente_na_fila_reprova(self):
@@ -123,7 +123,7 @@ class BlocosTest(unittest.TestCase):
             raiz = Path(d)
             (raiz / "state").mkdir()
             (raiz / "state/BLOCOS.json").write_text(json.dumps(BLOCOS), encoding="utf-8")
-            fila = {"feitos": [], "pendentes": ["PP-17"], "bloqueados": []}
+            fila = {"feitos": [], "pendentes": ["PP-16"], "bloqueados": []}
             self.assertFalse(next_task.blocos_status(raiz, fila, WORKFLOW)["blocos"][0]["validado"])
             alvo = raiz / BLOCOS["blocos"][0]["validacao"]
             alvo.parent.mkdir(parents=True)

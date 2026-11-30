@@ -6,6 +6,9 @@ confere, por arquivos de registro do próprio hook, o que o harness fez. Não im
 
   PERGUNTAS (`--executar perguntas`): o modelo faz um `git -c user.name=T -c user.email=t@t commit` (a forma que o hook NÃO reconhecia antes de 30/11/2026); o hook Stop deve
       reconhecer a entrega, BLOQUEAR pedindo AskUserQuestion, e o harness deve RESPEITAR o bloqueio (o turno continua: `num_turns` >= 2).
+  PERGUNTAS-PERSISTIDO (`--executar perguntas-persistido`, PP-17/E77): o estado é gravado pelo script REAL (`registrar_perguntas.py`) e lido pelo hook REAL, que usam o mesmo módulo;
+      o modelo faz o mesmo commit da rodada acima e o hook, que sem registro BLOQUEIA, agora NÃO deve bloquear (mesmo estado já perguntado, em "sessão nova": o processo
+      do `claude` não conhece a conversa que gerou o registro). A contraprova (sem registro, bloqueia) é a rodada `perguntas`.
   GUARD (`--executar guard`): limite minúsculo num projeto temporário (a regra do projeto real NÃO muda). O guard deve MEDIR o `usage` do transcript real e armar (`armed_at`,
       `pct` > 0), impor o fim do turno (`stop_blocks` >= 1 ou prompt selado) e deixar um prompt de start (selado pelo modelo ou fallback do SessionEnd).
 
@@ -66,6 +69,18 @@ def avaliar_perguntas(saida_do_hook: str, entrada_do_hook: str, num_turns) -> di
     if bloq and not continuou:
         motivos.append("não há prova de que o harness respeitou o bloqueio (num_turns < 2)")
     return {"ok": not motivos, "motivos": motivos, "bloqueios": len(bloq), "execucoes_do_stop": paradas, "num_turns": num_turns}
+
+
+def avaliar_perguntas_persistido(saida_do_hook: str, entrada_do_hook: str) -> dict:
+    """Pura. O hook rodou (há entrada) e NÃO bloqueou: o estado gravado pelo script real foi lido e reconhecido como o mesmo."""
+    motivos = []
+    paradas = len([l for l in entrada_do_hook.splitlines() if l.strip()])
+    if paradas == 0:
+        motivos.append("o hook Stop nunca rodou")
+    bloq = _bloqueios(saida_do_hook)
+    if bloq:
+        motivos.append("o hook bloqueou apesar do estado registrado pelo script (não reconheceu o mesmo estado)")
+    return {"ok": not motivos, "motivos": motivos, "bloqueios": len(bloq), "execucoes_do_stop": paradas}
 
 
 def avaliar_guard(estado: dict, prompts: list) -> dict:
@@ -144,6 +159,39 @@ def executar_perguntas(claude_bin="claude", timeout=240, manter=False) -> dict:
         res = avaliar_perguntas(sai.read_text(encoding="utf-8") if sai.exists() else "", ent.read_text(encoding="utf-8"), turnos)
         res["custo_usd"] = custo
         res["tempo_esgotado"] = estouro
+        if manter:
+            res["tmp"] = str(tmp)
+        return res
+    finally:
+        if not manter:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+def executar_perguntas_persistido(claude_bin="claude", timeout=240, manter=False) -> dict:
+    tmp = Path(tempfile.mkdtemp(prefix="hpers-"))
+    try:
+        proj = tmp / "proj"
+        (proj / "scripts").mkdir(parents=True)
+        (proj / "scripts/next_task.py").write_text(STUB_NEXT_TASK, encoding="utf-8")
+        shutil.copy(ROOT / "scripts/estado_perguntas.py", proj / "scripts/estado_perguntas.py")
+        shutil.copy(ROOT / "scripts/registrar_perguntas.py", proj / "scripts/registrar_perguntas.py")
+        _git_init(proj)
+        reg = subprocess.run([sys.executable, "scripts/registrar_perguntas.py", "--root", str(proj), "--resposta", "pergunta: resposta"], cwd=proj, capture_output=True, text=True, timeout=30)
+        if reg.returncode != 0:
+            raise RuntimeError("o script real recusou registrar: " + reg.stderr.strip()[:200])
+        ent, sai = tmp / "entrada.log", tmp / "saida.log"
+        cmd = (f"env CLAUDE_PROJECT_DIR={proj} CONTEXT_GUARD_HOME={tmp / 'home'} sh -c "
+               f"'tee -a {ent} | python3 {HOOK_PERGUNTAS} | tee -a {sai}'")
+        (proj / ".claude").mkdir()
+        (proj / ".claude/settings.json").write_text(json.dumps({"hooks": {"Stop": [{"hooks": [{"type": "command", "command": cmd, "timeout": 20}]}]}}, indent=1), encoding="utf-8")
+        try:
+            r, turnos, custo = _claude(claude_bin, PEDIDO_PERGUNTAS, proj, timeout, 8)
+        except subprocess.TimeoutExpired:
+            r, turnos, custo = None, None, None
+        if not ent.exists():
+            raise RuntimeError("o hook Stop nunca rodou" + ("" if r is None else f" (código {r.returncode}): {r.stderr.strip()[:300]}"))
+        res = avaliar_perguntas_persistido(sai.read_text(encoding="utf-8") if sai.exists() else "", ent.read_text(encoding="utf-8"))
+        res["num_turns"], res["custo_usd"] = turnos, custo
         if manter:
             res["tmp"] = str(tmp)
         return res
@@ -233,7 +281,7 @@ def executar_passagem(claude_bin="claude", timeout=420, manter=False, com_dica=T
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--executar", choices=("perguntas", "guard", "passagem", "passagem-recusa"), help="roda o Claude Code real (usa rede e credencial; custa tokens)")
+    g.add_argument("--executar", choices=("perguntas", "perguntas-persistido", "guard", "passagem", "passagem-recusa"), help="roda o Claude Code real (usa rede e credencial; custa tokens)")
     g.add_argument("--avaliar-estado", metavar="ARQUIVO", help="avalia um estado do guard já existente (só lê)")
     ap.add_argument("--claude", default=os.environ.get("CLAUDE_BIN", "claude"))
     ap.add_argument("--manter", action="store_true", help="não apaga o projeto temporário (diagnóstico)")
@@ -242,7 +290,7 @@ def main(argv=None) -> int:
         if a.avaliar_estado:
             res = avaliar_guard(json.loads(Path(a.avaliar_estado).read_text(encoding="utf-8")), [])
         else:
-            res = {"perguntas": executar_perguntas, "guard": executar_guard, "passagem": executar_passagem, "passagem-recusa": lambda c, manter: executar_passagem(c, manter=manter, com_dica=False)}[a.executar](a.claude, manter=a.manter)
+            res = {"perguntas": executar_perguntas, "perguntas-persistido": executar_perguntas_persistido, "guard": executar_guard, "passagem": executar_passagem, "passagem-recusa": lambda c, manter: executar_passagem(c, manter=manter, com_dica=False)}[a.executar](a.claude, manter=a.manter)
     except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as exc:
         print("FALHA: " + str(exc), file=sys.stderr)
         return 1
