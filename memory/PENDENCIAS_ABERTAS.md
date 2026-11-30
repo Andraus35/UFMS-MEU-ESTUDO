@@ -1,0 +1,42 @@
+# Pendências abertas, limites e saneamento entre sessões (registro de passagem; atualizado em 30/11/2026)
+
+**Para que serve:** o hook de contexto (`scripts/claude_context_guard.py`) sela um prompt de start que mora **só no container** (`~/.claude/handoffs/`, some se ele for reclamado). Este arquivo é a cópia **versionada** de tudo o que a sessão cedente deixou sem resolver: **nada que está aqui pode ser descartado sem ser resolvido ou decidido pelo proprietário**. A fila viva continua em `state/WORKFLOW.json` e o plano em `state/BLOCOS.json`; este arquivo **não repete** os itens da fila (ver `python scripts/next_task.py`): registra o que a fila não guarda. Dados de Zapia e Notebook são autorrelato (confiança B).
+
+**Regra permanente (30/11/2026): ao fim de todo procedimento de passagem entre sessões, entregue ao proprietário o prompt da próxima sessão, completo, no chat.**
+
+## 1. Decisões e perguntas adiadas (o guard suspendeu as perguntas automáticas aos 51% de contexto)
+1. Mesclar o PR **#239** (unificação da fila) no head vigente; o merge só sai por pedido expresso dele, citando PR e head, com CI verde nesse head exato.
+2. Aprovar os **gates** de `state/BLOCOS.json` (propostas por evidência), a ordem **4, 3, 5** e o **CM no bloco 2**.
+3. Depois do merge e da CI da `main`: abrir o PR do bloco 4. **Pedido novo dele (30/11): item `PASSAGEM-AUDITORIA`** (seção 5) é o primeiro da fila.
+4. Limiares de eficiência da Ponte (tempo por comando, taxa de paradas, atos por rodada) e a escolha do PP-05 (hook recorrente ou rodadas repetidas): **dele**; nenhum valor foi inventado.
+
+## 2. Atos do proprietário (nada disto a sessão resolve sozinha)
+Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável da pasta de trabalho virar `/home/user`); **P11** (leitura do desempenho real no TEC, só leitura); **P12** (janela do piloto; o atalho "Mesclar" não vale); **PP-01** (rótulo formal da n1e, Termux); revisar termos e contrato do Tutor (PP-12); rubrica de 30 a 50 respostas (PP-06); acesso às configurações do repositório (PP-16); pedido para disparar a sonda FAPEC (PP-15); pedido expresso "Criar a tarefa S22" e um horário.
+
+## 3. Limites e o que NÃO está provado (consolidado; fontes entre parênteses)
+- A ponte Tutor → Zapia → Gemini → Coach: **n = 1 por prompt** (G4 exige n ≥ 20), autorrelato B; rodada `n1i`: 1 de 3 conferida (fonte recusada por `SEM_CITACAO_ABERTA`, questão parada por `CONTA_ERRADA`, causa desconhecida) (E83, E83A).
+- O **despertar** da rotina pelo `RESP eng-9NNN` **não foi observado**; ela confere ids de ENG, não a rodada N1X (E83).
+- O Coach **não consumiu** a entrada gerada; a fidelidade pedagógica não foi medida (E83A).
+- **Guard de contexto:** atuou ao vivo aos 51,4% (armou, `seal` aceito); **não observados** o `Stop` bloqueado no limite real e a entrega do prompt selado a uma sessão nova; a janela real é ≥ ~514 mil tokens (se é 1M exato, não verificado) (E84).
+- Hook de perguntas: provado no `claude` real só com `next_task.py` falso e sem resposta do modelo; n = 1 (E84). A R2 do hook do canal é heurística de frases (E80, E81).
+- A Zapia não lembra de execuções, inventa códigos de parada e já perdeu ativações por e-mail (2 de 6) (E81).
+- Gaps conhecidos **não corrigidos**: "fatos do git" do fallback do guard dizem `(sem git)` em repositório sem commit; o conferidor exige citação na fonte, mas o hook diz "sem citação não é erro" (E83).
+- Classificação por bloco é minha, por tema; **os 117 itens da fila não foram lidos inteiros** (auditoria de 30/11).
+
+## 4. Riscos e saneamento
+- **Só no container (perde-se ao reclamar):** `~/.claude/settings.json` (plano B; regenerável com `python scripts/hooks_usuario_plano_b.py --apply`) e `~/.claude/handoffs/` (prompt selado). Nada disso é fonte de verdade.
+- **`state/WORKFLOW.json` com 62,9 KB de 63,5 KB** (limite do START): o próximo item de fila exige arquivar títulos de itens já feitos (`ARQUIVO_TITULOS_WORKFLOW_*.md`, texto integral preservado).
+- **`entrada` (privado):** 3 branches `claude/adoring-turing-*` e **54 issues abertas** (ASK 2, ENG 21, N1X 10, RESP 18, SINAL 3): triagem é decisão dele; **não abrir issue `SINAL`; não fechar nem comentar a #36**.
+- **Repositório:** as branches `archive/pre-saneamento-20261105/*` são arquivo intencional; `deferred_pull_requests` e P1 a P10 ficam no WORKFLOW porque gate e testes os leem.
+- **Hooks da Zapia (autorrelato B):** ENG `9f622bbf`, ASK `5f3b9d88` (mantido por decisão dele), N1X `6894e510` (atualizado em 30/11, 3933 caracteres); `4860379b` e `74931572` desabilitados. Nunca pôr marcadores `{{…}}` em texto de hook.
+- **Armadilhas:** `claude_context_guard_install.py` **não tem `--help` (instala)**; sem `(#N)` no assunto de commit da branch; abrir o PR seguinte só depois da CI da `main`; nunca `preparar` depois do `colocar`; não tocar `agents/`, `AGENTS.md`, `PRODUCT.md`.
+- Limpo em 30/11: rascunhos de `/tmp/claude-0` e os diretórios de kit `n1h` e `n1i` (os `meta.json` conferidos idênticos aos do `entrada`).
+
+## 5. Pedido do proprietário (30/11/2026) para o hook de contexto: item `PASSAGEM-AUDITORIA` (primeiro da fila, depois do merge do #239)
+Hoje o guard só **manda** persistir e **sela** um prompt validado por forma (3 seções, tamanho mínimo, fatos do git anexados); não verifica documentos, limites nem pendências, e o prompt fica só no container. O que o proprietário quer: o fechamento passa a ser **primeiro uma auditoria**, nesta ordem, com verificação por código:
+1. **Atualização documental:** `bootstrap --mode engineering`, `single_flow_gate`, `governance_sync_gate`, `doc_cohesion` e `roadmap_gate` verdes; ponteiro do HANDOFF coerente com a `main` e com o PR ativo.
+2. **Persistência inter sessões** de limites, pendências e riscos: este arquivo atualizado e conferido (cada item da fila pendente, cada ato dele e cada "não provado" ou está aqui/na fila, ou o selo é recusado).
+3. **Saneamento:** árvore limpa e enviada, sem artefato só do container que importe, sem item "resolvido" sem entrega.
+4. Só então **selar** o prompt, que deve apontar para este arquivo.
+5. **Entregar o prompt ao proprietário no chat** (regra permanente dele, 30/11/2026): ao fim de todo procedimento de passagem, a sessão cedente cola o texto do prompt selado na resposta final, completo e em bloco de código, além de gravá-lo; sem isso a passagem não está concluída.
+Pontos de código previstos (a decidir no PR próprio, com aprovação dele para `scripts/claude_context_guard.py` e `.claude/`): `seal` com gates configuráveis no `.claude/context-guard.json`, um script de auditoria de passagem do projeto, teste com contraprova e uma rodada no `claude` real. **Não implementado nesta sessão** (regra: uma frente por PR; o #239 ainda está aberto).

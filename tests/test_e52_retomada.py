@@ -12,6 +12,8 @@ HANDOFF = (ROOT / "memory/HANDOFF.md").read_text(encoding="utf-8")
 WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import canal_engenharia as ce  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fila_helper  # noqa: E402  auxiliar único da fila
 
 
 class RetomadaE52Test(unittest.TestCase):
@@ -59,7 +61,7 @@ class RetomadaE52Test(unittest.TestCase):
     def test_o_proximo_item_liberado_e_o_do_n1_e_os_novos_ficam_bloqueados(self):
         saida = subprocess.run([sys.executable, "scripts/next_task.py"], cwd=ROOT, capture_output=True, text=True, timeout=60)
         fila = json.loads(saida.stdout)["fila"]
-        self.assertEqual(fila["proximo"]["id"], "PP-14")  # 30/11/2026 (E83: C5 e C6 entregues; antes, E82 e E84) (decisao dele: validar os 2 hooks antes do C6); 29/11/2026 (E82: CANAL-H3-OBSERVAR entregue, H3 observado): 1ª tarefa da sessão nova (E81); PP-02 e PP-03 entregues (E63 e E64); a n1e fechou o N1-RODADA-5 (E60_N1_RODADA_5, 29/11/2026); o próximo liberado é o hook v7 da fila da ponte
+        self.assertEqual(fila["proximo"]["id"], fila_helper.PROXIMO_ESPERADO)  # a expectativa mora em tests/fila_helper.py (auxiliar único)
         self.assertNotIn("ENG-V10-HOOK", [b["id"] for b in fila["bloqueados"]])  # provado (E53)
 
     def test_o_workflow_cabe_no_limite_do_start(self):

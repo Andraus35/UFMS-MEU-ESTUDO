@@ -108,10 +108,36 @@ def owner_priorities(workflow: dict) -> list:
              "depende_de": i.get("depende_de", []), "esforco": i.get("esforco")} for i in sorted(pendentes, key=lambda x: x.get("rank", 0))]
 
 
+def blocos_status(root: Path, fila: dict, workflow: dict | None = None) -> dict:
+    """Projeção dos 5 blocos de `state/BLOCOS.json` (plano aprovado em 30/11/2026): por bloco, quantos itens estão feitos, pendentes e bloqueados e se a entrega de VALIDAÇÃO do bloco
+    existe. O bloco só vale como validado com essa entrega; os gates são propostas por evidência. Arquivo ausente ou ilegível: `{}` (não quebra o START)."""
+    try:
+        dados = json.loads((root / "state/BLOCOS.json").read_text(encoding="utf-8"))
+        blocos = sorted(dados["blocos"], key=lambda b: b["ordem"])
+    except (OSError, KeyError, TypeError, ValueError):
+        return {}
+    feitos, pend = set(fila.get("feitos", [])), set(fila.get("pendentes", []))
+    bloqueados = {b["id"] for b in fila.get("bloqueados", [])}
+    deps = {i["id"]: i.get("depends_on", []) for i in (workflow or {}).get("work_queue", []) if isinstance(i, dict) and "id" in i}
+    out, proximo = [], None
+    for b in blocos:
+        itens = b.get("itens", [])
+        validado = (root / b["validacao"]).is_file()
+        aberto = [i for i in itens if i in pend]
+        livres = [i for i in aberto if i not in bloqueados and all(d in feitos for d in deps.get(i, []))]  # livre = sem bloqueio declarado e com as dependências feitas
+        out.append({"id": b["id"], "ordem": b["ordem"], "titulo": b["titulo"], "validado": validado, "itens": len(itens),
+                    "pendentes": aberto, "bloqueados": [i for i in aberto if i in bloqueados], "esperando_dependencia": [i for i in aberto if i not in bloqueados and i not in livres], "livres": livres, "gates": len(b.get("gate", [])), "validacao": b["validacao"]})
+        if proximo is None and not validado and aberto:
+            proximo = b["id"]
+    return {"ordem_aprovada": dados.get("ordem_aprovada"), "bloco_em_foco": proximo, "blocos": out,
+            "itens_sem_bloco": sorted(pend - {i for b in blocos for i in b.get("itens", [])}), "feitos_fora_de_bloco_nao_contam": len(feitos)}
+
+
 def compute(root=ROOT) -> dict:
     root = Path(root)
     workflow = json.loads((root / "state/WORKFLOW.json").read_text(encoding="utf-8"))
-    return {"ciclo": cycle_status(root, workflow), "fila": queue_status(root, workflow),
+    fila = queue_status(root, workflow)
+    return {"ciclo": cycle_status(root, workflow), "fila": fila, "blocos": blocos_status(root, fila, workflow),
             "desbloqueios_do_proprietario": owner_priorities(workflow),
             "limite": "Leitura local; confirmar no GitHub autenticado em caso de dúvida (AGENTS.md, regra pós-merge)."}
 

@@ -33,7 +33,7 @@ def proximo_com_entregas(extras):
 class OrdemDaProximaSessaoTest(unittest.TestCase):
     def test_itens_novos_vem_antes_do_pp_01_e_na_ordem(self):
         k = IDS.index("PP-01")
-        self.assertEqual(IDS[k - 4:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PONTE-PROVA"])  # 30/11/2026: os hooks de sessão antes do C6; PONTE-PROVA (E85) é o fecho da ponte, depois de PP-05 e PP-06
+        self.assertEqual(IDS[k - 5:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PONTE-PROVA"])  # 30/11/2026: os hooks de sessão antes do C6; PONTE-PROVA (E85) é o fecho da ponte, depois de PP-05 e PP-06
         self.assertEqual(FILA["CANAL-C5-C6"]["depends_on"], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["depends_on"], ["CANAL-H3-OBSERVAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["deliverable"], "docs/governanca/E84_HOOKS_DE_SESSAO_VALIDADOS.md")
@@ -59,27 +59,27 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         self.assertEqual(proximo_com_entregas(set()), "CANAL-H3-OBSERVAR")
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR"}), "HOOKS-SESSAO-VALIDAR")
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"}), "CANAL-C5-C6")
-        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}), "PP-14")  # PP-11, PP-17 e PP-10 ficam sequenciados depois
+        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}), "PASSAGEM-AUDITORIA")  # pedido dele de 30/11: o hook de contexto vem antes do PP-14; PP-11 e PP-10 esperam os blocos
 
-    def test_aprovacoes_de_29_11_estao_registradas_no_bloqueio_e_so_o_pp_14_esta_livre(self):
+    def test_aprovacoes_de_29_11_estao_registradas_e_a_ordem_dos_blocos_vale(self):  # 30/11/2026: ordem dele por blocos (4, 3, 5)
         self.assertEqual(FILA["PP-14"]["blocking_inputs"], [])
-        for k in ("PP-11", "PP-17", "PP-10"):
-            self.assertTrue(FILA[k]["blocking_inputs"], k)
-            self.assertIn("29/11/2026", FILA[k]["blocking_inputs"][0], k)
-        self.assertIn("aprovado por ele", FILA["PP-11"]["blocking_inputs"][0])
-        self.assertIn("aprovado por ele", FILA["PP-17"]["blocking_inputs"][0])
-        self.assertIn(".claude/", FILA["PP-17"]["blocking_inputs"][0])
+        self.assertEqual(FILA["PP-17"]["blocking_inputs"], [])  # aprovado em 29/11 (toca .claude/): livre depois do PP-14, no mesmo bloco 4
+        self.assertEqual(FILA["PP-17"]["depends_on"], ["PP-14"])
+        self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-17"]["optional_inputs"][0])
+        self.assertIn(".claude/", FILA["PP-17"]["optional_inputs"][0])
+        self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-11"]["blocking_inputs"][0])
+        self.assertIn("Bloco 4", FILA["PP-11"]["blocking_inputs"][0])
         self.assertIn("edital/", FILA["PP-11"]["blocking_inputs"][0])
 
-    def test_pp_10_aguarda_os_tres_e_a_ordem_fica_na_fila(self):
-        self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está no bloqueio
-        self.assertIn("PP-14, PP-11 e PP-17", FILA["PP-10"]["blocking_inputs"][0])
+    def test_pp_10_aguarda_os_blocos_4_e_3(self):
+        self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está no bloqueio e em state/BLOCOS.json
+        self.assertIn("Blocos 4 e 3", FILA["PP-10"]["blocking_inputs"][0])
 
     def test_p10_esta_feito_e_o_escopo_ativo_nao_nega_o_que_foi_tocado(self):
         p10 = next(o for o in WORKFLOW["owner_priorities"] if o["id"] == "P10")
         self.assertEqual(p10["estado"], "feito")
         escopo = WORKFLOW["active"]["scope"]
-        if escopo.startswith(("Lote CANAL-H3-C5-C6", "Lote CANAL-C6")):  # PR #238 (C6) também não toca .claude/
+        if escopo.startswith(("Lote CANAL-H3-C5-C6", "Lote CANAL-C6", "Lote UNIFICAR-FILA")):  # PR #238 (C6) também não toca .claude/
             # PR #236 (E82/E83): não toca .claude/; o escopo tem de dizer isso e nada mais falso (o #235 tocou .claude/ e o escopo dele dizia o contrário: A6)
             self.assertIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
         else:

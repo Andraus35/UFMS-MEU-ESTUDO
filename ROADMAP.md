@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #237; SHA a794436ef991732c7238e75fe8a12c46a7ebbd3c
-- Frente ativa: **RM-09 / PR #238**; branch `ccr-16273bac-c22bid`; base main; fase review.
+- Último merge comprovado: PR #238; SHA 0163b1e83009bb3cb85279b4c8ec701b9ebfc746
+- Frente ativa: **RM-09 / PR #239**; branch `ccr-16273bac-c22bid`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.
@@ -106,6 +106,8 @@ Mapa do que impede cada frente pedagógica e do que é autônomo: `docs/pedagogi
 | RM-09 | P2 | Integrações gratuitas necessárias | planejado | Provas de autorização e fluxo com Gemini Notebook, Zapia e GitHub Projects; sem reabrir PR #3 |
 | RM-10 | P2 | ENG-08 / GP-5: piloto | bloqueado | Privacidade, autorização, observações reais e avaliação prudente de utilidade |
 
+**Unificação em blocos (30/11/2026, decisão do proprietário):** as peças soltas da fila, do ROADMAP e do backlog foram agrupadas em 5 blocos validados inteiros em `state/BLOCOS.json` (Governança e Privacidade, Fonte e Edital, Qualidade Adversarial, Ponte, Ciclo Real; ordem 4, 3, 5, depois Ponte e Ciclo Real quando os atos dele chegarem). Os parágrafos RM-09 abaixo são **registro histórico datado**: frases como "nada foi executado/testado" e "RM-09 permanece `planejado`" descrevem o estado do PR citado, **não o estado atual**. O estado atual está em `state/BLOCOS.json`, `python scripts/next_task.py` (seção `blocos`), `docs/governanca/E82_HOOK_OBRIGATORIO_OBSERVADO.md`, `E83_CANAL_C5_C6.md`, `E84_HOOKS_DE_SESSAO_VALIDADOS.md` e no HANDOFF. A tabela acima **não mudou de status** (nenhuma frente foi homologada).
+
 **RM-09 — subescopo offline:** contrato de comandos dos agentes à Zapia (PR-013: `config/agent_command_schema.json`, `scripts/agent_commands.py`) especificações S4 e S5 em `docs/especificacoes/` e perfil `agents/ZAPIA.md` validado por `scripts/agents_gate.py`. Não há prova de autorização, de fluxo com Gemini Notebook, Zapia ou GitHub Projects; **RM-09 permanece `planejado`** e nenhum teste usou conta real.
 
 **RM-09 — L1 (S9):** `scripts/platform_read_guard.py` é a guarda **offline** da leitura direta das plataformas (lista fechada, somente leitura, taxa, bloqueio, saída mínima), testada com páginas sintéticas e mutações; **fecha por padrão e não lê conta alguma**. **RM-09 permanece `planejado`.**
@@ -118,15 +120,15 @@ Mapa do que impede cada frente pedagógica e do que é autônomo: `docs/pedagogi
 
 **RM-09 — S16:** `docs/especificacoes/S16_ROTINA_ESTUDO_TOP10_UFMS_2027.md` traduz os requisitos do proprietário de 21/11/2026 (cargos 324 e 523, hierarquia do TEC, top 10 por matéria pelos percentuais do guia, entrega diária, comandos de início e encerramento, Notebook, lacunas) em requisitos S16-R1 a R16, separa intenção, especificado, implementado, testado e bloqueado, e registra as regras P1 a P8 (decididas pelo proprietário a partir das duas amostras de 21/11/2026, não versionadas) e o conflito C3 **para decisão do proprietário** (C1 e C2 também decididos). **Não lista o top 10, não cria comando e não implanta**; as tarefas T1 a T3 (`scripts/tec_no.py`, `scripts/top10_materia.py`, `scripts/entrega_diaria.py`) são código offline sintético, sem dado real; RM-09 permanece `planejado`.
 
-**RM-00 — hook de perguntas só o que mudou (E13, PR #159):** altera `.claude/hooks/perguntas_boas_praticas.py` (contrato, aprovação expressa pendente); só lê o transcript; na dúvida pergunta como antes; **não observado em Claude Code real**.
+**RM-00 — hook de perguntas só o que mudou (E13, PR #159):** altera `.claude/hooks/perguntas_boas_praticas.py` (contrato, aprovação expressa pendente); só lê o transcript; na dúvida pergunta como antes; **não observado em Claude Code real**. **[ATUALIZADO 30/11/2026, E84: o hook foi corrigido (`git -c`/`-C` contam como entrega; feedback de hook `isMeta` não reinicia o turno) e rodou no `claude` real 2.1.332: bloqueou e o harness respeitou o bloqueio (n = 1); a aprovação para tocar `.claude/hooks/` foi dada por ele em 30/11/2026. A frase acima é histórica.]**
 
-**RM-00 — ativação do hook no projeto (E12-B, PR #158):** altera `.claude/settings.json` e `.claude/context-guard.json` (contrato, aprovação expressa pendente); preserva os hooks `Stop` existentes; **não testada a combinação dos três `Stop` em Claude Code real**.
+**RM-00 — ativação do hook no projeto (E12-B, PR #158):** altera `.claude/settings.json` e `.claude/context-guard.json` (contrato, aprovação expressa pendente); preserva os hooks `Stop` existentes; **não testada a combinação dos três `Stop` em Claude Code real**. **[ATUALIZADO 30/11/2026, E82 e E84: os hooks do projeto carregaram em sessão real; o canal e a entrega final bloquearam juntos no mesmo `Stop` (29/11); perguntas e guard foram exercitados no `claude` real (E84). A combinação dos quatro de uma vez em processo novo NÃO foi exercitada. A frase acima é histórica.]**
 
 **RM-00 — hook geral `HOOKG` (E12):** `scripts/claude_context_guard.py` e seu instalador são ferramenta de **usuário** (`~/.claude`) que mede o contexto e, aos 50%, obriga a preparar o prompt de start da próxima sessão (selo validado, bloqueio limitado do fim do turno, fallback gerado pelo script, entrega à sessão nova); registro em `docs/governanca/E12_HOOK_GERAL_PASSAGEM_ENTRE_SESSOES.md`; **não ativa nada no projeto** e **não foi testado em Claude Code real**; RM-00 permanece `implementado_nao_homologado`.
 
 **RM-09 — lote C (roteiros do proprietário):** `docs/governanca/ROTEIRO_P9_RENOVAR_TOKENS_20261121.md`, `ROTEIRO_PJ_JANELA_PILOTO_20261121.md`, `ROTEIRO_CM_CONTROLE_DE_MUDANCA_20261121.md` e `ROTEIRO_RECONCILIACAO_523_20261121.md` descrevem os atos dele com comandos e frases literais, com teste de contrato; **nada foi executado**, nenhuma flag mudou e RM-09 permanece `planejado`.
 
-**RM-09 — S10:** `docs/especificacoes/S10_NOTEBOOK_TUTOR.md` especifica o Notebook como ferramenta do Tutor (ponte pela Zapia, rascunho verificado por citação aberta, falha que fecha o efeito); **nada foi testado no Notebook** e **RM-09 permanece `planejado`**.
+**RM-09 — S10:** `docs/especificacoes/S10_NOTEBOOK_TUTOR.md` especifica o Notebook como ferramenta do Tutor (ponte pela Zapia, rascunho verificado por citação aberta, falha que fecha o efeito); **nada foi testado no Notebook** e **RM-09 permanece `planejado`**. **[SUPERADO 30/11/2026: o Notebook foi exercitado pela Zapia nas rodadas N1 (n1 a n1i; E43, E60, E65, E83A, E83), autorrelato B, n = 1 por prompt e sem homologação; "nada foi testado" é histórico.]**
 
 **RM-09 — N2:** `scripts/notebook_prompt_validator.py` valida offline, **falhando fechado**, o prompt do Tutor ao Notebook (S10-R3; fecha o PR-002); **nada foi enviado ao Google nem à Zapia** e **RM-09 permanece `planejado`**.
 
