@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B5-QUALIDADE-ADVERSARIAL (RM-06 e RM-07): PP-10 (testes adversariais ponta a ponta; PARTIAL ou sem teste onde nao houver teste canonico); G5.2 depende de auditor externo; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
-    "branch": "claude/passagem-auditoria-bloco-4-mgfacd",
-    "pr_number": 243,
+    "scope": "Lote B-FILA-PENDENCIAS: pendencias abertas na fila por prioridade e criticidade; canal da Zapia via clone do entrada; nada construido; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "branch": "claude/fila-pendencias-prioridade",
+    "pr_number": 244,
     "base": "main",
     "phase": "review"
   },
@@ -113,17 +113,17 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #242 integrado em main no merge commit 06c7e2e88ad195ae74ac55bd512e7c20fe1c01ad. Frente única ativa: RM-09 (Lote B5-QUALIDADE-ADVERSARIAL (RM-06 e RM-07): PP-10 (testes adversariais ponta a ponta; PARTIAL ou sem teste onde nao houver teste canonico); G5.2 depende de auditor externo; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #243. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #243 integrado em main no merge commit 082a60ce0a18a99744ad727a9a110dc5544c6e46. Frente única ativa: RM-09 (Lote B-FILA-PENDENCIAS: pendencias abertas na fila por prioridade e criticidade; canal da Zapia via clone do entrada; nada construido; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/fila-pendencias-prioridade, PR #244. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 242,
-    "merge_commit_sha": "06c7e2e88ad195ae74ac55bd512e7c20fe1c01ad"
+    "pr_number": 243,
+    "merge_commit_sha": "082a60ce0a18a99744ad727a9a110dc5544c6e46"
   },
   "work_queue": [
     {
       "id": "S1",
-      "title": "Especificação do método de estudo e revisão (Método 4.2 e revisão 7/15/30)",
+      "title": "Especificação do método de estudo e revisão … [arq-20261130c]",
       "roadmap_task": "RM-08",
       "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md",
       "depends_on": [],
@@ -414,7 +414,7 @@
     },
     {
       "id": "Z1",
-      "title": "Prompt do teste da exportação do TEC pela Zapia (S9-R1, R8, R9): um passo só, com a frase AUTORIZO T … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
+      "title": "Prompt do teste da exportação do TEC pela Zapia … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/PROMPT_TESTE_EXPORTACAO_TEC_ZAPIA_20261118.md",
       "depends_on": [
@@ -580,7 +580,7 @@
     },
     {
       "id": "C6",
-      "title": "C6, janela curta: liga só private_flow_promotion_enabled (a do público nunca liga), por PR próprio c … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
+      "title": "C6, janela curta: liga só … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E6_C6_LIGA_FLAG_DO_FLUXO_20261118.md",
       "depends_on": [
@@ -628,7 +628,7 @@
     },
     {
       "id": "PROJ",
-      "title": "Gerador offline de projeções para as sessões do app Claude (decisão do proprietário de 18/11/2026): … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
+      "title": "Gerador offline de projeções para as sessões do … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/projection_generator.py",
       "depends_on": [
@@ -639,7 +639,7 @@
     },
     {
       "id": "PF",
-      "title": "Pré-voo do piloto (S11-R2): script somente leitura, tudo ou nada, com leituras injetadas: duas flags … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
+      "title": "Pré-voo do piloto (S11-R2): script somente … [arq-20261130c]",
       "roadmap_task": "RM-08",
       "deliverable": "scripts/piloto_preflight.py",
       "depends_on": [
@@ -650,7 +650,7 @@
     },
     {
       "id": "PREL",
-      "title": "Relatório do ciclo e semáforo do piloto (S11-R10, R11, R13): script que monta o relatório sem dado p … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
+      "title": "Relatório do ciclo e semáforo do piloto … [arq-20261130c]",
       "roadmap_task": "RM-08",
       "deliverable": "scripts/piloto_relatorio.py",
       "depends_on": [
@@ -699,7 +699,7 @@
     },
     {
       "id": "S14",
-      "title": "Especificação do runtime operacional do harness (regra do proprietário de 19/11/2026: LLM livre na c … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
+      "title": "Especificação do runtime operacional do harness … [arq-20261130c]",
       "roadmap_task": "RM-07",
       "deliverable": "docs/especificacoes/S14_RUNTIME_OPERACIONAL.md",
       "depends_on": [
@@ -736,7 +736,7 @@
     },
     {
       "id": "RS",
-      "title": "Recibo de START verificável (S14-R2, R3): o broker emite o recibo (SHA, papel, hashes) e o verificad … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
+      "title": "Recibo de START verificável (S14-R2, R3): o … [arq-20261130c]",
       "roadmap_task": "RM-07",
       "deliverable": "scripts/start_receipt.py",
       "depends_on": [
@@ -1197,7 +1197,7 @@
     },
     {
       "id": "N1-RODADA-4",
-      "title": "Hook v4 com código por etapa e rodada n1d (prefixo do kit), depois do diagnóstico; atualizar o hook … (integral em ARQUIVO_TITULOS_WORKFLOW_20261129)",
+      "title": "Hook v4 com código por etapa e rodada n1d … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E48_N1_RODADA_4.md",
       "depends_on": [
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "CANAL-H3-OBSERVAR",
-      "title": "1a tarefa da sessao nova: confirmar o hook obrigatorio (E80) carregado e observar o R1 ao vivo (H3)",
+      "title": "1a tarefa da sessao nova: confirmar o hook … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E82_HOOK_OBRIGATORIO_OBSERVADO.md",
       "depends_on": [],
@@ -1318,7 +1318,7 @@
     },
     {
       "id": "CANAL-C5-C6",
-      "title": "Canal ponta a ponta: C5 FEITO (E83A, rodada n1h); falta o C6: o N1X passa a abrir RESP eng-NNNN (decisao dele 29/11); depois de HOOKS-SESSAO-VALIDAR",
+      "title": "Canal ponta a ponta: C5 FEITO (E83A, rodada … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E83_CANAL_C5_C6.md",
       "depends_on": [
@@ -1354,7 +1354,7 @@
     },
     {
       "id": "BUSCA-RETIFICACAO",
-      "title": "search_edital.py avisa, em cada resultado cujo texto foi retificado, a retificacao n 168 (fonte separada, canonico intocado); pedido dele de 30/11",
+      "title": "search_edital.py avisa, em cada resultado cujo … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E73_BUSCA_COM_RETIFICACAO.md",
       "depends_on": [],
@@ -1376,7 +1376,7 @@
     },
     {
       "id": "PP-02",
-      "title": "Hook v7: fonte adicionada so pela lista Fontes; SALVAR_FALHOU so se o texto sumir",
+      "title": "Hook v7: fonte adicionada so pela lista Fontes … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E63_HOOK_V7_CRITERIO_DA_FONTE.md",
       "depends_on": [
@@ -1387,7 +1387,7 @@
     },
     {
       "id": "PP-03",
-      "title": "Contraprova: estado esperado sem citacao e causa do SEM_CITACAO",
+      "title": "Contraprova: estado esperado … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E64_CONTRAPROVA_SEM_CITACAO.md",
       "depends_on": [
@@ -1398,7 +1398,7 @@
     },
     {
       "id": "PP-04",
-      "title": "Rodada n1f com o hook v7 (preparo, colocar, hook novo, uma issue SINAL)",
+      "title": "Rodada n1f com o hook v7 (preparo, colocar … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E65_N1_RODADA_6.md",
       "depends_on": [
@@ -1478,7 +1478,7 @@
     },
     {
       "id": "PP-10",
-      "title": "Testes adversariais ponta a ponta (RM-06 e RM-07): sair de 0/27 cenarios PASS",
+      "title": "Testes adversariais ponta a ponta (RM-06 e … [arq-20261130c]",
       "roadmap_task": "RM-07",
       "deliverable": "docs/governanca/E71_ADVERSARIAIS_PONTA_A_PONTA.md",
       "depends_on": [],
@@ -1489,7 +1489,7 @@
     },
     {
       "id": "PP-11",
-      "title": "Incorporar a retificacao 168 como fonte separada e fechar o cotejo do consolidado",
+      "title": "Incorporar a retificacao 168 como fonte … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E72_INCORPORACAO_RETIFICACAO_168.md",
       "depends_on": [],
@@ -1513,7 +1513,7 @@
     },
     {
       "id": "PP-13",
-      "title": "Versionar os 3 scripts do Termux (pedido_hook, partes_hook, diag_salvar) com testes",
+      "title": "Versionar os 3 scripts do Termux (pedido_hook … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/termux/partes_hook.sh",
       "depends_on": [
@@ -1524,7 +1524,7 @@
     },
     {
       "id": "PP-14",
-      "title": "Mascarar e-mails DECORATIVOS nos docs do repositorio publico; textos funcionais dos hooks ficam em lista de excecoes (decisao dele 29/11)",
+      "title": "Mascarar e-mails DECORATIVOS nos docs do … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E74_MASCARAMENTO_DE_EMAILS.md",
       "depends_on": [],
@@ -1533,7 +1533,7 @@
     },
     {
       "id": "PP-15",
-      "title": "Provar a sonda FAPEC na CI (workflow_dispatch ou proximo cron)",
+      "title": "Provar a sonda FAPEC na CI … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E75_PROVA_SONDA_FAPEC_NA_CI.md",
       "depends_on": [],
@@ -1544,7 +1544,7 @@
     },
     {
       "id": "PP-16",
-      "title": "Verificar protecao da main, CODEOWNERS e secret scanning no GitHub",
+      "title": "Verificar protecao da main … [arq-20261130c]",
       "roadmap_task": "RM-00",
       "deliverable": "docs/governanca/E76_PROTECOES_DO_REPOSITORIO.md",
       "depends_on": [],
@@ -1555,7 +1555,7 @@
     },
     {
       "id": "PP-17",
-      "title": "Corrigir o estado gravado em PERGUNTAS.json (hook e script juntos)",
+      "title": "Corrigir o estado gravado em … [arq-20261130c]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E77_ESTADO_DAS_PERGUNTAS.md",
       "depends_on": [
@@ -1565,6 +1565,97 @@
       "optional_inputs": [
         "aprovado por ele em 29/11/2026; toca .claude/ (autorizado); depois do PP-14 (bloco 4, ordem dele de 30/11)"
       ]
+    },
+    {
+      "id": "PEND-01",
+      "title": "[P0 CRITICA] Ponto de entrada dos gates, teste ponta a ponta e ressalvas C1, C4, C17, C24",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E91_PONTO_DE_ENTRADA_DOS_GATES.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PEND-02",
+      "title": "[P0 ALTA] Promover a retificacao 168 a verified_amendments",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E92_PROMOCAO_RETIFICACAO_168.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PEND-03",
+      "title": "[P1 ALTA] ALERTA-DOC-01 (Boletim e DOU) e bytes oficiais dos PDFs da FAPEC",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E93_ALERTA_DOC_01_BOLETIM_DOU.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "bytes dos PDFs: conferencia dele com a fonte oficial"
+      ]
+    },
+    {
+      "id": "PEND-04",
+      "title": "[P1 ALTA] Roteiro unico dos atos dele",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E98_ROTEIRO_UNICO_ATOS_DELE.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PEND-05",
+      "title": "[P1 ALTA] G5.2: reauditoria independente do RM-07",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E89_BLOCO_QUALIDADE_ADVERSARIAL_VALIDADO.md",
+      "depends_on": [],
+      "blocking_inputs": [
+        "auditor externo indicado por ele"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PEND-06",
+      "title": "[P1 MEDIA] Hooks de sessao: observar no claude real e fechar gaps",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E94_HOOKS_DE_SESSAO_OBSERVADOS.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PEND-07",
+      "title": "[P1 MEDIA] Ponte: despertar do RESP, consumo do Coach, n>=20",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E95_PONTE_LACUNAS.md",
+      "depends_on": [
+        "PONTE-PROVA"
+      ],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
+      "id": "PEND-08",
+      "title": "[P2 MEDIA] Implementar C10, C20 e C27 com testes",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E96_COMPORTAMENTOS_C10_C20_C27.md",
+      "depends_on": [],
+      "blocking_inputs": [
+        "decisao dele sobre o contrato do Tutor"
+      ],
+      "optional_inputs": []
+    },
+    {
+      "id": "PEND-09",
+      "title": "[P3 BAIXA] Decisoes dele: aprovacoes de PR, ruleset e issues do entrada",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E97_HIGIENE_DECISOES_DELE.md",
+      "depends_on": [],
+      "blocking_inputs": [
+        "decisao dele"
+      ],
+      "optional_inputs": []
     }
   ],
   "owner_priorities": [
