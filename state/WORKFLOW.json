@@ -1329,6 +1329,19 @@
       "optional_inputs": []
     },
     {
+      "id": "PONTE-PROVA",
+      "title": "Provar a ponte agentes internos (Tutor, Coach) -> Zapia -> Gemini Notebook de modo EFETIVO (ciclo ponta a ponta sem colagem: Tutor emite, validador e caixa, N1X, Notebook, conferencia por codigo, relatorio do Tutor e entrada consumida pelo Coach), EFICAZ (n>=20 por prompt, Wilson>=0,80 e triagem calibrada pela rubrica do E59) e EFICIENTE (tempo por comando, taxa de paradas por codigo e atos do proprietario por rodada, com limiares aprovados por ele); meta: gate C8 do E81",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E85_PROVA_DA_PONTE.md",
+      "depends_on": [
+        "CANAL-C5-C6"
+      ],
+      "blocking_inputs": [
+        "so depois de PP-05 (amostra n>=20) e PP-06 (rotulos), que ficam no fim da fila; decisao do proprietario: limiares de eficiencia (tempo por comando, taxa de paradas, atos por rodada) e a escolha do PP-05 (hook recorrente ou rodadas repetidas)"
+      ],
+      "optional_inputs": []
+    },
+    {
       "id": "PP-01",
       "title": "Rotulo formal da n1e (volta_n1 --gates) e emenda do resultado",
       "roadmap_task": "RM-09",
