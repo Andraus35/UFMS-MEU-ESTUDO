@@ -26,8 +26,14 @@
 ## Observado ao vivo nesta sessão (plano B)
 Com a pasta em `/home/user`, `SessionStart` e `UserPromptSubmit` do canal rodaram (log às 01:15) e, depois do reinício, o guard avisou `pasta de trabalho (/home/user) fora do repositório; o hook usa /home/user/UFMS-MEU-ESTUDO` (item 3 funcionando fora do teste).
 
+## Observado ao vivo depois do fechamento do E84 (30/11/2026, nesta sessão)
+- **Guard no limite real:** o estado da sessão (`~/.claude/context-guard/state/<sessão>.json`) registra `pct` 0,5138 (51,4% de uma janela de 1M, cerca de 514 mil tokens), `armed_at` e `sealed: true`. No `UserPromptSubmit` o guard injetou a ordem de preparar a passagem, o comando `seal` aceitou o prompt (`SELADO: …/NEXT_SESSION_PROMPT.md`, `origin=seal`) e o lote estava sem pendência no git. Isso também mostra que a janela da sessão é **de pelo menos ~514 mil tokens** (ela seguiu funcionando); que seja exatamente 1M **segue não verificado**.
+- **Prioridade entre hooks:** com o guard armado, o hook de perguntas **cedeu** (a ordem do guard proibia `AskUserQuestion`) e as perguntas foram adiadas para a sessão seguinte; foi o comportamento desenhado (E13), observado numa única vez.
+- **Plano B:** o log do canal mostrou `SessionStart` com a pasta `/tmp` e o projeto resolvido para o repositório (`projeto: /home/user/UFMS-MEU-ESTUDO`): o hook de usuário também vale com a pasta fora do repositório e não só em `/home/user`.
+- **n = 1.** Não observado: o `Stop` bloqueado pelo guard no limite real, o selo redigido sob bloqueio, e a sessão nova receber o prompt selado.
+
 ## NÃO provado
-- O limite real de 50% de 1M no guard (só limite minúsculo); a janela real de 1M.
+- ~~O limite real de 50% de 1M no guard~~ **OBSERVADO AO VIVO em 30/11/2026** (ver a seção abaixo). Continua não provado: o **bloqueio do `Stop`** no limite real (o prompt foi selado antes do fim do turno, então não bloqueou) e a **entrega do prompt selado a uma sessão nova** (`SessionStart` da sessão seguinte).
 - O selo redigido pelo modelo ao vivo e o `SessionStart` entregando o prompt selado a uma sessão nova.
 - O hook de perguntas com o `next_task.py` e o `PERGUNTAS.json` reais (o teste usou um stub) e a resposta do modelo à pergunta (modo `-p`).
 - n = 1 por hook; o modelo varia o que faz depois de um bloqueio.
