@@ -1539,10 +1539,10 @@
       "roadmap_task": "RM-00",
       "deliverable": "docs/governanca/E76_PROTECOES_DO_REPOSITORIO.md",
       "depends_on": [],
-      "blocking_inputs": [
-        "acesso do proprietario as configuracoes do repositorio"
-      ],
-      "optional_inputs": []
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "lido pelo token da sessao em 30/11 (E76); Code Owners e decisao dele"
+      ]
     },
     {
       "id": "PP-17",

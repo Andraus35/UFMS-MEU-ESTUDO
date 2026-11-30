@@ -1,0 +1,33 @@
+# E76: proteções do repositório conferidas no GitHub (item PP-16), 30/11/2026
+
+**Natureza:** entrega do item `PP-16` (gate G4.3 do bloco 4). A fila marcava o item como **bloqueado** por "acesso do proprietário às configurações do repositório". **A leitura mostrou que esse bloqueio não vale para a leitura:** o token desta sessão alcança, só em leitura, a proteção da `main`, as configurações de segurança, os rulesets e os erros do CODEOWNERS (`gh api` REST). O que o token **não** alcança, e o que é **decisão** dele, fica abaixo, sem ser declarado como verificado.
+
+## Leitura de 30/11/2026 (`E76_LEITURA_20261130.json`, gerada por `python scripts/protecoes_repo.py --ler`)
+| Proteção | Lido | Veredito |
+|---|---|---|
+| `main` protegida, PR obrigatório | sim | ok |
+| Check obrigatório `validate` com ramo atualizado (strict) | sim | ok |
+| Force push e exclusão da `main` | desligados | ok |
+| Regras valem para administradores (`enforce_admins`) | sim | ok |
+| Conversas resolvidas antes do merge | sim | ok |
+| Revisões obsoletas descartadas | sim | ok |
+| Secret scanning e **push protection** | ligados | ok |
+| CODEOWNERS sem erro de sintaxe no GitHub; cobre `AGENTS.md`, `PRODUCT.md`, `agents/`, `.claude/`, `.github/` | sim | ok |
+| Rulesets | 0 | informativo |
+
+## Lacunas (decisão dele; listadas, **não** corrigidas por mim)
+1. **A revisão de Code Owners NÃO é exigida** (`require_code_owner_reviews` falso): o CODEOWNERS existe e é válido, mas **não vale como exigência**: qualquer mudança em `AGENTS.md`, `agents/`, `.claude/` ou `.github/` passa só com o check `validate`. O cabeçalho do próprio CODEOWNERS já dizia que isso é ato dele. **Inferência, não testada:** com um único mantenedor, o autor do PR não aprova o próprio PR e as regras valem para administradores; ligar a exigência sem um bypass pode travar o merge dele. É um risco real a decidir, não uma recomendação de ligar.
+2. **Nenhuma aprovação de PR é exigida** (0): a proteção real é o check e a conversa resolvida, não revisão humana.
+3. **Dependabot de segurança desligado** (secret scanning ligado). Nada foi alterado.
+
+## Não verificado (o token ou o proxy não alcançam)
+- Permissões e aprovações de **GitHub Actions** (o endpoint devolve 403 pelo proxy desta sessão) e a política de PR de fork: **não lidas**; só ele vê em Settings.
+- Se a assinatura de commits é exigida (a leitura devolveu o campo vazio): **não afirmado**.
+- Que a ordem das regras está como ele quer: a leitura diz **o que está ligado hoje**, não **por que**.
+
+## Entrega de código
+`scripts/protecoes_repo.py`: `--ler` (só leitura, `gh api` GET; imprime o instantâneo só com os campos da política) e `--check` (offline; política mínima reprova, lacunas listam). `tests/test_protecoes_repo.py` (contraprova de cada regra, lacunas que somem quando ele liga, CODEOWNERS sem `/.claude/` reprova, `--ler` com respostas simuladas e sem vazar campo fora da política, o fonte não contém método de escrita, CLI com códigos 0, 1 e 2). **Releitura:** rode `python scripts/protecoes_repo.py --ler` com `gh` autenticado e compare com o instantâneo; o `--check` do arquivo gravado vale **na data lida**, não para sempre (nenhuma CI relê o GitHub).
+
+## Limites
+- É leitura de **configuração** (confiança A: veio da API do GitHub), não prova de que as proteções barram um ataque; nada foi testado empurrando para a `main`.
+- Quem tem acesso de administrador pode mudar tudo isto depois; este documento não monitora.

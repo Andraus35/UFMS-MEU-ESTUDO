@@ -1,0 +1,25 @@
+{
+  "lido_em": "2026-11-30T11:55:04Z",
+  "repo": "Andraus35/UFMS-MEU-ESTUDO",
+  "visibilidade": "public",
+  "main": {
+    "checks_obrigatorios": [
+      "validate"
+    ],
+    "branch_atualizado_exigido": true,
+    "force_push": false,
+    "exclusao": false,
+    "vale_para_administradores": true,
+    "conversas_resolvidas": true,
+    "pr_obrigatorio": true,
+    "aprovacoes_exigidas": 0,
+    "revisao_code_owners_exigida": false
+  },
+  "seguranca": {
+    "secret_scanning": "enabled",
+    "push_protection": "enabled",
+    "dependabot_security_updates": "disabled"
+  },
+  "rulesets": 0,
+  "codeowners_erros": 0
+}

@@ -30,8 +30,8 @@ class PendenciasAbertasTest(unittest.TestCase):
         self.assertEqual(item["deliverable"], "docs/governanca/E90_PASSAGEM_AUDITORIA.md")
         self.assertIn("PASSAGEM-AUDITORIA", DOC)
         b4 = next(b for b in BLOCOS["blocos"] if b["id"] == "B4-GOVERNANCA-PRIVACIDADE")
-        self.assertNotIn("PASSAGEM-AUDITORIA", b4["itens"])  # E90 entregue em 30/11/2026: sai dos itens abertos do bloco; o gate G4.4 segue no bloco
-        self.assertTrue((ROOT / item["deliverable"]).is_file())
+        self.assertIn("PASSAGEM-AUDITORIA", b4["itens"])  # o bloco guarda também os itens entregues
+        self.assertTrue((ROOT / item["deliverable"]).is_file())  # E90 entregue em 30/11/2026
         self.assertTrue(any("G4.4" in g and "PASSAGEM-AUDITORIA" in g for g in b4["gate"]))
 
     def test_o_handoff_aponta_para_o_registro_e_o_registro_nao_repete_a_fila(self):

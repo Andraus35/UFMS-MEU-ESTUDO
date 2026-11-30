@@ -71,17 +71,17 @@ class BlocosTest(unittest.TestCase):
 
     def test_cada_item_pendente_esta_em_exatamente_um_bloco(self):
         em = [i for b in BLOCOS["blocos"] for i in b["itens"]]
-        self.assertEqual(sorted(em), sorted(fila_helper.PENDENTES_ESPERADOS))
+        self.assertTrue(set(fila_helper.PENDENTES_ESPERADOS) <= set(em), sorted(set(fila_helper.PENDENTES_ESPERADOS) - set(em)))  # todo pendente tem bloco; o bloco guarda também os itens já entregues
         self.assertEqual(len(em), len(set(em)))
 
     def test_next_task_projeta_os_blocos_e_o_foco_e_o_bloco_4(self):
         fila = fila_helper.fila_real()
         d = next_task.compute(ROOT)["blocos"]
-        self.assertEqual(d["bloco_em_foco"], "B4-GOVERNANCA-PRIVACIDADE")
+        self.assertEqual(d["bloco_em_foco"], "B3-FONTE-EDITAL")  # o bloco 4 tem os 4 itens entregues e a validação (E88): o foco passa ao bloco 3
         self.assertEqual(d["itens_sem_bloco"], [])
         self.assertEqual([b["id"] for b in d["blocos"]], IDS_BLOCOS)
-        self.assertTrue(all(b["validado"] is False for b in d["blocos"]))  # nenhum bloco tem a entrega de validação ainda
-        self.assertEqual(d["blocos"][0]["livres"], [])  # E90, E74 e E77 entregues em 30/11: no bloco 4 só resta o PP-16, que depende de ato dele
+        self.assertEqual([b["validado"] for b in d["blocos"]], [True, False, False, False, False])  # só o bloco 4 tem a entrega de validação (E88)
+        self.assertEqual(d["blocos"][0]["livres"], [])  # os 4 itens do bloco 4 estão entregues (E90, E74, E77, E76)
         self.assertEqual(fila_helper.id_do_proximo(fila), fila_helper.PROXIMO_ESPERADO)
 
     def test_item_esperando_dependencia_nao_e_livre(self):  # RT depende do PJ, CM do RT: não são "livres" só por não terem bloqueio declarado
@@ -93,8 +93,8 @@ class BlocosTest(unittest.TestCase):
     # contraprovas da validação pura
     def test_item_pendente_sem_bloco_reprova(self):
         b = copy.deepcopy(BLOCOS)
-        b["blocos"][0]["itens"].remove("PP-16")
-        self.assertTrue(any("sem bloco: PP-16" in e for e in validar(b, WORKFLOW, fila_helper.PENDENTES_ESPERADOS)))
+        b["blocos"][1]["itens"].remove("PP-11")
+        self.assertTrue(any("sem bloco: PP-11" in e for e in validar(b, WORKFLOW, fila_helper.PENDENTES_ESPERADOS)))
 
     def test_item_em_dois_blocos_reprova(self):
         b = copy.deepcopy(BLOCOS)
