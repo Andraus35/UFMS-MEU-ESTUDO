@@ -55,8 +55,8 @@ class RetomadaProximaSessaoTests(unittest.TestCase):
         self.assertEqual(fila["E1"]["deliverable"], "docs/governanca/E1_EMENDA_PRODUCT_20261118.md")
         self.assertEqual(fila["N2"]["deliverable"], "scripts/notebook_prompt_validator.py")
         self.assertEqual(fila["L2"]["deliverable"], "scripts/tec_export_converter.py")
-        self.assertIn("pedido de merge explícito", fila["E1"]["title"])
-        self.assertIn("sem convenção de contagem presumida", fila["L2"]["title"])
+        self.assertIn("pedido de merge explícito", fila_helper.titulo_integral(fila["E1"]))
+        self.assertIn("sem convenção de contagem presumida", fila_helper.titulo_integral(fila["L2"]))
         for k in ("E1", "N2", "Z1", "E2", "L2"):
             self.assertEqual(fila[k]["blocking_inputs"], [], k)  # o relatório da Zapia chegou e o formato foi decidido (18/11/2026)
         # a E3 espera a decisão do risco diário (depois da Z1) e a aprovação em agents/ (decisão de 18/11/2026)
@@ -64,20 +64,20 @@ class RetomadaProximaSessaoTests(unittest.TestCase):
         self.assertIn("pedidos diários", fila["E3"]["blocking_inputs"][0])
         self.assertIn("depois do resultado da Z1", fila["E3"]["blocking_inputs"][0])
         self.assertIn("agents/", fila["E3"]["blocking_inputs"][0])
-        self.assertIn("tabela estruturada", fila["L2"]["title"])
+        self.assertIn("tabela estruturada", fila_helper.titulo_integral(fila["L2"]))
         self.assertEqual(fila["E3"]["depends_on"], ["E2", "L2"])  # a L2 vem primeiro (decisão de 18/11/2026)
         self.assertEqual(fila["E3"]["deliverable"], "docs/governanca/E3_OPERACAO_PEDIR_RELATORIO_20261118.md")
-        self.assertIn("aprovação explícita", fila["E3"]["title"])
-        self.assertIn("compartilhada pelo Tutor e pelo Coach", fila["E3"]["title"])  # decisão de 18/11/2026: o Coach também pode solicitar
-        self.assertIn("Tutor ou pelo Coach", fila["E2"]["title"])
+        self.assertIn("aprovação explícita", fila_helper.titulo_integral(fila["E3"]))
+        self.assertIn("compartilhada pelo Tutor e pelo Coach", fila_helper.titulo_integral(fila["E3"]))  # decisão de 18/11/2026: o Coach também pode solicitar
+        self.assertIn("Tutor ou pelo Coach", fila_helper.titulo_integral(fila["E2"]))
         self.assertEqual(fila["HOOK2"]["depends_on"], ["E2"])  # pedido de 18/11/2026, prazo 20/11
         self.assertEqual(fila["HOOK2"]["deliverable"], ".claude/hooks/entrega_final.py")
-        self.assertIn("até 20/11/2026", fila["HOOK2"]["title"])
-        self.assertIn("no máximo 1 por dia e só com atividade concluída", fila["E3"]["title"])  # decisão de 18/11/2026
-        self.assertIn("bloco `procedimento`", fila["L2"]["title"])
-        self.assertIn("não interpreta o conteúdo", fila["E2"]["title"])
+        self.assertIn("até 20/11/2026", fila_helper.titulo_integral(fila["HOOK2"]))
+        self.assertIn("no máximo 1 por dia e só com atividade concluída", fila_helper.titulo_integral(fila["E3"]))  # decisão de 18/11/2026
+        self.assertIn("bloco `procedimento`", fila_helper.titulo_integral(fila["L2"]))
+        self.assertIn("não interpreta o conteúdo", fila_helper.titulo_integral(fila["E2"]))
         for termo in ("S5", "S4-R2", "S9-R1", "S4"):
-            self.assertIn(termo, fila["E2"]["title"])
+            self.assertIn(termo, fila_helper.titulo_integral(fila["E2"]))
         self.assertEqual(fila["Z1"]["deliverable"], "docs/governanca/PROMPT_TESTE_EXPORTACAO_TEC_ZAPIA_20261118.md")
 
     def test_s11_so_depende_do_que_a_precede_e_exige_dado_real_consentido(self):

@@ -24,3 +24,15 @@ def fila_real() -> dict:
 def id_do_proximo(fila: dict):
     """Id do 1º item livre da fila, ou None quando não há nenhum (tudo que resta espera insumo do proprietário)."""
     return (fila.get("proximo") or {}).get("id")
+
+
+def titulo_integral(item: dict) -> str:
+    """Título completo de um item da fila: se o título foi encurtado com a marca ` … [arq-AAAAMMDD(b)]`, lê o texto integral da seção do id no arquivo
+    `docs/governanca/ARQUIVO_TITULOS_WORKFLOW_<AAAAMMDD(B)>.md` (decisão do proprietário de 30/11/2026); sem a marca, devolve o próprio título."""
+    import re
+    achado = re.search(r" … \[arq-(\d{8}b?)\]\s*$", item["title"])
+    if not achado:
+        return item["title"]
+    arquivo = ROOT / "docs" / "governanca" / f"ARQUIVO_TITULOS_WORKFLOW_{achado.group(1).upper()}.md"
+    secoes = dict(re.findall(r"### (\S+)\n\n(.*?)\n(?=\n###|\Z)", arquivo.read_text(encoding="utf-8"), flags=re.S))
+    return secoes[item["id"]].strip()
