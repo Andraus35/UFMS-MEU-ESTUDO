@@ -2,16 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-30T00:14:34Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #236) em 'em_andamento'; próximo item da fila: CANAL-C5-C6 — Canal ponta a ponta: prompt emitido pelo Tutor ate o Coach pelo N1X (C5) e despertar (C6): o N1X passa a abrir RESP eng-NNNN (decisao dele 29/11).",
-      "respostas": [
-        "C5-C6: comecar o C5 agora no mesmo PR #236; o C6 (N1X abre RESP eng-NNNN) fica depois, pede o hook dele",
-        "Anexo do entrada: manter ate o fim do C5; o aviso de revogar vem no ultimo uso",
-        "Proxima frente depois do C5-C6: PP-14 (so decorativo), depois PP-11, PP-17, PP-10",
-        "Lembrar no inicio da proxima sessao: hook N1X (C6), P11 TEC, P12 janela do piloto, PP-01 rotulo n1e"
-      ]
-    },
-    {
       "registrado_em": "2026-11-30T00:53:38Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #236) em 'em_andamento'; próximo item da fila: HOOKS-SESSAO-VALIDAR — Validar os 2 hooks de sessao (perguntas e guard de contexto): corrigir os gaps, testar com contraprova, observar ao vivo e rodar o claude real; a proxima frente so abre depois (decisao dele 30/11).",
       "respostas": [
@@ -113,6 +103,22 @@
         "Abrir o bloco 3 pelo PP-11 (PR 241, draft)",
         "PP-11: so fonte oficial, citando pagina e trecho",
         "Prompt da proxima sessao: gerar versao atualizada e passar na auditoria"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T14:22:15Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #241) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "241",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "PP-11: continuar agora no mesmo PR 241",
+        "WORKFLOW: arquivar titulos no 241 como 1o passo",
+        "Tutor: avisar que a retificacao 168 nao esta incorporada",
+        "Roteiro dos atos: primeiro o rapido em Settings"
       ]
     }
   ]
