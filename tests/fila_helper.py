@@ -10,9 +10,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PROXIMO_ESPERADO = None  # nenhum item LIVRE: PASSAGEM-AUDITORIA (E90), PP-14 (E74) e PP-17 (E77) entregues em 30/11/2026; o bloco 4 tem os quatro itens entregues (PP-16 = E76) e falta só a validação (E88); E82, E83, E83A e E84 entregues
-PENDENTES_ESPERADOS = ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-12"]
-BLOQUEADOS_ESPERADOS = ["PJ", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-12"]
+PROXIMO_ESPERADO = "PEND-01"  # (30/11/2026, lote B-FILA-PENDENCIAS: o primeiro item livre é o ponto de entrada dos gates) antes: None  # nenhum item LIVRE: PASSAGEM-AUDITORIA (E90), PP-14 (E74) e PP-17 (E77) entregues em 30/11/2026; o bloco 4 tem os quatro itens entregues (PP-16 = E76) e falta só a validação (E88); E82, E83, E83A e E84 entregues
+PENDENTES_ESPERADOS = ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-12", "PEND-01", "PEND-02", "PEND-03", "PEND-04", "PEND-05", "PEND-06", "PEND-07", "PEND-08", "PEND-09"]
+BLOQUEADOS_ESPERADOS = ["PJ", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-12", "PEND-05", "PEND-08", "PEND-09"]
 
 
 def fila_real() -> dict:
@@ -30,7 +30,7 @@ def titulo_integral(item: dict) -> str:
     """Título completo de um item da fila: se o título foi encurtado com a marca ` … [arq-AAAAMMDD(b)]`, lê o texto integral da seção do id no arquivo
     `docs/governanca/ARQUIVO_TITULOS_WORKFLOW_<AAAAMMDD(B)>.md` (decisão do proprietário de 30/11/2026); sem a marca, devolve o próprio título."""
     import re
-    achado = re.search(r" … \[arq-(\d{8}b?)\]\s*$", item["title"])
+    achado = re.search(r" … \[arq-(\d{8}[bc]?)\]\s*$", item["title"])
     if not achado:
         return item["title"]
     arquivo = ROOT / "docs" / "governanca" / f"ARQUIVO_TITULOS_WORKFLOW_{achado.group(1).upper()}.md"

@@ -22,7 +22,9 @@
         "PASSAGEM-AUDITORIA",
         "PP-14",
         "PP-17",
-        "PP-16"
+        "PP-16",
+        "PEND-06",
+        "PEND-09"
       ],
       "gate": [
         "G4.1: nenhum e-mail pessoal em documento publico fora de uma lista FECHADA de excecoes (os textos funcionais dos hooks colados na Zapia, decisao dele de 29/11), travada por teste com contraprova (PP-14)",
@@ -45,7 +47,9 @@
       "itens": [
         "PP-11",
         "PP-15",
-        "BUSCA-RETIFICACAO"
+        "BUSCA-RETIFICACAO",
+        "PEND-02",
+        "PEND-03"
       ],
       "gate": [
         "G3.1: retificacao nº 168 incorporada como fonte SEPARADA em edital/ (E61, autorizado por ele) e o cotejo do consolidado fechado: cada divergencia listada com pagina e trecho, com testes (PP-11)",
@@ -66,7 +70,10 @@
         "RM-07"
       ],
       "itens": [
-        "PP-10"
+        "PP-10",
+        "PEND-01",
+        "PEND-05",
+        "PEND-08"
       ],
       "gate": [
         "G5.1: cada cenario marcado PASS tem teste canonico ponta a ponta e evidencia (um teste unitario correlato leva so a PARTIAL, nunca a PASS); o relatorio publica quantos PASS, PARTIAL e sem teste, sem meta numerica inventada",
@@ -89,7 +96,9 @@
         "PP-01",
         "PP-05",
         "PP-06",
-        "PP-12"
+        "PP-12",
+        "PEND-04",
+        "PEND-07"
       ],
       "gate": [
         "C8 (E81): ponte provada de modo EFETIVO (ciclo ponta a ponta sem colagem, ate o Coach consumir a entrada), EFICAZ (n>=20 por prompt, Wilson>=0,80, triagem calibrada pela rubrica do E59) e EFICIENTE (tempo por comando, taxa de paradas por codigo e atos dele por rodada, com limiares aprovados por ele)"

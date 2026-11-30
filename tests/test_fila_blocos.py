@@ -77,11 +77,11 @@ class BlocosTest(unittest.TestCase):
     def test_next_task_projeta_os_blocos_e_o_foco_e_o_bloco_4(self):
         fila = fila_helper.fila_real()
         d = next_task.compute(ROOT)["blocos"]
-        self.assertEqual(d["bloco_em_foco"], "B1-PONTE")  # os blocos 4 (E88) e 3 (E87) estão validados; o bloco 5 está EXECUTADO (PP-10 entregue, E71) mas não validado (G5.2 sem auditor) e sem itens abertos: o foco passa à Ponte
+        self.assertEqual(d["bloco_em_foco"], "B5-QUALIDADE-ADVERSARIAL")  # os blocos 4 (E88) e 3 (E87) estão validados; o bloco 5 está executado (PP-10, E71) mas não validado (G5.2) e ganhou PEND-01, PEND-05 e PEND-08 (30/11): o foco fica nele
         self.assertEqual(d["itens_sem_bloco"], [])
         self.assertEqual([b["id"] for b in d["blocos"]], IDS_BLOCOS)
         self.assertEqual([b["validado"] for b in d["blocos"]], [True, True, False, False, False])  # os blocos 4 e 3 têm a entrega de validação (E88, E87)
-        self.assertEqual(d["blocos"][0]["livres"], [])  # os 4 itens do bloco 4 estão entregues (E90, E74, E77, E76)
+        self.assertEqual(d["blocos"][0]["livres"], ["PEND-06"])  # os 4 itens do bloco 4 estão entregues (E90, E74, E77, E76)
         self.assertEqual(fila_helper.id_do_proximo(fila), fila_helper.PROXIMO_ESPERADO)
 
     def test_item_esperando_dependencia_nao_e_livre(self):  # RT depende do PJ, CM do RT: não são "livres" só por não terem bloqueio declarado
