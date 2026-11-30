@@ -53,7 +53,8 @@ CAMPOS_CADERNO = {"atividade_id", "plataforma", "filtros", "assunto", "dificulda
 ORIGEM_DA_OPERACAO = {"registrar_resultado": ("tutor",), "registrar_exportacao_desempenho": ("tutor",), "registrar_plano": ("tutor",),
                       "registrar_acompanhamento": ("coach",), "enviar_mensagem": ("tutor", "coach"),
                       "ler_arquivo_repositorio": ("tutor", "coach"), "enviar_prompt_notebook": ("tutor",),
-                      "criar_lembrete": ("coach",), "consultar_agenda_minima": ("coach",)}  # GAP-A2: as duas operações da agenda entram na tabela
+                      "criar_lembrete": ("coach",), "consultar_agenda_minima": ("coach",),  # GAP-A2: as duas operações da agenda entram na tabela
+                      "agendar_rotina": ("tutor", "coach")}  # PEND-01 (30/11/2026): estava no esquema, na caixa e nos perfis (SHARED) mas não aqui, e a entrega a recusava
 RISCO_DA_OPERACAO = {"enviar_mensagem": "ROTINA_AUTORIZADA", "ler_arquivo_repositorio": "ORIENTACAO", "enviar_prompt_notebook": "ROTINA_AUTORIZADA",
                      "criar_lembrete": "ROTINA_AUTORIZADA", "consultar_agenda_minima": "ROTINA_AUTORIZADA"}
 
