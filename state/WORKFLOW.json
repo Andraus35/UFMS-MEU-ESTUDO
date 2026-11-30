@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote CANAL-N1X-ASK-HOOK (RM-09, frente canal ENG com a Zapia por issues): hooks N1X e ASK (E78, E79), persistencia deterministica das rodadas, hook obrigatorio do Claude Code (E80; .claude/ tocado por pedido expresso do proprietario), protocolo de validacao (E81) e auditoria de fim de sessao; sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal",
-    "branch": "claude/tutor-coach-zapia-gemini-n1-dbsar3",
-    "pr_number": 235,
+    "scope": "Lote CANAL-H3-C5-C6 (RM-09, frente canal ENG com a Zapia): H3 observado (E82) e C5 feito (E83A, rodada n1h); o C6 e o E83 ficam para depois de HOOKS-SESSAO-VALIDAR (decisao dele 30/11); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
+    "branch": "ccr-16273bac-c22bid",
+    "pr_number": 236,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #234 integrado em main no merge commit 89bcbbf06fb580cfd351d85231389ebd0740e9b9. Frente única ativa: RM-09 (Lote CANAL-ENG-N1-EXECUTAR (RM-09, frente canal ENG com a Zapia por issues): operacao n1_executar na lista fechada, hook recorrente e conferencia; aprovada pelo proprietario; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch claude/tutor-coach-zapia-gemini-n1-dbsar3, PR #235. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #235 integrado em main no merge commit 4e46b8bca3c98c988a960db0ccf960ccd057421c. Frente única ativa: RM-09 (Lote CANAL-H3-C5-C6 (RM-09, frente canal ENG com a Zapia): H3 observado (E82, entregue), depois C5 e C6 (E83); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch ccr-16273bac-c22bid, PR #236. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 234,
-    "merge_commit_sha": "89bcbbf06fb580cfd351d85231389ebd0740e9b9"
+    "pr_number": 235,
+    "merge_commit_sha": "4e46b8bca3c98c988a960db0ccf960ccd057421c"
   },
   "work_queue": [
     {
@@ -1306,12 +1306,24 @@
       "optional_inputs": []
     },
     {
+      "id": "HOOKS-SESSAO-VALIDAR",
+      "title": "Validar os 2 hooks de sessao (perguntas e guard de contexto): corrigir os gaps, testar com contraprova, observar ao vivo e rodar o claude real; a proxima frente so abre depois (decisao dele 30/11)",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E84_HOOKS_DE_SESSAO_VALIDADOS.md",
+      "depends_on": [
+        "CANAL-H3-OBSERVAR"
+      ],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
       "id": "CANAL-C5-C6",
-      "title": "Canal ponta a ponta: prompt emitido pelo Tutor ate o Coach pelo N1X (C5) e despertar (C6): o N1X passa a abrir RESP eng-NNNN (decisao dele 29/11)",
+      "title": "Canal ponta a ponta: C5 FEITO (E83A, rodada n1h); falta o C6: o N1X passa a abrir RESP eng-NNNN (decisao dele 29/11); depois de HOOKS-SESSAO-VALIDAR",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E83_CANAL_C5_C6.md",
       "depends_on": [
-        "CANAL-H3-OBSERVAR"
+        "CANAL-H3-OBSERVAR",
+        "HOOKS-SESSAO-VALIDAR"
       ],
       "blocking_inputs": [],
       "optional_inputs": []

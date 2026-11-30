@@ -195,6 +195,33 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class PropostasNovasDoTutorTest(unittest.TestCase):
+    """E83 (C5): `--propostas` prepara a rodada com prompts novos do Tutor (config/propostas_tutor_n1h.json), com as mesmas barreiras."""
+
+    NOVO = ROOT / "config" / "propostas_tutor_n1h.json"
+
+    def test_kit_usa_os_prompts_do_arquivo_novo_e_nao_os_da_rodada_antiga(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(prep.main(["--saida", d, "--prefixo", "n1h", "--propostas", str(self.NOVO)]), 0)
+            novo = {i["nome"]: i for i in json.loads(self.NOVO.read_text(encoding="utf-8"))["itens"]}
+            antigo = {i["nome"]: i for i in json.loads(prep.PROPOSTAS.read_text(encoding="utf-8"))["itens"]}
+            for nome in novo:
+                cmd = json.loads((Path(d) / ("n1h" + nome[2:])).read_text(encoding="utf-8"))
+                self.assertEqual(cmd["params"]["prompt"], npv.montar(novo[nome]["prompt"]))
+                self.assertNotEqual(cmd["params"]["prompt"], npv.montar(antigo[nome]["prompt"]))
+                self.assertEqual(novo[nome]["autoria"], "subagent_tutor")
+
+    def test_arquivo_adulterado_depois_do_tutor_e_recusado(self):
+        import tempfile
+        d = json.loads(self.NOVO.read_text(encoding="utf-8"))
+        d["itens"][0]["prompt"]["lacuna"] += " extra"
+        f = Path(tempfile.mkdtemp()) / "p.json"
+        f.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            prep.main(["--saida", tempfile.mkdtemp(), "--prefixo", "n1h", "--propostas", str(f)])
+
+
 class ProcedenciaDoTutorTest(unittest.TestCase):
     """Os prompts do N1 vêm SÓ de config/propostas_tutor_n1.json (subagent Tutor, autoria declarada e hash); o kit recusa o resto."""
 

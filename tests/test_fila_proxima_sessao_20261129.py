@@ -14,13 +14,15 @@ import next_task  # noqa: E402
 WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
 FILA = {i["id"]: i for i in WORKFLOW["work_queue"]}
 IDS = [i["id"] for i in WORKFLOW["work_queue"]]
+SIMULADOS = {"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}  # a sequência é simulada do zero, mesmo depois de a entrega real existir (E82 existe desde 29/11/2026)
 
 
 def proximo_com_entregas(extras):
     """Simula o `next_task`: uma raiz temporária onde existem as entregas já feitas mais as de `extras`."""
     with tempfile.TemporaryDirectory() as d:
         for i in WORKFLOW["work_queue"]:
-            if (ROOT / i["deliverable"]).is_file() or i["id"] in extras:
+            existe = (ROOT / i["deliverable"]).is_file() and i["id"] not in SIMULADOS  # os itens simulados só existem se vierem em `extras`
+            if existe or i["id"] in extras:
                 alvo = Path(d) / i["deliverable"]
                 alvo.parent.mkdir(parents=True, exist_ok=True)
                 alvo.write_text("x", encoding="utf-8")
@@ -31,19 +33,25 @@ def proximo_com_entregas(extras):
 class OrdemDaProximaSessaoTest(unittest.TestCase):
     def test_itens_novos_vem_antes_do_pp_01_e_na_ordem(self):
         k = IDS.index("PP-01")
-        self.assertEqual(IDS[k - 2:k], ["CANAL-H3-OBSERVAR", "CANAL-C5-C6"])
-        self.assertEqual(FILA["CANAL-C5-C6"]["depends_on"], ["CANAL-H3-OBSERVAR"])
+        self.assertEqual(IDS[k - 3:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"])  # 30/11/2026: os hooks de sessão antes do C6
+        self.assertEqual(FILA["CANAL-C5-C6"]["depends_on"], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"])
+        self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["depends_on"], ["CANAL-H3-OBSERVAR"])
+        self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["deliverable"], "docs/governanca/E84_HOOKS_DE_SESSAO_VALIDADOS.md")
         self.assertEqual(FILA["CANAL-H3-OBSERVAR"]["depends_on"], [])
         for k_ in ("CANAL-H3-OBSERVAR", "CANAL-C5-C6"):
             self.assertEqual(FILA[k_]["blocking_inputs"], [])
             self.assertEqual(FILA[k_]["roadmap_task"], "RM-09")
             self.assertTrue(re.fullmatch(r"docs/governanca/E8[2-3]_[A-Z0-9_]+\.md", FILA[k_]["deliverable"]))
-            self.assertFalse((ROOT / FILA[k_]["deliverable"]).exists())  # a entrega só existe quando o trabalho for feito
+            if k_ == "CANAL-C5-C6":
+                self.assertFalse((ROOT / FILA[k_]["deliverable"]).exists())  # a entrega só existe quando o trabalho for feito (E83)
+            else:
+                self.assertTrue((ROOT / FILA[k_]["deliverable"]).is_file())  # E82 entregue em 29/11/2026
 
     def test_a_sequencia_da_proxima_sessao_segue_a_ordem_decidida(self):
         self.assertEqual(proximo_com_entregas(set()), "CANAL-H3-OBSERVAR")
-        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR"}), "CANAL-C5-C6")
-        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "CANAL-C5-C6"}), "PP-14")  # PP-11, PP-17 e PP-10 ficam sequenciados depois
+        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR"}), "HOOKS-SESSAO-VALIDAR")
+        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"}), "CANAL-C5-C6")
+        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}), "PP-14")  # PP-11, PP-17 e PP-10 ficam sequenciados depois
 
     def test_aprovacoes_de_29_11_estao_registradas_no_bloqueio_e_so_o_pp_14_esta_livre(self):
         self.assertEqual(FILA["PP-14"]["blocking_inputs"], [])
@@ -63,10 +71,14 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         p10 = next(o for o in WORKFLOW["owner_priorities"] if o["id"] == "P10")
         self.assertEqual(p10["estado"], "feito")
         escopo = WORKFLOW["active"]["scope"]
-        self.assertIn(".claude/", escopo)
-        self.assertIn("pedido expresso", escopo)
-        for falso in ("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", "n1_executar"):
-            self.assertNotIn(falso, escopo)
+        if escopo.startswith("Lote CANAL-H3-C5-C6"):
+            # PR #236 (E82/E83): não toca .claude/; o escopo tem de dizer isso e nada mais falso (o #235 tocou .claude/ e o escopo dele dizia o contrário: A6)
+            self.assertIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
+        else:
+            self.assertIn(".claude/", escopo)
+            self.assertIn("pedido expresso", escopo)
+            self.assertNotIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
+        self.assertNotIn("n1_executar", escopo)
 
     def test_workflow_tem_folga_para_a_proxima_sessao(self):
         tamanho = len((ROOT / "state/WORKFLOW.json").read_bytes())

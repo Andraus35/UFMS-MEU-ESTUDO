@@ -172,8 +172,13 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Teste N1: preparar os comandos sintéticos do Notebook (offline).")
     p.add_argument("--saida", required=True)
     p.add_argument("--prefixo", default="n1", help="n1 (1ª rodada), n1b (2ª)...: prefixo dos nomes dos comandos")
+    p.add_argument("--propostas", default=None, help="arquivo de propostas do Tutor (padrão: config/propostas_tutor_n1.json); mesmo formato, mesma validação e mesmo hash")
     a = p.parse_args(argv)
-    m = montar(datetime.now(timezone.utc), prefixo=a.prefixo)
+    if a.propostas:  # E83 (C5): rodada com prompts novos do Tutor; as mesmas barreiras (autoria, validador, hash, âncora) valem
+        propostas, ancoras = carregar_propostas(a.propostas)
+        m = montar(datetime.now(timezone.utc), propostas, ancoras, prefixo=a.prefixo, termos=carregar_termos_secretos(a.propostas))
+    else:
+        m = montar(datetime.now(timezone.utc), prefixo=a.prefixo)
     contrato = carregar_contrato_chat()  # antes de gravar qualquer coisa: contrato inválido recusa o preparo inteiro
     d = Path(a.saida)
     d.mkdir(parents=True, exist_ok=True)
