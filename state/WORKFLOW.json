@@ -1484,10 +1484,10 @@
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E72_INCORPORACAO_RETIFICACAO_168.md",
       "depends_on": [],
-      "blocking_inputs": [
-        "aprovado por ele em 29/11/2026; ordem dele de 30/11 (blocos): so depois do Bloco 4 validado (E88: PP-14, PP-17, PP-16); escreve em edital/ (E61)"
-      ],
-      "optional_inputs": []
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "aprovado por ele em 29/11/2026 e feito depois do Bloco 4 (E88); escreve em edital/retificacoes/ (E61, E72)"
+      ]
     },
     {
       "id": "PP-12",

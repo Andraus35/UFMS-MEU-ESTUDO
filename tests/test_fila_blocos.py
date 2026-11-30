@@ -93,8 +93,8 @@ class BlocosTest(unittest.TestCase):
     # contraprovas da validação pura
     def test_item_pendente_sem_bloco_reprova(self):
         b = copy.deepcopy(BLOCOS)
-        b["blocos"][1]["itens"].remove("PP-11")
-        self.assertTrue(any("sem bloco: PP-11" in e for e in validar(b, WORKFLOW, fila_helper.PENDENTES_ESPERADOS)))
+        b["blocos"][1]["itens"].remove("PP-15")
+        self.assertTrue(any("sem bloco: PP-15" in e for e in validar(b, WORKFLOW, fila_helper.PENDENTES_ESPERADOS)))
 
     def test_item_em_dois_blocos_reprova(self):
         b = copy.deepcopy(BLOCOS)

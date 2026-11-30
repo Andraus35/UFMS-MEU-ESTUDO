@@ -55,6 +55,9 @@ Pontos de código previstos (a decidir no PR próprio, com aprovação dele para
 ### PP-14 (E74): FEITO no PR #240
 E-mails pessoais decorativos mascarados e gate `scripts/email_gate.py` com lista fechada de 12 exceções funcionais (`config/emails_excecoes.json`); o e-mail **segue no histórico do git** e nas exceções (custo aceito por ele em 29/11); ver `docs/governanca/E74_MASCARAMENTO_DE_EMAILS.md`.
 
+### PP-11 (E72): FEITO no PR #241
+A retificação nº 168 está em `edital/retificacoes/` como **fonte separada** (texto literal por página, hashes, 8 efeitos, cotejo com o consolidado oficial) e `scripts/retificacao_edital.py --check` a verifica; o canônico e `edital/fontes_oficiais.json` ficaram **intocados** (`verified_amendments` segue vazio: adoção normativa exige revisão humana). **Divergências abertas:** o canônico ainda traz o texto antigo (Resolução nº 426, ordem antiga de desempate): o Tutor deve **avisar**; `ALERTA-DOC-01` segue aberto (a nº 168 não muda essas datas); `search_edital.py` e os índices **não** cobrem a retificação; o hash prova bytes baixados, não equivalência com o oficial; o cotejo com o consolidado é por trechos, não um diff completo. Ver `docs/governanca/E72_INCORPORACAO_RETIFICACAO_168.md`.
+
 ### PP-17 (E77): FEITO no PR #240
 Um módulo (`scripts/estado_perguntas.py`) para o hook e o script; comparação pela chave (tarefa, PR, situação, id do próximo); o script recusa estado que o hook não lê; rodadas com o `claude` real (`docs/governanca/E77_EVIDENCIA_PERGUNTAS_20261130.json`). **Não observado:** a resposta do modelo à pergunta e o estado real do repositório no `claude` real. O bloco 4 fecha com o PP-16 (abaixo).
 

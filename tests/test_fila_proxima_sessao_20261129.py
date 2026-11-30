@@ -69,9 +69,9 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         self.assertEqual(FILA["PP-17"]["depends_on"], ["PP-14"])
         self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-17"]["optional_inputs"][0])
         self.assertIn(".claude/", FILA["PP-17"]["optional_inputs"][0])
-        self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-11"]["blocking_inputs"][0])
-        self.assertIn("Bloco 4", FILA["PP-11"]["blocking_inputs"][0])
-        self.assertIn("edital/", FILA["PP-11"]["blocking_inputs"][0])
+        self.assertEqual(FILA["PP-11"]["blocking_inputs"], [])  # PP-11 (E72) entregue em 30/11 depois do Bloco 4; a aprovação de 29/11 ficou no insumo opcional
+        self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-11"]["optional_inputs"][0])
+        self.assertIn("edital/", FILA["PP-11"]["optional_inputs"][0])
 
     def test_pp_10_aguarda_os_blocos_4_e_3(self):
         self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está no bloqueio e em state/BLOCOS.json
