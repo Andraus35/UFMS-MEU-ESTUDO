@@ -44,15 +44,17 @@
       ],
       "itens": [
         "PP-11",
-        "PP-15"
+        "PP-15",
+        "BUSCA-RETIFICACAO"
       ],
       "gate": [
         "G3.1: retificacao nº 168 incorporada como fonte SEPARADA em edital/ (E61, autorizado por ele) e o cotejo do consolidado fechado: cada divergencia listada com pagina e trecho, com testes (PP-11)",
-        "G3.2: a sonda FAPEC executada na CI (workflow_dispatch ou cron) com a conclusao lida de volta; mudanca observada registrada e nunca presumida (PP-15)"
+        "G3.2: a sonda FAPEC executada na CI (workflow_dispatch ou cron) com a conclusao lida de volta; mudanca observada registrada e nunca presumida (PP-15)",
+        "G3.3: a busca do edital avisa, em todo resultado cujo texto foi retificado, a retificacao nº 168 como fonte separada, com testes e contraprova, sem alterar o canonico (BUSCA-RETIFICACAO; pedido dele de 30/11, gate proposto a aprovar)"
       ],
       "validacao": "docs/governanca/E87_BLOCO_FONTE_EDITAL_VALIDADO.md",
       "depende_de_atos_dele": [
-        "PP-15: pedir o disparo da sonda ou esperar o proximo cron"
+        "PP-15: disparo autorizado em 30/11 (feito, E75)"
       ]
     },
     {

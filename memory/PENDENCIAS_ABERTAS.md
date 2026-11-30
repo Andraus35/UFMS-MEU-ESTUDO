@@ -16,6 +16,10 @@
 
 **Respostas dele sobre sequência e limites (30/11/2026):** depois do merge do #240, seguir o **bloco 3 pelo PP-11** (PP-15 espera o pedido dele); entregar um **roteiro único dos atos dele** (P11, P12, PP-01, limiares da Ponte, PP-05) depois do merge; elevar a Ponte a n>=20 **só depois dos blocos 4, 3 e 5 e dos atos dele**; **manter o anexo do `entrada` até a Ponte** (revogar segue sendo ato dele).
 
+**Merge e abertura do bloco 3 (30/11/2026):** #240 mesclado por pedido expresso dele (squash, `48f32b0e48dc5cc88a0732633589f2f75e36175f`, CI da `main` verde, run 141889809398); ele mandou abrir o **bloco 3 pelo PP-11** (PR #241, draft) com **só fonte oficial, citando página e trecho** (sem a retificação oficial, parar e registrar o que falta) e pediu o prompt da próxima sessão atualizado.
+
+**Respostas dele (30/11/2026, PR #241):** continuar o PP-11 agora no #241; arquivar títulos do WORKFLOW como 1º passo (feito: `ARQUIVO_TITULOS_WORKFLOW_20261130.md`, 7 títulos, WORKFLOW em 62.848 bytes; outros títulos são travados por testes e ficaram intactos); até o PP-11 fechar, **avisar** (Tutor e cadernos) que a retificação nº 168 não está incorporada, sem bloquear; roteiro único dos atos dele **começando pelo que é rápido em Settings**.
+
 ## 2. Atos do proprietário (nada disto a sessão resolve sozinha)
 Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável da pasta de trabalho virar `/home/user`); **P11** (leitura do desempenho real no TEC, só leitura); **P12** (janela do piloto; o atalho "Mesclar" não vale); **PP-01** (rótulo formal da n1e, Termux); revisar termos e contrato do Tutor (PP-12); rubrica de 30 a 50 respostas (PP-06); acesso às configurações do repositório (PP-16); pedido para disparar a sonda FAPEC (PP-15); pedido expresso "Criar a tarefa S22" e um horário.
 
@@ -50,6 +54,12 @@ Pontos de código previstos (a decidir no PR próprio, com aprovação dele para
 
 ### PP-14 (E74): FEITO no PR #240
 E-mails pessoais decorativos mascarados e gate `scripts/email_gate.py` com lista fechada de 12 exceções funcionais (`config/emails_excecoes.json`); o e-mail **segue no histórico do git** e nas exceções (custo aceito por ele em 29/11); ver `docs/governanca/E74_MASCARAMENTO_DE_EMAILS.md`.
+
+### PP-15 (E75), BUSCA-RETIFICACAO (E73) e bloco 3 validado (E87): FEITOS no PR #241
+PP-15: disparo manual autorizado por ele; execução 46443642620 `success`, JSON lido do log (`no_change_observed_on_single_page`); a sonda marcou `needs_manual_review` em 25 e 28/11 (uma página só; o retorno a `success` em 29/11 é inferência). BUSCA-RETIFICACAO: a busca do edital avisa os trechos retificados (`p10`, `p13`, `p29`, `p46`); **não avisa** os efeitos que só acrescentam texto (E1, E2, E4, E6). **Gate G3.3 é proposta minha a pedido dele: aprovar.** Respostas dele (30/11): disparar a sonda agora; busca cobrir a retificação; retificação segue **candidata** (revisão humana adiada); `ALERTA-DOC-01` **mantido aberto**. Validação: `docs/governanca/E87_BLOCO_FONTE_EDITAL_VALIDADO.md`; falta o merge do #241.
+
+### PP-11 (E72): FEITO no PR #241
+A retificação nº 168 está em `edital/retificacoes/` como **fonte separada** (texto literal por página, hashes, 8 efeitos, cotejo com o consolidado oficial) e `scripts/retificacao_edital.py --check` a verifica; o canônico e `edital/fontes_oficiais.json` ficaram **intocados** (`verified_amendments` segue vazio: adoção normativa exige revisão humana). **Divergências abertas:** o canônico ainda traz o texto antigo (Resolução nº 426, ordem antiga de desempate): o Tutor deve **avisar**; `ALERTA-DOC-01` segue aberto (a nº 168 não muda essas datas); `search_edital.py` e os índices **não** cobrem a retificação; o hash prova bytes baixados, não equivalência com o oficial; o cotejo com o consolidado é por trechos, não um diff completo. Ver `docs/governanca/E72_INCORPORACAO_RETIFICACAO_168.md`.
 
 ### PP-17 (E77): FEITO no PR #240
 Um módulo (`scripts/estado_perguntas.py`) para o hook e o script; comparação pela chave (tarefa, PR, situação, id do próximo); o script recusa estado que o hook não lê; rodadas com o `claude` real (`docs/governanca/E77_EVIDENCIA_PERGUNTAS_20261130.json`). **Não observado:** a resposta do modelo à pergunta e o estado real do repositório no `claude` real. O bloco 4 fecha com o PP-16 (abaixo).

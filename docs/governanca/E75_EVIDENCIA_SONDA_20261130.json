@@ -1,0 +1,17 @@
+{
+  "natureza": "Leitura de volta, pela API do GitHub, de execuções do workflow `Monitorar retificações FAPEC (sonda)` (.github/workflows/monitor-fapec.yml), 30/11/2026. O disparo manual foi autorizado por ele na pergunta automatizada de 30/11. O resultado JSON foi lido do log do job.",
+  "disparo_manual": {"run_id": 46443642620, "evento": "workflow_dispatch", "ref": "main", "head_sha": "48f32b0e48dc5cc88a0732633589f2f75e36175f", "criado_em": "2026-11-30T14:51:35Z", "conclusao": "success",
+                     "resultado_da_sonda": {"status": "no_change_observed_on_single_page", "publication_candidate": false, "download_links_text_count": 3, "scope": "single_fapec_contest_page_only", "writes": false, "normative_revision_verified": false}},
+  "historico_lido_dos_logs": [
+    {"run_id": 45707094944, "evento": "schedule", "criado_em": "2026-11-25T21:44:28Z", "conclusao": "failure", "status_da_sonda": "needs_manual_review", "publication_candidate": true, "download_links_text_count": 3},
+    {"run_id": 46184903964, "evento": "schedule", "criado_em": "2026-11-28T20:09:37Z", "conclusao": "failure", "status_da_sonda": "needs_manual_review", "publication_candidate": true, "download_links_text_count": 3},
+    {"run_id": 46307378750, "evento": "schedule", "criado_em": "2026-11-29T20:35:36Z", "conclusao": "success", "status_da_sonda": "no_change_observed_on_single_page", "publication_candidate": false, "download_links_text_count": 3}
+  ],
+  "nao_lido": ["os logs das execuções de 26 e 27/11 (só a conclusão failure foi lida)"],
+  "limites": [
+    "a sonda lê UMA página (a listagem do concurso na FAPEC); não prova ausência de retificação em outras fontes (UFMS, Boletim, DOU) nem verifica bytes de PDF",
+    "não grava no repositório (writes false) e não valida revisão normativa (normative_revision_verified false)",
+    "o motivo pelo qual a execução de 29/11 voltou a success (provavelmente a linha de base de três itens registrada em 29/11) é INFERÊNCIA minha, não lida do código nesta sessão",
+    "n = 1 disparo manual; o cron das 12:17 UTC segue rodando por conta própria"
+  ]
+}

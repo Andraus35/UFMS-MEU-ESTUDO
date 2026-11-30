@@ -4,8 +4,12 @@ import collections
 import json
 import math
 import re
+import sys
 import unicodedata
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import retificacoes_busca as rb  # BUSCA-RETIFICACAO (E73): avisa trechos retificados pela nº 168
 
 ROOT = Path(__file__).resolve().parents[1]
 FENCE = chr(96) * 3
@@ -414,19 +418,24 @@ def main():
     p.add_argument('--atribuicoes-cargo',choices=['523','324'],help='Descrição literal do Anexo IV')
     p.add_argument('--full',action='store_true',help='Incluir texto literal do trecho selecionado')
     p.add_argument('--neighbors',action='store_true',help='Indicar chunks adjacentes para expansão')
+    p.add_argument('--retificacoes',action='store_true',help='Listar os efeitos da retificação nº 168 (fonte separada)')
     a=p.parse_args()
+    out=lambda x:print(json.dumps(rb.anotar(x,ROOT),ensure_ascii=False,indent=2))
     if sum(bool(x) for x in (a.anexo,a.conteudo_cargo,a.atribuicoes_cargo,a.vagas_cargo))>1:
         p.error('Selecione somente uma rota estruturada por vez')
     if a.anexo and (not a.cargo or a.query or a.topic):
         p.error('--anexo exige --cargo e não aceita consulta textual nem --topic')
     if a.anexo in ('III','IV') and a.area is not None:
         p.error('--area somente é válida com --anexo V')
-    if a.anexo:print(json.dumps(search_anexo(a.cargo,a.anexo,ROOT,a.full,a.area),ensure_ascii=False,indent=2))
-    elif a.conteudo_cargo:print(json.dumps(search_programa(a.conteudo_cargo,ROOT,a.full,a.area),ensure_ascii=False,indent=2))
-    elif a.atribuicoes_cargo:print(json.dumps(search_atribuicao(a.atribuicoes_cargo,ROOT,a.full),ensure_ascii=False,indent=2))
-    elif a.vagas_cargo:print(json.dumps(search_vaga(a.vagas_cargo,ROOT,a.full),ensure_ascii=False,indent=2))
-    elif a.page:print(page_text(a.page))
-    elif a.query or a.topic:print(json.dumps(search(a.query,a.limit,a.cargo,ROOT,a.topic,a.area,a.full,a.neighbors),ensure_ascii=False,indent=2))
+    if a.retificacoes:print(json.dumps(rb.resumo(ROOT),ensure_ascii=False,indent=2))
+    elif a.anexo:out(search_anexo(a.cargo,a.anexo,ROOT,a.full,a.area))
+    elif a.conteudo_cargo:out(search_programa(a.conteudo_cargo,ROOT,a.full,a.area))
+    elif a.atribuicoes_cargo:out(search_atribuicao(a.atribuicoes_cargo,ROOT,a.full))
+    elif a.vagas_cargo:out(search_vaga(a.vagas_cargo,ROOT,a.full))
+    elif a.page:
+        txt=page_text(a.page)
+        print(rb.aviso_de_pagina(txt,ROOT)+txt)
+    elif a.query or a.topic:out(search(a.query,a.limit,a.cargo,ROOT,a.topic,a.area,a.full,a.neighbors))
     else:p.error('Informe uma consulta, --topic ou --page')
 
 if __name__=='__main__':main()

@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (pedido expresso dele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal",
+    "scope": "Lote B3-FONTE-EDITAL (RM-01): PP-11 (retificacao no 168, escreve em edital/ so com fonte oficial, pagina e trecho); PP-15 espera pedido dele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
     "branch": "claude/passagem-auditoria-bloco-4-mgfacd",
-    "pr_number": 240,
+    "pr_number": 241,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #239 integrado em main no merge commit 12d3c509b7f19828392fa6b9b8272016db21ab7c. Frente única ativa: RM-09 (Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (pedido expresso dele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #240. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #240 integrado em main no merge commit 48f32b0e48dc5cc88a0732633589f2f75e36175f. Frente única ativa: RM-09 (Lote B3-FONTE-EDITAL (RM-01): PP-11 (retificacao no 168, escreve em edital/ so com fonte oficial, pagina e trecho); PP-15 espera pedido dele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #241. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 239,
-    "merge_commit_sha": "12d3c509b7f19828392fa6b9b8272016db21ab7c"
+    "pr_number": 240,
+    "merge_commit_sha": "48f32b0e48dc5cc88a0732633589f2f75e36175f"
   },
   "work_queue": [
     {
@@ -545,7 +545,7 @@
     },
     {
       "id": "C6C",
-      "title": "Flag própria do fluxo privado (storage.private_flow_promotion_enabled, falsa) lida pelo runner e pelo executor da caixa, no lugar da (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "Flag própria do fluxo privado (storage.private_flow_promotion_enabled, falsa) lida pelo runner e pel … [arq-20261130]",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/command_box_runner.py",
       "depends_on": [
@@ -826,7 +826,7 @@
     },
     {
       "id": "TOP1",
-      "title": "S16 T1: nó do TEC com caminho inteiro, origem, modalidade e percentuais da matéria e do caderno com denominador (S16-R1, R2, R3, R5); offline (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "S16 T1: nó do TEC com caminho inteiro, origem, modalidade e percentuais da matéria e do caderno com … [arq-20261130]",
       "roadmap_task": "RM-09",
       "deliverable": "scripts/tec_no.py",
       "depends_on": [
@@ -900,7 +900,7 @@
     },
     {
       "id": "HOOKP",
-      "title": "Hook de perguntas de fim de rodada pergunta só o que mudou (pedido do proprietário de 21/11/2026): o hook continua só lendo e usa o transcript (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "Hook de perguntas de fim de rodada pergunta só o que mudou (pedido do proprietário de 21/11/2026): o … [arq-20261130]",
       "roadmap_task": "RM-00",
       "deliverable": "docs/governanca/E13_HOOK_PERGUNTAS_SO_O_QUE_MUDOU.md",
       "depends_on": [
@@ -911,7 +911,7 @@
     },
     {
       "id": "S20",
-      "title": "Automação ponta a ponta: Tutor e Coach acionam a Zapia, e o Gemini Notebook por ela, sem o proprietário colar prompts (pedido de 21/11/2026) (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "Automação ponta a ponta: Tutor e Coach acionam a Zapia, e o Gemini Notebook por ela, sem o proprietá … [arq-20261130]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/especificacoes/S20_AUTOMACAO_PONTA_A_PONTA_ZAPIA.md",
       "depends_on": [
@@ -1095,7 +1095,7 @@
     },
     {
       "id": "ZAPIA-CTX",
-      "title": "Alimentar o runner real da caixa com o contexto do agendar_rotina (E27): hashes_promovidos (leitura dos recibos de comandos/recibos) e (título (título integral em ARQUIVO_TITULOS_WORKFLOW_20261128.md)",
+      "title": "Alimentar o runner real da caixa com o contexto do agendar_rotina (E27): hashes_promovidos (leitura … [arq-20261130]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E28_RUNNER_CONTEXTO_AGENDAR_ROTINA.md",
       "depends_on": [
@@ -1307,7 +1307,7 @@
     },
     {
       "id": "HOOKS-SESSAO-VALIDAR",
-      "title": "Validar os 2 hooks de sessao (perguntas e guard de contexto): corrigir os gaps, testar com contraprova, observar ao vivo e rodar o claude real; a proxima frente so abre depois (decisao dele 30/11)",
+      "title": "Validar os 2 hooks de sessao (perguntas e guard de contexto): corrigir os gaps, testar com contrapro … [arq-20261130]",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E84_HOOKS_DE_SESSAO_VALIDADOS.md",
       "depends_on": [
@@ -1330,7 +1330,7 @@
     },
     {
       "id": "PASSAGEM-AUDITORIA",
-      "title": "Hook de contexto: o fechamento so sela depois de AUDITORIA por codigo (docs e gates, pendencias, limites e riscos em memory/PENDENCIAS_ABERTAS.md, saneamento); pedido dele 30/11",
+      "title": "Hook de contexto: o fechamento so sela depois de AUDITORIA por codigo (docs e gates, pendencias, lim … [arq-20261130]",
       "roadmap_task": "RM-00",
       "deliverable": "docs/governanca/E90_PASSAGEM_AUDITORIA.md",
       "depends_on": [],
@@ -1350,6 +1350,15 @@
       "blocking_inputs": [
         "so depois de PP-05 (amostra n>=20) e PP-06 (rotulos), que ficam no fim da fila; decisao do proprietario: limiares de eficiencia (tempo por comando, taxa de paradas, atos por rodada) e a escolha do PP-05 (hook recorrente ou rodadas repetidas)"
       ],
+      "optional_inputs": []
+    },
+    {
+      "id": "BUSCA-RETIFICACAO",
+      "title": "search_edital.py avisa, em cada resultado cujo texto foi retificado, a retificacao n 168 (fonte separada, canonico intocado); pedido dele de 30/11",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E73_BUSCA_COM_RETIFICACAO.md",
+      "depends_on": [],
+      "blocking_inputs": [],
       "optional_inputs": []
     },
     {
@@ -1484,10 +1493,10 @@
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E72_INCORPORACAO_RETIFICACAO_168.md",
       "depends_on": [],
-      "blocking_inputs": [
-        "aprovado por ele em 29/11/2026; ordem dele de 30/11 (blocos): so depois do Bloco 4 validado (E88: PP-14, PP-17, PP-16); escreve em edital/ (E61)"
-      ],
-      "optional_inputs": []
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "aprovado por ele em 29/11/2026 e feito depois do Bloco 4 (E88); escreve em edital/retificacoes/ (E61, E72)"
+      ]
     },
     {
       "id": "PP-12",
@@ -1528,10 +1537,10 @@
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E75_PROVA_SONDA_FAPEC_NA_CI.md",
       "depends_on": [],
-      "blocking_inputs": [
-        "pedido do proprietario para disparar a sonda ou esperar o proximo cron"
-      ],
-      "optional_inputs": []
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "disparo autorizado por ele em 30/11 (E75)"
+      ]
     },
     {
       "id": "PP-16",

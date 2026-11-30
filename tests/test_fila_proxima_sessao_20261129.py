@@ -33,7 +33,7 @@ def proximo_com_entregas(extras):
 class OrdemDaProximaSessaoTest(unittest.TestCase):
     def test_itens_novos_vem_antes_do_pp_01_e_na_ordem(self):
         k = IDS.index("PP-01")
-        self.assertEqual(IDS[k - 5:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PONTE-PROVA"])  # 30/11/2026: os hooks de sessão antes do C6; PONTE-PROVA (E85) é o fecho da ponte, depois de PP-05 e PP-06
+        self.assertEqual(IDS[k - 6:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PONTE-PROVA", "BUSCA-RETIFICACAO"])  # 30/11/2026: os hooks de sessão antes do C6; PONTE-PROVA (E85) é o fecho da ponte, depois de PP-05 e PP-06
         self.assertEqual(FILA["CANAL-C5-C6"]["depends_on"], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["depends_on"], ["CANAL-H3-OBSERVAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["deliverable"], "docs/governanca/E84_HOOKS_DE_SESSAO_VALIDADOS.md")
@@ -69,9 +69,9 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         self.assertEqual(FILA["PP-17"]["depends_on"], ["PP-14"])
         self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-17"]["optional_inputs"][0])
         self.assertIn(".claude/", FILA["PP-17"]["optional_inputs"][0])
-        self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-11"]["blocking_inputs"][0])
-        self.assertIn("Bloco 4", FILA["PP-11"]["blocking_inputs"][0])
-        self.assertIn("edital/", FILA["PP-11"]["blocking_inputs"][0])
+        self.assertEqual(FILA["PP-11"]["blocking_inputs"], [])  # PP-11 (E72) entregue em 30/11 depois do Bloco 4; a aprovação de 29/11 ficou no insumo opcional
+        self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-11"]["optional_inputs"][0])
+        self.assertIn("edital/", FILA["PP-11"]["optional_inputs"][0])
 
     def test_pp_10_aguarda_os_blocos_4_e_3(self):
         self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está no bloqueio e em state/BLOCOS.json
@@ -81,7 +81,7 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         p10 = next(o for o in WORKFLOW["owner_priorities"] if o["id"] == "P10")
         self.assertEqual(p10["estado"], "feito")
         escopo = WORKFLOW["active"]["scope"]
-        if escopo.startswith(("Lote CANAL-H3-C5-C6", "Lote CANAL-C6", "Lote UNIFICAR-FILA")):  # PR #238 (C6) também não toca .claude/
+        if escopo.startswith(("Lote CANAL-H3-C5-C6", "Lote CANAL-C6", "Lote UNIFICAR-FILA", "Lote B3-FONTE-EDITAL")):  # PR #238 (C6) também não toca .claude/
             # PR #236 (E82/E83): não toca .claude/; o escopo tem de dizer isso e nada mais falso (o #235 tocou .claude/ e o escopo dele dizia o contrário: A6)
             self.assertIn("sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/", escopo)
         else:
