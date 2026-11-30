@@ -30,6 +30,8 @@
 
 **Respostas dele (30/11/2026, PR #243):** selar de novo o prompt; ordem no #243: **primeiro ajustar os testes que travam títulos (e arquivar), depois o PP-10**; ele revisa os 8 efeitos da retificação nº 168 **antes da próxima sessão** (ato dele; eu promovo depois); ele **liga agora** Code Owners com bypass e o Dependabot (ato dele em Settings). **Releitura às 16:28Z de 30/11: nenhuma proteção mudou ainda** (revisão de Code Owners não exigida, Dependabot desligado); reler com `python scripts/protecoes_repo.py --ler` quando ele avisar que ligou e atualizar o E76.
 
+**Settings ligados por ele (30/11/2026, 16:44Z):** Dependabot de segurança **enabled** e ruleset `codeowners-main` (id 28408796, ativo, Code Owners exigido, bypass Admin só em PR). Releitura em `E76_LEITURA_20261130_APOS_SETTINGS.json`; sobra a lacuna das 0 aprovações (decisão dele). **RISCO NÃO TESTADO:** o token da sessão pode não conseguir mesclar PRs que tocam `AGENTS.md`, `PRODUCT.md`, `agents/`, `.claude/` ou `.github/` (o #243 toca `.claude/`): se o merge for bloqueado, ele mescla pelo site; `--desfazer` do script reverte. Efeito de `require_extra_approval_for_unattributed_changes` não avaliado.
+
 ## 2. Atos do proprietário (nada disto a sessão resolve sozinha)
 Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável da pasta de trabalho virar `/home/user`); **P11** (leitura do desempenho real no TEC, só leitura); **P12** (janela do piloto; o atalho "Mesclar" não vale); **PP-01** (rótulo formal da n1e, Termux); revisar termos e contrato do Tutor (PP-12); rubrica de 30 a 50 respostas (PP-06); acesso às configurações do repositório (PP-16); pedido para disparar a sonda FAPEC (PP-15); pedido expresso "Criar a tarefa S22" e um horário.
 
