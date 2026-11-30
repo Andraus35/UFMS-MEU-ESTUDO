@@ -2,13 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-29T14:57:21Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
-      "respostas": [
-        "Lote FAPEC: Só registrar a análise (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-11-29T15:04:26Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
       "respostas": [
@@ -69,6 +62,16 @@
       "estado": "Estado lido agora: ciclo ativo RM-09 / PR #235; proximo item: CANAL-H3-OBSERVAR",
       "respostas": [
         "Mesclar #235 ja (com o head novo). ASK mantido como esta. C6: N1X abre RESP eng-NNNN. PP-14 mascara so o decorativo; textos funcionais dos hooks ficam em lista de excecoes."
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T00:14:34Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #236) em 'em_andamento'; próximo item da fila: CANAL-C5-C6 — Canal ponta a ponta: prompt emitido pelo Tutor ate o Coach pelo N1X (C5) e despertar (C6): o N1X passa a abrir RESP eng-NNNN (decisao dele 29/11).",
+      "respostas": [
+        "C5-C6: comecar o C5 agora no mesmo PR #236; o C6 (N1X abre RESP eng-NNNN) fica depois, pede o hook dele",
+        "Anexo do entrada: manter ate o fim do C5; o aviso de revogar vem no ultimo uso",
+        "Proxima frente depois do C5-C6: PP-14 (so decorativo), depois PP-11, PP-17, PP-10",
+        "Lembrar no inicio da proxima sessao: hook N1X (C6), P11 TEC, P12 janela do piloto, PP-01 rotulo n1e"
       ]
     }
   ]

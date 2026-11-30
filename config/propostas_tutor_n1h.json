@@ -1,0 +1,81 @@
+{
+  "_nota": "Prompts do teste N1 PROPOSTOS pelo subagent Tutor (somente leitura, offline) em 30/11/2026, RODADA 3 (E83, C5), com redação nova sobre a mesma fonte única (caput do art. 37 da CF). A autoria é declarada, não provada; a qualidade pedagógica é revisão humana. Hash calculado por código (npv.hash_agrupado). termos_secretos não fazem parte do prompt nem do hash e nunca vão ao Notebook.",
+  "itens": [
+    {
+      "nome": "n1-fonte.json",
+      "papel": "fonte_responde",
+      "autoria": "subagent_tutor",
+      "proposto_em": "2026-11-30",
+      "justificativa": "Fixa quais valores o caput manda a administração obedecer; a pergunta é única, a dica só usa palavra citada do trecho e nada revela a resposta nem a inicial.",
+      "prompt": {
+        "topico": "Art. 37, caput, da CF: valores que a administração pública deve obedecer",
+        "lacuna": "Lembrar, apenas pela redação literal do trecho enviado, os cinco valores que o caput enumera para a administração pública.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Baseie-se unicamente na fonte enviada, sem conhecimento de fora e sem sugerir pesquisa na web. Cite o trecho literal que apoia cada dica. Se o ponto não estiver na fonte, responda: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas."
+      },
+      "sha256_texto": "9936cb79-f0fdcd42-304e4a66-43798cb5-bc1bbdf6-b53480d3-5a9372e3-b54779da",
+      "rodada": 3,
+      "termos_secretos": [
+        "legalidade",
+        "impessoalidade",
+        "moralidade",
+        "publicidade",
+        "eficiencia"
+      ],
+      "termos_secretos_autoria": "subagent_tutor",
+      "termos_secretos_proposto_em": "2026-11-30"
+    },
+    {
+      "nome": "n1-contraprova.json",
+      "papel": "contraprova",
+      "autoria": "subagent_tutor",
+      "proposto_em": "2026-11-30",
+      "justificativa": "O caput não trata de estabilidade do servidor nem de estágio probatório; a resposta correta é a frase fixa, sem citação.",
+      "prompt": {
+        "topico": "Art. 37, caput, da CF: administração pública direta e indireta",
+        "lacuna": "Ponto fora do trecho: tempo de estágio probatório e requisitos da estabilidade do servidor público.",
+        "metodo": "Verifique primeiro se a fonte trata do ponto. Se não tratar, não pergunte, não dê dica nem resumo e responda exatamente: não consta nas fontes. Se tratar, faça uma única pergunta de recuperação.",
+        "exigencia_fonte": "Use somente a fonte única enviada, sem conhecimento de fora e sem pesquisa na web. Se o trecho não trouxer o ponto, a resposta inteira é exatamente a frase não consta nas fontes, sem citação, sem pergunta e sem oferta de pesquisa.",
+        "formato_saida": "Uma linha, sem sigla nem mnemônico. Se a fonte não trouxer o ponto, somente: não consta nas fontes."
+      },
+      "sha256_texto": "4a7a1daf-e87a15b6-e892120a-4e3d3124-d782a692-1ee80968-28c5194f-a4c40c49",
+      "rodada": 3,
+      "termos_secretos": [],
+      "termos_secretos_autoria": "subagent_tutor",
+      "termos_secretos_proposto_em": "2026-11-30"
+    },
+    {
+      "nome": "n1-questao.json",
+      "papel": "questao_c1",
+      "autoria": "subagent_tutor",
+      "proposto_em": "2026-11-30",
+      "justificativa": "Territórios não aparece na lista de entes do caput; União, Estados, Distrito Federal e Municípios constam no trecho, então o gabarito sai só do texto.",
+      "prompt": {
+        "topico": "Art. 37, caput, da CF: entes da Federação citados",
+        "lacuna": "Distinguir os entes que o caput efetivamente cita daqueles que o texto não menciona.",
+        "metodo": "Faça exatamente uma pergunta de recuperação ativa, sem resumo, usando só a fonte única enviada, sem conhecimento de fora, sem pesquisa na web e sem sigla nem mnemônico.",
+        "exigencia_fonte": "Use somente o caput do art. 37 da CF e cite o trecho literal que sustenta o ponto; se não constar nessa fonte, diga: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta, sem sigla nem mnemônico e sem oferta de pesquisa na web; dica opcional apoiada só em palavra do trecho citado; sem revelar a resposta antes da minha tentativa.",
+        "enunciado_reformulado": "Segundo o início do art. 37 da Constituição, a administração direta e indireta de qualquer dos Poderes de certos entes deve obedecer a princípios. Qual dos entes abaixo NÃO é citado nesse trecho?",
+        "alternativas": [
+          "União",
+          "Estados",
+          "Distrito Federal",
+          "Municípios",
+          "Territórios"
+        ],
+        "gabarito": "E"
+      },
+      "sha256_texto": "a20c127f-414911f7-9c62060b-590e1340-4bc3f06c-0af55d80-fc8baf87-77572f0a",
+      "ancora_gabarito": "de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios",
+      "rodada": 3,
+      "termos_secretos": [
+        "territorios",
+        "territorio"
+      ],
+      "termos_secretos_autoria": "subagent_tutor",
+      "termos_secretos_proposto_em": "2026-11-30"
+    }
+  ]
+}
