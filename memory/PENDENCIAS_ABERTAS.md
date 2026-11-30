@@ -1,14 +1,20 @@
-# Pendências abertas, limites e saneamento entre sessões (registro de passagem; atualizado em 30/11/2026)
+# Pendências abertas, limites e saneamento entre sessões (registro de passagem; atualizado em 30/11/2026, PR #240)
 
 **Para que serve:** o hook de contexto (`scripts/claude_context_guard.py`) sela um prompt de start que mora **só no container** (`~/.claude/handoffs/`, some se ele for reclamado). Este arquivo é a cópia **versionada** de tudo o que a sessão cedente deixou sem resolver: **nada que está aqui pode ser descartado sem ser resolvido ou decidido pelo proprietário**. A fila viva continua em `state/WORKFLOW.json` e o plano em `state/BLOCOS.json`; este arquivo **não repete** os itens da fila (ver `python scripts/next_task.py`): registra o que a fila não guarda. Dados de Zapia e Notebook são autorrelato (confiança B).
 
 **Regra permanente (30/11/2026): ao fim de todo procedimento de passagem entre sessões, entregue ao proprietário o prompt da próxima sessão, completo, no chat.**
 
 ## 1. Decisões e perguntas adiadas (o guard suspendeu as perguntas automáticas aos 51% de contexto)
-1. Mesclar o PR **#239** (unificação da fila) no head vigente; o merge só sai por pedido expresso dele, citando PR e head, com CI verde nesse head exato.
-2. Aprovar os **gates** de `state/BLOCOS.json` (propostas por evidência), a ordem **4, 3, 5** e o **CM no bloco 2**.
-3. Depois do merge e da CI da `main`: abrir o PR do bloco 4. **Pedido novo dele (30/11): item `PASSAGEM-AUDITORIA`** (seção 5) é o primeiro da fila.
+1. ~~Mesclar o PR **#239**~~ **RESOLVIDO (30/11/2026):** mesclado em `main` = `12d3c509b7f19828392fa6b9b8272016db21ab7c`, CI verde (run 2689), confirmado no GitHub.
+2. ~~Aprovar os **gates** de `state/BLOCOS.json`, a ordem **4, 3, 5** e o **CM no bloco 2**~~ **RESOLVIDO (30/11/2026):** aprovados expressamente por ele na pergunta automatizada da sessão do PR #240.
+3. ~~Depois do merge e da CI da `main`: abrir o PR do bloco 4~~ **FEITO:** PR draft #240 (lote do bloco 4). **Pedido novo dele (30/11): item `PASSAGEM-AUDITORIA`** (seção 5) é o primeiro da fila.
 4. Limiares de eficiência da Ponte (tempo por comando, taxa de paradas, atos por rodada) e a escolha do PP-05 (hook recorrente ou rodadas repetidas): **dele**; nenhum valor foi inventado.
+
+**Lote do bloco 4 (PR #240):** head verificado `a77b87101e60e98771063f9e84add07c45308ee9`, CI verde (runs 141833965514 e 141833994375); auditoria `python scripts/passagem_auditoria.py --check` aprovada nas quatro fases no repositório real. Falta o **merge**, só por pedido expresso dele citando PR e head, com CI verde no head exato (um commit de documentação posterior muda o head: cite o vigente).
+
+**Respostas dele (30/11/2026, PR #240):** (1) Code Owners: **ligar com bypass para ele**, ato dele em Settings; depois reler com `python scripts/protecoes_repo.py --ler` e atualizar o E76. (2) **Ligar o Dependabot de segurança** (ato dele); 0 aprovações de PR fica como está. (3) E-mail no histórico do git: **aceito**, sem reescrita. (4) O que não foi observado com o modelo real: **observar no uso real**, sem rodada paga.
+
+**Respostas dele sobre sequência e limites (30/11/2026):** depois do merge do #240, seguir o **bloco 3 pelo PP-11** (PP-15 espera o pedido dele); entregar um **roteiro único dos atos dele** (P11, P12, PP-01, limiares da Ponte, PP-05) depois do merge; elevar a Ponte a n>=20 **só depois dos blocos 4, 3 e 5 e dos atos dele**; **manter o anexo do `entrada` até a Ponte** (revogar segue sendo ato dele).
 
 ## 2. Atos do proprietário (nada disto a sessão resolve sozinha)
 Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável da pasta de trabalho virar `/home/user`); **P11** (leitura do desempenho real no TEC, só leitura); **P12** (janela do piloto; o atalho "Mesclar" não vale); **PP-01** (rótulo formal da n1e, Termux); revisar termos e contrato do Tutor (PP-12); rubrica de 30 a 50 respostas (PP-06); acesso às configurações do repositório (PP-16); pedido para disparar a sonda FAPEC (PP-15); pedido expresso "Criar a tarefa S22" e um horário.
@@ -20,6 +26,7 @@ Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável 
 - **Guard de contexto:** atuou ao vivo aos 51,4% (armou, `seal` aceito); **não observados** o `Stop` bloqueado no limite real e a entrega do prompt selado a uma sessão nova; a janela real é ≥ ~514 mil tokens (se é 1M exato, não verificado) (E84).
 - Hook de perguntas: provado no `claude` real só com `next_task.py` falso e sem resposta do modelo; n = 1 (E84). A R2 do hook do canal é heurística de frases (E80, E81).
 - A Zapia não lembra de execuções, inventa códigos de parada e já perdeu ativações por e-mail (2 de 6) (E81).
+- **E90 (PASSAGEM-AUDITORIA):** ver a seção 5; o Stop bloqueado por falta de entrega no chat **não foi observado com o modelo real**.
 - Gaps conhecidos **não corrigidos**: "fatos do git" do fallback do guard dizem `(sem git)` em repositório sem commit; o conferidor exige citação na fonte, mas o hook diz "sem citação não é erro" (E83).
 - Classificação por bloco é minha, por tema; **os 117 itens da fila não foram lidos inteiros** (auditoria de 30/11).
 
@@ -39,4 +46,17 @@ Hoje o guard só **manda** persistir e **sela** um prompt validado por forma (3 
 3. **Saneamento:** árvore limpa e enviada, sem artefato só do container que importe, sem item "resolvido" sem entrega.
 4. Só então **selar** o prompt, que deve apontar para este arquivo.
 5. **Entregar o prompt ao proprietário no chat** (regra permanente dele, 30/11/2026): ao fim de todo procedimento de passagem, a sessão cedente cola o texto do prompt selado na resposta final, completo e em bloco de código, além de gravá-lo; sem isso a passagem não está concluída.
-Pontos de código previstos (a decidir no PR próprio, com aprovação dele para `scripts/claude_context_guard.py` e `.claude/`): `seal` com gates configuráveis no `.claude/context-guard.json`, um script de auditoria de passagem do projeto, teste com contraprova e uma rodada no `claude` real. **Não implementado nesta sessão** (regra: uma frente por PR; o #239 ainda está aberto).
+Pontos de código previstos (a decidir no PR próprio, com aprovação dele para `scripts/claude_context_guard.py` e `.claude/`): `seal` com gates configuráveis no `.claude/context-guard.json`, um script de auditoria de passagem do projeto, teste com contraprova e uma rodada no `claude` real. **Estado (30/11/2026, PR #240): FEITO**, ver abaixo.
+
+### PP-14 (E74): FEITO no PR #240
+E-mails pessoais decorativos mascarados e gate `scripts/email_gate.py` com lista fechada de 12 exceções funcionais (`config/emails_excecoes.json`); o e-mail **segue no histórico do git** e nas exceções (custo aceito por ele em 29/11); ver `docs/governanca/E74_MASCARAMENTO_DE_EMAILS.md`.
+
+### PP-17 (E77): FEITO no PR #240
+Um módulo (`scripts/estado_perguntas.py`) para o hook e o script; comparação pela chave (tarefa, PR, situação, id do próximo); o script recusa estado que o hook não lê; rodadas com o `claude` real (`docs/governanca/E77_EVIDENCIA_PERGUNTAS_20261130.json`). **Não observado:** a resposta do modelo à pergunta e o estado real do repositório no `claude` real. O bloco 4 fecha com o PP-16 (abaixo).
+
+### PP-16 (E76): FEITO no PR #240 e bloco 4 validado (E88)
+Leitura de 30/11/2026 (token da sessão, só leitura): `main` protegida (check `validate` strict, sem force push, regras para administradores, conversas resolvidas), secret scanning e push protection ligados, CODEOWNERS válido. **Lacunas dele:** revisão de Code Owners não exigida, 0 aprovações de PR exigidas, Dependabot de segurança desligado. **Não lido:** permissões de Actions e PR de fork. O bloqueio "acesso dele" do WORKFLOW **não valia para a leitura**. Validação do bloco: `docs/governanca/E88_BLOCO_GOVERNANCA_VALIDADO.md`; falta o merge (ato dele, citando PR e head).
+
+### Estado do item (E90)
+**FEITO** em `scripts/passagem_auditoria.py`, `seal_gates` e `entregar_prompt_no_chat` em `scripts/claude_context_guard.py` e `.claude/context-guard.json`, testes em `tests/test_passagem_auditoria.py`, desenho e evidência em `docs/governanca/E90_PASSAGEM_AUDITORIA.md` e `docs/governanca/E90_EVIDENCIA_PASSAGEM_20261130.json`. O selo agora exige, por código: gates documentais verdes, registro atualizado no ciclo e coerente com a fila, árvore limpa e enviada, e prompt apontando para este arquivo; depois do selo, o Stop só libera quando o prompt aparece na resposta do assistente (regra permanente dele: colar o prompt no chat, completo, em bloco de código).
+**Limites do E90 (não provado):** o Stop bloqueado por falta de entrega só tem prova sintética (nas rodadas reais o modelo colou no mesmo turno); a auditoria não prova que o registro seja verdadeiro ou completo; a heurística de entrega pode bloquear um prompt parafraseado até `max_stop_blocks`; o limite real de 50% e a entrega a uma sessão nova seguem não observados.

@@ -75,6 +75,64 @@ class GuardTest(unittest.TestCase):
         self.assertFalse(v.avaliar_guard(self.ESTADO, [])["ok"])
 
 
+class PerguntasPersistidoTest(unittest.TestCase):
+    """PP-17: avaliação pura da rodada real em que o estado vem do script e o hook não pode repetir a pergunta."""
+
+    def test_hook_rodou_e_nao_bloqueou(self):
+        r = v.avaliar_perguntas_persistido("", ENT)
+        self.assertTrue(r["ok"], r)
+
+    def test_bloqueio_apesar_do_registro_falha(self):  # contraprova
+        r = v.avaliar_perguntas_persistido(BLOQ, ENT)
+        self.assertFalse(r["ok"])
+        self.assertTrue(any("não reconheceu o mesmo estado" in m for m in r["motivos"]))
+
+    def test_hook_que_nunca_rodou_falha(self):
+        self.assertFalse(v.avaliar_perguntas_persistido("", "")["ok"])
+
+    def test_modo_esta_no_cli(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts/validar_hooks_sessao_harness.py"), "--help"], capture_output=True, text=True, timeout=30)
+        self.assertIn("perguntas-persistido", r.stdout)
+
+
+class PassagemTest(unittest.TestCase):
+    """E90: avaliação pura da rodada `--executar passagem` (a rodada real custa tokens e não entra na suíte)."""
+    OK = {"pct": 0.01, "armed_at": 1.0, "sealed": True, "entregue": True}
+    SELADO = "<!-- context-guard session=s origin=seal -->\n## Primeiro passo\nleia memory/PENDENCIAS_ABERTAS.md"
+
+    def test_gate_rodou_selou_apontou_o_registro_e_entregou(self):
+        r = v.avaliar_passagem(self.OK, [self.SELADO], 2, "texto")
+        self.assertTrue(r["ok"], r)
+        self.assertEqual(r["recusas_do_gate"], 1)
+
+    def test_gate_que_nunca_rodou_falha(self):  # contraprova
+        r = v.avaliar_passagem(self.OK, [self.SELADO], 0)
+        self.assertFalse(r["ok"])
+        self.assertTrue(any("gate de selo nunca rodou" in m for m in r["motivos"]))
+
+    def test_prompt_nao_selado_ou_sem_registro_falha(self):
+        self.assertFalse(v.avaliar_passagem({"pct": 0.01, "armed_at": 1.0, "stop_blocks": 1}, ["x"], 1)["ok"])
+        r = v.avaliar_passagem(self.OK, ["<!-- context-guard session=s origin=seal -->\n## Primeiro passo\nfaça"], 1)
+        self.assertTrue(any("aponta para memory/PENDENCIAS_ABERTAS.md" in m for m in r["motivos"]))
+        fb = v.avaliar_passagem(self.OK, ["<!-- context-guard session=s origin=fallback -->\nmemory/PENDENCIAS_ABERTAS.md"], 1)
+        self.assertFalse(fb["ok"])  # o fallback do script não vale como prompt auditado
+
+    def test_entrega_nao_reconhecida_falha(self):
+        r = v.avaliar_passagem({**self.OK, "entregue": False}, [self.SELADO], 1)
+        self.assertFalse(r["ok"])
+        self.assertTrue(any("entrega do prompt no chat" in m for m in r["motivos"]))
+
+    def test_modo_recusa_exige_ao_menos_duas_execucoes_do_gate(self):  # contraprova do caminho de recusa
+        self.assertTrue(v.avaliar_passagem(self.OK, [self.SELADO], 2, exigir_recusa=True)["ok"])
+        r = v.avaliar_passagem(self.OK, [self.SELADO], 1, exigir_recusa=True)
+        self.assertFalse(r["ok"])
+        self.assertTrue(any("não recusou nenhum selo" in m for m in r["motivos"]))
+
+    def test_modo_passagem_esta_no_cli(self):
+        r = subprocess.run([sys.executable, str(ROOT / "scripts/validar_hooks_sessao_harness.py"), "--help"], capture_output=True, text=True, timeout=30)
+        self.assertIn("passagem", r.stdout)
+
+
 class CliTest(unittest.TestCase):
     def test_help_nao_executa_o_claude(self):
         r = subprocess.run([sys.executable, str(ROOT / "scripts/validar_hooks_sessao_harness.py"), "--help"], capture_output=True, text=True, timeout=30)

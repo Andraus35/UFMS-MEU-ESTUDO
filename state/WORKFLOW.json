@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote UNIFICAR-FILA (RM-09, planejamento): fila, ROADMAP e backlog unificados em 5 blocos validados inteiros (Ponte, Ciclo Real, Fonte e Edital, Governanca e Privacidade, Qualidade Adversarial), com gates por evidencia a aprovar por ele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
-    "branch": "ccr-16273bac-c22bid",
-    "pr_number": 239,
+    "scope": "Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (pedido expresso dele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal",
+    "branch": "claude/passagem-auditoria-bloco-4-mgfacd",
+    "pr_number": 240,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #238 integrado em main no merge commit 0163b1e83009bb3cb85279b4c8ec701b9ebfc746. Frente única ativa: RM-09 (Lote UNIFICAR-FILA (RM-09, planejamento): fila, ROADMAP e backlog unificados em 5 blocos validados inteiros (Ponte, Ciclo Real, Fonte e Edital, Governanca e Privacidade, Qualidade Adversarial), com gates por evidencia a aprovar por ele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch ccr-16273bac-c22bid, PR #239. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #239 integrado em main no merge commit 12d3c509b7f19828392fa6b9b8272016db21ab7c. Frente única ativa: RM-09 (Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (pedido expresso dele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #240. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 238,
-    "merge_commit_sha": "0163b1e83009bb3cb85279b4c8ec701b9ebfc746"
+    "pr_number": 239,
+    "merge_commit_sha": "12d3c509b7f19828392fa6b9b8272016db21ab7c"
   },
   "work_queue": [
     {
@@ -1539,10 +1539,10 @@
       "roadmap_task": "RM-00",
       "deliverable": "docs/governanca/E76_PROTECOES_DO_REPOSITORIO.md",
       "depends_on": [],
-      "blocking_inputs": [
-        "acesso do proprietario as configuracoes do repositorio"
-      ],
-      "optional_inputs": []
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "lido pelo token da sessao em 30/11 (E76); Code Owners e decisao dele"
+      ]
     },
     {
       "id": "PP-17",

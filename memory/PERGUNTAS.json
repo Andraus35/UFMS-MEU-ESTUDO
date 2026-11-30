@@ -2,27 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-29T15:39:27Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #233) em 'em_andamento'; próximo item da fila: None — None.",
-      "respostas": [
-        "Persistir fila: Lote novo no work_queue do WORKFLOW (Recomendado)"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-29T17:41:10Z",
-      "estado": "Estado lido agora: ciclo ativo RM-09 / PR #234; head e0dc512; proximo item: PP-10",
-      "respostas": [
-        "1) Esperar a CI do e0dc512 (feito: verde, run 2608). 2) Anexo do entrada: manter ate a n1f (revogar e ato dele). 3) Baratos: PP-10 adversariais (outra frente: exige mesclar o #234 antes)."
-      ]
-    },
-    {
-      "registrado_em": "2026-11-29T22:54:08Z",
-      "estado": "Estado lido agora: ciclo ativo RM-09 / PR #235; proximo item: CANAL-H3-OBSERVAR",
-      "respostas": [
-        "Mesclar #235 so com o Mesclar dele citando head. Criar canal ASK. Frente: PP-14, depois PP-11 e PP-17 (aprovados, um PR por vez), PP-10 por ultimo. Anexo do entrada: revogar e ato dele. Pedida e feita a auditoria de fim de sessao."
-      ]
-    },
-    {
       "registrado_em": "2026-11-29T23:19:10Z",
       "estado": "Estado lido agora: ciclo ativo RM-09 / PR #235; proximo item: CANAL-H3-OBSERVAR",
       "respostas": [
@@ -81,6 +60,51 @@
         "Unificacao: 5 blocos aprovados (Ponte, Ciclo Real, Fonte e Edital, Governanca e Privacidade, Qualidade Adversarial); ordem 4, 3, 5; Ponte e Ciclo Real quando os atos dele chegarem",
         "Saneamento no mesmo lote: afirmacoes velhas do ROADMAP, arquivar P1 a P10 e PRs arquivados, auxiliar unico para os testes da fila",
         "238 mesclado (head d858c08); gates dos blocos propostos por evidencia e aprovados por ele no PR; Ciclo Real depois do Bloco 4 com roteiro unico de atos; anexo do entrada revogado por ele ao fim da unificacao"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T11:49:15Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #240) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "240",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Blocos: aprovo os gates de BLOCOS.json, a ordem 4, 3, 5 e o CM no bloco 2 (Aprovo tudo, Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T12:15:31Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #240) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "240",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Code Owners: ligar com bypass para ele (ato dele em Settings)",
+        "Dependabot de seguranca: ligar (ato dele); aprovacoes de PR: deixar como esta",
+        "E-mail no historico do git: aceitar o historico",
+        "Nao observado com o modelo real: observar no uso real, sem rodada paga"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T12:47:29Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #240) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "240",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Sequencia: bloco 3 comecando pelo PP-11 depois do merge",
+        "Atos dele: roteiro unico depois do merge",
+        "Ponte n>=20: so depois dos blocos 4, 3 e 5 e dos atos dele",
+        "Anexo do entrada: manter ate a Ponte"
       ]
     }
   ]

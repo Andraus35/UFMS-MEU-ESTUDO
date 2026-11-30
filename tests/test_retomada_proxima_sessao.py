@@ -27,7 +27,7 @@ class RetomadaProximaSessaoTests(unittest.TestCase):
         saida = subprocess.run([sys.executable, "scripts/next_task.py"], cwd=ROOT, capture_output=True, text=True, timeout=60)
         fila = json.loads(saida.stdout)["fila"]
         # a S11, o PF e o PREL têm a entrega (19/11/2026); o próximo liberado é o recibo de START (RS), depois do GE e do HOOK3; a E3 e a janela (PJ) esperam o proprietário
-        self.assertEqual(fila["proximo"]["id"], fila_helper.PROXIMO_ESPERADO)  # a expectativa mora em tests/fila_helper.py (auxiliar único)
+        self.assertEqual(fila_helper.id_do_proximo(fila), fila_helper.PROXIMO_ESPERADO)  # a expectativa mora em tests/fila_helper.py (auxiliar único)
         self.assertEqual(fila["pendentes"], fila_helper.PENDENTES_ESPERADOS)
         self.assertEqual([b["id"] for b in fila["bloqueados"]], fila_helper.BLOQUEADOS_ESPERADOS)
         s10 = next(i for i in WORKFLOW["work_queue"] if i["id"] == "S10")

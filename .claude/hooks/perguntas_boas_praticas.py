@@ -21,13 +21,19 @@ PERSISTÊNCIA ENTRE SESSÕES (E53, opção B do proprietário de 28/11/2026): o 
 `memory/PERGUNTAS.json`, gravado no repositório por `scripts/registrar_perguntas.py` DEPOIS das respostas (o motivo do bloqueio manda
 rodá-lo e comitar). Se o último estado registrado é IGUAL ao atual, não bloqueia, mesmo em sessão nova; se difere, mostra o que mudou.
 Arquivo ausente, ilegível ou sem entradas: cai no transcript (E13) e, na dúvida, pergunta.
+
+ESTADO ÚNICO (PP-17, E77, 30/11/2026): o formato do estado, sua leitura e a comparação vêm de `scripts/estado_perguntas.py`, o MESMO módulo que o script de registro usa
+(antes cada um montava a string e comparava o texto inteiro, com título: texto livre ou `None — None` nunca igualava). Compara-se a CHAVE (tarefa, PR, situação, id do próximo
+item), não o título. Estado registrado fora do formato não vale (pergunta como antes). Se o módulo não puder ser importado, o hook falha ABERTO.
 """
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+import estado_perguntas as _ep  # noqa: E402  (mesmo módulo do scripts/registrar_perguntas.py)
 
 _ASK = re.compile(r'"name"\s*:\s*"AskUserQuestion"')
 # `git commit`/`git push` com opções globais antes do subcomando (`git -c user.name=X commit`, `git -C "$DIR" push`, `git --no-pager push`): 30/11/2026, E84
@@ -130,22 +136,14 @@ def estado_persistido():
         raiz = Path(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
         d = json.loads((raiz / "memory" / "PERGUNTAS.json").read_text(encoding="utf-8"))
         e = (d.get("entradas") or [])[-1]["estado"]
-        return e.strip() if isinstance(e, str) and e.startswith("Estado lido agora: ") else None
+        return e.strip() if isinstance(e, str) and _ep.ler(e) is not None else None
     except Exception:
         return None
 
 
 def estado_da_fila():
     """Resumo do estado real (ciclo e próximo item); vazio se não puder ler."""
-    try:
-        raiz = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
-        r = subprocess.run([sys.executable, "scripts/next_task.py"], cwd=raiz, capture_output=True, text=True, timeout=10)
-        d = json.loads(r.stdout)
-        ciclo, prox = d.get("ciclo", {}), (d.get("fila") or {}).get("proximo") or {}
-        return ("Estado lido agora: ciclo da tarefa %s (PR #%s) em '%s'; próximo item da fila: %s — %s."
-                % (ciclo.get("tarefa"), ciclo.get("pr"), ciclo.get("estado"), prox.get("id"), prox.get("titulo")))
-    except Exception:
-        return ""
+    return _ep.estado_da_fila(os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd())
 
 
 def motivo(estado=None, anterior=None):
@@ -181,7 +179,7 @@ def main():
         persistido = estado_persistido()
         if persistido:  # o repositório vale mais que o transcript: ele atravessa sessões
             anterior, perguntou = persistido, True
-        if estado and anterior == estado and perguntou:
+        if estado and _ep.mesmo_estado(anterior, estado) and perguntou:
             return 0  # mesmo estado, pergunta já feita: não repete
     except Exception:
         return 0

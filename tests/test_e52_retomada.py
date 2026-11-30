@@ -61,7 +61,7 @@ class RetomadaE52Test(unittest.TestCase):
     def test_o_proximo_item_liberado_e_o_do_n1_e_os_novos_ficam_bloqueados(self):
         saida = subprocess.run([sys.executable, "scripts/next_task.py"], cwd=ROOT, capture_output=True, text=True, timeout=60)
         fila = json.loads(saida.stdout)["fila"]
-        self.assertEqual(fila["proximo"]["id"], fila_helper.PROXIMO_ESPERADO)  # a expectativa mora em tests/fila_helper.py (auxiliar único)
+        self.assertEqual(fila_helper.id_do_proximo(fila), fila_helper.PROXIMO_ESPERADO)  # a expectativa mora em tests/fila_helper.py (auxiliar único)
         self.assertNotIn("ENG-V10-HOOK", [b["id"] for b in fila["bloqueados"]])  # provado (E53)
 
     def test_o_workflow_cabe_no_limite_do_start(self):
