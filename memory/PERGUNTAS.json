@@ -2,14 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-30T00:53:38Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #236) em 'em_andamento'; próximo item da fila: HOOKS-SESSAO-VALIDAR — Validar os 2 hooks de sessao (perguntas e guard de contexto): corrigir os gaps, testar com contraprova, observar ao vivo e rodar o claude real; a proxima frente so abre depois (decisao dele 30/11).",
-      "respostas": [
-        "Estrategia dos hooks: mesclar o 236 (C5 feito, C6 adiado) e abrir o PR proprio HOOKS-SESSAO-VALIDAR; sem frente nova antes",
-        "Hook validado = correcao dos gaps com contraprova + observacao ao vivo de cada hook + rodada com o claude real (validar_hooks_harness)"
-      ]
-    },
-    {
       "registrado_em": "2026-11-30T01:19:32Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #236) em 'encerrado_recibo_pendente'; próximo item da fila: HOOKS-SESSAO-VALIDAR — Validar os 2 hooks de sessao (perguntas e guard de contexto): corrigir os gaps, testar com contraprova, observar ao vivo e rodar o claude real; a proxima frente so abre depois (decisao dele 30/11).",
       "respostas": [
@@ -119,6 +111,22 @@
         "WORKFLOW: arquivar titulos no 241 como 1o passo",
         "Tutor: avisar que a retificacao 168 nao esta incorporada",
         "Roteiro dos atos: primeiro o rapido em Settings"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T14:51:26Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #241) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "241",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "PP-15: pedir o disparo agora (autorizado por ele)",
+        "Busca do Tutor cobrir edital/retificacoes como item novo do bloco 3",
+        "Retificacao 168: manter candidata, sem promover",
+        "ALERTA-DOC-01: manter aberto e avisar"
       ]
     }
   ]

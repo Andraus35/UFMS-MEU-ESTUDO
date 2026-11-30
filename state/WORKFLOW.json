@@ -1353,6 +1353,15 @@
       "optional_inputs": []
     },
     {
+      "id": "BUSCA-RETIFICACAO",
+      "title": "search_edital.py avisa, em cada resultado cujo texto foi retificado, a retificacao n 168 (fonte separada, canonico intocado); pedido dele de 30/11",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E73_BUSCA_COM_RETIFICACAO.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
       "id": "PP-01",
       "title": "Rotulo formal da n1e (volta_n1 --gates) e emenda do resultado",
       "roadmap_task": "RM-09",
@@ -1528,10 +1537,10 @@
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E75_PROVA_SONDA_FAPEC_NA_CI.md",
       "depends_on": [],
-      "blocking_inputs": [
-        "pedido do proprietario para disparar a sonda ou esperar o proximo cron"
-      ],
-      "optional_inputs": []
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "disparo autorizado por ele em 30/11 (E75)"
+      ]
     },
     {
       "id": "PP-16",

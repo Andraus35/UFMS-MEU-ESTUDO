@@ -33,7 +33,7 @@ def proximo_com_entregas(extras):
 class OrdemDaProximaSessaoTest(unittest.TestCase):
     def test_itens_novos_vem_antes_do_pp_01_e_na_ordem(self):
         k = IDS.index("PP-01")
-        self.assertEqual(IDS[k - 5:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PONTE-PROVA"])  # 30/11/2026: os hooks de sessão antes do C6; PONTE-PROVA (E85) é o fecho da ponte, depois de PP-05 e PP-06
+        self.assertEqual(IDS[k - 6:k], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PONTE-PROVA", "BUSCA-RETIFICACAO"])  # 30/11/2026: os hooks de sessão antes do C6; PONTE-PROVA (E85) é o fecho da ponte, depois de PP-05 e PP-06
         self.assertEqual(FILA["CANAL-C5-C6"]["depends_on"], ["CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["depends_on"], ["CANAL-H3-OBSERVAR"])
         self.assertEqual(FILA["HOOKS-SESSAO-VALIDAR"]["deliverable"], "docs/governanca/E84_HOOKS_DE_SESSAO_VALIDADOS.md")
