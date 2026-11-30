@@ -14,7 +14,7 @@ import next_task  # noqa: E402
 WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
 FILA = {i["id"]: i for i in WORKFLOW["work_queue"]}
 IDS = [i["id"] for i in WORKFLOW["work_queue"]]
-SIMULADOS = {"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}  # a sequência é simulada do zero, mesmo depois de a entrega real existir (E82 existe desde 29/11/2026)
+SIMULADOS = {"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA"}  # a sequência é simulada do zero, mesmo depois de a entrega real existir (E82 existe desde 29/11/2026)
 
 
 def proximo_com_entregas(extras):
@@ -60,6 +60,7 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR"}), "HOOKS-SESSAO-VALIDAR")
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"}), "CANAL-C5-C6")
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}), "PASSAGEM-AUDITORIA")  # pedido dele de 30/11: o hook de contexto vem antes do PP-14; PP-11 e PP-10 esperam os blocos
+        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA"}), "PP-14")  # E90 entregue em 30/11: segue o PP-14 (bloco 4)
 
     def test_aprovacoes_de_29_11_estao_registradas_e_a_ordem_dos_blocos_vale(self):  # 30/11/2026: ordem dele por blocos (4, 3, 5)
         self.assertEqual(FILA["PP-14"]["blocking_inputs"], [])

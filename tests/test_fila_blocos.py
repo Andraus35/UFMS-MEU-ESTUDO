@@ -81,7 +81,7 @@ class BlocosTest(unittest.TestCase):
         self.assertEqual(d["itens_sem_bloco"], [])
         self.assertEqual([b["id"] for b in d["blocos"]], IDS_BLOCOS)
         self.assertTrue(all(b["validado"] is False for b in d["blocos"]))  # nenhum bloco tem a entrega de validação ainda
-        self.assertEqual(d["blocos"][0]["livres"], [fila["proximo"]["id"], "PP-14"])  # PASSAGEM-AUDITORIA (pedido dele de 30/11) e depois PP-14
+        self.assertEqual(d["blocos"][0]["livres"], [fila["proximo"]["id"]])  # PASSAGEM-AUDITORIA (E90) entregue em 30/11: só o PP-14 está livre; PP-17 espera o PP-14 e PP-16 depende de ato dele
         self.assertEqual(fila["proximo"]["id"], fila_helper.PROXIMO_ESPERADO)
 
     def test_item_esperando_dependencia_nao_e_livre(self):  # RT depende do PJ, CM do RT: não são "livres" só por não terem bloqueio declarado
