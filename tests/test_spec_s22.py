@@ -1,8 +1,12 @@
 """Contrato da S22: tarefas agendadas do Claude como gatilho dos agentes. Especificação; não cria, agenda nem testa nada."""
 import json
 import re
+import sys
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fila_helper  # noqa: E402  título integral do arquivo de títulos (30/11/2026)
 
 ROOT = Path(__file__).resolve().parents[1]
 DOC = (ROOT / "docs" / "especificacoes" / "S22_TAREFAS_AGENDADAS_CLAUDE_GATILHO.md").read_text(encoding="utf-8")
@@ -76,7 +80,7 @@ class SpecS22Tests(unittest.TestCase):
         item = next(i for i in json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))["work_queue"] if i["id"] == "S22")
         self.assertEqual(item["deliverable"], "docs/especificacoes/S22_TAREFAS_AGENDADAS_CLAUDE_GATILHO.md")
         self.assertTrue((ROOT / item["deliverable"]).exists())
-        self.assertIn("S21", (ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
+        self.assertIn("S21", fila_helper.titulo_integral(item))  # o título da fila foi arquivado em 30/11/2026: lê o texto integral
 
     def test_indice_do_readme_lista_a_s22(self):
         self.assertRegex((ROOT / "docs/especificacoes/README.md").read_text(encoding="utf-8"), r"\| S22 \|")

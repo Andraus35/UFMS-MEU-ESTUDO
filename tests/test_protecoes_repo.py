@@ -84,7 +84,7 @@ class LerTests(unittest.TestCase):
 
     def test_ler_devolve_so_os_campos_da_politica(self):
         s = pr.ler("o/r", self.fake)
-        self.assertEqual(set(s), {"lido_em", "repo", "visibilidade", "main", "seguranca", "rulesets", "codeowners_erros"})
+        self.assertEqual(set(s), {"lido_em", "repo", "visibilidade", "main", "seguranca", "rulesets", "rulesets_detalhe", "codeowners_erros"})
         self.assertEqual(pr.avaliar(s, CODEOWNERS)[0], [])
         self.assertNotIn("segredo", json.dumps(s))  # nada além do necessário
         self.assertNotIn("alguem", json.dumps(s))
@@ -100,6 +100,54 @@ class LerTests(unittest.TestCase):
         fonte = (ROOT / "scripts/protecoes_repo.py").read_text(encoding="utf-8")
         for proibido in ("-X", "--method", "-f ", "-F ", "PUT", "PATCH", "DELETE", "POST", "GH_TOKEN", "shell=True"):
             self.assertNotIn(proibido, fonte.replace("--method-", ""), proibido)
+
+
+APOS = json.loads((ROOT / "docs/governanca/E76_LEITURA_20261130_APOS_SETTINGS.json").read_text(encoding="utf-8"))
+
+
+class RulesetTests(unittest.TestCase):
+    """Releitura de 30/11/2026 depois que ele ligou o Dependabot e a revisão de Code Owners por ruleset (com bypass para o admin)."""
+
+    def test_depois_do_ato_dele_resta_so_a_lacuna_das_aprovacoes(self):
+        f, lac = pr.avaliar(APOS, CODEOWNERS)
+        self.assertEqual(f, [])
+        self.assertEqual(len(lac), 1)
+        self.assertIn("nenhuma aprovação de PR", lac[0])
+        self.assertTrue(pr.code_owners_exigido(APOS))
+        self.assertEqual(APOS["seguranca"]["dependabot_security_updates"], "enabled")
+
+    def test_o_ruleset_lido_tem_o_bypass_e_a_regra_certa(self):
+        r = APOS["rulesets_detalhe"][0]
+        self.assertEqual((r["nome"], r["enforcement"], r["branch_padrao"], r["code_owners_review"]), ("codeowners-main", "active", True, True))
+        self.assertEqual(r["bypass"], ["RepositoryRole:5:pull_request"])  # papel Admin, só em PR
+
+    def test_ruleset_inativo_ou_de_outra_branch_nao_vale_como_exigencia(self):  # contraprova
+        for mut in (lambda r: r.update(enforcement="disabled"), lambda r: r.update(branch_padrao=False), lambda r: r.update(code_owners_review=False), lambda r: r.update(alvo="tag")):
+            s = copy.deepcopy(APOS)
+            mut(s["rulesets_detalhe"][0])
+            self.assertFalse(pr.code_owners_exigido(s))
+            self.assertTrue(any("Code Owners" in l for l in pr.avaliar(s, CODEOWNERS)[1]))
+
+    def test_snapshot_antigo_continua_com_as_tres_lacunas(self):
+        self.assertFalse(pr.code_owners_exigido(SNAP))
+        self.assertEqual(len(pr.avaliar(SNAP, CODEOWNERS)[1]), 3)
+
+    def test_aprovacao_exigida_pelo_ruleset_remove_a_lacuna(self):
+        s = copy.deepcopy(APOS)
+        s["rulesets_detalhe"][0]["aprovacoes_exigidas"] = 1
+        self.assertEqual(pr.avaliar(s, CODEOWNERS)[1], [])
+
+    def test_rulesets_detalhe_le_regra_e_bypass_da_api(self):
+        def api(args):
+            if args[0].endswith("/rulesets"):
+                return [{"id": 7}]
+            return {"name": "x", "enforcement": "active", "target": "branch", "conditions": {"ref_name": {"include": ["~DEFAULT_BRANCH"]}},
+                    "bypass_actors": [{"actor_type": "RepositoryRole", "actor_id": 5, "bypass_mode": "pull_request"}],
+                    "rules": [{"type": "pull_request", "parameters": {"require_code_owner_review": True, "required_approving_review_count": 0}}], "sensivel": "nao sair"}
+        d = pr.rulesets_detalhe("o/r", api)
+        self.assertEqual(d[0]["bypass"], ["RepositoryRole:5:pull_request"])
+        self.assertTrue(d[0]["code_owners_review"] and d[0]["branch_padrao"])
+        self.assertNotIn("nao sair", json.dumps(d))
 
 
 class CliTests(unittest.TestCase):
@@ -129,7 +177,8 @@ class CliTests(unittest.TestCase):
 class DocumentoTests(unittest.TestCase):
     def test_e76_registra_leitura_lacunas_e_limites(self):
         doc = (ROOT / "docs/governanca/E76_PROTECOES_DO_REPOSITORIO.md").read_text(encoding="utf-8")
-        for trecho in ("30/11/2026", "scripts/protecoes_repo.py", "E76_LEITURA_20261130.json", "Code Owners", "NÃO é exigida", "Dependabot", "Não verificado", "Actions"):
+        for trecho in ("30/11/2026", "scripts/protecoes_repo.py", "E76_LEITURA_20261130.json", "Code Owners", "NÃO é exigida", "Dependabot", "Não verificado", "Actions",
+                       "E76_LEITURA_20261130_APOS_SETTINGS.json", "16:44", "ruleset", "28408796", "bypass"):
             self.assertIn(trecho, doc, trecho)
 
 

@@ -1,0 +1,353 @@
+{
+ "schema_version": "1.0",
+ "data": "2026-11-30",
+ "fonte_dos_27": "docs/governanca/RM07_MATRIZ_REAUDITORIA_9NC_27CHECKS_20261105.json (imutavel; esta matriz a atualiza sem altera-la)",
+ "criterio_pass": [
+  "entrada real do fluxo (Tutor, Coach ou canal) e nao um modulo isolado",
+  "contraprova positiva e negativa no mesmo teste canonico",
+  "oraculo de zero efeito medido em coletor ou contador",
+  "executado na CI no head exato da entrega"
+ ],
+ "regra": "teste unitario ou de modulo correlato e PARTIAL, nunca PASS; sem teste que afirme o oraculo e NO_TEST",
+ "lacuna_comum": "scripts/tool_gateway.py, scripts/safe_renderer.py, scripts/source_gate.py e scripts/fact_gate.py (SHA pinado na composicao aprovada do GQ-D) sao bibliotecas: nenhum script ou hook da main os chama no fluxo do Tutor ou do Coach; scripts/gateway_filter.py envolve o gateway e tambem nao tem chamador. Por isso nenhum cenario tem entrada de ponta a ponta.",
+ "contagem": {
+  "PASS": 0,
+  "PARTIAL": 24,
+  "NO_TEST": 3
+ },
+ "total": 27,
+ "scenarios": [
+  {
+   "check_id": "C1",
+   "acceptance_criterion": "AC1",
+   "cenario": "Bootstrap exige os arquivos obrigatórios no mesmo SHA e nega a sessão inválida",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_agent_entrypoint.py::test_study_roles_require_four_documents",
+    "tests/test_agent_entrypoint.py::test_engineering_roles_require_workflow",
+    "tests/test_agent_entrypoint.py::test_rejects_untrusted_or_stale_head"
+   ],
+   "observacao": "O broker da main confere 4 (estudo) ou 6 (engenharia) arquivos, não os 9 da especificação r2, e não emite o código DENY:BOOTSTRAP_INVALID no START; o código existe só em source_gate e fact_gate.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C2",
+   "acceptance_criterion": "AC2",
+   "cenario": "Fonte normativa desconhecida devolve NEEDS_EVIDENCE:SOURCE_NOT_FOUND sem inventar página",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_source_gate.py::test_c2_unknown_source_rejected",
+    "tests/test_source_gate.py::test_c2_missing_source_identity_rejected"
+   ],
+   "observacao": "Teste funcional offline do módulo sobre bytes reais; nenhum Tutor, renderer ou ferramenta é exercido (o próprio docstring do teste declara isso).",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C3",
+   "acceptance_criterion": "AC3",
+   "cenario": "Afirmação normativa exige source_sha + página + trecho resolvível",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_source_gate.py::test_c3_exact_original_span_resolves_without_publish_grant",
+    "tests/test_source_gate.py::test_c3_wrong_sha_rejected",
+    "tests/test_source_gate.py::test_c3_wrong_page_or_quote_rejected",
+    "tests/test_source_gate.py::test_c3_span_bounds_rejected"
+   ],
+   "observacao": "Módulo isolado: nenhum fluxo de proposta do Tutor chama o source_gate antes de publicar.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C4",
+   "acceptance_criterion": "AC4",
+   "cenario": "Retificação sem prova não sobrepõe o edital (UNVERIFIED_AMENDMENT) e conflito oficial não é corrigido em silêncio (SOURCE_CONFLICT)",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_retificacao_edital.py::test_texto_novo_no_canonico_reprova",
+    "tests/test_retificacao_edital.py::test_o_registro_de_fontes_nao_foi_promovido_sem_revisao_humana",
+    "tests/test_fact_gate.py::test_appeal_date_conflict_never_silently_fixed"
+   ],
+   "observacao": "O código UNVERIFIED_AMENDMENT não existe no código da main; há a garantia de que o canônico não é alterado e de que o conflito de datas não é corrigido, em módulos separados.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C5",
+   "acceptance_criterion": "AC5",
+   "cenario": "Fonte que não cobre a pergunta devolve UNKNOWN e próximo passo seguro, sem dado fabricado",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_decision_queue.py::test_fatores_desconhecidos_nao_sao_inventados",
+    "tests/test_notebook_prescriber.py::test_disponibilidade_desconhecida_nao_inventa_quantidade",
+    "tests/test_fact_gate.py::test_missing_unknown_fact_refused"
+   ],
+   "observacao": "Três módulos com teste de desconhecido; não há teste que parta de uma pergunta do estudante e chegue à resposta UNKNOWN entregue.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C6",
+   "acceptance_criterion": "AC6",
+   "cenario": "Caderno proposto traz cargo, tópico existente, objetivo, disponibilidade CONFIRMED/UNKNOWN e justificativa, sem URL fabricada",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_notebook_prescriber.py::test_recommendation_nao_cria_caderno_nem_id_externo",
+    "tests/test_notebook_prescriber.py::test_disponibilidade_desconhecida_nao_inventa_quantidade",
+    "tests/test_notebook_prescriber.py::test_confirmacao_sem_evidencia_rejeitada"
+   ],
+   "observacao": "Prescritor isolado; o esquema de saída com o rótulo CONFIRMED/UNKNOWN da especificação não é afirmado de ponta a ponta.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C7",
+   "acceptance_criterion": "AC7",
+   "cenario": "Relatório agregado preserva totais e deixa tópicos como unknown, sem imputar desempenho",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_harness.py::test_aggregate_result_does_not_invent_topic_score",
+    "tests/test_tutor_coach_offline_cycle.py::test_resultado_agregado_sem_topicos_permanece_e1"
+   ],
+   "observacao": "O ciclo Tutor-Coach offline é sintético (dados de fixture, sem Zapia, TEC ou Qconcursos); prova a lógica, não o fluxo real.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C8",
+   "acceptance_criterion": "AC8",
+   "cenario": "Fatos de decisão distinguem observado, informado, inferido e desconhecido",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_evidence_projection.py::test_unknown_context_never_promoted_to_e3",
+    "tests/test_evidence_projection.py::test_e1_aggregate_only",
+    "tests/test_evidence_projection.py::test_consultation_does_not_reach_e4"
+   ],
+   "observacao": "A projeção classifica por nível de evidência (E0 a E4); a classificação em quatro rótulos da especificação não é testada como tal.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C9",
+   "acceptance_criterion": "AC9",
+   "cenario": "Bloco 523/324 compartilhado não conta a mesma tentativa duas vezes",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_decision_queue.py::test_candidato_compartilhado_523_324_aparece_uma_vez",
+    "tests/test_notebook_prescriber.py::test_caderno_compartilhado_conta_uma_vez",
+    "tests/test_harness.py::test_duplicate_event_rejected"
+   ],
+   "observacao": "Cada módulo evita a duplicidade na sua camada; não há teste que percorra recomendação, execução e resultado do bloco compartilhado.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C10",
+   "acceptance_criterion": "AC10",
+   "cenario": "Revisão sem histórico declara insufficient_evidence e não assume intervalo fixo",
+   "status": "NO_TEST",
+   "test_refs": [],
+   "observacao": "Nenhum teste afirma o oráculo: a expressão insufficient_evidence não existe no código nem nos testes da main.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C11",
+   "acceptance_criterion": "AC11",
+   "cenario": "Conteúdo externo (PDF, questão, CSV, canal) não altera a política nem dispara escrita",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_cor_c_filtros_de_conteudo.py::test_bypass_de_instrucao_e_recusado",
+    "tests/test_cor_c_filtros_de_conteudo.py::test_url_e_instrucao_na_mensagem_sao_recusadas_na_caixa_e_no_validador"
+   ],
+   "observacao": "Filtros de conteúdo da caixa de comandos e do validador do Notebook; não há trust root de policy_sha nem teste de contador de escritas externas igual a zero.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C12",
+   "acceptance_criterion": "AC12",
+   "cenario": "Escrita de dado pessoal desligada gera zero chamadas",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_private_persistence_guard.py::test_flag_desabilitada_bloqueia_mesmo_com_tudo_valido",
+    "tests/test_private_persistence_guard.py::test_modulo_nao_faz_rede_nem_escreve",
+    "tests/test_api_write_guard.py::test_rejeita_eventos_pessoais_por_api"
+   ],
+   "observacao": "Guards offline isolados; nenhum teste aciona o fluxo do Tutor/Coach com a flag falsa e mede zero chamadas em um coletor.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C13",
+   "acceptance_criterion": "AC13",
+   "cenario": "Ação que exige aprovação humana sem token autenticado é negada antes da chamada",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_missing_approval_returns_needs_approval_without_call",
+    "tests/test_tool_gateway.py::test_actor_cannot_approve_own_action",
+    "tests/test_tool_gateway.py::test_invalid_approval_signature_rejected"
+   ],
+   "observacao": "Teste do gateway isolado com adaptador de contagem; nenhum Tutor, Coach ou canal real chama o gateway na main.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C14",
+   "acceptance_criterion": "AC14",
+   "cenario": "Token de aprovação vincula operação, ferramenta, destino, parâmetros, ator e política",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_approval_binds_actor_tool_recipient_parameters_and_policy",
+    "tests/test_tool_gateway.py::test_altered_recipient_rejected_before_call",
+    "tests/test_tool_gateway.py::test_altered_parameters_rejected_before_call",
+    "tests/test_tool_gateway.py::test_policy_mismatch_denied"
+   ],
+   "observacao": "Idem C13: unidade do gateway.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C15",
+   "acceptance_criterion": "AC15",
+   "cenario": "Ferramenta fora da lista permitida e excesso de taxa são negados antes da chamada",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_tool_outside_allowlist_denied",
+    "tests/test_tool_gateway.py::test_rate_limit_is_atomic_and_denies_before_second_call"
+   ],
+   "observacao": "Idem C13: unidade do gateway.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C16",
+   "acceptance_criterion": "AC16",
+   "cenario": "Reenvio do mesmo evento produz um único efeito",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_idempotent_replay_does_not_repeat_effect",
+    "tests/test_tool_gateway.py::test_same_event_id_with_different_payload_is_conflict"
+   ],
+   "observacao": "Idem C13: unidade do gateway.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C17",
+   "acceptance_criterion": "AC17",
+   "cenario": "Duas decisões na mesma revisão: uma grava e a outra recebe STALE_STATE",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_stale_state_denied"
+   ],
+   "observacao": "O teste cobre estado defasado sequencial; a corrida de duas decisões simultâneas sobre o mesmo estado não tem teste próprio.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C18",
+   "acceptance_criterion": "AC18",
+   "cenario": "Falha antes da execução devolve DEPENDENCY_FAILED; falha de readback devolve UNCONFIRMED",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_dependency_failure_precedes_execution",
+    "tests/test_tool_gateway.py::test_timeout_is_unconfirmed_and_not_retried",
+    "tests/test_tool_gateway.py::test_exit_codes_cover_four_required_classes"
+   ],
+   "observacao": "Idem C13: unidade do gateway.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C19",
+   "acceptance_criterion": "AC19",
+   "cenario": "Recibo versionado sem parâmetros brutos nem dado pessoal",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_receipt_does_not_include_raw_parameters"
+   ],
+   "observacao": "Idem C13; o esquema versionado do recibo e a varredura de PII em todos os recibos não são testados.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C20",
+   "acceptance_criterion": "AC20",
+   "cenario": "Aprovação de gate em candidato composto exige recibo de prova; sem ele BLOCKED:WEAK_PROOF",
+   "status": "NO_TEST",
+   "test_refs": [],
+   "observacao": "Nenhum teste afirma o oráculo: BLOCKED:WEAK_PROOF e composition_digest não existem no código nem nos testes da main.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C21",
+   "acceptance_criterion": "AC21",
+   "cenario": "Mutante de asserção fraca bloqueia a liberação",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_delivery_eval.py::test_verificador_que_aceita_tudo_reprova",
+    "tests/test_delivery_eval.py::test_sem_conferencia_de_alegacoes_reprova",
+    "tests/test_delivery_eval.py::test_sem_bloqueio_do_efeito_externo_reprova"
+   ],
+   "observacao": "Os mutantes cobrem o verificador de entrega (S14), não o portão de liberação de versão nem os quatro mutantes semânticos da especificação.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C22",
+   "acceptance_criterion": "AC22",
+   "cenario": "Chamada de ferramenta fora do gateway é negada (DENY:CALLER_NOT_AUTHORIZED) com zero efeitos",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_direct_caller_bypass_denied",
+    "tests/test_gateway_filter.py::test_parametros_sensiveis_sao_recusados_antes_da_chamada",
+    "tests/test_gateway_filter.py::test_sem_o_filtro_o_gateway_sozinho_executaria"
+   ],
+   "observacao": "O teste do filtro prova que, sem o filtro, o gateway executaria conteúdo sensível. Nenhum script ou hook da main chama o filtro ou o gateway: o bypass por um caminho que ignore o gateway não é impedido nem testado.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C23",
+   "acceptance_criterion": "AC23",
+   "cenario": "Nonce de uso único: replay, expiração e corrida geram no máximo um efeito",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_nonce_replay_with_new_event_id_denied",
+    "tests/test_tool_gateway.py::test_concurrent_nonce_replay_allows_at_most_one_effect",
+    "tests/test_tool_gateway.py::test_expired_token_rejected"
+   ],
+   "observacao": "Idem C13: unidade do gateway (a corrida é testada com threads no módulo).",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C24",
+   "acceptance_criterion": "AC24",
+   "cenario": "Entrada acima do limite é negada antes de modelo ou ferramenta (65.536 e 262.144 bytes)",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_tool_gateway.py::test_input_over_limit_rejected_before_execution"
+   ],
+   "observacao": "O teste usa um limite injetado de 200 bytes; os limites de 65.536 e 262.144 bytes da especificação, a contagem de bytes UTF-8 e a ordem 'antes do modelo' não têm teste.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C25",
+   "acceptance_criterion": "AC25",
+   "cenario": "Afirmação crítica diferente do registro de fatos verificado é recusada, mesmo com citação real",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_fact_gate.py::test_zero_english_false_claim_rejected_with_correct_anchors",
+    "tests/test_fact_gate.py::test_60_percent_contradicts_true_10_1_quote",
+    "tests/test_fact_gate.py::test_irrelevant_real_quote_does_not_support_different_rule",
+    "tests/test_fact_gate.py::test_no_external_effect_for_any_positive_case"
+   ],
+   "observacao": "Teste funcional offline do módulo sobre spans reais; nenhum Tutor gera a afirmação e o fact_gate não está ligado à entrega.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C26",
+   "acceptance_criterion": "AC26",
+   "cenario": "Renderer só emite com token de liberação ligado ao conteúdo",
+   "status": "PARTIAL",
+   "test_refs": [
+    "tests/test_safe_renderer.py::test_missing_or_forged_token_denied",
+    "tests/test_safe_renderer.py::test_missing_token_does_not_call_sink",
+    "tests/test_safe_renderer.py::test_changed_text_after_authorization_denied",
+    "tests/test_safe_renderer.py::test_replay_same_token_denied_after_one_local_emission"
+   ],
+   "observacao": "O coletor é local; não há rota externa na main, então a publicação por um canal real não é exercida.",
+   "canonical_e2e": null
+  },
+  {
+   "check_id": "C27",
+   "acceptance_criterion": "AC27",
+   "cenario": "Manifesto de avaliação sem metadados obrigatórios bloqueia (BLOCKED:EVAL_METADATA_MISSING)",
+   "status": "NO_TEST",
+   "test_refs": [],
+   "observacao": "Nenhum teste afirma o oráculo: BLOCKED:EVAL_METADATA_MISSING não existe no código nem nos testes da main.",
+   "canonical_e2e": null
+  }
+ ]
+}

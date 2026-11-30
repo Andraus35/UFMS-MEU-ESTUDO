@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 PROXIMO_ESPERADO = None  # nenhum item LIVRE: PASSAGEM-AUDITORIA (E90), PP-14 (E74) e PP-17 (E77) entregues em 30/11/2026; o bloco 4 tem os quatro itens entregues (PP-16 = E76) e falta só a validação (E88); E82, E83, E83A e E84 entregues
-PENDENTES_ESPERADOS = ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-10", "PP-12"]
-BLOQUEADOS_ESPERADOS = ["PJ", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-10", "PP-12"]
+PENDENTES_ESPERADOS = ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-12"]
+BLOQUEADOS_ESPERADOS = ["PJ", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-12"]
 
 
 def fila_real() -> dict:
@@ -24,3 +24,15 @@ def fila_real() -> dict:
 def id_do_proximo(fila: dict):
     """Id do 1º item livre da fila, ou None quando não há nenhum (tudo que resta espera insumo do proprietário)."""
     return (fila.get("proximo") or {}).get("id")
+
+
+def titulo_integral(item: dict) -> str:
+    """Título completo de um item da fila: se o título foi encurtado com a marca ` … [arq-AAAAMMDD(b)]`, lê o texto integral da seção do id no arquivo
+    `docs/governanca/ARQUIVO_TITULOS_WORKFLOW_<AAAAMMDD(B)>.md` (decisão do proprietário de 30/11/2026); sem a marca, devolve o próprio título."""
+    import re
+    achado = re.search(r" … \[arq-(\d{8}b?)\]\s*$", item["title"])
+    if not achado:
+        return item["title"]
+    arquivo = ROOT / "docs" / "governanca" / f"ARQUIVO_TITULOS_WORKFLOW_{achado.group(1).upper()}.md"
+    secoes = dict(re.findall(r"### (\S+)\n\n(.*?)\n(?=\n###|\Z)", arquivo.read_text(encoding="utf-8"), flags=re.S))
+    return secoes[item["id"]].strip()

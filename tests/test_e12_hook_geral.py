@@ -37,12 +37,33 @@ class E12Tests(unittest.TestCase):
 
     def test_config_do_projeto_e_segura_e_aponta_para_o_handoff(self):
         c = json.loads((ROOT / ".claude" / "context-guard.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(c), {"extra_instruction", "window_tokens", "seal_gates", "entregar_prompt_no_chat"})  # E90: o selo passa pela auditoria de passagem; sem repo_copy e sem mudar o limite (50%); só a janela real de 1M (HOOKW)
+        self.assertEqual(set(c), {"threshold", "extra_instruction", "window_tokens", "seal_gates", "entregar_prompt_no_chat"})
+        self.assertEqual(c["threshold"], 0.55)  # pedido dele em 30/11/2026: tolerância da janela de contexto sobe de 50% para 55% (o padrão do script segue 0,5)  # E90: o selo passa pela auditoria de passagem; sem repo_copy e sem mudar o limite (50%); só a janela real de 1M (HOOKW)
         self.assertEqual(c["window_tokens"], 1_000_000)
         e = c["extra_instruction"]
         for trecho in ("memory/HANDOFF.md", "bootstrap.py --mode engineering", "next_task.py", "nunca merge", "nunca push forçado",
                        "aprovação expressa", "confirmar no GitHub", "sem pedir permissão", "nunca na `main`"):
             self.assertIn(trecho, e, trecho)
+
+    def test_com_a_config_do_projeto_52_por_cento_nao_arma_e_56_arma(self):  # pedido dele de 30/11/2026: limite 55%
+        import os
+        import subprocess
+        import sys
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            proj, home = d / "p", d / "h"
+            (proj / ".claude").mkdir(parents=True)
+            home.mkdir()
+            subprocess.run(["git", "init", "-q"], cwd=proj, check=True)
+            (proj / ".claude/context-guard.json").write_text((ROOT / ".claude/context-guard.json").read_text(encoding="utf-8"), encoding="utf-8")
+            env = {**os.environ, "CONTEXT_GUARD_HOME": str(home), "HOME": str(home)}
+            for pct, tokens, arma in ((52, 520_000, False), (54, 549_999, False), (56, 560_000, True)):
+                tr = d / f"t{pct}.jsonl"
+                tr.write_text(json.dumps({"type": "assistant", "message": {"usage": {"input_tokens": tokens}}}) + "\n", encoding="utf-8")
+                r = subprocess.run([sys.executable, str(ROOT / "scripts/claude_context_guard.py"), "UserPromptSubmit"],
+                                   input=json.dumps({"session_id": f"s{pct}", "cwd": str(proj), "transcript_path": str(tr)}), capture_output=True, text=True, env=env)
+                self.assertEqual("COMECE AGORA" in r.stdout, arma, pct)
 
     def test_doc_declara_riscos_da_ativacao(self):
         for trecho in ("três hooks stop no mesmo evento", "não foi testada em claude code real", "não há repo_copy no projeto",

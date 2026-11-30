@@ -77,7 +77,7 @@ class BlocosTest(unittest.TestCase):
     def test_next_task_projeta_os_blocos_e_o_foco_e_o_bloco_4(self):
         fila = fila_helper.fila_real()
         d = next_task.compute(ROOT)["blocos"]
-        self.assertEqual(d["bloco_em_foco"], "B5-QUALIDADE-ADVERSARIAL")  # os blocos 4 (E88) e 3 (E87) estão validados: o foco passa ao bloco 5
+        self.assertEqual(d["bloco_em_foco"], "B1-PONTE")  # os blocos 4 (E88) e 3 (E87) estão validados; o bloco 5 está EXECUTADO (PP-10 entregue, E71) mas não validado (G5.2 sem auditor) e sem itens abertos: o foco passa à Ponte
         self.assertEqual(d["itens_sem_bloco"], [])
         self.assertEqual([b["id"] for b in d["blocos"]], IDS_BLOCOS)
         self.assertEqual([b["validado"] for b in d["blocos"]], [True, True, False, False, False])  # os blocos 4 e 3 têm a entrega de validação (E88, E87)
@@ -93,8 +93,8 @@ class BlocosTest(unittest.TestCase):
     # contraprovas da validação pura
     def test_item_pendente_sem_bloco_reprova(self):
         b = copy.deepcopy(BLOCOS)
-        next(x for x in b["blocos"] if "PP-10" in x["itens"])["itens"].remove("PP-10")
-        self.assertTrue(any("sem bloco: PP-10" in e for e in validar(b, WORKFLOW, fila_helper.PENDENTES_ESPERADOS)))
+        next(x for x in b["blocos"] if "PP-12" in x["itens"])["itens"].remove("PP-12")
+        self.assertTrue(any("sem bloco: PP-12" in e for e in validar(b, WORKFLOW, fila_helper.PENDENTES_ESPERADOS)))
 
     def test_item_em_dois_blocos_reprova(self):
         b = copy.deepcopy(BLOCOS)

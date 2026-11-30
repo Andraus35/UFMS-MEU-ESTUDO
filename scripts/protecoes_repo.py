@@ -52,8 +52,30 @@ def ler(repo, ler_api=gh):
                  "vale_para_administradores": (p.get("enforce_admins") or {}).get("enabled"), "conversas_resolvidas": (p.get("required_conversation_resolution") or {}).get("enabled"),
                  "pr_obrigatorio": bool(rev), "aprovacoes_exigidas": rev.get("required_approving_review_count"), "revisao_code_owners_exigida": rev.get("require_code_owner_reviews")},
         "seguranca": {"secret_scanning": st("secret_scanning"), "push_protection": st("secret_scanning_push_protection"), "dependabot_security_updates": st("dependabot_security_updates")},
-        "rulesets": len(ler_api([f"repos/{repo}/rulesets"])), "codeowners_erros": len(ler_api([f"repos/{repo}/codeowners/errors"]).get("errors") or []),
+        "rulesets": len(ler_api([f"repos/{repo}/rulesets"])), "rulesets_detalhe": rulesets_detalhe(repo, ler_api), "codeowners_erros": len(ler_api([f"repos/{repo}/codeowners/errors"]).get("errors") or []),
     }
+
+
+def rulesets_detalhe(repo, ler_api=gh):
+    """Rulesets que valem para a branch padrão: nome, enforcement, se exigem revisão de Code Owners e quem tem bypass (só campos da política)."""
+    out = []
+    for r in ler_api([f"repos/{repo}/rulesets"]):
+        d = ler_api([f"repos/{repo}/rulesets/{r['id']}"])
+        regra = next((x for x in d.get("rules") or [] if x.get("type") == "pull_request"), None)
+        out.append({"nome": d.get("name"), "enforcement": d.get("enforcement"), "alvo": d.get("target"),
+                    "branch_padrao": "~DEFAULT_BRANCH" in (((d.get("conditions") or {}).get("ref_name") or {}).get("include") or []),
+                    "code_owners_review": bool(regra and (regra.get("parameters") or {}).get("require_code_owner_review")),
+                    "aprovacoes_exigidas": (regra or {}).get("parameters", {}).get("required_approving_review_count") if regra else None,
+                    "bypass": [f"{b.get('actor_type')}:{b.get('actor_id')}:{b.get('bypass_mode')}" for b in d.get("bypass_actors") or []]})
+    return out
+
+
+def code_owners_exigido(s):
+    """True se a revisão de Code Owners é exigida pela proteção clássica da main OU por um ruleset ATIVO sobre a branch padrão."""
+    if (s.get("main") or {}).get("revisao_code_owners_exigida"):
+        return True
+    return any(r.get("code_owners_review") and r.get("enforcement") == "active" and r.get("branch_padrao") and r.get("alvo") == "branch"
+               for r in s.get("rulesets_detalhe") or [])
 
 
 def codeowners_cobre(texto):
@@ -85,9 +107,9 @@ def avaliar(s, codeowners_texto):
         f.append("o CODEOWNERS tem erro de sintaxe no GitHub (ou não foi lido)")
     f += [f"o CODEOWNERS não cobre {c}" for c in codeowners_cobre(codeowners_texto)]
     lac = []
-    if not m.get("revisao_code_owners_exigida"):
+    if not code_owners_exigido(s):
         lac.append("a revisão de Code Owners NÃO é exigida: o CODEOWNERS existe mas não vale como exigência (ato dele; INFERÊNCIA não testada: com um único mantenedor, o autor do PR não aprova o próprio PR e as regras valem para administradores, então ligar sem bypass pode travar o merge)")
-    if not m.get("aprovacoes_exigidas"):
+    if not m.get("aprovacoes_exigidas") and not any((r.get("aprovacoes_exigidas") or 0) > 0 for r in s.get("rulesets_detalhe") or []):
         lac.append("nenhuma aprovação de PR é exigida (0): a proteção é o check e a conversa resolvida, não a revisão humana")
     if seg.get("dependabot_security_updates") != "enabled":
         lac.append("Dependabot de segurança desligado")

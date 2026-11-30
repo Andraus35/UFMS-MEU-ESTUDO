@@ -31,3 +31,11 @@
 ## Limites
 - É leitura de **configuração** (confiança A: veio da API do GitHub), não prova de que as proteções barram um ataque; nada foi testado empurrando para a `main`.
 - Quem tem acesso de administrador pode mudar tudo isto depois; este documento não monitora.
+
+## Releitura depois do ato dele em Settings (30/11/2026, 16:44Z; `E76_LEITURA_20261130_APOS_SETTINGS.json`)
+Ele rodou, no Termux, o `ligar_protecoes.sh` (dry-run primeiro, depois `--aplicar`, com backup local). A releitura pelo token da sessão mostra:
+- **Dependabot de segurança: `enabled`** (era `disabled`).
+- **Ruleset `codeowners-main` (id 28408796), `active`, na branch padrão:** regra `pull_request` com **`require_code_owner_review: true`** e 0 aprovações; **bypass** do papel Admin (`RepositoryRole:5`) no modo **`pull_request`**. A proteção clássica da `main` continua com `revisao_code_owners_exigida` falso: a exigência vive agora no ruleset (por isso o leitor passou a ler `rulesets_detalhe`).
+- Restou **uma lacuna** (decisão dele): nenhuma aprovação de PR é exigida (0). As outras duas (Code Owners e Dependabot) estão **fechadas**.
+
+**Não testado:** que o bypass deixa ele mesclar o próprio PR pelo site, e que o **token da sessão do Claude** consegue mesclar PRs que tocam arquivos de contrato (`AGENTS.md`, `PRODUCT.md`, `agents/`, `.claude/`, `.github/`); isso só aparece no primeiro merge de um desses PRs (o #243 toca `.claude/`). A API devolveu também `require_extra_approval_for_unattributed_changes: true` (padrão do GitHub), cujo efeito sobre commits do Claude **não foi avaliado**. O endpoint `automated-security-fixes` é bloqueado pelo proxy desta sessão; o `enabled` do Dependabot vem de `security_and_analysis` do repositório.
