@@ -73,9 +73,11 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-11"]["optional_inputs"][0])
         self.assertIn("edital/", FILA["PP-11"]["optional_inputs"][0])
 
-    def test_pp_10_aguarda_os_blocos_4_e_3(self):
-        self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está no bloqueio e em state/BLOCOS.json
-        self.assertIn("Blocos 4 e 3", FILA["PP-10"]["blocking_inputs"][0])
+    def test_pp_10_foi_feito_depois_dos_blocos_4_e_3(self):
+        self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está em state/BLOCOS.json
+        self.assertEqual(FILA["PP-10"]["blocking_inputs"], [])  # o bloqueio dos Blocos 4 e 3 foi cumprido (E88 e E87)
+        self.assertIn("E88 e E87", FILA["PP-10"]["optional_inputs"][0])
+        self.assertTrue((ROOT / FILA["PP-10"]["deliverable"]).is_file())
 
     def test_p10_esta_feito_e_o_escopo_ativo_nao_nega_o_que_foi_tocado(self):
         p10 = next(o for o in WORKFLOW["owner_priorities"] if o["id"] == "P10")

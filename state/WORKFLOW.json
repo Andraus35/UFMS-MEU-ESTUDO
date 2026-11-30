@@ -1482,10 +1482,10 @@
       "roadmap_task": "RM-07",
       "deliverable": "docs/governanca/E71_ADVERSARIAIS_PONTA_A_PONTA.md",
       "depends_on": [],
-      "blocking_inputs": [
-        "ordem dele de 30/11/2026 (blocos): so depois dos Blocos 4 e 3 validados (E88 e E87)"
-      ],
-      "optional_inputs": []
+      "blocking_inputs": [],
+      "optional_inputs": [
+        "feito em 30/11/2026 depois dos Blocos 4 e 3 (E88 e E87): 0 PASS, 24 PARTIAL, 3 sem teste; G5.2 sem auditor"
+      ]
     },
     {
       "id": "PP-11",
