@@ -16,6 +16,8 @@
 
 **Respostas dele sobre sequência e limites (30/11/2026):** depois do merge do #240, seguir o **bloco 3 pelo PP-11** (PP-15 espera o pedido dele); entregar um **roteiro único dos atos dele** (P11, P12, PP-01, limiares da Ponte, PP-05) depois do merge; elevar a Ponte a n>=20 **só depois dos blocos 4, 3 e 5 e dos atos dele**; **manter o anexo do `entrada` até a Ponte** (revogar segue sendo ato dele).
 
+**Merge e abertura do bloco 3 (30/11/2026):** #240 mesclado por pedido expresso dele (squash, `48f32b0e48dc5cc88a0732633589f2f75e36175f`, CI da `main` verde, run 141889809398); ele mandou abrir o **bloco 3 pelo PP-11** (PR #241, draft) com **só fonte oficial, citando página e trecho** (sem a retificação oficial, parar e registrar o que falta) e pediu o prompt da próxima sessão atualizado.
+
 ## 2. Atos do proprietário (nada disto a sessão resolve sozinha)
 Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável da pasta de trabalho virar `/home/user`); **P11** (leitura do desempenho real no TEC, só leitura); **P12** (janela do piloto; o atalho "Mesclar" não vale); **PP-01** (rótulo formal da n1e, Termux); revisar termos e contrato do Tutor (PP-12); rubrica de 30 a 50 respostas (PP-06); acesso às configurações do repositório (PP-16); pedido para disparar a sonda FAPEC (PP-15); pedido expresso "Criar a tarefa S22" e um horário.
 

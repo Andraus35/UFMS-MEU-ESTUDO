@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (pedido expresso dele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal",
+    "scope": "Lote B3-FONTE-EDITAL (RM-01): PP-11 (retificacao no 168, escreve em edital/ so com fonte oficial, pagina e trecho); PP-15 espera pedido dele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal",
     "branch": "claude/passagem-auditoria-bloco-4-mgfacd",
-    "pr_number": 240,
+    "pr_number": 241,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #239 integrado em main no merge commit 12d3c509b7f19828392fa6b9b8272016db21ab7c. Frente única ativa: RM-09 (Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (pedido expresso dele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #240. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #240 integrado em main no merge commit 48f32b0e48dc5cc88a0732633589f2f75e36175f. Frente única ativa: RM-09 (Lote B3-FONTE-EDITAL (RM-01): PP-11 (retificacao no 168, escreve em edital/ so com fonte oficial, pagina e trecho); PP-15 espera pedido dele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #241. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 239,
-    "merge_commit_sha": "12d3c509b7f19828392fa6b9b8272016db21ab7c"
+    "pr_number": 240,
+    "merge_commit_sha": "48f32b0e48dc5cc88a0732633589f2f75e36175f"
   },
   "work_queue": [
     {
