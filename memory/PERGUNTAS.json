@@ -5,13 +5,6 @@
       "registrado_em": "2026-11-29T15:04:26Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
       "respostas": [
-        "Rótulo n1e: Rodar agora (Recomendado)"
-      ]
-    },
-    {
-      "registrado_em": "2026-11-29T15:04:26Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #232) em 'em_andamento'; próximo item da fila: None — None.",
-      "respostas": [
         "Retificação 168: Lote novo propondo incorporar (Recomendado)"
       ]
     },
@@ -73,6 +66,16 @@
       "respostas": [
         "Estrategia dos hooks: mesclar o 236 (C5 feito, C6 adiado) e abrir o PR proprio HOOKS-SESSAO-VALIDAR; sem frente nova antes",
         "Hook validado = correcao dos gaps com contraprova + observacao ao vivo de cada hook + rodada com o claude real (validar_hooks_harness)"
+      ]
+    },
+    {
+      "registrado_em": "2026-11-30T01:19:32Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #236) em 'encerrado_recibo_pendente'; próximo item da fila: HOOKS-SESSAO-VALIDAR — Validar os 2 hooks de sessao (perguntas e guard de contexto): corrigir os gaps, testar com contraprova, observar ao vivo e rodar o claude real; a proxima frente so abre depois (decisao dele 30/11).",
+      "respostas": [
+        "Estrategia hooks: mesclar o 236 e PR proprio; autorizado plano B (hooks de usuario) e tocar claude_context_guard.py e .claude/hooks/",
+        "Gate de pasta: hook de usuario mais aviso no guard, com teste e contraprova",
+        "Evidencia: correcoes, contraprova, observacao ao vivo e claude real; guard ao vivo ao chegar a 50 por cento naturalmente",
+        "236 mesclado (head 3f7eb4a); anexo do entrada mantido ate o C6"
       ]
     }
   ]
