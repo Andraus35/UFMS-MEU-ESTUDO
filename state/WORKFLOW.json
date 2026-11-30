@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (aprovado por ele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal",
+    "scope": "Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (pedido expresso dele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal",
     "branch": "claude/passagem-auditoria-bloco-4-mgfacd",
     "pr_number": 240,
     "base": "main",
@@ -113,7 +113,7 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #239 integrado em main no merge commit 12d3c509b7f19828392fa6b9b8272016db21ab7c. Frente única ativa: RM-09 (Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (aprovado por ele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #240. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #239 integrado em main no merge commit 12d3c509b7f19828392fa6b9b8272016db21ab7c. Frente única ativa: RM-09 (Lote B4-GOVERNANCA-PRIVACIDADE (RM-00): PASSAGEM-AUDITORIA (E90), depois PP-14, PP-17 e PP-16; toca scripts/claude_context_guard.py e .claude/ (pedido expresso dele em 30/11); sem tocar agents/, AGENTS.md nem PRODUCT.md; sem dado pessoal), branch claude/passagem-auditoria-bloco-4-mgfacd, PR #240. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",

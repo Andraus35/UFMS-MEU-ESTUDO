@@ -5,8 +5,11 @@ O que garante, de forma determinística (código, não pedido ao modelo):
   1. MEDE a janela de contexto da sessão a cada prompt e a cada ferramenta, pelo `usage` da última resposta no transcript.
   2. Ao atingir o limite (padrão 50%), INJETA a ordem de preparar memória, estado do repositório e o PROMPT DE START da próxima sessão,
      e repete a ordem em todo turno até o prompt estar SELADO.
-  3. SELO: `claude_context_guard.py seal` só aceita o prompt se tiver as seções obrigatórias e anexa os fatos medidos (git, contexto).
-  4. TRAVA o fim do turno (Stop) enquanto o prompt não estiver selado (no máximo `max_stop_blocks` vezes, para nunca prender a sessão).
+  3. SELO: `claude_context_guard.py seal` só aceita o prompt se tiver as seções obrigatórias e anexa os fatos medidos (git, contexto). Se o projeto
+     declara `seal_gates` no `.claude/context-guard.json`, o selo só sai DEPOIS que cada gate (script do próprio projeto, recebe o prompt por stdin)
+     sair com código 0: é a AUDITORIA de passagem (E90).
+  4. TRAVA o fim do turno (Stop) enquanto o prompt não estiver selado e, com `entregar_prompt_no_chat`, enquanto o texto do prompt selado não aparecer
+     na resposta do assistente (heurística: início e fim do prompt, normalizados) (no máximo `max_stop_blocks` vezes, para nunca prender a sessão).
   5. FALLBACK: se mesmo assim não houver prompt selado, o PRÓPRIO SCRIPT gera um (git + últimos pedidos do usuário) em PreCompact e
      SessionEnd. Assim toda sessão que trabalhou deixa um prompt de start.
   6. A sessão nova (SessionStart: startup, clear, compact) recebe o prompt do projeto como contexto.
@@ -37,7 +40,7 @@ HANDOFFS = HOME / ".claude" / "handoffs"
 CONFIG = HOME / ".claude" / "context-guard.json"
 DEFAULTS = {"threshold": 0.5, "window_tokens": 1_000_000, "max_stop_blocks": 3, "repo_copy": None, "min_prompt_chars": 400}
 REQUIRED = ("## Primeiro passo", "## Estado", "## Pendências")
-PROJECT_KEYS = ("threshold", "window_tokens", "max_stop_blocks", "min_prompt_chars", "extra_instruction")
+PROJECT_KEYS = ("threshold", "window_tokens", "max_stop_blocks", "min_prompt_chars", "extra_instruction", "seal_gates", "entregar_prompt_no_chat")
 
 
 def script_ref():
@@ -214,6 +217,64 @@ def write_prompt(cwd, session_id, body, pct, origin, c):
     return p
 
 
+def gates_do_projeto(c):
+    """Comandos de `seal_gates` já validados: lista de argumentos `[script, ...]` (relativos à raiz do projeto, sob `scripts/`)."""
+    out = []
+    for g in c.get("seal_gates") or []:
+        partes = g.split() if isinstance(g, str) else []
+        if len(partes) >= 2 and partes[0] in ("python", "python3") and partes[1].startswith("scripts/") and ".." not in partes[1]:
+            out.append(partes[1:])
+    return out
+
+
+def rodar_seal_gates(cwd, body, c):
+    """Executa cada gate (sem shell, na raiz do projeto, prompt em stdin). Devolve a lista de recusas (vazia = pode selar)."""
+    root = project_root(cwd)
+    recusas = []
+    declarados = c.get("seal_gates") or []
+    if len(gates_do_projeto(c)) != len(declarados):
+        recusas.append("seal_gates inválido no .claude/context-guard.json (só `python3 scripts/<arquivo> ...` dentro do projeto)")
+    for args in gates_do_projeto(c):
+        if not (root / args[0]).is_file():
+            recusas.append(f"gate ausente: {args[0]}")
+            continue
+        try:
+            r = subprocess.run([sys.executable, *args], cwd=str(root), input=body, capture_output=True, text=True, timeout=900)
+            if r.returncode != 0:
+                recusas.append(f"{' '.join(args)} saiu com código {r.returncode}:\n" + (r.stdout + r.stderr).strip()[-3000:])
+        except (OSError, subprocess.SubprocessError) as e:
+            recusas.append(f"{' '.join(args)} não executou: {type(e).__name__}: {e}")
+    return recusas
+
+
+def norm(s):
+    return " ".join(str(s).split())
+
+
+def texto_do_turno(rows):
+    """Texto dos blocos `text` do assistente desde o último pedido real do usuário (tool_result e feedback de hook não contam)."""
+    partes = []
+    for r in reversed(rows):
+        if r.get("isSidechain"):
+            continue
+        m = r.get("message") or {}
+        cont = m.get("content")
+        if r.get("type") == "user" and not r.get("isMeta"):
+            if isinstance(cont, str) and cont.strip():
+                break
+            if isinstance(cont, list) and any(isinstance(b, dict) and b.get("type") == "text" for b in cont):
+                break
+        if r.get("type") == "assistant" and isinstance(cont, list):
+            partes.extend(b.get("text", "") for b in cont if isinstance(b, dict) and b.get("type") == "text")
+    return norm(" ".join(reversed(partes)))
+
+
+def prompt_entregue(rows, snippets):
+    """O início E o fim do prompt selado (100 caracteres normalizados cada) aparecem na resposta: um novo selo com outro final exige nova entrega."""
+    texto = texto_do_turno(rows)
+    return bool(snippets) and all(s in texto for s in snippets)
+
+
 def validate(body, c):
     miss = [h for h in REQUIRED if h not in body]
     if len(body.strip()) < int(c["min_prompt_chars"]):
@@ -255,6 +316,18 @@ REGRA_PERSISTIR = ("Persistir NÃO exige pedir permissão: faça commit e push n
                    "que o projeto declare como contrato sem aprovação já dada; se algum limite impedir, registre o que ficou pendente no prompt.")
 
 
+def texto_gates(c):
+    if not gates_do_projeto(c):
+        return ""
+    return ("O selo roda antes a AUDITORIA de passagem do projeto (" + "; ".join(" ".join(g) for g in gates_do_projeto(c)) + "): se ele recusar, "
+            "leia as linhas `FALHA`, corrija o que apontam (documentos, registro de pendências, commit e push) e rode o selo de novo. ")
+
+
+def texto_entrega(c):
+    return ("ENTREGAR O PROMPT NO CHAT: depois do selo, cole o texto do prompt selado, completo e em bloco de código, na sua resposta final ao usuário "
+            "(regra do proprietário); o fim do turno fica bloqueado até ele aparecer na resposta.") if c.get("entregar_prompt_no_chat") else ""
+
+
 def instruction(session_id, pct, c, cwd):
     p = prompt_path(cwd)
     info = lote_info(cwd)
@@ -273,7 +346,8 @@ def instruction(session_id, pct, c, cwd):
         f"   python3 {script_ref()} seal --session {session_id} --cwd \"{cwd}\" <<'PROMPT'\n"
         "   ## Primeiro passo\n   (a ação exata e o comando para começar)\n   ## Estado\n   (o que está feito, onde parou, branch/PR/SHA, o que está verde ou vermelho)\n"
         "   ## Pendências\n   (decisões e atos do usuário, riscos, armadilhas, o que NÃO fazer)\n   PROMPT\n"
-        "   O comando recusa o prompt sem as seções `## Primeiro passo`, `## Estado` e `## Pendências` e anexa os fatos medidos do git.\n"
+        "   O comando recusa o prompt sem as seções `## Primeiro passo`, `## Estado` e `## Pendências` e anexa os fatos medidos do git. "
+        f"{texto_gates(c)}{texto_entrega(c)}\n"
         f"O prompt selado fica em {p}. Enquanto não houver prompt selado e o lote persistido, esta ordem se repete e o fim do turno é bloqueado."
         + (f"\nInstrução específica deste projeto: {c['extra_instruction']}" if isinstance(c.get("extra_instruction"), str) and c["extra_instruction"].strip() else "")
     )
@@ -284,13 +358,14 @@ def texto_persistir(info, pct):
             f"consistente e persista agora (commit e push na branch de trabalho). {REGRA_PERSISTIR} Depois, se o conteúdo do prompt de start mudou, sele-o de novo.")
 
 
-def aviso_selado(info, p):
+def aviso_selado(info, p, c=None):
     base = f"[context-guard] Contexto acima do limite e prompt de start JÁ SELADO ({p}). "
     if info["pendente"]:
         return (base + f"O lote AINDA NÃO está persistido. {fatos_do_lote(info)} NÃO abra outro lote: conclua o ponto de corte e persista agora (commit e "
-                f"push na branch de trabalho), sem pedir permissão. {REGRA_PERSISTIR} Depois, sele o prompt de novo e diga ao usuário para iniciar uma nova sessão.")
+                f"push na branch de trabalho), sem pedir permissão. {REGRA_PERSISTIR} Depois, sele o prompt de novo e diga ao usuário para iniciar uma nova sessão. "
+                + texto_entrega(c or {}))
     return (base + "Lote finalizado e persistido: NÃO proponha novo lote nem pergunte sobre a próxima rodada (as perguntas automáticas de continuidade ficam "
-            "suspensas). Diga ao usuário, em uma frase, que a próxima sessão começa pelo prompt selado, e encerre.")
+            "suspensas). Diga ao usuário, em uma frase, que a próxima sessão começa pelo prompt selado, e encerre. " + texto_entrega(c or {}))
 
 
 def out(event, **kw):
@@ -328,7 +403,7 @@ def on_measure(event, payload):
             if st.get("aviso_chave") != chave:  # depois do selo o aviso sai uma vez por estado do lote, não a cada ferramenta
                 st["aviso_chave"] = chave
                 save_state(sid, st)
-                out(event, text=orientacao(merge, prompt_path(cwd)) if merge else aviso_selado(info, prompt_path(cwd)))
+                out(event, text=orientacao(merge, prompt_path(cwd)) if merge else aviso_selado(info, prompt_path(cwd), c))
         return
     save_state(sid, st)
 
@@ -343,14 +418,27 @@ def on_stop(payload):
     info = lote_info(cwd)
     falta_selar = not st.get("sealed")
     falta_persistir = info["pendente"] and not info["protegida"]  # na branch protegida não há como persistir: não prende a sessão
-    if not (falta_selar or falta_persistir):
+    falta_entregar = False
+    if c.get("entregar_prompt_no_chat") and st.get("sealed") and st.get("prompt_snippets") and not st.get("entregue"):
+        if prompt_entregue(read_transcript(payload.get("transcript_path") or ""), st["prompt_snippets"]):
+            st["entregue"] = True
+            save_state(sid, st)
+        else:
+            falta_entregar = True
+    if not (falta_selar or falta_persistir or falta_entregar):
         return
     blocks = int(st.get("stop_blocks", 0))
     if blocks >= int(c["max_stop_blocks"]):
         return  # nunca prende a sessão: o fallback em PreCompact/SessionEnd cobre
     st["stop_blocks"] = blocks + 1
     save_state(sid, st)
-    texto = instruction(sid, float(st.get("pct", 0)), c, cwd) if falta_selar else texto_persistir(info, float(st.get("pct", 0)))
+    if falta_selar:
+        texto = instruction(sid, float(st.get("pct", 0)), c, cwd)
+    elif falta_persistir:
+        texto = texto_persistir(info, float(st.get("pct", 0)))
+    else:
+        texto = (f"[context-guard] O prompt de start está selado ({prompt_path(cwd)}), mas o texto dele NÃO aparece na sua resposta ao usuário. "
+                 + texto_entrega(c) + " Leia o arquivo selado e cole-o inteiro agora.")
     out("Stop", text=texto + f"\n(bloqueio {blocks + 1} de {c['max_stop_blocks']})")
 
 
@@ -404,9 +492,13 @@ def cmd_seal(args):
     if miss:
         print("RECUSADO: faltam " + "; ".join(miss) + ". Reescreva e rode o comando de novo.", file=sys.stderr)
         return 2
+    recusas = rodar_seal_gates(cwd, body, c)
+    if recusas:
+        print("RECUSADO: a auditoria de passagem do projeto reprovou; o prompt NÃO foi selado.\n" + "\n".join(recusas), file=sys.stderr)
+        return 3
     st = load_state(sid)
     p = write_prompt(cwd, sid, body, float(st.get("pct", 0)), "seal", c)
-    st.update({"sealed": True, "sealed_at": time.time()})
+    st.update({"sealed": True, "sealed_at": time.time(), "prompt_snippets": [norm(body)[:100], norm(body)[-100:]], "entregue": False})
     save_state(sid, st)
     print(f"SELADO: {p}")
     return 0

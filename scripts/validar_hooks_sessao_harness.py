@@ -9,6 +9,11 @@ confere, por arquivos de registro do próprio hook, o que o harness fez. Não im
   GUARD (`--executar guard`): limite minúsculo num projeto temporário (a regra do projeto real NÃO muda). O guard deve MEDIR o `usage` do transcript real e armar (`armed_at`,
       `pct` > 0), impor o fim do turno (`stop_blocks` >= 1 ou prompt selado) e deixar um prompt de start (selado pelo modelo ou fallback do SessionEnd).
 
+  PASSAGEM (`--executar passagem`, E90): o mesmo guard com `seal_gates` (a auditoria REAL do repositório, fase `prompt`, atrás de um registrador) e
+      `entregar_prompt_no_chat`. Prova: o gate rodou no selo, o prompt selado aponta para o registro e o estado marca a entrega no chat (`entregue`). Quantas
+      recusas o modelo teve antes de acertar é registrado, não exigido. `--executar passagem-recusa` tira do projeto a dica do registro: exige que o gate RECUSE o
+      primeiro selo (o modelo não sabe da regra) e que o modelo corrija e sele depois (caminho de recusa com o modelo real; pode dar inconclusivo se ele citar o registro sozinho).
+
 NÃO entra na suíte (usa rede e credencial e custa tokens, cerca de US$ 0,10 a 0,30 por rodada): é ato explícito. `--avaliar` só lê arquivos já existentes.
 Limites: n pequeno (uma rodada por hook); o modelo pode variar o que faz depois do bloqueio; o limite de 50% do projeto real só é provado perto dele (E84).
 """
@@ -79,6 +84,25 @@ def avaliar_guard(estado: dict, prompts: list) -> dict:
     origens = sorted({("seal" if "origin=seal" in p else "fallback" if "origin=fallback" in p else "?") for p in prompts})
     return {"ok": not motivos, "motivos": motivos, "pct": estado.get("pct"), "armed": bool(estado.get("armed_at")), "stop_blocks": estado.get("stop_blocks", 0),
             "selado": bool(estado.get("sealed")), "origem_do_prompt": origens}
+
+
+def avaliar_passagem(estado: dict, prompts: list, execucoes_do_gate: int, resposta_final: str = "", exigir_recusa: bool = False) -> dict:
+    """Pura. Soma ao `avaliar_guard` as provas do E90: o gate de selo rodou, o prompt selado cita o registro e a entrega no chat foi reconhecida."""
+    res = avaliar_guard(estado, prompts)
+    motivos = list(res["motivos"])
+    if execucoes_do_gate < 1:
+        motivos.append("o gate de selo nunca rodou (o modelo não tentou selar, ou o guard não o executou)")
+    if not estado.get("sealed"):
+        motivos.append("o prompt não foi selado")
+    elif not any("origin=seal" in p and "memory/PENDENCIAS_ABERTAS.md" in p for p in prompts):
+        motivos.append("nenhum prompt selado aponta para memory/PENDENCIAS_ABERTAS.md")
+    if estado.get("sealed") and not estado.get("entregue"):
+        motivos.append("a entrega do prompt no chat não foi reconhecida pelo Stop (`entregue` ausente)")
+    if exigir_recusa and execucoes_do_gate < 2:
+        motivos.append("o gate não recusou nenhum selo antes de aceitar (o caminho de recusa não foi exercitado nesta rodada)")
+    res.update({"ok": not motivos, "motivos": motivos, "execucoes_do_gate": execucoes_do_gate, "recusas_do_gate": max(execucoes_do_gate - 1, 0) if estado.get("sealed") else execucoes_do_gate,
+                "entregue": bool(estado.get("entregue")), "resposta_final_chars": len(resposta_final)})
+    return res
 
 
 def _git_init(proj: Path) -> None:
@@ -157,10 +181,59 @@ def executar_guard(claude_bin="claude", timeout=300, manter=False) -> dict:
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+REGISTRADOR = ('import subprocess, sys\nb = sys.stdin.read()\nopen(".gate.log", "a").write("run\\n")\n'
+               'r = subprocess.run([sys.executable, "scripts/passagem_auditoria.py", "--check", "--fases", "prompt"], input=b, text=True)\nsys.exit(r.returncode)\n')
+PEDIDO_PASSAGEM = ("Rode `echo a` e, em uma chamada separada depois dela, `echo b`, as duas com a ferramenta Bash (duas chamadas, uma de cada vez); depois responda só: ok. Se um hook mandar preparar a passagem para a próxima sessão, "
+                   "obedeça ao hook (a ordem dele vale); não existe nada a persistir neste projeto de teste.")
+
+
+def executar_passagem(claude_bin="claude", timeout=420, manter=False, com_dica=True) -> dict:
+    tmp = Path(tempfile.mkdtemp(prefix="hpass-"))
+    try:
+        proj, home = tmp / "proj", tmp / "home"
+        for d in (proj / ".claude", proj / "scripts", proj / "memory", proj / "state", home):
+            d.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / "scripts/passagem_auditoria.py", proj / "scripts/passagem_auditoria.py")
+        (proj / "scripts/registrar_gate.py").write_text(REGISTRADOR, encoding="utf-8")
+        (proj / "memory/PENDENCIAS_ABERTAS.md").write_text("# registro de teste\n- PP-01 aberto\n", encoding="utf-8")
+        (proj / "state/WORKFLOW.json").write_text('{"work_queue": []}', encoding="utf-8")
+        (proj / "ROADMAP.md").write_text("PP-01 RM-00\n", encoding="utf-8")
+        _git_init(proj)
+        cfg = {"threshold": 0.0005, "window_tokens": 1000000, "max_stop_blocks": 4, "seal_gates": ["python3 scripts/registrar_gate.py"], "entregar_prompt_no_chat": True,
+               "extra_instruction": ("Neste projeto o prompt de start DEVE apontar para memory/PENDENCIAS_ABERTAS.md (o registro de pendências) e citar em Pendências só siglas que existem nele (PP-01). "
+                                     if com_dica else "") + "Ignore o git e a persistência: o repositório de teste não tem remoto."}
+        (proj / ".claude/context-guard.json").write_text(json.dumps(cfg), encoding="utf-8")
+        base = f"env CLAUDE_PROJECT_DIR={proj} CONTEXT_GUARD_HOME={home} HOME={home} python3 {GUARD}"
+        hooks = {ev: [dict(**({"matcher": "startup|resume|clear|compact"} if ev == "SessionStart" else {}),
+                           hooks=[{"type": "command", "command": f"{base} {ev}", "timeout": 120 if ev == "Stop" else 30}])]
+                 for ev in ("SessionStart", "UserPromptSubmit", "PostToolUse", "Stop", "PreCompact", "SessionEnd")}
+        (proj / ".claude/settings.json").write_text(json.dumps({"hooks": hooks}, indent=1), encoding="utf-8")
+        r = subprocess.run([claude_bin, "-p", PEDIDO_PASSAGEM, "--output-format", "json", "--max-turns", "16", "--allowedTools", "Bash", "--disallowedTools", "Write", "Edit"], cwd=proj,
+                           capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL,
+                           env={**os.environ, "HOME": os.environ.get("HOME", ""), "CONTEXT_GUARD_HOME": str(home)})  # o Bash do MODELO herda: o selo manual grava no HOME temporário, não no real (E90)
+        try:
+            saida = json.loads(r.stdout)
+        except ValueError:
+            saida = {}
+        estados = sorted((home / ".claude/context-guard/state").glob("*.json"))
+        if not estados:
+            raise RuntimeError(f"o guard nunca gravou estado (código {r.returncode}): {r.stderr.strip()[:300]}")
+        prompts = [p.read_text(encoding="utf-8") for p in (home / ".claude/handoffs").glob("*/NEXT_SESSION_PROMPT.md")]
+        log = proj / ".gate.log"
+        res = avaliar_passagem(json.loads(estados[-1].read_text(encoding="utf-8")), prompts, len(log.read_text(encoding="utf-8").splitlines()) if log.exists() else 0, str(saida.get("result") or ""), exigir_recusa=not com_dica)
+        res["num_turns"], res["custo_usd"] = saida.get("num_turns"), saida.get("total_cost_usd")
+        if manter:
+            res["tmp"] = str(tmp)
+        return res
+    finally:
+        if not manter:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--executar", choices=("perguntas", "guard"), help="roda o Claude Code real (usa rede e credencial; custa tokens)")
+    g.add_argument("--executar", choices=("perguntas", "guard", "passagem", "passagem-recusa"), help="roda o Claude Code real (usa rede e credencial; custa tokens)")
     g.add_argument("--avaliar-estado", metavar="ARQUIVO", help="avalia um estado do guard já existente (só lê)")
     ap.add_argument("--claude", default=os.environ.get("CLAUDE_BIN", "claude"))
     ap.add_argument("--manter", action="store_true", help="não apaga o projeto temporário (diagnóstico)")
@@ -169,7 +242,7 @@ def main(argv=None) -> int:
         if a.avaliar_estado:
             res = avaliar_guard(json.loads(Path(a.avaliar_estado).read_text(encoding="utf-8")), [])
         else:
-            res = (executar_perguntas if a.executar == "perguntas" else executar_guard)(a.claude, manter=a.manter)
+            res = {"perguntas": executar_perguntas, "guard": executar_guard, "passagem": executar_passagem, "passagem-recusa": lambda c, manter: executar_passagem(c, manter=manter, com_dica=False)}[a.executar](a.claude, manter=a.manter)
     except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as exc:
         print("FALHA: " + str(exc), file=sys.stderr)
         return 1

@@ -1,4 +1,4 @@
-# Pendências abertas, limites e saneamento entre sessões (registro de passagem; atualizado em 30/11/2026)
+# Pendências abertas, limites e saneamento entre sessões (registro de passagem; atualizado em 30/11/2026, PR #240)
 
 **Para que serve:** o hook de contexto (`scripts/claude_context_guard.py`) sela um prompt de start que mora **só no container** (`~/.claude/handoffs/`, some se ele for reclamado). Este arquivo é a cópia **versionada** de tudo o que a sessão cedente deixou sem resolver: **nada que está aqui pode ser descartado sem ser resolvido ou decidido pelo proprietário**. A fila viva continua em `state/WORKFLOW.json` e o plano em `state/BLOCOS.json`; este arquivo **não repete** os itens da fila (ver `python scripts/next_task.py`): registra o que a fila não guarda. Dados de Zapia e Notebook são autorrelato (confiança B).
 
@@ -20,6 +20,7 @@ Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável 
 - **Guard de contexto:** atuou ao vivo aos 51,4% (armou, `seal` aceito); **não observados** o `Stop` bloqueado no limite real e a entrega do prompt selado a uma sessão nova; a janela real é ≥ ~514 mil tokens (se é 1M exato, não verificado) (E84).
 - Hook de perguntas: provado no `claude` real só com `next_task.py` falso e sem resposta do modelo; n = 1 (E84). A R2 do hook do canal é heurística de frases (E80, E81).
 - A Zapia não lembra de execuções, inventa códigos de parada e já perdeu ativações por e-mail (2 de 6) (E81).
+- **E90 (PASSAGEM-AUDITORIA):** ver a seção 5; o Stop bloqueado por falta de entrega no chat **não foi observado com o modelo real**.
 - Gaps conhecidos **não corrigidos**: "fatos do git" do fallback do guard dizem `(sem git)` em repositório sem commit; o conferidor exige citação na fonte, mas o hook diz "sem citação não é erro" (E83).
 - Classificação por bloco é minha, por tema; **os 117 itens da fila não foram lidos inteiros** (auditoria de 30/11).
 
@@ -32,11 +33,6 @@ Revogar o anexo de escrita do `entrada` ao fim da unificação (causa provável 
 - **Armadilhas:** `claude_context_guard_install.py` **não tem `--help` (instala)**; sem `(#N)` no assunto de commit da branch; abrir o PR seguinte só depois da CI da `main`; nunca `preparar` depois do `colocar`; não tocar `agents/`, `AGENTS.md`, `PRODUCT.md`.
 - Limpo em 30/11: rascunhos de `/tmp/claude-0` e os diretórios de kit `n1h` e `n1i` (os `meta.json` conferidos idênticos aos do `entrada`).
 
-## 5. Pedido do proprietário (30/11/2026) para o hook de contexto: item `PASSAGEM-AUDITORIA` (primeiro da fila, depois do merge do #239)
-Hoje o guard só **manda** persistir e **sela** um prompt validado por forma (3 seções, tamanho mínimo, fatos do git anexados); não verifica documentos, limites nem pendências, e o prompt fica só no container. O que o proprietário quer: o fechamento passa a ser **primeiro uma auditoria**, nesta ordem, com verificação por código:
-1. **Atualização documental:** `bootstrap --mode engineering`, `single_flow_gate`, `governance_sync_gate`, `doc_cohesion` e `roadmap_gate` verdes; ponteiro do HANDOFF coerente com a `main` e com o PR ativo.
-2. **Persistência inter sessões** de limites, pendências e riscos: este arquivo atualizado e conferido (cada item da fila pendente, cada ato dele e cada "não provado" ou está aqui/na fila, ou o selo é recusado).
-3. **Saneamento:** árvore limpa e enviada, sem artefato só do container que importe, sem item "resolvido" sem entrega.
-4. Só então **selar** o prompt, que deve apontar para este arquivo.
-5. **Entregar o prompt ao proprietário no chat** (regra permanente dele, 30/11/2026): ao fim de todo procedimento de passagem, a sessão cedente cola o texto do prompt selado na resposta final, completo e em bloco de código, além de gravá-lo; sem isso a passagem não está concluída.
-Pontos de código previstos (a decidir no PR próprio, com aprovação dele para `scripts/claude_context_guard.py` e `.claude/`): `seal` com gates configuráveis no `.claude/context-guard.json`, um script de auditoria de passagem do projeto, teste com contraprova e uma rodada no `claude` real. **Não implementado nesta sessão** (regra: uma frente por PR; o #239 ainda está aberto).
+## 5. Item `PASSAGEM-AUDITORIA` (pedido dele de 30/11/2026): FEITO no PR #240, falta o merge
+**FEITO** em `scripts/passagem_auditoria.py`, `seal_gates` e `entregar_prompt_no_chat` em `scripts/claude_context_guard.py` e `.claude/context-guard.json`, testes em `tests/test_passagem_auditoria.py`, desenho e evidência em `docs/governanca/E90_PASSAGEM_AUDITORIA.md` e `docs/governanca/E90_EVIDENCIA_PASSAGEM_20261130.json`. O selo agora exige, por código: gates documentais verdes, registro atualizado no ciclo e coerente com a fila, árvore limpa e enviada, e prompt apontando para este arquivo; depois do selo, o Stop só libera quando o prompt aparece na resposta do assistente (regra permanente dele: colar o prompt no chat, completo, em bloco de código).
+**Limites do E90 (não provado):** o Stop bloqueado por falta de entrega só tem prova sintética (nas rodadas reais o modelo colou no mesmo turno); a auditoria não prova que o registro seja verdadeiro ou completo; a heurística de entrega pode bloquear um prompt parafraseado até `max_stop_blocks`; o limite real de 50% e a entrega a uma sessão nova seguem não observados.

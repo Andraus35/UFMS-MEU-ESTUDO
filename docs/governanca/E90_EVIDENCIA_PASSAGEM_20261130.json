@@ -1,0 +1,16 @@
+{
+  "natureza": "Evidência das rodadas com o claude real (2.1.332) do item PASSAGEM-AUDITORIA (E90), 30/11/2026. Projeto temporário; código real do repositório (scripts/claude_context_guard.py e scripts/passagem_auditoria.py); a auditoria rodou só a fase `prompt` (o projeto temporário não tem o restante). Reproduzir: python scripts/validar_hooks_sessao_harness.py --executar passagem | passagem-recusa (usa rede e credencial; cerca de US$ 0,15 a 0,25 por rodada; fora da suíte).",
+  "rodadas": [
+    {"modo": "passagem (o projeto diz que o prompt deve apontar para o registro)", "ok": true, "execucoes_do_gate": 1, "recusas_do_gate": 0, "selado": true, "origem_do_prompt": "seal", "entregue_no_chat": true, "stop_blocks": 0, "num_turns": 6, "custo_usd": 0.158, "pct_medido": 0.0515},
+    {"modo": "passagem-recusa (sem a dica: o modelo não conhece a regra)", "ok": true, "execucoes_do_gate": 2, "recusas_do_gate": 1, "recusa_lida_no_transcript": "RECUSADO: a auditoria de passagem do projeto reprovou; o prompt NÃO foi selado. / FALHA prompt: o prompt não aponta para memory/PENDENCIAS_ABERTAS.md", "selado": true, "origem_do_prompt": "seal", "entregue_no_chat": true, "stop_blocks": 0, "num_turns": 9, "custo_usd": 0.229, "pct_medido": 0.0564}
+  ],
+  "tentativas_descartadas_e_causa": [
+    {"o_que": "1a rodada de passagem: reprovada pelo validador", "causa": "defeito do VALIDADOR (não do guard): o Bash do modelo não herdava CONTEXT_GUARD_HOME, então o selo manual gravou no ~/.claude real e o estado do projeto temporário ficou sem selo (Stop bloqueou 4 vezes e o fallback escreveu o prompt). Corrigido passando CONTEXT_GUARD_HOME ao processo do claude; os artefatos de teste no ~/.claude real foram removidos.", "custo_usd": 0.501},
+    {"o_que": "1a rodada de passagem-recusa: o guard não armou (pct 0, 2 turnos)", "causa": "uma única chamada de ferramenta: o `usage` ainda não constava no transcript quando o PostToolUse mediu. O pedido do validador passou a exigir duas chamadas Bash em sequência.", "custo_usd": 0.060}
+  ],
+  "nao_observado": [
+    "o Stop bloqueado por falta de entrega do prompt no chat NUNCA foi observado com o modelo real: nas duas rodadas aprovadas o modelo colou o prompt no mesmo turno do selo (stop_blocks 0); o bloqueio por entrega só tem prova sintética (tests/test_passagem_auditoria.py)",
+    "o Stop bloqueado no limite real de 50% de uma janela de 1M e a entrega do prompt selado a uma SESSÃO NOVA (limites herdados do E84)",
+    "n = 1 por modo; o modelo pode variar"
+  ]
+}
