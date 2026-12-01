@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-30T16:13:42Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #243) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "243",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "WORKFLOW: ajustar os testes que travam titulos e depois arquivar",
-        "PR 243: so mesclar com PP-10 real, mesmo com Mesclar",
-        "Edital: pesquisar Boletim e DOU para o ALERTA-DOC-01 e ele revisa os 8 efeitos para promover a retificacao",
-        "Issues do entrada: nao agora"
-      ]
-    },
-    {
       "registrado_em": "2026-11-30T16:28:56Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #243) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -156,6 +140,22 @@
         "Próxima frente depois do #245: PEND-02, retificação nº 168",
         "Limite do plano (ordem antes do comando, não antes da leitura): aceitar e registrar no E71",
         "Pasta de trabalho em /home/user: seguir com o plano B"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T00:32:09Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-02 — [P0 ALTA] Promover a retificacao 168 a verified_amendments.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "245",
+        "estado": "em_andamento",
+        "proximo": "PEND-02"
+      },
+      "respostas": [
+        "Fonte do horário do plano: primeira observação do runner",
+        "#245: mesclar o que está pronto e abrir lote próprio da ligação",
+        "Chaves do Corretor: ele gera e cadastra; eu entrego o roteiro (E100)",
+        "E71: 0 PASS até existir chamador real, rotulando prova e regra de processo"
       ]
     }
   ]

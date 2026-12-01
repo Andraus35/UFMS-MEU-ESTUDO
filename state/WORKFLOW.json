@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B5-QUALIDADE-ADVERSARIAL: PEND-01 ponto de entrada dos gates (modulo novo; os de SHA pinado ficam intactos); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B5-QUALIDADE-ADVERSARIAL: PEND-01 ponto de entrada dos gates (biblioteca, plano, costura); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "claude/pend-01-ponto-de-entrada-gates",
     "pr_number": 245,
     "base": "main",
@@ -113,7 +113,7 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #244 integrado em main no merge commit 35e2bbf1eaafef1ab21967ed6f9258acc700df92. Frente única ativa: RM-09 (Lote B5-QUALIDADE-ADVERSARIAL: PEND-01 ponto de entrada dos gates (modulo novo; os de SHA pinado ficam intactos); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/pend-01-ponto-de-entrada-gates, PR #245. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #244 integrado em main no merge commit 35e2bbf1eaafef1ab21967ed6f9258acc700df92. Frente única ativa: RM-09 (Lote B5-QUALIDADE-ADVERSARIAL: PEND-01 ponto de entrada dos gates (biblioteca, plano, costura); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/pend-01-ponto-de-entrada-gates, PR #245. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
@@ -1568,12 +1568,16 @@
     },
     {
       "id": "PEND-01",
-      "title": "[P0 CRITICA] Ponto de entrada dos gates, teste ponta a ponta e ressalvas C1, C4, C17, C24",
+      "title": "[P0 CRITICA] Ponto de entrada dos gates: ligar ao runner e documentos (E101)",
       "roadmap_task": "RM-09",
       "deliverable": "docs/governanca/E91_PONTO_DE_ENTRADA_DOS_GATES.md",
       "depends_on": [],
-      "blocking_inputs": [],
-      "optional_inputs": []
+      "blocking_inputs": [
+        "ato dele: chaves do Corretor e acao do entrada (E100)"
+      ],
+      "optional_inputs": [
+        "horario: 1a observacao do runner (decisao dele, 01/12)"
+      ]
     },
     {
       "id": "PEND-02",

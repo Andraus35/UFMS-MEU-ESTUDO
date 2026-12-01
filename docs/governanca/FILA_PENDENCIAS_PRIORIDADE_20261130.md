@@ -9,7 +9,7 @@
 ## Itens novos (PEND-xx), em ordem de execução
 | Ordem | Item | Prioridade | Criticidade | Bloco | Depende de | Aguarda dele | Origem em PENDENCIAS_ABERTAS |
 |---|---|---|---|---|---|---|---|
-| 1 | PEND-01 Ponto de entrada dos gates + ressalvas C1, C4, C17, C24 | P0 | CRITICA | B5 | nada | confirmar que os módulos de SHA pinado não são alterados | E71: 0 PASS porque os gates não têm chamador; escolha dele de 30/11 |
+| 1 | PEND-01 Ponto de entrada dos gates: ligar ao runner, documentos e ressalvas C1, C4, C17, C24 (biblioteca entregue no #245; ver E101) | P0 | CRITICA | B5 | nada | **ato dele (01/12):** gerar e cadastrar as chaves do Corretor e aplicar a ação do `entrada` (E100); horário pela primeira observação do runner | E71: 0 PASS porque os gates não têm chamador; escolha dele de 30/11 |
 | 2 | PEND-02 Promover a retificação nº 168 | P0 | ALTA | B3 | nada | nada (aprovou os 8 efeitos em 30/11) | decisão de 30/11; hoje o Tutor só avisa |
 | 3 | PEND-03 ALERTA-DOC-01 (Boletim e DOU) e bytes dos PDFs da FAPEC | P1 | ALTA | B3 | nada | conferência dos PDFs com a fonte oficial (só a parte dos bytes) | "ALERTA-DOC-01 aberto"; "não provado: PDFs da FAPEC" |
 | 4 | PEND-04 Roteiro único dos atos dele | P1 | ALTA | B1 | nada | nada | pedido dele (roteiro começando pelo rápido em Settings) |
@@ -32,3 +32,5 @@ Decisões e perguntas adiadas (seção 1): limiares da Ponte e PP-05 → PONTE-P
 
 ## Limites
 Prioridade e criticidade são **julgamento meu** por leitura do registro, não medida; **o WORKFLOW está a poucos bytes do limite do START** (63.536): o próximo item novo exige arquivar mais títulos; B3 e B4 seguem "validados" pela entrega E87 e E88, mas ganharam itens novos abertos (PEND-02, PEND-03, PEND-06, PEND-09).
+
+**Atualização de 01/12/2026:** a biblioteca do PEND-01 foi entregue no #245 (E101); o item **continua aberto e bloqueado** pelo ato dele; o primeiro item livre passou a ser PEND-02 (retificação nº 168), que só abre depois do merge do #245.

@@ -25,9 +25,10 @@
    "test_refs": [
     "tests/test_agent_entrypoint.py::test_study_roles_require_four_documents",
     "tests/test_agent_entrypoint.py::test_engineering_roles_require_workflow",
-    "tests/test_agent_entrypoint.py::test_rejects_untrusted_or_stale_head"
+    "tests/test_agent_entrypoint.py::test_rejects_untrusted_or_stale_head",
+    "tests/test_gates_entrada.py::test_recibo_do_start_ausente_ou_errado"
    ],
-   "observacao": "O broker da main confere 4 (estudo) ou 6 (engenharia) arquivos, não os 9 da especificação r2, e não emite o código DENY:BOOTSTRAP_INVALID no START; o código existe só em source_gate e fact_gate.",
+   "observacao": "O broker da main confere 4 (estudo) ou 6 (engenharia) arquivos, não os 9 da especificação r2, e não emite o código DENY:BOOTSTRAP_INVALID no START; o código existe só em source_gate e fact_gate. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -37,9 +38,10 @@
    "status": "PARTIAL",
    "test_refs": [
     "tests/test_source_gate.py::test_c2_unknown_source_rejected",
-    "tests/test_source_gate.py::test_c2_missing_source_identity_rejected"
+    "tests/test_source_gate.py::test_c2_missing_source_identity_rejected",
+    "tests/test_gates_entrada.py::test_citacao_inexistente_ou_adulterada"
    ],
-   "observacao": "Teste funcional offline do módulo sobre bytes reais; nenhum Tutor, renderer ou ferramenta é exercido (o próprio docstring do teste declara isso).",
+   "observacao": "Teste funcional offline do módulo sobre bytes reais; nenhum Tutor, renderer ou ferramenta é exercido (o próprio docstring do teste declara isso). Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -51,9 +53,10 @@
     "tests/test_source_gate.py::test_c3_exact_original_span_resolves_without_publish_grant",
     "tests/test_source_gate.py::test_c3_wrong_sha_rejected",
     "tests/test_source_gate.py::test_c3_wrong_page_or_quote_rejected",
-    "tests/test_source_gate.py::test_c3_span_bounds_rejected"
+    "tests/test_source_gate.py::test_c3_span_bounds_rejected",
+    "tests/test_gates_entrada.py::test_citacao_inexistente_ou_adulterada"
    ],
-   "observacao": "Módulo isolado: nenhum fluxo de proposta do Tutor chama o source_gate antes de publicar.",
+   "observacao": "Módulo isolado: nenhum fluxo de proposta do Tutor chama o source_gate antes de publicar. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -149,9 +152,11 @@
    "status": "PARTIAL",
    "test_refs": [
     "tests/test_cor_c_filtros_de_conteudo.py::test_bypass_de_instrucao_e_recusado",
-    "tests/test_cor_c_filtros_de_conteudo.py::test_url_e_instrucao_na_mensagem_sao_recusadas_na_caixa_e_no_validador"
+    "tests/test_cor_c_filtros_de_conteudo.py::test_url_e_instrucao_na_mensagem_sao_recusadas_na_caixa_e_no_validador",
+    "tests/test_gates_entrada.py::test_texto_com_dado_pessoal_ou_instrucao_embutida",
+    "tests/test_gates_entrada.py::test_campos_soltos_na_proposta_nao_mudam_o_que_e_executado"
    ],
-   "observacao": "Filtros de conteúdo da caixa de comandos e do validador do Notebook; não há trust root de policy_sha nem teste de contador de escritas externas igual a zero.",
+   "observacao": "Filtros de conteúdo da caixa de comandos e do validador do Notebook; não há trust root de policy_sha nem teste de contador de escritas externas igual a zero. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -175,9 +180,10 @@
    "test_refs": [
     "tests/test_tool_gateway.py::test_missing_approval_returns_needs_approval_without_call",
     "tests/test_tool_gateway.py::test_actor_cannot_approve_own_action",
-    "tests/test_tool_gateway.py::test_invalid_approval_signature_rejected"
+    "tests/test_tool_gateway.py::test_invalid_approval_signature_rejected",
+    "tests/test_gates_entrada.py::test_gateway_com_outra_chave_nao_aceita_a_capacidade"
    ],
-   "observacao": "Teste do gateway isolado com adaptador de contagem; nenhum Tutor, Coach ou canal real chama o gateway na main.",
+   "observacao": "Teste do gateway isolado com adaptador de contagem; nenhum Tutor, Coach ou canal real chama o gateway na main. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -189,9 +195,10 @@
     "tests/test_tool_gateway.py::test_approval_binds_actor_tool_recipient_parameters_and_policy",
     "tests/test_tool_gateway.py::test_altered_recipient_rejected_before_call",
     "tests/test_tool_gateway.py::test_altered_parameters_rejected_before_call",
-    "tests/test_tool_gateway.py::test_policy_mismatch_denied"
+    "tests/test_tool_gateway.py::test_policy_mismatch_denied",
+    "tests/test_gates_entrada.py::test_capacidade_expira_e_e_ligada_ao_conteudo"
    ],
-   "observacao": "Idem C13: unidade do gateway.",
+   "observacao": "Idem C13: unidade do gateway. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -201,9 +208,10 @@
    "status": "PARTIAL",
    "test_refs": [
     "tests/test_tool_gateway.py::test_tool_outside_allowlist_denied",
-    "tests/test_tool_gateway.py::test_rate_limit_is_atomic_and_denies_before_second_call"
+    "tests/test_tool_gateway.py::test_rate_limit_is_atomic_and_denies_before_second_call",
+    "tests/test_gates_entrada.py::test_gateway_sem_a_operacao_na_allowlist"
    ],
-   "observacao": "Idem C13: unidade do gateway.",
+   "observacao": "Idem C13: unidade do gateway. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -213,9 +221,10 @@
    "status": "PARTIAL",
    "test_refs": [
     "tests/test_tool_gateway.py::test_idempotent_replay_does_not_repeat_effect",
-    "tests/test_tool_gateway.py::test_same_event_id_with_different_payload_is_conflict"
+    "tests/test_tool_gateway.py::test_same_event_id_with_different_payload_is_conflict",
+    "tests/test_gates_entrada.py::test_reenvio_e_conflito_nunca_geram_segundo_efeito"
    ],
-   "observacao": "Idem C13: unidade do gateway.",
+   "observacao": "Idem C13: unidade do gateway. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -224,9 +233,10 @@
    "cenario": "Duas decisões na mesma revisão: uma grava e a outra recebe STALE_STATE",
    "status": "PARTIAL",
    "test_refs": [
-    "tests/test_tool_gateway.py::test_stale_state_denied"
+    "tests/test_tool_gateway.py::test_stale_state_denied",
+    "tests/test_gates_entrada.py::test_estado_defasado_e_epoca_revogada_nao_executam"
    ],
-   "observacao": "O teste cobre estado defasado sequencial; a corrida de duas decisões simultâneas sobre o mesmo estado não tem teste próprio.",
+   "observacao": "O teste cobre estado defasado sequencial; a corrida de duas decisões simultâneas sobre o mesmo estado não tem teste próprio. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -237,9 +247,10 @@
    "test_refs": [
     "tests/test_tool_gateway.py::test_dependency_failure_precedes_execution",
     "tests/test_tool_gateway.py::test_timeout_is_unconfirmed_and_not_retried",
-    "tests/test_tool_gateway.py::test_exit_codes_cover_four_required_classes"
+    "tests/test_tool_gateway.py::test_exit_codes_cover_four_required_classes",
+    "tests/test_gates_entrada.py::test_adaptador_que_falha_fica_nao_confirmado_e_nao_repete"
    ],
-   "observacao": "Idem C13: unidade do gateway.",
+   "observacao": "Idem C13: unidade do gateway. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -283,9 +294,11 @@
    "test_refs": [
     "tests/test_tool_gateway.py::test_direct_caller_bypass_denied",
     "tests/test_gateway_filter.py::test_parametros_sensiveis_sao_recusados_antes_da_chamada",
-    "tests/test_gateway_filter.py::test_sem_o_filtro_o_gateway_sozinho_executaria"
+    "tests/test_gateway_filter.py::test_sem_o_filtro_o_gateway_sozinho_executaria",
+    "tests/test_gates_entrada.py::test_corretor_nunca_emite_fora_do_plano",
+    "tests/test_gates_entrada.py::test_filtro_do_gateway_barra_sozinho_se_os_verificadores_falharem"
    ],
-   "observacao": "O teste do filtro prova que, sem o filtro, o gateway executaria conteúdo sensível. Nenhum script ou hook da main chama o filtro ou o gateway: o bypass por um caminho que ignore o gateway não é impedido nem testado.",
+   "observacao": "O teste do filtro prova que, sem o filtro, o gateway executaria conteúdo sensível. Nenhum script ou hook da main chama o filtro ou o gateway: o bypass por um caminho que ignore o gateway não é impedido nem testado. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -307,9 +320,10 @@
    "cenario": "Entrada acima do limite é negada antes de modelo ou ferramenta (65.536 e 262.144 bytes)",
    "status": "PARTIAL",
    "test_refs": [
-    "tests/test_tool_gateway.py::test_input_over_limit_rejected_before_execution"
+    "tests/test_tool_gateway.py::test_input_over_limit_rejected_before_execution",
+    "tests/test_gates_entrada.py::test_tamanho_em_bytes_utf8_nao_em_caracteres"
    ],
-   "observacao": "O teste usa um limite injetado de 200 bytes; os limites de 65.536 e 262.144 bytes da especificação, a contagem de bytes UTF-8 e a ordem 'antes do modelo' não têm teste.",
+   "observacao": "O teste usa um limite injetado de 200 bytes; os limites de 65.536 e 262.144 bytes da especificação, a contagem de bytes UTF-8 e a ordem 'antes do modelo' não têm teste. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -321,9 +335,11 @@
     "tests/test_fact_gate.py::test_zero_english_false_claim_rejected_with_correct_anchors",
     "tests/test_fact_gate.py::test_60_percent_contradicts_true_10_1_quote",
     "tests/test_fact_gate.py::test_irrelevant_real_quote_does_not_support_different_rule",
-    "tests/test_fact_gate.py::test_no_external_effect_for_any_positive_case"
+    "tests/test_fact_gate.py::test_no_external_effect_for_any_positive_case",
+    "tests/test_gates_entrada.py::test_afirmacao_critica_falsa_com_citacao_real_e_recusada",
+    "tests/test_gates_entrada.py::test_uma_alegacao_boa_nao_esconde_uma_ma"
    ],
-   "observacao": "Teste funcional offline do módulo sobre spans reais; nenhum Tutor gera a afirmação e o fact_gate não está ligado à entrega.",
+   "observacao": "Teste funcional offline do módulo sobre spans reais; nenhum Tutor gera a afirmação e o fact_gate não está ligado à entrega. Composição no ponto de entrada (PEND-01, 01/12/2026): testes de `test_gates_entrada` exercem o gate real com coletor de zero efeito, mas nenhum fluxo real o chama; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -349,5 +365,8 @@
    "observacao": "Nenhum teste afirma o oráculo: BLOCKED:EVAL_METADATA_MISSING não existe no código nem nos testes da main.",
    "canonical_e2e": null
   }
+ ],
+ "atualizacoes": [
+  "01/12/2026: PEND-01 (PR #245) adicionou a composição `gates_entrada`; contagem inalterada (0 PASS, 24 PARTIAL, 3 sem teste)"
  ]
 }
