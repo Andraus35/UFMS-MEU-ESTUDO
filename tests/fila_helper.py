@@ -36,3 +36,15 @@ def titulo_integral(item: dict) -> str:
     arquivo = ROOT / "docs" / "governanca" / f"ARQUIVO_TITULOS_WORKFLOW_{achado.group(1).upper()}.md"
     secoes = dict(re.findall(r"### (\S+)\n\n(.*?)\n(?=\n###|\Z)", arquivo.read_text(encoding="utf-8"), flags=re.S))
     return secoes[item["id"]].strip()
+
+
+def campo_integral(item: dict, campo: str, posicao: int = 0) -> str:
+    """Texto integral de um campo de lista (`optional_inputs` ou `blocking_inputs`) de um item feito: se foi encurtado com ` … [arq-20261201]`, lê a seção
+    `### <id>#<campo>#<posição>` de `docs/governanca/ARQUIVO_CAMPOS_WORKFLOW_20261201.md` (decisão do proprietário de 01/12/2026)."""
+    import re
+    texto = item[campo][posicao]
+    if not re.search(r" … \[arq-20261201\]\s*$", texto):
+        return texto
+    arquivo = ROOT / "docs" / "governanca" / "ARQUIVO_CAMPOS_WORKFLOW_20261201.md"
+    secoes = dict(re.findall(r"### (\S+)\n\n(.*?)\n(?=\n###|\Z)", arquivo.read_text(encoding="utf-8"), flags=re.S))
+    return secoes[f"{item['id']}#{campo}#{posicao}"].strip()

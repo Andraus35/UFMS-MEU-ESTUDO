@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "tests"))
+import fila_helper  # noqa: E402
 import next_task  # noqa: E402
 
 WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
@@ -68,15 +70,15 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         self.assertEqual(FILA["PP-17"]["blocking_inputs"], [])  # aprovado em 29/11 (toca .claude/): livre depois do PP-14, no mesmo bloco 4
         self.assertEqual(FILA["PP-17"]["depends_on"], ["PP-14"])
         self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-17"]["optional_inputs"][0])
-        self.assertIn(".claude/", FILA["PP-17"]["optional_inputs"][0])
+        self.assertIn(".claude/", fila_helper.campo_integral(FILA["PP-17"], "optional_inputs"))
         self.assertEqual(FILA["PP-11"]["blocking_inputs"], [])  # PP-11 (E72) entregue em 30/11 depois do Bloco 4; a aprovação de 29/11 ficou no insumo opcional
-        self.assertIn("aprovado por ele em 29/11/2026", FILA["PP-11"]["optional_inputs"][0])
-        self.assertIn("edital/", FILA["PP-11"]["optional_inputs"][0])
+        self.assertIn("aprovado por ele em 29/11/2026", fila_helper.campo_integral(FILA["PP-11"], "optional_inputs"))
+        self.assertIn("edital/", fila_helper.campo_integral(FILA["PP-11"], "optional_inputs"))
 
     def test_pp_10_foi_feito_depois_dos_blocos_4_e_3(self):
         self.assertLess(IDS.index("PP-10"), IDS.index("PP-11"))  # a posição na fila não é a ordem de trabalho: a ordem está em state/BLOCOS.json
         self.assertEqual(FILA["PP-10"]["blocking_inputs"], [])  # o bloqueio dos Blocos 4 e 3 foi cumprido (E88 e E87)
-        self.assertIn("E88 e E87", FILA["PP-10"]["optional_inputs"][0])
+        self.assertIn("E88 e E87", fila_helper.campo_integral(FILA["PP-10"], "optional_inputs"))
         self.assertTrue((ROOT / FILA["PP-10"]["deliverable"]).is_file())
 
     def test_p10_esta_feito_e_o_escopo_ativo_nao_nega_o_que_foi_tocado(self):
