@@ -14,7 +14,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTO = "edital/retificacoes/manifest.json"
-STATUS = "fonte separada; NÃO incorporada ao edital canônico; o texto novo vale onde a retificação diz 'Leia-se' (revisão humana pendente)"
+STATUS_PENDENTE = "fonte separada; NÃO incorporada ao edital canônico; o texto novo vale onde a retificação diz 'Leia-se' (revisão humana pendente)"
+STATUS_VERIFICADA = ("fonte separada VERIFICADA por revisão humana de 30/11/2026 (verified_amendments); o edital canônico segue IMUTÁVEL e traz o texto antigo: "
+                     "o texto novo vale onde a retificação diz 'Leia-se'; o hash prova bytes baixados, não equivalência com o PDF oficial")
+STATUS = STATUS_PENDENTE  # compatibilidade: use `status(root)`, que só passa a VERIFICADA se o registro de fontes trouxer a retificação adotada
+REGISTRO = "edital/fontes_oficiais.json"
+
+
+def status(root=ROOT):
+    """Fail-closed: só devolve o status de retificação VERIFICADA se o registro de fontes legível traz a adoção do mesmo id do manifesto, com revisão humana e
+    sem equivalência remota alegada; qualquer dúvida (arquivo ilegível, id diferente, campo ausente) devolve o status PENDENTE."""
+    try:
+        registro = json.loads((Path(root) / REGISTRO).read_text(encoding="utf-8"))
+        manifesto = json.loads((Path(root) / MANIFESTO).read_text(encoding="utf-8"))
+        for a in registro.get("verified_amendments") or []:
+            if (a.get("document_id") == manifesto.get("id") and a.get("human_review_before_normative_adoption") is True and a.get("canonical_unchanged") is True
+                    and a.get("remote_pdf_equivalence") == "unverified" and a.get("sha256_verified_bytes") == manifesto["pdf"]["sha256"]):
+                return STATUS_VERIFICADA
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return STATUS_PENDENTE
 
 
 def _norm(s):
@@ -36,7 +55,7 @@ def avisos_do_texto(texto, root=ROOT):
     for e in m.get("efeitos") or []:
         if e.get("onde_se_le") and _norm(e["onde_se_le"]) in alvo:
             out.append({"retificacao": m.get("id"), "efeito": e["id"], "item": e["item"], "pagina_da_retificacao": e["pagina"], "texto_antigo": e["onde_se_le"],
-                        "texto_novo": e["leia_se"], "afeta_estudo": e["afeta_estudo"], "fonte": f"edital/retificacoes/{m.get('id')}/p{e['pagina']:02d}.txt", "status": STATUS})
+                        "texto_novo": e["leia_se"], "afeta_estudo": e["afeta_estudo"], "fonte": f"edital/retificacoes/{m.get('id')}/p{e['pagina']:02d}.txt", "status": status(root)})
     return out
 
 
@@ -65,10 +84,10 @@ def aviso_de_pagina(texto_da_pagina, root=ROOT):
     av = [a for a in avisos_do_texto(texto_da_pagina, root) if a.get("efeito")]
     if not av:
         return ""
-    return "\n".join(f"[AVISO RETIFICAÇÃO {a['retificacao']} efeito {a['efeito']}: {a['item']}] texto novo: {a['texto_novo']} ({a['fonte']}; {STATUS})" for a in av) + "\n\n"
+    return "\n".join(f"[AVISO RETIFICAÇÃO {a['retificacao']} efeito {a['efeito']}: {a['item']}] texto novo: {a['texto_novo']} ({a['fonte']}; {status(root)})" for a in av) + "\n\n"
 
 
 def resumo(root=ROOT):
     """Efeitos da retificação, para `--retificacoes`."""
     m = _manifesto(root)
-    return {"retificacao": m["id"], "status": STATUS, "efeitos": [{k: e[k] for k in ("id", "item", "pagina", "afeta_estudo", "onde_se_le", "leia_se")} for e in m["efeitos"]]}
+    return {"retificacao": m["id"], "status": status(root), "efeitos": [{k: e[k] for k in ("id", "item", "pagina", "afeta_estudo", "onde_se_le", "leia_se")} for e in m["efeitos"]]}

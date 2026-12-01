@@ -41,3 +41,6 @@ Cópia íntegra passa; página adulterada reprova pelo hash; página ausente rep
 - **Não** reindexei `edital/topic_index.json`, `vagas_index.json`, `atribuicoes_index.json` nem os chunks, e `scripts/search_edital.py` **não** pesquisa `edital/retificacoes/`: a busca do Tutor continua achando o texto antigo; o aviso do `INDEX.md` e o dever de avisar são o que protege o aluno.
 - Não verifiquei se existem **outras** retificações, errata ou comunicados fora da página lida.
 - Boletim Oficial e DOU não foram consultados.
+
+
+**Atualização de 01/12/2026 (PEND-02, E92):** o ponto 5 acima ficou **superado**: depois da revisão humana dele (30/11/2026, E1 a E8) a retificação foi **adotada** em `verified_amendments` (`docs/governanca/E92_PROMOCAO_RETIFICACAO_168.md`); o canônico segue imutável e o `ALERTA-DOC-01` segue aberto.

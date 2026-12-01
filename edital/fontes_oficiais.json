@@ -72,7 +72,50 @@
       "resolution_document_id": null
     }
   ],
-  "verified_amendments": [],
+  "verified_amendments": [
+    {
+      "document_id": "RET-168",
+      "official_issuer": "UFMS/PROGEP (Comissão de Concurso Público), publicado pela FAPEC",
+      "official_publication_url": "https://portal.concurso.fundacaofapec.org.br/edital/ver/22",
+      "published_on": "2026-11-17",
+      "title": "Edital PROGEP/UFMS nº 168, de 17 de novembro de 2026: retificação do Edital nº 152",
+      "sha256_verified_bytes": "9f4a9ab31c35f744f0caf63b899c7dece735762a82b4e5eaa2192d726550daec",
+      "repository_relative_path": "edital/retificacoes/RET-168.pdf",
+      "target_original_or_previous_version": "Edital PROGEP/UFMS nº 152, de 29 de outubro de 2026 (EDITAL_UFMS_152_2026.md, blob a4129cceabd20fc119625d71b1c1599b3ce644e1)",
+      "affected_items": [
+        "2.2 (acrescenta 2.2.1 a 2.2.3)",
+        "6.4.1 (laudo médico: prazo de emissão)",
+        "10.4 (critérios de desempate)",
+        "Anexo III (formação exigida: códigos 509, 510, 511, 513, 514, 522, 524 a 526)",
+        "Anexo V (Legislação, Conhecimentos Gerais, todos os cargos: Código de Conduta Ética)",
+        "Anexo VI, 1.21 (documentação PcD: prazo do laudo)",
+        "Anexo VI, 2.2 alínea b (laudos por telemedicina)",
+        "Anexo II (cronograma da isenção da taxa)"
+      ],
+      "effects_reviewed": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8"
+      ],
+      "human_review_before_normative_adoption": true,
+      "human_review": {
+        "reviewer": "proprietario",
+        "reviewed_on": "2026-11-30",
+        "scope": "E1 a E8",
+        "decision": "aprovado",
+        "recorded_in": "memory/PENDENCIAS_ABERTAS.md"
+      },
+      "adopted_on": "2026-12-01",
+      "canonical_unchanged": true,
+      "remote_pdf_equivalence": "unverified",
+      "limits": "o hash prova os bytes que o portal serviu ao baixar (30/11 e 01/12/2026, idênticos), não que sejam os bytes oficiais; o edital canônico segue imutável e traz o texto antigo"
+    }
+  ],
   "amendment_policy": {
     "auto_apply": false,
     "source_preservation": "immutable_original",

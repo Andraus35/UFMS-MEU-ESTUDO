@@ -45,7 +45,8 @@ class FonteOficialLocalTests(unittest.TestCase):
         obs = self.reg["institutional_pdf_observations"][0]
         self.assertEqual(obs["remote_pdf_equivalence"], "unverified")
         self.assertIsNone(obs["pdf_bytes_sha256"])
-        self.assertEqual(self.reg["verified_amendments"], [])
+        self.assertEqual([a["document_id"] for a in self.reg["verified_amendments"]], ["RET-168"])  # PEND-02 (01/12/2026): adotada; só ela, e sem equivalência remota
+        self.assertEqual({a["remote_pdf_equivalence"] for a in self.reg["verified_amendments"]}, {"unverified"})
 
 if __name__ == "__main__":
     unittest.main()

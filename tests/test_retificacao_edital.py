@@ -120,8 +120,12 @@ class CanonicoIntocadoTests(unittest.TestCase):
         blob = hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
         self.assertEqual(blob, FONTES["canonical"]["source_git_blob_sha"])
 
-    def test_o_registro_de_fontes_nao_foi_promovido_sem_revisao_humana(self):
-        self.assertEqual(FONTES["verified_amendments"], [])
+    def test_o_registro_de_fontes_so_traz_a_adocao_com_revisao_humana(self):  # PEND-02 (01/12/2026): adotada depois da revisão dele de 30/11
+        self.assertEqual([a["document_id"] for a in FONTES["verified_amendments"]], ["RET-168"])
+        a = FONTES["verified_amendments"][0]
+        self.assertIs(a["human_review_before_normative_adoption"], True)
+        self.assertEqual((a["human_review"]["decision"], a["human_review"]["reviewed_on"]), ("aprovado", "2026-11-30"))
+        self.assertEqual(a["remote_pdf_equivalence"], "unverified")
         self.assertFalse(FONTES["amendment_policy"]["auto_apply"])
 
     def test_o_canonico_ainda_traz_o_texto_antigo_da_resolucao_426_nos_chunks(self):

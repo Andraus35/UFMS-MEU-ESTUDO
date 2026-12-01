@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B5-QUALIDADE-ADVERSARIAL: PEND-01 ponto de entrada dos gates (biblioteca, plano, costura); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
-    "branch": "claude/pend-01-ponto-de-entrada-gates",
-    "pr_number": 245,
+    "scope": "Lote B3-FONTE-EDITAL: PEND-02 promove a retificacao 168 a verified_amendments; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "branch": "claude/pend-02-retificacao-168",
+    "pr_number": 246,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #244 integrado em main no merge commit 35e2bbf1eaafef1ab21967ed6f9258acc700df92. Frente única ativa: RM-09 (Lote B5-QUALIDADE-ADVERSARIAL: PEND-01 ponto de entrada dos gates (biblioteca, plano, costura); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/pend-01-ponto-de-entrada-gates, PR #245. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #245 integrado em main no merge commit 18b6a675089e0ed6475b32919d1074b0c46788ba. Frente única ativa: RM-09 (Lote B3-FONTE-EDITAL: PEND-02 promove a retificacao 168 a verified_amendments; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/pend-02-retificacao-168, PR #246. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 244,
-    "merge_commit_sha": "35e2bbf1eaafef1ab21967ed6f9258acc700df92"
+    "pr_number": 245,
+    "merge_commit_sha": "18b6a675089e0ed6475b32919d1074b0c46788ba"
   },
   "work_queue": [
     {
@@ -129,7 +129,7 @@
       "depends_on": [],
       "blocking_inputs": [],
       "optional_inputs": [
-        "tempo diário, dia de descanso, cargo, tópicos já estudados, prioridades"
+        "tempo diário, dia de descanso … [arq-20261201]"
       ]
     },
     {
@@ -216,7 +216,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "retificações do edital, se houver, para reabrir a regra de pontuação (R1)"
+        "retificações do edital, se houver … [arq-20261201]"
       ]
     },
     {
@@ -244,7 +244,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "token da Zapia do repositório privado criado e conferido (`PERFIL=privado bash scripts/termux/verifica_token.sh`)",
+        "token da Zapia do repositório … [arq-20261201]",
         "OPEN-01 e OPEN-02"
       ]
     },
@@ -329,7 +329,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "token da Zapia só de `entrada` (criado no GitHub pelo proprietário) para a sonda opcional"
+        "token da Zapia só de `entrada` … [arq-20261201]"
       ]
     },
     {
@@ -344,7 +344,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "amostras reais anonimizadas da exportação do TEC e do Qconcursos (OPEN-11)"
+        "amostras reais anonimizadas da … [arq-20261201]"
       ]
     },
     {
@@ -359,7 +359,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "notebook privado com a Lei 8.112 como fonte e o título escolhido pelo proprietário"
+        "notebook privado com a Lei 8.112 … [arq-20261201]"
       ]
     },
     {
@@ -386,7 +386,7 @@
         "S10"
       ],
       "blocking_inputs": [
-        "resultado real consentido e persistência habilitada por PR próprio (P1 a P9 provados)"
+        "resultado real consentido e … [arq-20261201]"
       ],
       "optional_inputs": []
     },
@@ -469,7 +469,7 @@
         "L2"
       ],
       "blocking_inputs": [
-        "decisão do proprietário sobre aceitar o risco do TEC para pedidos diários (a aceitação registrada cobre só o teste da Z1), a tomar depois do resultado da Z1 (rodada 7 de autorrelato); mais a aprovação explícita dele para mexer em agents/"
+        "decisão do proprietário sobre … [arq-20261201]"
       ],
       "optional_inputs": []
     },
@@ -529,7 +529,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "decisão do proprietário sobre a lista fechada da projeção e sobre exigir a v4 também na promoção"
+        "decisão do proprietário sobre a … [arq-20261201]"
       ]
     },
     {
@@ -868,7 +868,7 @@
       "blocking_inputs": [],
       "optional_inputs": [
         "reenvio do documento IMC-COACH-001 pelo proprietário",
-        "Manual do Imparável anexado pelo proprietário na abertura do lote S18, com decisão do lugar onde mora (público, privado ou índice com citações curtas)"
+        "Manual do Imparável anexado pelo … [arq-20261201]"
       ]
     },
     {
@@ -895,7 +895,7 @@
       "blocking_inputs": [],
       "optional_inputs": [
         "reenvio do pacote claude-context-guard pelo proprietário",
-        "resultado da conferência dele com CONTEXT_GUARD_THRESHOLD=0.01 numa sessão real"
+        "resultado da conferência dele com … [arq-20261201]"
       ]
     },
     {
@@ -996,7 +996,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "decisão do proprietário sobre o derivado paginado do Manual no Drive privado"
+        "decisão do proprietário sobre o … [arq-20261201]"
       ]
     },
     {
@@ -1090,7 +1090,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "captura da notificação e lista de rotinas do app do teste de 23/11/2026"
+        "captura da notificação e lista de … [arq-20261201]"
       ]
     },
     {
@@ -1114,7 +1114,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "captura da lista de rotinas e da notificação do app, no ato do proprietário"
+        "captura da lista de rotinas e da … [arq-20261201]"
       ]
     },
     {
@@ -1336,7 +1336,7 @@
       "depends_on": [],
       "blocking_inputs": [],
       "optional_inputs": [
-        "toca claude_context_guard.py e .claude/ (aprovado no pedido dele); so depois do merge do #239"
+        "toca claude_context_guard.py e … [arq-20261201]"
       ]
     },
     {
@@ -1406,7 +1406,7 @@
         "PP-03"
       ],
       "blocking_inputs": [
-        "atos do proprietario: preparar, colocar, hook novo na Zapia e a issue SINAL com a confirmacao dele"
+        "atos do proprietario: preparar … [arq-20261201]"
       ],
       "optional_inputs": []
     },
@@ -1484,7 +1484,7 @@
       "depends_on": [],
       "blocking_inputs": [],
       "optional_inputs": [
-        "feito em 30/11/2026 depois dos Blocos 4 e 3 (E88 e E87): 0 PASS, 24 PARTIAL, 3 sem teste; G5.2 sem auditor"
+        "feito em 30/11/2026 depois dos … [arq-20261201]"
       ]
     },
     {
@@ -1495,7 +1495,7 @@
       "depends_on": [],
       "blocking_inputs": [],
       "optional_inputs": [
-        "aprovado por ele em 29/11/2026 e feito depois do Bloco 4 (E88); escreve em edital/retificacoes/ (E61, E72)"
+        "aprovado por ele em 29/11/2026 e … [arq-20261201]"
       ]
     },
     {
@@ -1563,7 +1563,7 @@
       ],
       "blocking_inputs": [],
       "optional_inputs": [
-        "aprovado por ele em 29/11/2026; toca .claude/ (autorizado); depois do PP-14 (bloco 4, ordem dele de 30/11)"
+        "aprovado por ele em 29/11/2026 … [arq-20261201]"
       ]
     },
     {
@@ -1589,6 +1589,15 @@
       "optional_inputs": []
     },
     {
+      "id": "PEND-04",
+      "title": "[P1 ALTA] Roteiro unico dos atos dele",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E98_ROTEIRO_UNICO_ATOS_DELE.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
       "id": "PEND-03",
       "title": "[P1 ALTA] ALERTA-DOC-01 (Boletim e DOU) e bytes oficiais dos PDFs da FAPEC",
       "roadmap_task": "RM-09",
@@ -1598,15 +1607,6 @@
       "optional_inputs": [
         "bytes dos PDFs: conferencia dele com a fonte oficial"
       ]
-    },
-    {
-      "id": "PEND-04",
-      "title": "[P1 ALTA] Roteiro unico dos atos dele",
-      "roadmap_task": "RM-09",
-      "deliverable": "docs/governanca/E98_ROTEIRO_UNICO_ATOS_DELE.md",
-      "depends_on": [],
-      "blocking_inputs": [],
-      "optional_inputs": []
     },
     {
       "id": "PEND-05",
