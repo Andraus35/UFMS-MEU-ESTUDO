@@ -20,7 +20,7 @@
 1. **Pasta de trabalho oscila** entre `/home/user` e o repositório durante a sessão (o guard avisa; os hooks do projeto continuam apontando para o repositório). Contorno: caminhos absolutos.
 2. **Plano B some em container novo** (`~/.claude/settings.json` ausente): hoje depende de `--apply` autorizado a cada sessão nova.
 3. **Clone do `entrada` ausente em sessão nova**: o hook do canal avisa; é preciso `add_repo` (push) e clone raso a cada sessão.
-4. **`passagem_auditoria.py --check` passa de 2 minutos** e foi encerrada em segundo plano sem resultado; precisa medir a lentidão ou rodar em primeiro plano com timeout maior.
+4. **`passagem_auditoria.py --check` parecia lenta, mas espera o prompt de start por stdin**: sem ele fica parada até o limite de tempo (observado em 01/12; com stdin vazio devolve `FALHA prompt: prompt de start ausente`). Não é lentidão do código; a chamada correta passa o prompt por stdin ou `--prompt-file`.
 5. **O guard arma por prompt**: pode passar do limite (58% contra 55% numa observação anterior) antes de armar.
 
 ## Limites
