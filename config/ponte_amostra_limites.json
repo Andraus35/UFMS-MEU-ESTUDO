@@ -1,0 +1,11 @@
+{
+  "n_alvo": 20,
+  "n_maximo": 40,
+  "max_tentativas_por_comando": 2,
+  "max_paradas_ambiente_seguidas": 3,
+  "max_execucoes_por_dia": 12,
+  "intervalo_minimo_segundos": 300,
+  "contar_ambiente_no_n": true,
+  "aprovado_por": "proprietario",
+  "aprovado_em": "2026-12-01"
+}

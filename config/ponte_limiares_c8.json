@@ -1,0 +1,9 @@
+{
+  "natureza": "Limiares de eficiencia do gate C8 (E81) da ponte, aprovados pelo proprietario em 01/12/2026 sobre a proposta do E111; valem so para medir, nao ligam nada.",
+  "tempo_por_comando_segundos_max": 300,
+  "taxa_paradas_ambiente_max": 0.10,
+  "atos_do_proprietario_por_rodada_max": 0,
+  "aprovado_por": "proprietario",
+  "aprovado_em": "2026-12-01",
+  "fonte": "docs/governanca/E111_PTE02_PROPOSTA_DE_LIMITES_E_LIMIARES.md"
+}

@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #249; SHA c79fc0dcb86bade13ff671c659f0bc861431e5ad
-- Frente ativa: **RM-09 / PR #250**; branch `claude/hooks-entrada-bootstrap-ys0af4`; base main; fase review.
+- Último merge comprovado: PR #250; SHA b328d54bda83ac9e1ac55e20784924393ec5dab0
+- Frente ativa: **RM-09 / PR #251**; branch `claude/hooks-entrada-bootstrap-ys0af4`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.

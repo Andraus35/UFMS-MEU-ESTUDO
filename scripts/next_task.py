@@ -129,7 +129,7 @@ def blocos_status(root: Path, fila: dict, workflow: dict | None = None) -> dict:
                     "pendentes": aberto, "bloqueados": [i for i in aberto if i in bloqueados], "esperando_dependencia": [i for i in aberto if i not in bloqueados and i not in livres], "livres": livres, "gates": len(b.get("gate", [])), "validacao": b["validacao"],
                     "classificacao": {k: (b.get("classificacao") or {}).get(k) for k in ("prioridade", "criticidade", "importancia", "depende_de_blocos")},
                     "planejados": [x.get("id") for x in b.get("planejados", [])],
-                    "planejados_livres": [x["id"] for x in b.get("planejados", []) if not x.get("bloqueio") and not x.get("depende_de")]})
+                    "planejados_livres": [x["id"] for x in b.get("planejados", []) if not x.get("bloqueio") and not x.get("depende_de") and x.get("estado") not in ("entregue", "decidido", "aprovado")]})  # entregue, decidido e aprovado não são trabalho livre
         if proximo is None and not validado and aberto:
             proximo = b["id"]
     proximo_planejado = next(({"bloco": o["id"], "item": o["planejados_livres"][0]} for o in out if not o["validado"] and o["planejados_livres"]), None)  # item planejado (fora do WORKFLOW) livre do primeiro bloco aberto; promover só com folga (BLOCOS.json: regra_de_promocao)

@@ -124,25 +124,30 @@
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [],
-          "origem": "decisao dele de 01/12/2026: PP-05 por hook recorrente"
+          "origem": "decisao dele de 01/12/2026: PP-05 por hook recorrente",
+          "estado": "entregue",
+          "entrega": "docs/governanca/E110_PTE01_GUARDAS_DO_HOOK_RECORRENTE.md"
         },
         {
           "id": "PTE-02",
-          "titulo": "Limiares de eficiencia do C8 (tempo por comando, taxa de paradas, atos por rodada): proposta ancorada nas rodadas n1h e n1i, a aprovar por ele",
+          "titulo": "Limites e limiares da ponte (E111): APROVADOS por ele em 01/12/2026 e gravados em config/ponte_amostra_limites.json e config/ponte_limiares_c8.json",
           "criticidade": "ALTA",
           "importancia": "ALTA",
           "depende_de": [],
-          "bloqueio": [
-            "aprovacao dele dos numeros propostos"
-          ],
-          "origem": "decisao dele de 01/12/2026: eu proponho, ele aprova"
+          "bloqueio": [],
+          "origem": "decisao dele de 01/12/2026: eu proponho, ele aprova",
+          "estado": "aprovado",
+          "decisao_dele": "01/12/2026: aprovar como propostos",
+          "entrega": "docs/governanca/E111_PTE02_PROPOSTA_DE_LIMITES_E_LIMIARES.md"
         },
         {
           "id": "PTE-03",
           "titulo": "Material e explicacao simples da rotulagem do PP-06 (30 a 50 respostas pela rubrica do E59) e do PP-01",
           "criticidade": "MEDIA",
           "importancia": "ALTA",
-          "depende_de": [],
+          "depende_de": [
+            "PTE-07"
+          ],
           "bloqueio": [
             "ato dele (rotular)"
           ],
@@ -155,7 +160,44 @@
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [],
-          "origem": "E83: 1 de 3 conferida na n1i, causa nao investigada"
+          "origem": "E83: 1 de 3 conferida na n1i, causa nao investigada",
+          "estado": "entregue",
+          "entrega": "docs/governanca/E109_PTE04_DIAGNOSTICO_DA_PONTE_N1J.md"
+        },
+        {
+          "id": "PTE-07",
+          "titulo": "Tratar a causa das paradas primeiro: rodadas de um comando isolado repetido pelo canal N1X (n1k em diante), com contabilidade por codigo e por posicao na rodada, para testar a hipotese de ativacao fria",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [],
+          "origem": "decisao dele de 01/12/2026: tratar a causa antes de gastar a amostra (E111)",
+          "decisao_dele": "01/12/2026: tratar a causa primeiro"
+        },
+        {
+          "id": "PTE-05",
+          "titulo": "Texto do hook recorrente da amostra derivado por codigo (ordem com hash escrita pelo orquestrador; o hook so executa ordem valida, nao vencida e sem arquivo de parada), dentro do limite de 4000 caracteres, com guardas herdadas do N1X",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [
+            "PTE-07"
+          ],
+          "bloqueio": [],
+          "origem": "decisao dele de 01/12/2026: ordem assinada pelo orquestrador (integridade por hash, nao autenticidade)",
+          "decisao_dele": "01/12/2026: ordem pelo orquestrador"
+        },
+        {
+          "id": "PTE-06",
+          "titulo": "Chamador do orquestrador: le registro.json, roda o decisor, grava a ordem no entrada e confere o resultado, com idempotencia e leitura de volta; a colagem unica do hook e ato dele",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [
+            "PTE-05"
+          ],
+          "bloqueio": [
+            "ato dele: colagem unica do hook"
+          ],
+          "origem": "decisao dele de 01/12/2026: eu derivo por codigo"
         }
       ]
     },
@@ -218,7 +260,7 @@
         },
         {
           "id": "AUD-04",
-          "titulo": "Inventario das 108 branches remotas e da issue 75 (o verifica_token.sh depende dela); apagar ou fechar so com decisao dele",
+          "titulo": "Inventario das 108 branches remotas e da issue 75 com candidatas a limpeza; apagar so com aprovacao expressa dele",
           "criticidade": "BAIXA",
           "importancia": "BAIXA",
           "depende_de": [
@@ -227,7 +269,8 @@
           "bloqueio": [
             "decisao dele (acao destrutiva)"
           ],
-          "origem": "auditoria: SIM-09 concluido mas 108 branches e issue 75 aberta"
+          "origem": "auditoria: SIM-09 concluido mas 108 branches e issue 75 aberta",
+          "decisao_dele": "01/12/2026: listar e propor, sem apagar"
         }
       ],
       "ordem": 4
@@ -301,25 +344,26 @@
         },
         {
           "id": "AUD-08",
-          "titulo": "Decisao dele: regra uniforme de validacao de bloco (B5 como o B4, ou so com tudo fechado)",
+          "titulo": "Validar o B5 (E89) pela regra decidida: bloco validado com entrega e gates com evidencia; item novo aberto depois nao revoga",
           "criticidade": "MEDIA",
           "importancia": "MEDIA",
           "depende_de": [],
-          "bloqueio": [
-            "decisao dele"
-          ],
-          "origem": "auditoria: B4 validado com PEND-09 aberto, B5 mantido executado"
+          "bloqueio": [],
+          "origem": "auditoria: B4 validado com PEND-09 aberto, B5 mantido executado",
+          "estado": "decidido",
+          "decisao_dele": "01/12/2026: validar com gates ok"
         },
         {
           "id": "AUD-09",
-          "titulo": "Decisao dele sobre o achado 4: aceitar o limite do texto livre falso ou exigir alegacao estruturada",
+          "titulo": "Exigir alegacao estruturada no Tutor: texto que cita edital, data ou regra sem alegacao fica 'nao verificado' e o Tutor avisa (gates), com testes",
           "criticidade": "MEDIA",
           "importancia": "ALTA",
-          "depende_de": [],
-          "bloqueio": [
-            "decisao dele"
+          "depende_de": [
+            "AUD-05"
           ],
-          "origem": "E102 achado 4"
+          "bloqueio": [],
+          "origem": "E102 achado 4",
+          "decisao_dele": "01/12/2026: exigir alegacao estruturada"
         }
       ]
     },
@@ -373,14 +417,14 @@
       "planejados": [
         {
           "id": "AUD-10",
-          "titulo": "Caminho minimo do estudo ate 17/01/2027 (47 dias em 01/12): decisao dele sobre estudar em modo manual consentido enquanto a ponte nao liga, com P11 como primeiro passo",
+          "titulo": "Estudo guiado so depois da ponte: decidido esperar a ponte (sem modo manual); a ponte e a prioridade e o P11 segue opcional",
           "criticidade": "CRITICA",
           "importancia": "MAXIMA",
           "depende_de": [],
-          "bloqueio": [
-            "decisao dele"
-          ],
-          "origem": "auditoria: prova em 17/01/2027, CURRENT em E0, zero resultados"
+          "bloqueio": [],
+          "origem": "auditoria: prova em 17/01/2027, CURRENT em E0, zero resultados",
+          "estado": "decidido",
+          "decisao_dele": "01/12/2026: esperar a ponte"
         },
         {
           "id": "AUD-11",
@@ -439,10 +483,10 @@
           "criticidade": "ALTA",
           "importancia": "ALTA",
           "depende_de": [],
-          "bloqueio": [
-            "decisao dele"
-          ],
-          "origem": "auditoria: canonico sem a retificacao 168"
+          "bloqueio": [],
+          "origem": "auditoria: canonico sem a retificacao 168",
+          "estado": "decidido",
+          "decisao_dele": "01/12/2026: adotar o consolidado oficial como novo canonico"
         },
         {
           "id": "AUD-13",
@@ -521,5 +565,5 @@
     }
   ],
   "regra_de_promocao": "Itens em `planejados` ainda NAO estao em state/WORKFLOW.json: o WORKFLOW esta a cerca de 90 bytes do guard de folga (teste do E92, 62 KiB menos 800) e do limite do START, que nao sobe por decisao dele. O AUD-01 abre o proximo lote: primeiro arquiva o WORKFLOW (sem enfraquecer o guard), depois promove a work_queue os itens planejados que couberem, um bloco por vez. Um bloco so com `planejados` e aceito no plano, mas so vale como validado com todos os itens promovidos e entregues. Nunca promover item sem folga.",
-  "atualizacao_20261201": "Auditoria do repositorio de 01/12/2026: blocos B6, B7 e B8 novos, itens planejados AUD-02 a AUD-17 nos blocos, classificacao por criticidade e importancia. Sem limiar numerico inventado; a dependencia B2 depende de B5 e proposta. Decisao dele no mesmo dia: ponte em primeiro (B1), PP-05 por hook recorrente, limiares propostos por mim e aprovados por ele; planejados PTE-01 a PTE-04."
+  "atualizacao_20261201": "Auditoria do repositorio de 01/12/2026: blocos B6, B7 e B8 novos, itens planejados AUD-02 a AUD-17 nos blocos, classificacao por criticidade e importancia. Sem limiar numerico inventado; a dependencia B2 depende de B5 e proposta. Decisao dele no mesmo dia: ponte em primeiro (B1), PP-05 por hook recorrente, limiares propostos por mim e aprovados por ele; planejados PTE-01 a PTE-04. Decisoes dele (01/12, perguntas automatizadas): limites do E111 aprovados; tratar a causa das paradas primeiro (PTE-07); ordem pelo orquestrador (PTE-05 e PTE-06); AUD-08 validar com gates ok; AUD-09 exigir alegacao estruturada; AUD-12 adotar o consolidado; AUD-10 esperar a ponte; PEND-08 implementar com testes; PEND-09 manter como esta; AUD-04 listar e propor."
 }
