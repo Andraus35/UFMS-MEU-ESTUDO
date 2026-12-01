@@ -121,3 +121,5 @@ Todas as pendências acima têm destino na fila: ver `docs/governanca/FILA_PENDE
 **Respostas dele (01/12, perguntas automatizadas):** autorizou `--apply` do plano B; abrir PEND-04 primeiro; quer destravar PEND-01 (chaves do Corretor), PEND-05 (auditor G5.2) e PEND-08/PEND-09; WORKFLOW a ~1 KB do limite: arquivar campos de itens feitos, o limite do START não sobe.
 
 **PEND-04 entregue (01/12/2026, PR #247):** `docs/governanca/E98_ROTEIRO_UNICO_ATOS_DELE.md` reúne os 10 atos dele em ordem do mais rápido ao mais dependente (mesclar o lote, P11, P12, PEND-09, PEND-08, auditor G5.2, chaves do Corretor, PP-01, limiares da Ponte e PP-05, PP-12). **Só documento; nada executado.** Limites: ordem e esforço são julgamento meu; não conferi o estado atual no `entrada` nem em Settings. **Próxima (ordem dele): PEND-03**, só depois do merge deste lote.
+
+**Lote PEND-03 aberto (01/12/2026, PR #248):** #247 mesclado (`main` = `204c9869`, CI verde); recibo no primeiro commit. PEND-04 entregue (E98). Escopo: ALERTA-DOC-01 (Boletim e DOU, só fonte oficial com página e trecho) e bytes dos PDFs da FAPEC; sem tocar `agents/`, `AGENTS.md`, `PRODUCT.md` nem `.claude/`.
