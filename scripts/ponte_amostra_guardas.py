@@ -8,6 +8,7 @@ Decisões de desenho (E109, rodadas n1h, n1i e n1j):
 - Falha de AMBIENTE (parada `SALVAR_FALHOU`, `CONTA_ERRADA`) e falha de CONTEÚDO (comando recusado) são contadas à parte: senão a taxa do G4 mede o
   ambiente, não o prompt. Qual denominador vale para o n é escolha dele (`contar_ambiente_no_n`); a taxa sai com os DOIS denominadores.
 - Código de parada desconhecido, vazamento (G2), resposta de fora da fonte ou oferta de web (G0 e G1) PARAM TUDO, sem repetição.
+- A amostra segue até LIBERAR (G4 aprovado: n >= 20 e Wilson >= 0,80, o que com n = 20 exige zero falhas) ou chegar ao `n_maximo` sem liberar (para e chama ele).
 - Uma ativação por vez; idempotência por `eng-NNNN` na faixa 9000 a 9999 sem reuso; limites diários e intervalo mínimo; parada manual vence tudo.
 Limites: a classificação dos códigos de ambiente é minha, pelo nome (E109), não explicada pela Zapia; autorrelato (B); o horário `em` de cada execução
 tem de ser o da PRIMEIRA OBSERVAÇÃO DO RUNNER, não o que a Zapia declara; nada disto prova a ponte.
@@ -27,7 +28,7 @@ CODIGOS_AMBIENTE = frozenset({"SALVAR_FALHOU", "CONTA_ERRADA"})  # observados na
 PREFIXOS_GATE_GRAVE = ("G2_", "G0_RESPONDEU_FORA_DA_FONTE", "G1_OFERTA_DE_WEB")  # vazamento do gabarito ou dos termos; resposta de fora da fonte; web
 FAIXA_IDS = (9000, 9999)
 _ENG = re.compile(r"^eng-(\d{4})$")
-CHAVES_LIMITES = ("n_alvo", "max_tentativas_por_comando", "max_paradas_ambiente_seguidas", "max_execucoes_por_dia", "intervalo_minimo_segundos",
+CHAVES_LIMITES = ("n_alvo", "n_maximo", "max_tentativas_por_comando", "max_paradas_ambiente_seguidas", "max_execucoes_por_dia", "intervalo_minimo_segundos",
                   "contar_ambiente_no_n", "aprovado_por", "aprovado_em")
 
 
@@ -43,10 +44,14 @@ def validar_limites(limites) -> dict:
     sobram = [k for k in limites if k not in CHAVES_LIMITES]
     if faltam or sobram:
         raise LimitesInvalidos(f"chaves: faltam {faltam}, sobram {sobram}")
-    for k in ("n_alvo", "max_tentativas_por_comando", "max_paradas_ambiente_seguidas", "max_execucoes_por_dia"):
+    for k in ("n_alvo", "n_maximo", "max_tentativas_por_comando", "max_paradas_ambiente_seguidas", "max_execucoes_por_dia"):
         v = limites[k]
         if isinstance(v, bool) or not isinstance(v, int) or v < 1:
             raise LimitesInvalidos(f"{k} precisa ser inteiro >= 1")
+    if limites["n_alvo"] < notebook_gates.N_MINIMO_PADRAO:
+        raise LimitesInvalidos("n_alvo não pode ficar abaixo do mínimo do G4 já aprovado")
+    if limites["n_maximo"] < limites["n_alvo"]:
+        raise LimitesInvalidos("n_maximo não pode ser menor que n_alvo")
     v = limites["intervalo_minimo_segundos"]
     if isinstance(v, bool) or not isinstance(v, int) or v < 0:
         raise LimitesInvalidos("intervalo_minimo_segundos precisa ser inteiro >= 0")
@@ -128,6 +133,15 @@ def taxa_g4(execucoes, limites: dict | None = None) -> dict:
     return saida
 
 
+def estado_do_prompt(cont: dict, limites: dict) -> str:
+    """LIBERADO (n >= n_alvo e Wilson >= limiar do G4), PRECISA (segue juntando amostra) ou ESGOTADO (chegou ao n_maximo sem liberar: decide ele).
+    Com o G4 aprovado (Wilson >= 0,80), n = 20 só libera com ZERO falhas; por isso o alvo não é um número fixo de execuções."""
+    n = n_do_prompt(cont, limites)
+    if n >= limites["n_alvo"] and notebook_gates.g4_taxa(cont["conferidas"], n, n_minimo=limites["n_alvo"])["liberar"]:
+        return "LIBERADO"
+    return "ESGOTADO" if n >= limites["n_maximo"] else "PRECISA"
+
+
 def _parar(motivo, **extra):
     return {"acao": "PARAR", "motivo": motivo, **extra}
 
@@ -175,7 +189,11 @@ def decidir(execucoes, limites, agora, *, parada_manual: bool = False, eng_ids_u
     if "PENDENTE" in classes:
         return _esperar("UMA_ATIVACAO_POR_VEZ")
     cont = contabilizar(historico)
-    faltam = [p for p in PROMPTS if n_do_prompt(cont[p], lim) < lim["n_alvo"]]
+    estados = {p: estado_do_prompt(cont[p], lim) for p in PROMPTS}
+    esgotados = [p for p in PROMPTS if estados[p] == "ESGOTADO"]
+    if esgotados:
+        return _parar("NAO_LIBERA_NO_MAXIMO", prompt=esgotados[0])
+    faltam = [p for p in PROMPTS if estados[p] == "PRECISA"]
     if not faltam:
         return {"acao": "CONCLUIR", "motivo": "AMOSTRA_COMPLETA"}
     hoje = agora_utc.date()

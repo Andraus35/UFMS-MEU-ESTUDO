@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import ponte_amostra_guardas as g  # noqa: E402
 
 AGORA = datetime(2026, 12, 1, 15, 0, tzinfo=timezone.utc)
-LIM = {"n_alvo": 3, "max_tentativas_por_comando": 2, "max_paradas_ambiente_seguidas": 3, "max_execucoes_por_dia": 6,
+LIM = {"n_alvo": 20, "n_maximo": 40, "max_tentativas_por_comando": 2, "max_paradas_ambiente_seguidas": 3, "max_execucoes_por_dia": 6,
        "intervalo_minimo_segundos": 60, "contar_ambiente_no_n": False, "aprovado_por": "proprietario", "aprovado_em": "2026-12-01"}  # SINTÉTICO
 
 
@@ -20,7 +20,7 @@ def ex(prompt, estado="CONFERIDA", codigo=None, minutos=-120, eng="eng-9001", ga
             "pedido_eng": eng, "em": (AGORA + timedelta(minutes=minutos)).isoformat()}
 
 
-def cheio(n=3):  # n conferidas por prompt, cada uma com id próprio, bem no passado
+def cheio(n=20):  # n conferidas por prompt, cada uma com id próprio, bem no passado
     return [ex(p, eng=f"eng-{9100 + i * 3 + k}", minutos=-1000 + i * 3 + k) for i in range(n) for k, p in enumerate(g.PROMPTS)]
 
 
@@ -40,6 +40,12 @@ class LimitesTest(unittest.TestCase):
         for r in ruins:
             with self.subTest(r=r), self.assertRaises(g.LimitesInvalidos):
                 g.validar_limites(r)
+
+    def test_n_alvo_abaixo_do_g4_e_n_maximo_menor_que_o_alvo_reprovam(self):
+        for k, v in [("n_alvo", 19), ("n_maximo", 19)]:
+            m = copy.deepcopy(LIM); m[k] = v
+            with self.subTest(k=k), self.assertRaises(g.LimitesInvalidos):
+                g.validar_limites(m)
 
     def test_intervalo_zero_e_aceito(self):
         m = copy.deepcopy(LIM); m["intervalo_minimo_segundos"] = 0
@@ -100,11 +106,24 @@ class DecidirTest(unittest.TestCase):
         self.assertEqual(g.decidir([ex("fonte", "PENDENTE", minutos=-10)], LIM, AGORA), {"acao": "ESPERAR", "motivo": "UMA_ATIVACAO_POR_VEZ"})
 
     def test_amostra_completa_conclui(self):
-        self.assertEqual(g.decidir(cheio(3), LIM, AGORA), {"acao": "CONCLUIR", "motivo": "AMOSTRA_COMPLETA"})
+        self.assertEqual(g.decidir(cheio(20), LIM, AGORA), {"acao": "CONCLUIR", "motivo": "AMOSTRA_COMPLETA"})
+
+    def test_19_de_20_nao_libera_e_a_amostra_continua(self):  # G4 aprovado: Wilson de 19 em 20 é 0,764 (< 0,80)
+        r = g.decidir(cheio(19), LIM, AGORA)
+        self.assertEqual(r["acao"], "EXECUTAR")
+
+    def test_nao_libera_no_maximo_para_e_chama_o_proprietario(self):
+        h = [ex("fonte", eng=f"eng-9{i:03d}", minutos=-3000 + i) for i in range(25)] + [ex("fonte", "RECUSADA", eng=f"eng-9{i:03d}", minutos=-2900 + i) for i in range(100, 115)]
+        self.assertEqual(g.decidir(h, LIM, AGORA), {"acao": "PARAR", "motivo": "NAO_LIBERA_NO_MAXIMO", "prompt": "fonte"})  # 25 de 40 (n_maximo)
+
+    def test_liberado_acima_do_alvo_nao_para_por_causa_do_maximo(self):
+        h = [ex("fonte", eng=f"eng-9{i:03d}", minutos=-3000 + i) for i in range(45)]
+        h += [ex(p, eng=f"eng-9{i + 200:03d}", minutos=-2000 + i) for i in range(20) for p in ("contraprova", "questao")]
+        self.assertEqual(g.decidir(h, LIM, AGORA)["acao"], "CONCLUIR")
 
     def test_orcamento_diario(self):
         h = [ex("fonte", "RECUSADA", minutos=-200 + i, eng=f"eng-90{i:02d}") for i in range(6)]
-        m = copy.deepcopy(LIM); m["n_alvo"] = 50
+        m = copy.deepcopy(LIM)
         self.assertEqual(g.decidir(h, m, AGORA)["motivo"], "ORCAMENTO_DIARIO")
         ontem = [dict(e, em=(AGORA - timedelta(days=1)).isoformat()) for e in h]
         self.assertEqual(g.decidir(ontem, m, AGORA)["acao"], "EXECUTAR")  # o orçamento é do dia (UTC)
@@ -151,13 +170,12 @@ class DecidirTest(unittest.TestCase):
         a = [ex("fonte", "PARADO", "SALVAR_FALHOU", -300, "eng-9000"), ex("fonte", "PARADO", "CONTA_ERRADA", -290, "eng-9001")]
         self.assertEqual(g.decidir(a, LIM, AGORA), g.decidir(list(reversed(a)), LIM, AGORA))
 
-    def test_ambiente_no_n_muda_quando_a_amostra_fecha(self):
-        h = cheio(2) + [ex("fonte", "PARADO", "SALVAR_FALHOU", -50, "eng-9500"), ex("contraprova", "PARADO", "SALVAR_FALHOU", -49, "eng-9501"),
-                        ex("questao", "PARADO", "SALVAR_FALHOU", -48, "eng-9502")]
-        m = copy.deepcopy(LIM); m["max_paradas_ambiente_seguidas"] = 99
-        self.assertEqual(g.decidir(h, m, AGORA)["acao"], "EXECUTAR")  # só conteúdo: n = 2, falta 1
-        m["contar_ambiente_no_n"] = True
-        self.assertEqual(g.decidir(h, m, AGORA)["acao"], "CONCLUIR")  # contando o ambiente: n = 3
+    def test_o_denominador_escolhido_muda_quando_a_amostra_libera(self):
+        h = cheio(20) + [ex("fonte", "PARADO", "SALVAR_FALHOU", -50, "eng-9500")]
+        self.assertEqual(g.decidir(h, LIM, AGORA)["acao"], "CONCLUIR")  # só conteúdo: fonte 20 de 20, a parada de ambiente fica de fora
+        m = copy.deepcopy(LIM); m["contar_ambiente_no_n"] = True
+        r = g.decidir(h, m, AGORA)  # pior caso: fonte 20 de 21 (Wilson abaixo de 0,80): segue juntando amostra
+        self.assertEqual((r["acao"], r["prompt"]), ("EXECUTAR", "fonte"))
 
 
 class TaxaG4Test(unittest.TestCase):

@@ -22,6 +22,11 @@ MUT = [
  ('PREFIXOS_GATE_GRAVE = ("G2_", "G0_RESPONDEU_FORA_DA_FONTE", "G1_OFERTA_DE_WEB")', 'PREFIXOS_GATE_GRAVE = ("G2_",)'),
  ('for n in range(FAIXA_IDS[0], FAIXA_IDS[1] + 1):', 'for n in range(FAIXA_IDS[0], FAIXA_IDS[1]):'),
  ('if t.tzinfo is None:', 'if False:'),
+ ('if esgotados:', 'if False:'),
+ ('return "ESGOTADO" if n >= limites["n_maximo"] else "PRECISA"', 'return "PRECISA"'),
+ ('if limites["n_maximo"] < limites["n_alvo"]:', 'if False:'),
+ ('if limites["n_alvo"] < notebook_gates.N_MINIMO_PADRAO:', 'if False:'),
+ ('n_minimo=limites["n_alvo"])["liberar"]:', 'n_minimo=1)["liberar"]:'),
  ('key=lambda e: _hora((e or {}).get("em"))', 'key=lambda e: 0'),
 ]
 if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:
