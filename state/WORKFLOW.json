@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B1-PONTE-4: PTE-07 rodadas reais isoladas e alternadas (n1k em diante) pelo chamador; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B6-HIGIENE-BOOTSTRAP: AUD-01 folga do START (arquivar campos feitos do WORKFLOW, limite igual); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 253,
+    "pr_number": 254,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #252 integrado em main no merge commit 1db39ed8f6f460c3856d53b227f28aa63ee315d3. Frente única ativa: RM-09 (Lote B1-PONTE-4: PTE-07 rodadas reais isoladas e alternadas (n1k em diante) pelo chamador; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #253. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #253 integrado em main no merge commit 7d24030c19fd0a6fa1eb9d61b1212b0d8b7f81db. Frente única ativa: RM-09 (Lote B6-HIGIENE-BOOTSTRAP: AUD-01 folga do START (arquivar campos feitos do WORKFLOW, limite igual); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #254. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 252,
-    "merge_commit_sha": "1db39ed8f6f460c3856d53b227f28aa63ee315d3"
+    "pr_number": 253,
+    "merge_commit_sha": "7d24030c19fd0a6fa1eb9d61b1212b0d8b7f81db"
   },
   "work_queue": [
     {
