@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import next_task  # noqa: E402
+sys.path.insert(0, str(ROOT / "tests"))
+import fila_helper  # noqa: E402
 
 WF = json.loads((ROOT / "state" / "WORKFLOW.json").read_text(encoding="utf-8"))
 PRI = WF["owner_priorities"]
@@ -27,7 +29,7 @@ class PrioridadesDoProprietarioTests(unittest.TestCase):
             self.assertTrue(i["ato"].strip() and i["destrava"].strip())
 
     def test_a_ordem_e_a_que_o_proprietario_pediu(self):
-        ordem = [i["ato"].lower() for i in PRI]
+        ordem = [fila_helper.prioridade_integral(i, "ato").lower() for i in PRI]
         for k, trecho in enumerate(("z1", "risco do tec", "c3", "consentimento v4", "reconfirmar o merge", "c6")):
             self.assertIn(trecho, ordem[k], (k, trecho))
         self.assertIn("autorizo tec-export-1", ordem[0])

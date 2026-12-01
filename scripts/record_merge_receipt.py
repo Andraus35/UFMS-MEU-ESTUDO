@@ -15,6 +15,11 @@ import re
 import sys
 from pathlib import Path
 
+try:
+    import workflow_format
+except ModuleNotFoundError:  # uso como pacote
+    from scripts import workflow_format
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ("ROADMAP.md", "memory/HANDOFF.md", "docs/governanca/STATUS_BRANCHES_RECONCILIADO_20261105.md")
 BLOCK_RE = re.compile(r"(<!-- GOVERNANCE-CHECKPOINT:START -->)(.*?)(<!-- GOVERNANCE-CHECKPOINT:END -->)", re.S)
@@ -45,7 +50,7 @@ def plan(root: Path, a) -> dict:
     wf["notes"] = (f"PR #{a.merged_pr} integrado em main no merge commit {a.merged_sha}. Frente única ativa: {a.new_task} "
                    f"({a.new_scope}), branch {a.new_branch}, PR #{a.new_pr}. CURRENT E0, zero eventos/resultados; "
                    "PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.")
-    out = {"state/WORKFLOW.json": json.dumps(wf, ensure_ascii=False, indent=2) + "\n"}
+    out = {"state/WORKFLOW.json": workflow_format.dumps(wf)}
     merge_line = f"Último merge comprovado: PR #{a.merged_pr}; SHA {a.merged_sha}"
     active_line = f"Frente ativa: **{a.new_task} / PR #{a.new_pr}**; branch `{a.new_branch}`; base main; fase review."
     for rel in DOCS:
