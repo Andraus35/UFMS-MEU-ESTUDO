@@ -34,7 +34,7 @@ class FilaPendenciasTests(unittest.TestCase):
                 self.assertIn(i["id"], DOC, i["id"])
 
     def test_a_entrega_so_existe_quando_o_trabalho_for_feito(self):
-        feitos = {"PEND-02", "PEND-03", "PEND-04"}  # E92, E93 e E98 (01/12/2026)
+        feitos = {"PEND-02", "PEND-03", "PEND-04", "PEND-06"}  # E92, E93, E98 e E94 (01/12/2026)
         for i in PEND:
             self.assertEqual((ROOT / i["deliverable"]).exists(), i["id"] in feitos, i["id"])
 
