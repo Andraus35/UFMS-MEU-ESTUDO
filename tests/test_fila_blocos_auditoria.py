@@ -32,7 +32,7 @@ def problemas(b: dict, fila_ids: set) -> list:
     conhecidos = set(ids) | fila_ids
     for x in b["blocos"]:
         c = x.get("classificacao") or {}
-        if PRIO.get(c.get("criticidade")) != c.get("prioridade"):
+        if PRIO.get(c.get("criticidade")) != c.get("prioridade") and not c.get("prioridade_por_decisao"):
             erros.append(f"{x['id']}: prioridade não confere com a criticidade")
         if c.get("importancia") not in IMPORTANCIAS:
             erros.append(f"{x['id']}: importância inválida")
@@ -54,17 +54,17 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
     def test_plano_real_sem_problemas(self):
         self.assertEqual(problemas(BLOCOS, {i["id"] for i in WORKFLOW["work_queue"]}), [])
 
-    def test_os_17_itens_da_auditoria_existem_uma_vez(self):
-        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(1, 18)])
+    def test_os_17_itens_da_auditoria_e_os_4_da_ponte_existem_uma_vez(self):
+        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(1, 18)] + [f"PTE-{n:02d}" for n in range(1, 5)])
 
     def test_ordem_e_topologica_e_os_novos_blocos_existem(self):
-        self.assertEqual(BLOCOS["ordem_aprovada"][:2], ["B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL"])
+        self.assertEqual(BLOCOS["ordem_aprovada"][:3], ["B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B1-PONTE"])  # decisão dele de 01/12/2026: ponte primeiro
         for novo in ("B6-HIGIENE-BOOTSTRAP", "B7-EDITAL-CANONICO", "B8-HOOKS-SESSAO"):
             self.assertIn(novo, BLOCOS["ordem_aprovada"])
 
-    def test_o_aud_01_e_o_proximo_planejado_e_a_regra_de_promocao_existe(self):
+    def test_o_pte_01_e_o_proximo_planejado_e_a_regra_de_promocao_existe(self):
         d = next_task.compute(ROOT)["blocos"]
-        self.assertEqual(d["proximo_planejado"], {"bloco": "B6-HIGIENE-BOOTSTRAP", "item": "AUD-01"})
+        self.assertEqual(d["proximo_planejado"], {"bloco": "B1-PONTE", "item": "PTE-01"})  # decisão dele de 01/12/2026: ponte primeiro; depois dela o AUD-01 abre o B6
         self.assertIn("Nunca promover item sem folga", BLOCOS["regra_de_promocao"])
 
     def test_nenhum_item_planejado_foi_promovido_sem_folga(self):  # o guard de folga do WORKFLOW é do E92 (62 KiB menos 800); promover é tarefa do AUD-01
@@ -77,6 +77,8 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
             self.assertIn(x["id"], DOC)
         for n in range(1, 18):
             self.assertIn(f"AUD-{n:02d}", DOC)
+        for n in range(1, 5):
+            self.assertIn(f"PTE-{n:02d}", DOC)
         self.assertIn("Cobertura: cada achado da auditoria tem destino", DOC)
         self.assertNotRegex(DOC, r"\b\d+\s?%")  # nenhum percentual inventado
 
@@ -84,19 +86,19 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
     def test_prioridade_que_nao_confere_reprova(self):
         import copy
         b = copy.deepcopy(BLOCOS)
-        b["blocos"][2]["classificacao"]["prioridade"] = "P3"
+        next(x for x in b["blocos"] if x["id"] == "B6-HIGIENE-BOOTSTRAP")["classificacao"]["prioridade"] = "P3"
         self.assertTrue(any("não confere" in e for e in problemas(b, set())))
 
     def test_dependencia_de_bloco_que_vem_depois_reprova(self):
         import copy
         b = copy.deepcopy(BLOCOS)
-        next(x for x in b["blocos"] if x["id"] == "B6-HIGIENE-BOOTSTRAP")["classificacao"]["depende_de_blocos"] = ["B1-PONTE"]
+        next(x for x in b["blocos"] if x["id"] == "B6-HIGIENE-BOOTSTRAP")["classificacao"]["depende_de_blocos"] = ["B8-HOOKS-SESSAO"]
         self.assertTrue(any("não vem antes" in e for e in problemas(b, set())))
 
     def test_planejado_sem_origem_ou_dependencia_inexistente_reprova(self):
         import copy
         b = copy.deepcopy(BLOCOS)
-        p = b["blocos"][2]["planejados"][1]
+        p = next(x for x in b["blocos"] if x["id"] == "B6-HIGIENE-BOOTSTRAP")["planejados"][1]
         p["origem"] = ""
         p["depende_de"] = ["AUD-99"]
         e = problemas(b, set())

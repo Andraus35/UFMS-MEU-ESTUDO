@@ -5,14 +5,14 @@
   "ordem_aprovada": [
     "B4-GOVERNANCA-PRIVACIDADE",
     "B3-FONTE-EDITAL",
+    "B1-PONTE",
     "B6-HIGIENE-BOOTSTRAP",
     "B5-QUALIDADE-ADVERSARIAL",
     "B2-CICLO-REAL",
     "B7-EDITAL-CANONICO",
-    "B8-HOOKS-SESSAO",
-    "B1-PONTE"
+    "B8-HOOKS-SESSAO"
   ],
-  "ordem_nota": "Atualizada em 01/12/2026 pela auditoria do repositorio (proposta minha, a aprovar por ele): ordem topologica pelas dependencias entre blocos (campo classificacao.depende_de_blocos) com desempate por criticidade e depois importancia; os blocos validados (4 e 3) ficam na frente so por ja estarem prontos. Criterios em docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md.",
+  "ordem_nota": "Decisao dele de 01/12/2026: a ponte (B1) passa a prioridade e vem logo depois dos blocos validados; os demais seguem a ordem topologica por dependencia, com desempate por criticidade e importancia (proposta minha, a aprovar): B6, B5, B2, B7, B8. Depois da ponte voltamos a esses blocos. Criterios em docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md.",
   "blocos": [
     {
       "id": "B4-GOVERNANCA-PRIVACIDADE",
@@ -79,6 +79,85 @@
         "justificativa": "validado (E87); a continuacao esta no B7 (canonico e alerta)",
         "acao_agora": "nenhuma"
       }
+    },
+    {
+      "id": "B1-PONTE",
+      "ordem": 3,
+      "titulo": "Ponte agentes internos -> Zapia -> Gemini Notebook (gate C8 do E81)",
+      "roadmap": [
+        "RM-09"
+      ],
+      "itens": [
+        "PONTE-PROVA",
+        "PP-01",
+        "PP-05",
+        "PP-06",
+        "PP-12",
+        "PEND-04",
+        "PEND-07"
+      ],
+      "gate": [
+        "C8 (E81): ponte provada de modo EFETIVO (ciclo ponta a ponta sem colagem, ate o Coach consumir a entrada), EFICAZ (n>=20 por prompt, Wilson>=0,80, triagem calibrada pela rubrica do E59) e EFICIENTE (tempo por comando, taxa de paradas por codigo e atos dele por rodada, com limiares aprovados por ele)"
+      ],
+      "validacao": "docs/governanca/E85_PROVA_DA_PONTE.md",
+      "depende_de_atos_dele": [
+        "PP-01: rotulo da n1e no Termux",
+        "PP-05: hook recorrente ou rodadas repetidas",
+        "PP-06: rotulos de 30 a 50 respostas",
+        "PP-12: revogar o anexo do entrada, revisar termos e contrato do Tutor",
+        "limiares de eficiencia"
+      ],
+      "classificacao": {
+        "prioridade": "P0",
+        "prioridade_por_decisao": true,
+        "criticidade": "MEDIA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [],
+        "justificativa": "DECISAO DELE de 01/12/2026: a ponte Agentes, Zapia e Gemini Notebook passa a prioridade (a classificacao por criterio era P2 MEDIA/MEDIA); a dependencia do B2 que eu tinha proposto cai. n=1 por prompt; PP-05 decidido: hook recorrente com guardas",
+        "acao_agora": "livre: PTE-01 (guardas do hook recorrente) e PTE-04 (causa da CONTA_ERRADA); PTE-02 e PTE-03 pedem ele"
+      },
+      "planejados": [
+        {
+          "id": "PTE-01",
+          "titulo": "Desenho e guardas do hook recorrente do PP-05 (limite de rodadas, parada por codigo, idempotencia, orcamento, horario do runner) com testes e contraprova",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [],
+          "origem": "decisao dele de 01/12/2026: PP-05 por hook recorrente"
+        },
+        {
+          "id": "PTE-02",
+          "titulo": "Limiares de eficiencia do C8 (tempo por comando, taxa de paradas, atos por rodada): proposta ancorada nas rodadas n1h e n1i, a aprovar por ele",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "aprovacao dele dos numeros propostos"
+          ],
+          "origem": "decisao dele de 01/12/2026: eu proponho, ele aprova"
+        },
+        {
+          "id": "PTE-03",
+          "titulo": "Material e explicacao simples da rotulagem do PP-06 (30 a 50 respostas pela rubrica do E59) e do PP-01",
+          "criticidade": "MEDIA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "ato dele (rotular)"
+          ],
+          "origem": "pedido dele de 01/12/2026: explicar o que e e por que"
+        },
+        {
+          "id": "PTE-04",
+          "titulo": "Causa da CONTA_ERRADA e da fonte sem citacao da n1i (a Zapia nao selecionou a conta do Notebook): diagnostico pelo canal de engenharia",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [],
+          "origem": "E83: 1 de 3 conferida na n1i, causa nao investigada"
+        }
+      ]
     },
     {
       "id": "B6-HIGIENE-BOOTSTRAP",
@@ -151,11 +230,11 @@
           "origem": "auditoria: SIM-09 concluido mas 108 branches e issue 75 aberta"
         }
       ],
-      "ordem": 3
+      "ordem": 4
     },
     {
       "id": "B5-QUALIDADE-ADVERSARIAL",
-      "ordem": 4,
+      "ordem": 5,
       "titulo": "Qualidade adversarial ponta a ponta (RM-06 e RM-07)",
       "roadmap": [
         "RM-06",
@@ -246,7 +325,7 @@
     },
     {
       "id": "B2-CICLO-REAL",
-      "ordem": 5,
+      "ordem": 6,
       "titulo": "Ciclo real de estudo com dados consentidos (RM-02 a RM-05, RM-08, RM-10)",
       "roadmap": [
         "RM-02",
@@ -388,7 +467,7 @@
           "origem": "E93: DOU nao lido e Boletim so na pagina inicial"
         }
       ],
-      "ordem": 6
+      "ordem": 7
     },
     {
       "id": "B8-HOOKS-SESSAO",
@@ -438,47 +517,9 @@
           "origem": "E94: bloqueio do Stop e perguntas sem pedido nao observados; guard arma por prompt"
         }
       ],
-      "ordem": 7
-    },
-    {
-      "id": "B1-PONTE",
-      "ordem": 8,
-      "titulo": "Ponte agentes internos -> Zapia -> Gemini Notebook (gate C8 do E81)",
-      "roadmap": [
-        "RM-09"
-      ],
-      "itens": [
-        "PONTE-PROVA",
-        "PP-01",
-        "PP-05",
-        "PP-06",
-        "PP-12",
-        "PEND-04",
-        "PEND-07"
-      ],
-      "gate": [
-        "C8 (E81): ponte provada de modo EFETIVO (ciclo ponta a ponta sem colagem, ate o Coach consumir a entrada), EFICAZ (n>=20 por prompt, Wilson>=0,80, triagem calibrada pela rubrica do E59) e EFICIENTE (tempo por comando, taxa de paradas por codigo e atos dele por rodada, com limiares aprovados por ele)"
-      ],
-      "validacao": "docs/governanca/E85_PROVA_DA_PONTE.md",
-      "depende_de_atos_dele": [
-        "PP-01: rotulo da n1e no Termux",
-        "PP-05: hook recorrente ou rodadas repetidas",
-        "PP-06: rotulos de 30 a 50 respostas",
-        "PP-12: revogar o anexo do entrada, revisar termos e contrato do Tutor",
-        "limiares de eficiencia"
-      ],
-      "classificacao": {
-        "prioridade": "P2",
-        "criticidade": "MEDIA",
-        "importancia": "MEDIA",
-        "depende_de_blocos": [
-          "B2-CICLO-REAL"
-        ],
-        "justificativa": "n=1 na ponte Tutor-Zapia-Gemini-Coach; limiares e rotulos dependem dele; nao bloqueia o estudo manual",
-        "acao_agora": "bloqueado: atos dele (PP-01, PP-05, PP-06, limiares)"
-      }
+      "ordem": 8
     }
   ],
   "regra_de_promocao": "Itens em `planejados` ainda NAO estao em state/WORKFLOW.json: o WORKFLOW esta a cerca de 90 bytes do guard de folga (teste do E92, 62 KiB menos 800) e do limite do START, que nao sobe por decisao dele. O AUD-01 abre o proximo lote: primeiro arquiva o WORKFLOW (sem enfraquecer o guard), depois promove a work_queue os itens planejados que couberem, um bloco por vez. Um bloco so com `planejados` e aceito no plano, mas so vale como validado com todos os itens promovidos e entregues. Nunca promover item sem folga.",
-  "atualizacao_20261201": "Auditoria do repositorio de 01/12/2026: blocos B6, B7 e B8 novos, itens planejados AUD-02 a AUD-17 nos blocos, classificacao por criticidade e importancia. Sem limiar numerico inventado; a dependencia B2 depende de B5 e proposta."
+  "atualizacao_20261201": "Auditoria do repositorio de 01/12/2026: blocos B6, B7 e B8 novos, itens planejados AUD-02 a AUD-17 nos blocos, classificacao por criticidade e importancia. Sem limiar numerico inventado; a dependencia B2 depende de B5 e proposta. Decisao dele no mesmo dia: ponte em primeiro (B1), PP-05 por hook recorrente, limiares propostos por mim e aprovados por ele; planejados PTE-01 a PTE-04."
 }
