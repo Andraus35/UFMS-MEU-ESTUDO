@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-30T22:39:06Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-01.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "245",
-        "estado": "em_andamento",
-        "proximo": "PEND-01"
-      },
-      "respostas": [
-        "Merge do PR #244 no head df5c22b2: mesclar agora (feito, 35e2bbf1)",
-        "Próximo lote: PEND-01, ponto de entrada dos gates",
-        "Canal da Zapia: manter o anexo de escrita ao entrada até a Ponte (PP-12)",
-        "Limites não provados: observar no uso real, sem rodada paga (PEND-06)"
-      ]
-    },
-    {
       "registrado_em": "2026-11-30T23:02:40Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-01 — [P0 CRITICA] Ponto de entrada dos gates, teste ponta a ponta e ressalvas C1, C4, C17, C24.",
       "chave": {
@@ -154,6 +138,22 @@
         "Próxima frente: PEND-04",
         "Atos a destravar: Chaves do Corretor (PEND-01), Auditor do G5.2 (PEND-05), PEND-08 / PEND-09",
         "Limite START: Arquivar campos"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T10:35:10Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #248) em 'em_andamento'; próximo item da fila: PEND-03 — [P1 ALTA] ALERTA-DOC-01 (Boletim e DOU) e bytes oficiais dos PDFs da FAPEC.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "248",
+        "estado": "em_andamento",
+        "proximo": "PEND-03"
+      },
+      "respostas": [
+        "PEND-03: Começar",
+        "Pasta: Seguir com caminhos absolutos",
+        "Auditoria: Rodar em primeiro plano",
+        "Atos: Chaves do Corretor, Auditor do G5.2, P11 / P12"
       ]
     }
   ]
