@@ -32,6 +32,9 @@ MUT = [
 if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:
     sys.exit("BLOQUEADO: o alvo tem alteração não commitada; commite antes de mutar")
 orig = open(ALVO, encoding="utf-8").read(); vivos = []
+base = subprocess.run([sys.executable, "-m", "pytest", TESTE, "-q", "-x", "-p", "no:cacheprovider"], capture_output=True, text=True, timeout=60)
+if base.returncode != 0:
+    sys.exit("BLOQUEADO: os testes não passam SEM mutação; um mutante 'morto' seria só o erro de base\n" + base.stdout[-400:])
 try:
     for a, b in MUT:
         assert orig.count(a) == 1, a

@@ -137,7 +137,7 @@ def estado_do_prompt(cont: dict, limites: dict) -> str:
     """LIBERADO (n >= n_alvo e Wilson >= limiar do G4), PRECISA (segue juntando amostra) ou ESGOTADO (chegou ao n_maximo sem liberar: decide ele).
     Com o G4 aprovado (Wilson >= 0,80), n = 20 só libera com ZERO falhas; por isso o alvo não é um número fixo de execuções."""
     n = n_do_prompt(cont, limites)
-    if n >= limites["n_alvo"] and notebook_gates.g4_taxa(cont["conferidas"], n)["liberar"]  # n >= n_alvo >= mínimo do G4 (validado):
+    if n >= limites["n_alvo"] and notebook_gates.g4_taxa(cont["conferidas"], n)["liberar"]:  # n >= n_alvo >= mínimo do G4 (validado)
         return "LIBERADO"
     return "ESGOTADO" if n >= limites["n_maximo"] else "PRECISA"
 
