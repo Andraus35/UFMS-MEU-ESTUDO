@@ -17,7 +17,8 @@ CHAVE = "rotina-2026-11-17-briefing-dia"
 
 
 def plano(**mud):
-    p = {"schema_version": V, "run_id": "run-1", "chaves": [CHAVE], "operacoes": ["enviar_mensagem"], "destinos": ["proprietario"]}
+    p = {"schema_version": V, "run_id": "run-1", "chaves": [CHAVE], "operacoes": ["enviar_mensagem"], "destinos": ["proprietario"],
+         "start": {"sha_contrato": base.SHA, "recibo": json.loads(json.dumps(base.RECIBO))}}
     p.update(mud)
     return p
 
@@ -74,6 +75,15 @@ class LeitorTests(unittest.TestCase):
         r = pd.ler_plano(raw(plano(operacoes=["enviar_mensagem", "consultar_agenda_minima"], destinos=["proprietario", "agenda_proprietario"])), COMMIT_PLANO)
         self.assertEqual(len(r["operacoes"]), 2)
 
+    def test_start_e_o_recibo_do_agente(self):
+        bom = plano()["start"]
+        for ruim in (None, {}, "x", {**bom, "extra": 1}, {"sha_contrato": "0" * 39, "recibo": bom["recibo"]}, {"sha_contrato": base.SHA, "recibo": {"sha": base.SHA}},
+                     {"sha_contrato": base.SHA, "recibo": {"sha": base.SHA, "hashes": {}}}, {"sha_contrato": base.SHA, "recibo": {"sha": base.SHA, "hashes": {"AGENTS.md": "xyz"}}},
+                     {"sha_contrato": base.SHA, "recibo": {"sha": "Z" * 40, "hashes": {"AGENTS.md": "a" * 64}}},
+                     {"sha_contrato": base.SHA, "recibo": {"sha": base.SHA, "hashes": {f"a{i}.md": "a" * 64 for i in range(13)}}}):
+            self.assertEqual(self.codigo(raw(plano(start=ruim))), "PLANO_START", ruim)
+        self.assertEqual(pd.ler_plano(raw(plano()), COMMIT_PLANO)["start"], bom)
+
     def test_horario_do_commit(self):
         for h in ("2026-11-17T14:00:00", "lixo", None, 5, ""):
             self.assertEqual(self.codigo(raw(plano()), h), "HORARIO_INVALIDO", h)
@@ -96,7 +106,7 @@ class IntegracaoComOPontoDeEntradaTests(base.Base):
     def propor(self, bruto=None, commit_plano=COMMIT_PLANO, commit_cmd=COMMIT_CMD, **cmd_mud):
         p = pd.ler_plano(bruto or raw(plano()), commit_plano)
         pd.plano_antes_do_comando(commit_plano, commit_cmd)
-        return base.proposta(cmd=base.comando(**cmd_mud), plano=p, leituras_externas=pd.leituras_comprovadas(commit_cmd))
+        return base.proposta(cmd=base.comando(**cmd_mud), plano=p, start=p["start"], leituras_externas=pd.leituras_comprovadas(commit_cmd))
 
     def test_caminho_feliz_do_plano_ao_efeito(self):
         res, sink, gw = base.rodar(self.propor())

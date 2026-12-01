@@ -25,6 +25,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -203,7 +204,8 @@ def executar(entradas, contexto, caixa):
            "janela_segundos": contexto.get("janela_segundos", WINDOW_SECONDS),
            "agendar_rotina_habilitada": contexto.get("agendar_rotina_habilitada"),  # ZAPIA-APL: chave de parada; ausente recusa
            "hashes_promovidos": list(contexto["hashes_promovidos"]) if isinstance(contexto.get("hashes_promovidos"), (list, tuple, set, frozenset)) else None,
-           "agendamentos_do_dia": list(contexto["agendamentos_do_dia"]) if isinstance(contexto.get("agendamentos_do_dia"), (list, tuple, set, frozenset)) else None}
+           "agendamentos_do_dia": list(contexto["agendamentos_do_dia"]) if isinstance(contexto.get("agendamentos_do_dia"), (list, tuple, set, frozenset)) else None,
+           "gate_entrada": contexto.get("gate_entrada")}  # PEND-01: ponto de entrada dos gates (opcional; ausente = comportamento anterior)
     execucao = contexto.get("execucao")
     for nome, bruto in sorted(entradas, key=lambda par: str(par[0])):
         item = {"entrada_id": nome if isinstance(nome, str) and command_box._NAME.fullmatch(nome) and ".." not in nome else "invalido"}
@@ -250,6 +252,14 @@ def _processar(nome, bruto, ctx, caixa, ledger, execucao, sha, item):
             item["status"] = "MANTIDA"
             raise RuntimeError("erro interno transitório")
         return _rejeitar(nome, res["codigo"], ctx, caixa, item, res["rejeicao"])
+    if res["status"] == command_box.PROMOVER and ctx.get("gate_entrada") is not None:
+        try:
+            codigo = ctx["gate_entrada"](nome, bytes(bruto), ctx)
+        except Exception:  # erro transitório: a entrada fica, nunca rejeita nem promove, e o resumo não pode dizer PROMOVER
+            item["status"] = "MANTIDA"
+            raise
+        if codigo:
+            return _rejeitar(nome, "GATE_" + re.sub(r"[^A-Z0-9_]", "_", str(codigo).upper())[:60], ctx, caixa, item)
     nonce, chave, corpo = _campos(bruto)
     if res["status"] == command_box.PROMOVER:
         caixa.escrever(VALIDATED + nome, bytes(bruto))  # os MESMOS bytes que foram validados

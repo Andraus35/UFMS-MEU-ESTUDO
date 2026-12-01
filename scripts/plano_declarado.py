@@ -5,12 +5,14 @@ operações e destinos o agente vai usar (padrão plan-then-execute, E99). O cha
 nada lê relógio, arquivo, rede nem credencial.
 
 Formato (campos fechados, sem repetição, sem texto livre):
-  {"schema_version": 1, "run_id": str, "chaves": [idempotency_key...], "operacoes": [...], "destinos": [...]}
+  {"schema_version": "...", "run_id": str, "chaves": [idempotency_key...], "operacoes": [...], "destinos": [...],
+   "start": {"sha_contrato": 40 hex, "recibo": {"sha": 40 hex, "hashes": {arquivo: 64 hex}}}}  (o recibo do START que o agente leu)
   · `operacoes` só da tabela da caixa (sem `registrar_*`) e `destinos` EXATAMENTE os designados pelo esquema para essas operações;
   · `chaves` são as chaves de idempotência dos comandos que o plano cobre (de 1 a 20): o comando fora da lista é recusado (action-selector).
 
-Limites: o commit prova que o plano veio ANTES DO COMANDO, não antes da leitura de dado externo (isso é regra de processo e não é verificável aqui);
-quem escreve no `entrada` pode escolher o instante do commit só dentro do que o GitHub registra; a biblioteca não prova que o runner use o resultado.
+Limites: o horário injetado prova que o plano veio ANTES DO COMANDO, não antes da leitura de dado externo (regra de processo, não verificável aqui); e vale
+SÓ se a FONTE do horário não for controlada por quem propõe: a data de um commit git é escolhida por quem commita (pode ser antedatada), então só o
+horário que o SERVIDOR define (commit pela API do GitHub, ou a primeira observação do runner) é prova; a biblioteca não prova que o runner use o resultado.
 """
 from __future__ import annotations
 
@@ -26,7 +28,8 @@ except ModuleNotFoundError:  # pragma: no cover - uso como pacote
 
 MAX_BYTES = 8192
 MAX_CHAVES = 20
-CAMPOS = {"schema_version", "run_id", "chaves", "operacoes", "destinos"}
+CAMPOS = {"schema_version", "run_id", "chaves", "operacoes", "destinos", "start"}
+_HEX40, _HEX64 = re.compile(r"^[0-9a-f]{40}$"), re.compile(r"^[0-9a-f]{64}$")
 _RUN = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
 
@@ -91,7 +94,13 @@ def ler_plano(raw, commit_do_plano: str) -> dict:
     destinos = _lista_de_textos(d["destinos"], "PLANO_DESTINOS")
     if set(destinos) != {schema["destinations"][o] for o in operacoes}:  # exatamente os designados, nem a mais nem a menos
         raise PlanoInvalido("PLANO_DESTINOS_INCOERENTES")
-    return {"operacoes": operacoes, "destinos": destinos, "chaves": chaves, "run_id": d["run_id"], "declarado_em": _hora(commit_do_plano).isoformat()}
+    start = d["start"]
+    if not (isinstance(start, dict) and set(start) == {"sha_contrato", "recibo"} and isinstance(start["sha_contrato"], str) and _HEX40.fullmatch(start["sha_contrato"])
+            and isinstance(start["recibo"], dict) and set(start["recibo"]) == {"sha", "hashes"} and isinstance(start["recibo"]["sha"], str)
+            and _HEX40.fullmatch(start["recibo"]["sha"]) and isinstance(start["recibo"]["hashes"], dict) and 1 <= len(start["recibo"]["hashes"]) <= 12
+            and all(isinstance(k, str) and 0 < len(k) <= 120 and isinstance(v, str) and _HEX64.fullmatch(v) for k, v in start["recibo"]["hashes"].items())):
+        raise PlanoInvalido("PLANO_START")
+    return {"operacoes": operacoes, "destinos": destinos, "chaves": chaves, "run_id": d["run_id"], "start": start, "declarado_em": _hora(commit_do_plano).isoformat()}
 
 
 def plano_antes_do_comando(commit_do_plano: str, commit_do_comando: str) -> None:

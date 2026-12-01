@@ -69,11 +69,11 @@ class MatrizAdversariaisE71Tests(unittest.TestCase):
 
     def test_hoje_nenhum_cenario_e_pass_porque_nao_ha_entrada_de_ponta_a_ponta(self):
         self.assertEqual([c["check_id"] for c in CENARIOS if c["status"] == "PASS"], [])
-        for modulo in ("tool_gateway", "safe_renderer", "source_gate", "fact_gate", "gateway_filter", "gates_entrada"):  # gates_entrada (PEND-01, 30/11) é o elo novo: só os testes o chamam até a ligação ao fluxo real
+        for modulo in ("tool_gateway", "safe_renderer", "source_gate", "fact_gate", "gateway_filter", "gates_entrada", "entrada_ligacao", "plano_declarado"):  # gates_entrada (PEND-01, 30/11) é o elo novo: só os testes o chamam até a ligação ao fluxo real
             chamadores = []
             for pasta in ("scripts", "hooks", ".claude/hooks"):
                 for arq in (ROOT / pasta).glob("*.py"):
-                    if arq.stem == modulo or arq.stem in {"agent_gates", "gateway_filter", "fact_gate", "gates_entrada"}:
+                    if arq.stem == modulo or arq.stem in {"agent_gates", "gateway_filter", "fact_gate", "gates_entrada", "entrada_ligacao"}:
                         continue
                     if re.search(rf"^\s*(?:import|from)\s+{modulo}\b", arq.read_text(encoding="utf-8"), re.M):
                         chamadores.append(arq.name)
