@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B3-FONTE-EDITAL: PEND-02 promove a retificacao 168 a verified_amendments; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
-    "branch": "claude/pend-02-retificacao-168",
-    "pr_number": 246,
+    "scope": "Lote B4-ROTEIRO-ATOS: PEND-04 roteiro unico dos atos do proprietario (so documento); PEND-03 (Boletim e DOU) entra em lote proprio depois do merge; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "branch": "claude/hooks-entrada-bootstrap-ys0af4",
+    "pr_number": 247,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #245 integrado em main no merge commit 18b6a675089e0ed6475b32919d1074b0c46788ba. Frente única ativa: RM-09 (Lote B3-FONTE-EDITAL: PEND-02 promove a retificacao 168 a verified_amendments; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/pend-02-retificacao-168, PR #246. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #246 integrado em main no merge commit d0ca9e29cb91433a9c2dffb0a3f3b3482f0af474. Frente única ativa: RM-09 (Lote B4-ROTEIRO-ATOS: PEND-04 roteiro unico dos atos do proprietario (so documento); PEND-03 (Boletim e DOU) entra em lote proprio depois do merge; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/hooks-entrada-bootstrap-ys0af4, PR #247. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 245,
-    "merge_commit_sha": "18b6a675089e0ed6475b32919d1074b0c46788ba"
+    "pr_number": 246,
+    "merge_commit_sha": "d0ca9e29cb91433a9c2dffb0a3f3b3482f0af474"
   },
   "work_queue": [
     {

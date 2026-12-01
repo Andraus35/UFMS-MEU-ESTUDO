@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-11-30T22:02:05Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #244) em 'em_andamento'; próximo item da fila: PEND-01.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "244",
-        "estado": "em_andamento",
-        "proximo": "PEND-01"
-      },
-      "respostas": [
-        "Merge do PR #243 no head 592d648: mesclar agora (feito, 082a60ce)",
-        "Próximo lote: construir o ponto de entrada dos gates (PEND-01)",
-        "C10, C20 e C27: deixar registrado (PEND-08)",
-        "G5.2 e atos dele: roteiro único dos atos (PEND-04)"
-      ]
-    },
-    {
       "registrado_em": "2026-11-30T22:39:06Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-01.",
       "chave": {
@@ -154,6 +138,22 @@
       },
       "respostas": [
         "PEND-02 entregue (E92): retificação nº 168 adotada; ALERTA-DOC-01 segue aberto"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T08:14:46Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #247) em 'em_andamento'; próximo item da fila: PEND-04 — [P1 ALTA] Roteiro unico dos atos dele.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "247",
+        "estado": "em_andamento",
+        "proximo": "PEND-04"
+      },
+      "respostas": [
+        "Sessão/plano B: Autorizar plano B --apply",
+        "Próxima frente: PEND-04",
+        "Atos a destravar: Chaves do Corretor (PEND-01), Auditor do G5.2 (PEND-05), PEND-08 / PEND-09",
+        "Limite START: Arquivar campos"
       ]
     }
   ]
