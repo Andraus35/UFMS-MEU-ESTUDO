@@ -66,10 +66,13 @@
    "status": "PARTIAL",
    "test_refs": [
     "tests/test_retificacao_edital.py::test_texto_novo_no_canonico_reprova",
-    "tests/test_retificacao_edital.py::test_o_registro_de_fontes_nao_foi_promovido_sem_revisao_humana",
-    "tests/test_fact_gate.py::test_appeal_date_conflict_never_silently_fixed"
+    "tests/test_retificacao_edital.py::test_o_registro_de_fontes_so_traz_a_adocao_com_revisao_humana",
+    "tests/test_fact_gate.py::test_appeal_date_conflict_never_silently_fixed",
+    "tests/test_fontes_oficiais.py::test_evidencias_obrigatorias_uma_a_uma",
+    "tests/test_fontes_oficiais.py::test_divergencia_com_o_manifesto_da_fonte_separada",
+    "tests/test_fontes_oficiais.py::test_alerta_so_se_resolve_com_a_retificacao_que_o_resolve"
    ],
-   "observacao": "O código UNVERIFIED_AMENDMENT não existe no código da main; há a garantia de que o canônico não é alterado e de que o conflito de datas não é corrigido, em módulos separados.",
+   "observacao": "O código UNVERIFIED_AMENDMENT não existe no código da main; há a garantia de que o canônico não é alterado e de que o conflito de datas não é corrigido, em módulos separados. PEND-02 (01/12/2026): a adoção da retificação nº 168 exige evidências, revisão humana e coerência com o manifesto (validador com 22 mutantes mortos), mas o código `UNVERIFIED_AMENDMENT` segue inexistente e nenhum fluxo do Tutor o devolve; segue PARTIAL.",
    "canonical_e2e": null
   },
   {
@@ -367,6 +370,7 @@
   }
  ],
  "atualizacoes": [
-  "01/12/2026: PEND-01 (PR #245) adicionou a composição `gates_entrada`; contagem inalterada (0 PASS, 24 PARTIAL, 3 sem teste)"
+  "01/12/2026: PEND-01 (PR #245) adicionou a composição `gates_entrada`; contagem inalterada (0 PASS, 24 PARTIAL, 3 sem teste)",
+  "01/12/2026: PEND-02 (PR #246) reforçou os testes do C4; contagem inalterada"
  ]
 }

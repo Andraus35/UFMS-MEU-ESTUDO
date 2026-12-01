@@ -31,6 +31,33 @@ def _official_url(url):
         "progep.ufms.br"
     ) and not parsed.username and not parsed.password
 
+def _conferir_retificacao_adotada(root,item,data):
+    """PEND-02 (01/12/2026): a retificação adotada precisa bater com a fonte separada (manifesto e efeitos), com a revisão humana datada e sem
+    alegar equivalência com o PDF oficial; o canônico não pode ter sido tocado e a adoção não encerra o alerta cronológico por conta própria."""
+    if item.get("remote_pdf_equivalence")!="unverified":
+        raise ValueError("Retificação alega equivalência remota sem prova independente")
+    if item.get("canonical_unchanged") is not True:
+        raise ValueError("Retificação sem a garantia de canônico imutável")
+    review=item.get("human_review")
+    if not (isinstance(review,dict) and review.get("decision")=="aprovado" and review.get("reviewer")=="proprietario"):
+        raise ValueError("Revisão humana da retificação sem decisão registrada")
+    reviewed=datetime.strptime(str(review.get("reviewed_on")),"%Y-%m-%d")
+    adopted=datetime.strptime(str(item.get("adopted_on")),"%Y-%m-%d")
+    published=datetime.strptime(item["published_on"],"%Y-%m-%d")
+    if not published<=reviewed<=adopted:
+        raise ValueError("Datas da retificação fora de ordem (publicação, revisão, adoção)")
+    manifest_path=root/"edital/retificacoes/manifest.json"
+    manifest=json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("id")!=item["document_id"] or manifest["pdf"]["sha256"]!=item["sha256_verified_bytes"]:
+        raise ValueError("Retificação diverge do manifesto da fonte separada")
+    if item["effects_reviewed"]!=[e["id"] for e in manifest["efeitos"]] or item["affected_items"]!=[e["item"] for e in manifest["efeitos"]]:
+        raise ValueError("Efeitos revisados divergem do manifesto da fonte separada")
+    if manifest["fonte"]["publicado_em"]!=item["published_on"] or manifest["fonte"]["titulo"]!=item["title"]:
+        raise ValueError("Publicação da retificação diverge do manifesto")
+    if data["canonical"]["scope"]!="não incorpora retificações" or data["canonical"]["source_git_blob_sha"] not in item["target_original_or_previous_version"]:
+        raise ValueError("Alvo da retificação diverge do canônico registrado")
+
+
 def validate(root=ROOT):
     data=json.loads((root/REGISTRY).read_text(encoding="utf-8"))
     manifest=json.loads((root/"edital/manifest.json").read_text(encoding="utf-8"))
@@ -92,7 +119,11 @@ def validate(root=ROOT):
     if not (appeal_start<=appeal_end<result_date):
         raise ValueError("Inconsistência cronológica não reproduzida")
     if a["status"]=="resolved":
+        # PEND-02: existir uma retificação adotada NÃO basta para encerrar o alerta: ela precisa declarar que o resolve e a revisão humana precisa citar o alerta
+        # (a nº 168 não altera as datas de recurso e resultado do Anexo II, p. 13).
         if not any(x["document_id"]==a["resolution_document_id"]
+                   and a["id"] in (x.get("resolves_alerts") or [])
+                   and a["id"] in str((x.get("human_review") or {}).get("scope",""))
                    for x in data["verified_amendments"]):
             raise ValueError("Alerta encerrado sem retificação verificada")
     elif a["status"]!="unresolved_source_inconsistency" or a["resolution_document_id"] is not None:
@@ -142,6 +173,7 @@ def validate(root=ROOT):
         datetime.strptime(item["published_on"],"%Y-%m-%d")
         if item["human_review_before_normative_adoption"] is not True:
             raise ValueError("Retificação sem revisão humana obrigatória")
+        _conferir_retificacao_adotada(root,item,data)
     if data["last_check"]["exhaustive"] is not False:
         raise ValueError("Cobertura externa classificada indevidamente como exaustiva")
     if not data["last_check"]["status"]=="partial_website_check":

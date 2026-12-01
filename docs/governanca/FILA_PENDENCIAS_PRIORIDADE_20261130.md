@@ -11,8 +11,8 @@
 |---|---|---|---|---|---|---|---|
 | 1 | PEND-01 Ponto de entrada dos gates: ligar ao runner, documentos e ressalvas C1, C4, C17, C24 (biblioteca entregue no #245; ver E101) | P0 | CRITICA | B5 | nada | **ato dele (01/12):** gerar e cadastrar as chaves do Corretor e aplicar a ação do `entrada` (E100); horário pela primeira observação do runner | E71: 0 PASS porque os gates não têm chamador; escolha dele de 30/11 |
 | 2 | PEND-02 Promover a retificação nº 168 | P0 | ALTA | B3 | nada | nada (aprovou os 8 efeitos em 30/11) | decisão de 30/11; hoje o Tutor só avisa |
-| 3 | PEND-03 ALERTA-DOC-01 (Boletim e DOU) e bytes dos PDFs da FAPEC | P1 | ALTA | B3 | nada | conferência dos PDFs com a fonte oficial (só a parte dos bytes) | "ALERTA-DOC-01 aberto"; "não provado: PDFs da FAPEC" |
-| 4 | PEND-04 Roteiro único dos atos dele | P1 | ALTA | B1 | nada | nada | pedido dele (roteiro começando pelo rápido em Settings) |
+| 3 | PEND-04 Roteiro único dos atos dele | P1 | ALTA | B1 | nada | nada | pedido dele (roteiro começando pelo rápido em Settings) |
+| 4 | PEND-03 ALERTA-DOC-01 (Boletim e DOU) e bytes dos PDFs da FAPEC | P1 | ALTA | B3 | nada | conferência dos PDFs com a fonte oficial (só a parte dos bytes) | "ALERTA-DOC-01 aberto"; "não provado: PDFs da FAPEC" |
 | 5 | PEND-05 G5.2 reauditoria independente | P1 | ALTA | B5 | nada | **auditor externo** | G5.2 sem auditor; bloco 5 só "executado" |
 | 6 | PEND-06 Hooks de sessão: observar 55%, Stop, prompt selado, perguntas; fechar gaps do guard | P1 | MEDIA | B4 | nada | nada (observação no uso real, sem rodada paga) | seção 3 (limites) e gaps do guard e do conferidor de citação |
 | 7 | PEND-07 Ponte: despertar do RESP, consumo do Coach, n>=20 | P1 | MEDIA | B1 | PONTE-PROVA | atos P11, P12, PP-01, PP-05 | seção 3 (ponte n = 1; E83, E83A) |
@@ -34,3 +34,5 @@ Decisões e perguntas adiadas (seção 1): limiares da Ponte e PP-05 → PONTE-P
 Prioridade e criticidade são **julgamento meu** por leitura do registro, não medida; **o WORKFLOW está a poucos bytes do limite do START** (63.536): o próximo item novo exige arquivar mais títulos; B3 e B4 seguem "validados" pela entrega E87 e E88, mas ganharam itens novos abertos (PEND-02, PEND-03, PEND-06, PEND-09).
 
 **Atualização de 01/12/2026:** a biblioteca do PEND-01 foi entregue no #245 (E101); o item **continua aberto e bloqueado** pelo ato dele; o primeiro item livre passou a ser PEND-02 (retificação nº 168), que só abre depois do merge do #245.
+
+**Atualização de 01/12/2026 (lote PEND-02, PR #246):** PEND-02 **entregue** (E92: retificação nº 168 adotada; `ALERTA-DOC-01` segue aberto). Ordem dele para as próximas frentes: **PEND-04** (roteiro único dos atos), depois **PEND-03** (Boletim e DOU, bytes da FAPEC); a ligação do PEND-01 abre quando ele gerar as chaves do Corretor (E100).

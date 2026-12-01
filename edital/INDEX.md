@@ -8,7 +8,7 @@
 2. Roteamento inicial por **página/cargo**, quando possível; caso contrário, buscar por palavras, expressões e números com `scripts/search_edital.py`.
 3. Abrir somente os **3–5 chunks** mais relevantes. Conferir texto e página antes de afirmar fatos; se o enunciado ou uma tabela ultrapassar um corte, abrir o chunk adjacente.
 4. Ampliar a busca se a evidência for insuficiente. Ausência de resultado lexical não significa que a regra não conste no edital.
-5. Retificações oficiais **não estão incorporadas** automaticamente. A retificação nº 168 está registrada como **fonte separada** em `edital/retificacoes/` (texto literal por página, hash e efeitos; E72): onde ela diz "Leia-se", o texto novo vale sobre o canônico **e o canônico permanece imutável**; antes de responder sobre desempate (item 10.4) ou sobre o Código de Conduta Ética (Anexo V, Legislação), **avise** a divergência. Não tratar cadernos TEC/Qconcursos nem comentários como autoridades sobre o escopo.
+5. Retificações oficiais **não são incorporadas** automaticamente ao canônico. A retificação nº 168 está **ADOTADA** (`verified_amendments` de `edital/fontes_oficiais.json`, revisão humana do proprietário em 30/11/2026, efeitos E1 a E8; E92) como **fonte separada** em `edital/retificacoes/` (texto literal por página, PDF, hash e efeitos; E72): onde ela diz "Leia-se", o texto novo vale sobre o canônico **e o canônico permanece imutável**; o hash prova bytes baixados, não equivalência com o PDF oficial, e o `ALERTA-DOC-01` segue aberto; antes de responder sobre desempate (item 10.4) ou sobre o Código de Conduta Ética (Anexo V, Legislação), **avise** a divergência. Não tratar cadernos TEC/Qconcursos nem comentários como autoridades sobre o escopo.
 
 ## Roteamento rápido
 

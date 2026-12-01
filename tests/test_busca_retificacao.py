@@ -40,7 +40,9 @@ class AvisosTests(unittest.TestCase):
         self.assertEqual((a["retificacao"], a["efeito"], a["pagina_da_retificacao"], a["afeta_estudo"]), ("RET-168", "E5", 4, True))
         self.assertIn("Código de Conduta Ética", a["texto_novo"])
         self.assertTrue((ROOT / a["fonte"]).is_file())
-        self.assertIn("NÃO incorporada", a["status"])
+        self.assertIn("VERIFICADA", a["status"])  # PEND-02: adotada por revisão humana; o canônico segue imutável
+        self.assertIn("IMUTÁVEL", a["status"])
+        self.assertIn("não equivalência com o PDF oficial", a["status"])
 
     def test_texto_sem_trecho_retificado_nao_gera_aviso(self):
         self.assertEqual(rb.avisos_do_texto("Língua Portuguesa: interpretação de textos.", ROOT), [])
@@ -95,12 +97,62 @@ class BuscaTests(unittest.TestCase):
     def test_flag_retificacoes_lista_os_oito_efeitos(self):
         d = json.loads(cli("--retificacoes").stdout)
         self.assertEqual([e["id"] for e in d["efeitos"]], [f"E{i}" for i in range(1, 9)])
-        self.assertIn("NÃO incorporada", d["status"])
+        self.assertIn("VERIFICADA", d["status"])
 
     def test_o_canonico_e_os_chunks_continuam_intocados(self):
         for f in (ROOT / "edital/chunks").glob("*.md"):
             self.assertNotIn("aviso_retificacao", f.read_text(encoding="utf-8"))
-        self.assertEqual(json.loads((ROOT / "edital/fontes_oficiais.json").read_text(encoding="utf-8"))["verified_amendments"], [])
+        self.assertEqual([a["document_id"] for a in json.loads((ROOT / "edital/fontes_oficiais.json").read_text(encoding="utf-8"))["verified_amendments"]], ["RET-168"])
+
+
+class StatusFailClosedTests(unittest.TestCase):
+    """PEND-02: o status 'VERIFICADA' só aparece com a adoção íntegra no registro de fontes; qualquer dúvida volta ao status PENDENTE."""
+
+    def raiz(self, mudar=None, registro_bruto=None):
+        import shutil
+        import tempfile
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        (tmp / "edital/retificacoes").mkdir(parents=True)
+        shutil.copy2(ROOT / "edital/retificacoes/manifest.json", tmp / "edital/retificacoes/manifest.json")
+        registro = json.loads((ROOT / "edital/fontes_oficiais.json").read_text(encoding="utf-8"))
+        if mudar:
+            mudar(registro)
+        (tmp / "edital/fontes_oficiais.json").write_text(registro_bruto if registro_bruto is not None else json.dumps(registro, ensure_ascii=False), encoding="utf-8")
+        return tmp
+
+    def test_registro_integro_da_verificada(self):
+        self.assertEqual(rb.status(self.raiz()), rb.STATUS_VERIFICADA)
+        self.assertEqual(rb.status(ROOT), rb.STATUS_VERIFICADA)
+
+    def test_qualquer_duvida_volta_ao_status_pendente(self):
+        casos = {
+            "sem adocao": lambda d: d.__setitem__("verified_amendments", []),
+            "id diferente": lambda d: d["verified_amendments"][0].__setitem__("document_id", "RET-999"),
+            "hash diferente": lambda d: d["verified_amendments"][0].__setitem__("sha256_verified_bytes", "0" * 64),
+            "sem revisao humana": lambda d: d["verified_amendments"][0].__setitem__("human_review_before_normative_adoption", False),
+            "equivalencia alegada": lambda d: d["verified_amendments"][0].__setitem__("remote_pdf_equivalence", "verified"),
+            "canonico alterado": lambda d: d["verified_amendments"][0].__setitem__("canonical_unchanged", False),
+            "lista com lixo": lambda d: d.__setitem__("verified_amendments", [None, 3, "x"]),
+            "campo ausente": lambda d: d.pop("verified_amendments"),
+        }
+        for nome, mudar in casos.items():
+            with self.subTest(caso=nome):
+                self.assertEqual(rb.status(self.raiz(mudar)), rb.STATUS_PENDENTE)
+
+    def test_registro_ilegivel_ou_ausente_volta_ao_pendente(self):
+        self.assertEqual(rb.status(self.raiz(registro_bruto="{nao e json")), rb.STATUS_PENDENTE)
+        self.assertEqual(rb.status(self.raiz(registro_bruto="[]")), rb.STATUS_PENDENTE)
+        import tempfile
+        self.assertEqual(rb.status(Path(tempfile.mkdtemp())), rb.STATUS_PENDENTE)
+
+    def test_o_aviso_usa_o_status_do_registro(self):
+        raiz = self.raiz(lambda d: d.__setitem__("verified_amendments", []))
+        shutil_copy = __import__("shutil").copytree
+        shutil_copy(ROOT / "edital/chunks", raiz / "edital/chunks")
+        a = rb.avisos_do_texto((ROOT / "edital/chunks/p29-c01.md").read_text(encoding="utf-8"), raiz)[0]
+        self.assertIn("NÃO incorporada", a["status"])
+        self.assertIn("pendente", a["status"])
 
 
 class DocumentoTests(unittest.TestCase):

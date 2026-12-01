@@ -1589,6 +1589,15 @@
       "optional_inputs": []
     },
     {
+      "id": "PEND-04",
+      "title": "[P1 ALTA] Roteiro unico dos atos dele",
+      "roadmap_task": "RM-09",
+      "deliverable": "docs/governanca/E98_ROTEIRO_UNICO_ATOS_DELE.md",
+      "depends_on": [],
+      "blocking_inputs": [],
+      "optional_inputs": []
+    },
+    {
       "id": "PEND-03",
       "title": "[P1 ALTA] ALERTA-DOC-01 (Boletim e DOU) e bytes oficiais dos PDFs da FAPEC",
       "roadmap_task": "RM-09",
@@ -1598,15 +1607,6 @@
       "optional_inputs": [
         "bytes dos PDFs: conferencia dele com a fonte oficial"
       ]
-    },
-    {
-      "id": "PEND-04",
-      "title": "[P1 ALTA] Roteiro unico dos atos dele",
-      "roadmap_task": "RM-09",
-      "deliverable": "docs/governanca/E98_ROTEIRO_UNICO_ATOS_DELE.md",
-      "depends_on": [],
-      "blocking_inputs": [],
-      "optional_inputs": []
     },
     {
       "id": "PEND-05",
