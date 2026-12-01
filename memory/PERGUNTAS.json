@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-01T12:02:31Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #249) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "249",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "G5.2: Aceitar como G5.2 (relatório do auditor, mesma família)",
-        "Próximo lote: Registro da auditoria + PEND-06",
-        "Correções dos achados: No lote da ligação",
-        "Atos: Auditor humano/outra família, P11 e P12, Ação do entrada (E100)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-01T12:14:50Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #249) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -162,6 +146,22 @@
         "Criterio da prova da ponte: Manter o G4 aprovado",
         "Paradas: Rodadas isoladas alternadas (PTE-07)",
         "Execucoes nesta sessao: Ate 3, uma por vez"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T19:56:45Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "253",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Inscricao FAPEC (prazos 04/12 e 07/12): Ja inscrito e taxa paga/isento",
+        "ALERTA-DOC-01 apos pesquisa FAPEC e web: Manter aberto e avisar",
+        "Reabertura da sessao: Voce reabre em /home/user/UFMS-MEU-ESTUDO",
+        "Atos dele a seguir: Pedir merge do #253, P12, PEND-05, colagem do hook"
       ]
     }
   ]
