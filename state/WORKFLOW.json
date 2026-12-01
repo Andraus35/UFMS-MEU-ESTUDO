@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B4-HOOKS-AUDITORIA: registro da reauditoria G5.2 (relato do auditor como dado, aceita pelo proprietario como G5.2) e PEND-06 hooks de sessao; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B4-HOOKS-AUDITORIA: PEND-06 hooks, registro G5.2 e plano de blocos da auditoria (B6 a B8); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "claude/hooks-entrada-bootstrap-ys0af4",
     "pr_number": 249,
     "base": "main",

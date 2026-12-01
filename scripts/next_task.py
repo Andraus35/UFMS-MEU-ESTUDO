@@ -126,10 +126,14 @@ def blocos_status(root: Path, fila: dict, workflow: dict | None = None) -> dict:
         aberto = [i for i in itens if i in pend]
         livres = [i for i in aberto if i not in bloqueados and all(d in feitos for d in deps.get(i, []))]  # livre = sem bloqueio declarado e com as dependências feitas
         out.append({"id": b["id"], "ordem": b["ordem"], "titulo": b["titulo"], "validado": validado, "itens": len(itens),
-                    "pendentes": aberto, "bloqueados": [i for i in aberto if i in bloqueados], "esperando_dependencia": [i for i in aberto if i not in bloqueados and i not in livres], "livres": livres, "gates": len(b.get("gate", [])), "validacao": b["validacao"]})
+                    "pendentes": aberto, "bloqueados": [i for i in aberto if i in bloqueados], "esperando_dependencia": [i for i in aberto if i not in bloqueados and i not in livres], "livres": livres, "gates": len(b.get("gate", [])), "validacao": b["validacao"],
+                    "classificacao": {k: (b.get("classificacao") or {}).get(k) for k in ("prioridade", "criticidade", "importancia", "depende_de_blocos")},
+                    "planejados": [x.get("id") for x in b.get("planejados", [])],
+                    "planejados_livres": [x["id"] for x in b.get("planejados", []) if not x.get("bloqueio") and not x.get("depende_de")]})
         if proximo is None and not validado and aberto:
             proximo = b["id"]
-    return {"ordem_aprovada": dados.get("ordem_aprovada"), "bloco_em_foco": proximo, "blocos": out,
+    proximo_planejado = next(({"bloco": o["id"], "item": o["planejados_livres"][0]} for o in out if not o["validado"] and o["planejados_livres"]), None)  # item planejado (fora do WORKFLOW) livre do primeiro bloco aberto; promover só com folga (BLOCOS.json: regra_de_promocao)
+    return {"ordem_aprovada": dados.get("ordem_aprovada"), "bloco_em_foco": proximo, "proximo_planejado": proximo_planejado, "blocos": out,
             "itens_sem_bloco": sorted(pend - {i for b in blocos for i in b.get("itens", [])}), "feitos_fora_de_bloco_nao_contam": len(feitos)}
 
 

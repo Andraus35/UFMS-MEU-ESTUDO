@@ -1,0 +1,93 @@
+# Fila de blocos por criticidade e importância (auditoria de 01/12/2026; lote B4-HOOKS-AUDITORIA, PR #249)
+
+**Natureza:** planejamento (**proposta minha, a aprovar por ele**). Nada foi construído. A auditoria do repositório de 01/12/2026 virou 3 blocos novos (B6, B7, B8), itens planejados `AUD-01` a `AUD-17` em `state/BLOCOS.json` e a classificação de todos os blocos. O item ativo, a branch e o PR continuam só em `state/WORKFLOW.json`; **uma tarefa por vez**.
+
+## Por que os itens estão em `BLOCOS.json` e não na fila
+O `state/WORKFLOW.json` está a cerca de 90 bytes do guard de folga (teste do E92: 62 KiB menos 800) e a cerca de 900 do limite do START, que **não sobe por decisão dele**. Itens novos na `work_queue` quebrariam esses testes. Por isso ficam como `planejados` e o **AUD-01** abre o próximo lote: arquiva o WORKFLOW sem enfraquecer o guard e só então promove à fila os itens que couberem, um bloco por vez. `next_task.py` mostra o primeiro planejado livre em `blocos.proximo_planejado`.
+
+## Escalas (sem número inventado)
+- **Criticidade** (dano se não for feito): CRITICA = o Tutor entrega afirmação falsa ou efeito indevido sem barreira testada, ou o fluxo de engenharia ou de estudo para; ALTA = informação oficial ou decisão desatualizada, ou frente parada; MEDIA = lacuna medida sem dano imediato; BAIXA = higiene.
+- **Importância** (contribuição ao propósito: estudar por questões com qualidade até a prova de 17/01/2027): MAXIMA = é o propósito; ALTA = habilita diretamente o propósito ou a segurança do que o aluno recebe; MEDIA = melhora a confiança ou a manutenção; BAIXA = acessório.
+- **Prioridade:** P0 = CRITICA, P1 = ALTA, P2 = MEDIA, P3 = BAIXA (a importância desempata dentro da mesma prioridade).
+- **Ordem dos blocos:** topológica pelas dependências entre blocos (`classificacao.depende_de_blocos`), com desempate por criticidade e depois importância. Blocos já validados (4 e 3) ficam na frente só por estarem prontos.
+
+## Fila de blocos classificada
+| Ordem | Bloco | Prioridade | Criticidade | Importância | Depende de blocos | Por quê | Ação agora |
+|---|---|---|---|---|---|---|---|
+| 1 | `B4-GOVERNANCA-PRIVACIDADE` | P3 | BAIXA | MEDIA | - | validado (E88); resta so PEND-09, decisao dele sem dano imediato | manutencao: decisao dele no PEND-09 |
+| 2 | `B3-FONTE-EDITAL` | P3 | BAIXA | ALTA | - | validado (E87); a continuacao esta no B7 (canonico e alerta) | nenhuma |
+| 3 | `B6-HIGIENE-BOOTSTRAP` | P0 | CRITICA | ALTA | - | o WORKFLOW esta a cerca de 900 bytes do limite do START: o proximo item novo quebra o teste e a abertura de qualquer lote; PENDENCIAS (39 KB), ROADMAP (57 KB) e HANDOFF (51 KB) crescem sem teto | livre: AUD-01 e o proximo item da fila |
+| 4 | `B5-QUALIDADE-ADVERSARIAL` | P0 | CRITICA | ALTA | B6-HIGIENE-BOOTSTRAP | os gates nao tem chamador (E71 0 PASS) e a auditoria G5.2 achou lacunas reais (C24, verificadores, ordem do plano): o Tutor pode entregar efeito ou afirmacao sem barreira testada | livre: AUD-05 a AUD-07; a ligacao do PEND-01 espera o ato dele (acao do entrada) |
+| 5 | `B2-CICLO-REAL` | P0 | CRITICA | MAXIMA | B5-QUALIDADE-ADVERSARIAL | e o proposito do produto e a prova objetiva e em 17/01/2027 (47 dias em 01/12/2026) com CURRENT em E0 e zero resultados; a dependencia do B5 e proposta minha, a aprovar (gates ligados antes de dado pessoal real) | P11 nao espera ninguem (so leitura do TEC); P12 e decisao dele; AUD-10 e AUD-11 |
+| 6 | `B7-EDITAL-CANONICO` | P1 | ALTA | ALTA | - | o canonico do repositorio (47 paginas) nao incorpora a retificacao 168 e o consolidado oficial (50 paginas, hash 9cc5b39e) existe; o defeito de datas do Anexo II persiste na fonte oficial; prova em 17/01/2027 | livre: AUD-15 (vigia); AUD-12 e AUD-14 sao decisao e ato dele |
+| 7 | `B8-HOOKS-SESSAO` | P2 | MEDIA | ALTA | - | regra permanente dele de provar todos os hooks; a pasta oscila, o plano B some em container novo e o clone do entrada falta; o bloqueio do Stop nao foi observado | livre: AUD-16 |
+| 8 | `B1-PONTE` | P2 | MEDIA | MEDIA | B2-CICLO-REAL | n=1 na ponte Tutor-Zapia-Gemini-Coach; limiares e rotulos dependem dele; nao bloqueia o estudo manual | bloqueado: atos dele (PP-01, PP-05, PP-06, limiares) |
+
+**Observação sobre a ordem:** o B2 (ciclo real) tem a maior importância (MAXIMA), mas fica depois do B5 porque a dependência proposta é que os gates estejam ligados antes de dado pessoal real. **Essa dependência é minha, não dele**; se ele a recusar, o B2 passa à frente do B5 e do B6. O ato P11 (só leitura do TEC) não espera ninguém.
+
+## Itens planejados por bloco
+
+### B6-HIGIENE-BOOTSTRAP (ordem 3, P0)
+| Item | Criticidade | Importância | Depende de | Bloqueio | Origem (achado da auditoria) |
+|---|---|---|---|---|---|
+| **AUD-01** Folga do START: arquivar campos e itens feitos do WORKFLOW sem subir o limite (decisao dele de 01/12/2026); abre o lote promovendo os itens planejados que couberem | CRITICA | ALTA | - | livre | auditoria: WORKFLOW a cerca de 90 bytes do guard de folga (teste do E92) e 900 do limite do START |
+| **AUD-02** Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05) | ALTA | ALTA | AUD-01 | livre | auditoria: START de engenharia le cerca de 223 KB; PENDENCIAS sem teto |
+| **AUD-03** Corrigir textos e contagens velhos (SIM-04, SIM-05, E100 fonte do horario, nota RM-06 102 IDs x E71 27 cenarios, 34 testes do runner) e travar por teste | MEDIA | MEDIA | AUD-01 | livre | auditoria: documentos desatualizados e contagens divergentes |
+| **AUD-04** Inventario das 108 branches remotas e da issue 75 (o verifica_token.sh depende dela); apagar ou fechar so com decisao dele | BAIXA | BAIXA | AUD-01 | decisao dele (acao destrutiva) | auditoria: SIM-09 concluido mas 108 branches e issue 75 aberta |
+
+### B5-QUALIDADE-ADVERSARIAL (ordem 4, P0)
+| Item | Criticidade | Importância | Depende de | Bloqueio | Origem (achado da auditoria) |
+|---|---|---|---|---|---|
+| **AUD-05** Testes e correcoes dos achados 1, 2, 3 e 5 em gates_entrada (limite que ignora campos de comando, verificadores vazio, plano posterior ou futuro ou igual a leitura, chaves como texto) | CRITICA | ALTA | AUD-01 | livre | E102 achados 1, 2, 3 e 5 |
+| **AUD-06** Harness de mutacao reproduzivel no repositorio e guard de chamador que enxergue ligacao por contexto | ALTA | MEDIA | AUD-05 | livre | E102 achado 6: mutantes sem script e guard so por import |
+| **AUD-07** Contrato dos segredos do Corretor (nomes, 64 hex, bytes.fromhex) em documento e cadastra_chaves_corretor.sh versionado com teste | ALTA | ALTA | AUD-01 | livre | auditoria: nomes so em PENDENCIAS e script so no Termux dele |
+| **AUD-08** Decisao dele: regra uniforme de validacao de bloco (B5 como o B4, ou so com tudo fechado) | MEDIA | MEDIA | - | decisao dele | auditoria: B4 validado com PEND-09 aberto, B5 mantido executado |
+| **AUD-09** Decisao dele sobre o achado 4: aceitar o limite do texto livre falso ou exigir alegacao estruturada | MEDIA | ALTA | - | decisao dele | E102 achado 4 |
+
+### B2-CICLO-REAL (ordem 5, P0)
+| Item | Criticidade | Importância | Depende de | Bloqueio | Origem (achado da auditoria) |
+|---|---|---|---|---|---|
+| **AUD-10** Caminho minimo do estudo ate 17/01/2027 (47 dias em 01/12): decisao dele sobre estudar em modo manual consentido enquanto a ponte nao liga, com P11 como primeiro passo | CRITICA | MAXIMA | - | decisao dele | auditoria: prova em 17/01/2027, CURRENT em E0, zero resultados |
+| **AUD-11** P9: confirmar a validade dos tokens e a proxima renovacao (aviso 04/12, vencimento 18/12) antes de qualquer janela | ALTA | ALTA | - | ato dele | auditoria: P9 consta feito, mas o bloqueio do ZAPIA-LIGAR e o roteiro P9 falam em nova renovacao |
+
+### B7-EDITAL-CANONICO (ordem 6, P1)
+| Item | Criticidade | Importância | Depende de | Bloqueio | Origem (achado da auditoria) |
+|---|---|---|---|---|---|
+| **AUD-15** Vigia do edital ate a prova: incluir o Edital 171 e atos novos no monitor (provas em 17/01/2027) | ALTA | ALTA | AUD-01 | livre | auditoria: o monitor so conhece 3 itens da listagem da FAPEC |
+| **AUD-12** Decisao dele: adotar o consolidado oficial (50 paginas, 9cc5b39e) como novo canonico | ALTA | ALTA | - | decisao dele | auditoria: canonico sem a retificacao 168 |
+| **AUD-13** Migracao do canonico (se adotado): versao nova imutavel, reindexar chunks e indices, mover o alerta da p. 13 para a p. 14, busca sem aviso obsoleto | ALTA | ALTA | AUD-12 | livre | auditoria: consolidado tem 3 paginas a mais e o alerta mudou de pagina |
+| **AUD-14** Conferencia dele no DOU e no Boletim Oficial; o alerta so fecha com publicacao oficial | MEDIA | MEDIA | - | ato dele (DOU inacessivel pelo proxy da sessao) | E93: DOU nao lido e Boletim so na pagina inicial |
+
+### B8-HOOKS-SESSAO (ordem 7, P2)
+| Item | Criticidade | Importância | Depende de | Bloqueio | Origem (achado da auditoria) |
+|---|---|---|---|---|---|
+| **AUD-16** Preparo de sessao: conferir pasta de trabalho, plano B e clone do entrada no inicio e avisar o que falta | MEDIA | ALTA | AUD-01 | livre | E94 lacunas 1 a 3 |
+| **AUD-17** Guard arma tambem antes do limite e teste sintetico do bloqueio do Stop; observar o hook de perguntas sem pedido | MEDIA | MEDIA | AUD-16 | observacao no claude real depende do uso | E94: bloqueio do Stop e perguntas sem pedido nao observados; guard arma por prompt |
+
+## Itens que já estavam na fila e seguem nos blocos
+`PEND-01`, `PEND-05` e `PEND-08` (B5); `PJ`, `RT`, `CM`, `ZAPIA-LIGAR`, `S22-PROVA-MIN`, `PP-07`, `PP-08`, `PP-09` (B2); `PONTE-PROVA`, `PP-01`, `PP-05`, `PP-06`, `PP-12`, `PEND-07` (B1); `PEND-09` (B4). Nada mudou neles; os atos dele estão em `docs/governanca/E98_ROTEIRO_UNICO_ATOS_DELE.md`.
+
+## Cobertura: cada achado da auditoria tem destino
+| Achado | Destino |
+|---|---|
+| Validação de bloco com regra desigual (B4 validado com PEND-09 aberto; B5 mantido executado) | AUD-08 |
+| Canônico do edital sem a retificação nº 168; consolidado oficial existe | AUD-12 e AUD-13 |
+| ALERTA-DOC-01 persiste na fonte oficial; DOU e Boletim não lidos | AUD-14 |
+| P9 consta feito, mas há nova renovação (aviso 04/12, vencimento 18/12) | AUD-11 |
+| PEND-08 e PEND-09 (decisões dele) | PEND-08 e PEND-09 (já na fila) |
+| Prova em 17/01/2027 e CURRENT em E0 com zero resultados | AUD-10 (e P11, P12 já na fila) |
+| WORKFLOW a cerca de 90 bytes do guard | AUD-01 |
+| ROADMAP 57 KB, HANDOFF 51 KB, PENDENCIAS 39 KB sem teto; START de engenharia de cerca de 223 KB | AUD-02 |
+| 108 branches remotas e issue 75 aberta (o verifica_token depende dela) | AUD-04 |
+| Texto velho no SIM-04 e SIM-05; E100 com decisão já tomada; RM-06 (102 IDs) x E71 (27 cenários); runner com 34 testes | AUD-03 |
+| Nomes e formato dos segredos do Corretor só em PENDENCIAS; script só no Termux | AUD-07 |
+| Achados 1, 2, 3 e 5 da reauditoria (limite de tamanho, verificadores vazio, ordem do plano, chaves como texto) | AUD-05 |
+| Achado 4 (texto livre falso) | AUD-09 |
+| Mutantes sem harness reproduzível; guard de chamador só por import | AUD-06 |
+| Hooks: bloqueio do Stop, perguntas sem pedido e plano B não observados; guard arma por prompt | AUD-17 |
+| Pasta de trabalho oscila; plano B some em container novo; clone do entrada ausente | AUD-16 |
+| Edital nº 171 e atos novos fora do monitor | AUD-15 |
+| Auditor humano ou de outra família (G5.2 aceito por ele como segunda leitura) | PEND-05 (já na fila, segue aberto) |
+
+## Limites
+Criticidade, importância e a dependência B2 depende de B5 são **julgamento meu** por leitura do repositório, não medida; o prazo de 17/01/2027 vem do Anexo II do consolidado oficial (p. 14), com o defeito de datas já registrado. Os tamanhos de arquivo são de 01/12/2026. Os itens planejados não têm entrega nem teste próprio ainda; as entregas citadas nos três itens de abertura (E103 a E105) **não existem**.
