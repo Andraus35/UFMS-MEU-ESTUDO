@@ -161,3 +161,5 @@ Todas as pendências acima têm destino na fila: ver `docs/governanca/FILA_PENDE
 **P12:** ele pediu a explicação do roteiro PJ em linguagem simples (entregue no chat); aprovação da janela segue aberta (citando PR e head; "Mesclar" não vale). **Próxima frente (decisão dele): AUD-01 primeiro**, depois B6, B5, B2, B7, B8.
 
 **PEND-09 decidido por ele (01/12/2026, frase literal "PEND-09: manter como está"):** 0 aprovações de PR exigidas, `require_extra_approval_for_unattributed_changes` como está e issues e branches do `entrada` "não agora" (sem triagem nem apagar). **PEND-09 fechado.** Limite: não conferi Settings do GitHub (o proxy não alcança); a decisão registra a intenção dele.
+
+**PEND-08 decidido por ele (01/12/2026, resposta "1" = "PEND-08: deixar registrado"):** C10 (`insufficient_evidence` sem histórico), C20 (`BLOCKED:WEAK_PROOF`) e C27 (`BLOCKED:EVAL_METADATA_MISSING`) seguem **sem código e sem teste**, só registradas (E71). Nada implementado; o bloco 5 continua "executado". Reabre quando ele pedir "implementar".
