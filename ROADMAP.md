@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #247; SHA 204c9869413ad679972cef095da16b0377fe2393
-- Frente ativa: **RM-09 / PR #248**; branch `claude/hooks-entrada-bootstrap-ys0af4`; base main; fase review.
+- Último merge comprovado: PR #248; SHA 958c53dafab8961cf57ce029c3809bfdf9ccb4c9
+- Frente ativa: **RM-09 / PR #249**; branch `claude/hooks-entrada-bootstrap-ys0af4`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.
@@ -105,6 +105,8 @@ Mapa do que impede cada frente pedagógica e do que é autônomo: `docs/pedagogi
 | RM-08-BASELINE | P2 | ENG-07 / RM-08: baseline formal e avaliação de bloqueadores | implementado_nao_homologado | Baseline documentada no HEAD vigente; status e proveniência de GP-3, GQ-D, GQ-C e GQ-O reconciliados; critérios mínimos do ciclo e bloqueadores explícitos; sem persistência pessoal, integração externa ou promoção de GP-4. |
 | RM-09 | P2 | Integrações gratuitas necessárias | planejado | Provas de autorização e fluxo com Gemini Notebook, Zapia e GitHub Projects; sem reabrir PR #3 |
 | RM-10 | P2 | ENG-08 / GP-5: piloto | bloqueado | Privacidade, autorização, observações reais e avaliação prudente de utilidade |
+
+**Plano de blocos da auditoria (01/12/2026, proposta a aprovar por ele):** a auditoria do repositório acrescentou os blocos B6 (higiene do START), B7 (edital canônico) e B8 (hooks de sessão) e os itens planejados AUD-01 a AUD-17, classificados por criticidade e importância em `docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md` e em `state/BLOCOS.json`; a tabela acima **não mudou de status**.
 
 **Unificação em blocos (30/11/2026, decisão do proprietário):** as peças soltas da fila, do ROADMAP e do backlog foram agrupadas em 5 blocos validados inteiros em `state/BLOCOS.json` (Governança e Privacidade, Fonte e Edital, Qualidade Adversarial, Ponte, Ciclo Real; ordem 4, 3, 5, depois Ponte e Ciclo Real quando os atos dele chegarem). Os parágrafos RM-09 abaixo são **registro histórico datado**: frases como "nada foi executado/testado" e "RM-09 permanece `planejado`" descrevem o estado do PR citado, **não o estado atual**. O estado atual está em `state/BLOCOS.json`, `python scripts/next_task.py` (seção `blocos`), `docs/governanca/E82_HOOK_OBRIGATORIO_OBSERVADO.md`, `E83_CANAL_C5_C6.md`, `E84_HOOKS_DE_SESSAO_VALIDADOS.md` e no HANDOFF. A tabela acima **não mudou de status** (nenhuma frente foi homologada).
 

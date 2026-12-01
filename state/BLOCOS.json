@@ -5,11 +5,14 @@
   "ordem_aprovada": [
     "B4-GOVERNANCA-PRIVACIDADE",
     "B3-FONTE-EDITAL",
-    "B5-QUALIDADE-ADVERSARIAL",
     "B1-PONTE",
-    "B2-CICLO-REAL"
+    "B6-HIGIENE-BOOTSTRAP",
+    "B5-QUALIDADE-ADVERSARIAL",
+    "B2-CICLO-REAL",
+    "B7-EDITAL-CANONICO",
+    "B8-HOOKS-SESSAO"
   ],
-  "ordem_nota": "Decisao dele (30/11/2026): blocos 4, 3 e 5 primeiro; Ponte (1) e Ciclo Real (2) avancam quando os atos e as decisoes dele chegarem (roteiro unico dos atos depois do bloco 4).",
+  "ordem_nota": "Decisao dele de 01/12/2026: a ponte (B1) passa a prioridade e vem logo depois dos blocos validados; os demais seguem a ordem topologica por dependencia, com desempate por criticidade e importancia (proposta minha, a aprovar): B6, B5, B2, B7, B8. Depois da ponte voltamos a esses blocos. Criterios em docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md.",
   "blocos": [
     {
       "id": "B4-GOVERNANCA-PRIVACIDADE",
@@ -35,7 +38,15 @@
       "validacao": "docs/governanca/E88_BLOCO_GOVERNANCA_VALIDADO.md",
       "depende_de_atos_dele": [
         "PP-16: acesso as configuracoes do repositorio"
-      ]
+      ],
+      "classificacao": {
+        "prioridade": "P3",
+        "criticidade": "BAIXA",
+        "importancia": "MEDIA",
+        "depende_de_blocos": [],
+        "justificativa": "validado (E88); resta so PEND-09, decisao dele sem dano imediato",
+        "acao_agora": "manutencao: decisao dele no PEND-09"
+      }
     },
     {
       "id": "B3-FONTE-EDITAL",
@@ -59,34 +70,19 @@
       "validacao": "docs/governanca/E87_BLOCO_FONTE_EDITAL_VALIDADO.md",
       "depende_de_atos_dele": [
         "PP-15: disparo autorizado em 30/11 (feito, E75)"
-      ]
-    },
-    {
-      "id": "B5-QUALIDADE-ADVERSARIAL",
-      "ordem": 3,
-      "titulo": "Qualidade adversarial ponta a ponta (RM-06 e RM-07)",
-      "roadmap": [
-        "RM-06",
-        "RM-07"
       ],
-      "itens": [
-        "PP-10",
-        "PEND-01",
-        "PEND-05",
-        "PEND-08"
-      ],
-      "gate": [
-        "G5.1: cada cenario marcado PASS tem teste canonico ponta a ponta e evidencia (um teste unitario correlato leva so a PARTIAL, nunca a PASS); o relatorio publica quantos PASS, PARTIAL e sem teste, sem meta numerica inventada",
-        "G5.2: reauditoria independente do RM-07 (tipo X): sem auditor externo o bloco fica 'executado', nao 'validado'"
-      ],
-      "validacao": "docs/governanca/E89_BLOCO_QUALIDADE_ADVERSARIAL_VALIDADO.md",
-      "depende_de_atos_dele": [
-        "G5.2: auditor independente"
-      ]
+      "classificacao": {
+        "prioridade": "P3",
+        "criticidade": "BAIXA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [],
+        "justificativa": "validado (E87); a continuacao esta no B7 (canonico e alerta)",
+        "acao_agora": "nenhuma"
+      }
     },
     {
       "id": "B1-PONTE",
-      "ordem": 4,
+      "ordem": 3,
       "titulo": "Ponte agentes internos -> Zapia -> Gemini Notebook (gate C8 do E81)",
       "roadmap": [
         "RM-09"
@@ -110,11 +106,226 @@
         "PP-06: rotulos de 30 a 50 respostas",
         "PP-12: revogar o anexo do entrada, revisar termos e contrato do Tutor",
         "limiares de eficiencia"
+      ],
+      "classificacao": {
+        "prioridade": "P0",
+        "prioridade_por_decisao": true,
+        "criticidade": "MEDIA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [],
+        "justificativa": "DECISAO DELE de 01/12/2026: a ponte Agentes, Zapia e Gemini Notebook passa a prioridade (a classificacao por criterio era P2 MEDIA/MEDIA); a dependencia do B2 que eu tinha proposto cai. n=1 por prompt; PP-05 decidido: hook recorrente com guardas",
+        "acao_agora": "livre: PTE-01 (guardas do hook recorrente) e PTE-04 (causa da CONTA_ERRADA); PTE-02 e PTE-03 pedem ele"
+      },
+      "planejados": [
+        {
+          "id": "PTE-01",
+          "titulo": "Desenho e guardas do hook recorrente do PP-05 (limite de rodadas, parada por codigo, idempotencia, orcamento, horario do runner) com testes e contraprova",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [],
+          "origem": "decisao dele de 01/12/2026: PP-05 por hook recorrente"
+        },
+        {
+          "id": "PTE-02",
+          "titulo": "Limiares de eficiencia do C8 (tempo por comando, taxa de paradas, atos por rodada): proposta ancorada nas rodadas n1h e n1i, a aprovar por ele",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "aprovacao dele dos numeros propostos"
+          ],
+          "origem": "decisao dele de 01/12/2026: eu proponho, ele aprova"
+        },
+        {
+          "id": "PTE-03",
+          "titulo": "Material e explicacao simples da rotulagem do PP-06 (30 a 50 respostas pela rubrica do E59) e do PP-01",
+          "criticidade": "MEDIA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "ato dele (rotular)"
+          ],
+          "origem": "pedido dele de 01/12/2026: explicar o que e e por que"
+        },
+        {
+          "id": "PTE-04",
+          "titulo": "Causa da CONTA_ERRADA e da fonte sem citacao da n1i (a Zapia nao selecionou a conta do Notebook): diagnostico pelo canal de engenharia",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [],
+          "origem": "E83: 1 de 3 conferida na n1i, causa nao investigada"
+        }
+      ]
+    },
+    {
+      "id": "B6-HIGIENE-BOOTSTRAP",
+      "titulo": "Higiene do START e coerencia documental (auditoria de 01/12/2026)",
+      "roadmap": [
+        "RM-00"
+      ],
+      "itens": [],
+      "gate": [
+        "G6.1: o WORKFLOW ganha folga medida por teste sem subir o limite do START (decisao dele de 01/12/2026) e a regra de promover itens planejados so com folga",
+        "G6.2: teto por teste para PENDENCIAS_ABERTAS, ROADMAP e HANDOFF e leitura seletiva do START de engenharia (SIM-05)",
+        "G6.3: textos e contagens desatualizados (SIM-04, SIM-05, E100, RM-06 x E71, testes do runner) acusados por teste de coerencia, com contraprova"
+      ],
+      "validacao": "docs/governanca/E106_BLOCO_HIGIENE_BOOTSTRAP_VALIDADO.md",
+      "depende_de_atos_dele": [
+        "AUD-04: apagar branches remotas e fechar a issue 75 so por decisao dele"
+      ],
+      "classificacao": {
+        "prioridade": "P0",
+        "criticidade": "CRITICA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [],
+        "justificativa": "o WORKFLOW esta a cerca de 900 bytes do limite do START: o proximo item novo quebra o teste e a abertura de qualquer lote; PENDENCIAS (39 KB), ROADMAP (57 KB) e HANDOFF (51 KB) crescem sem teto",
+        "acao_agora": "livre: AUD-01 e o proximo item da fila"
+      },
+      "planejados": [
+        {
+          "id": "AUD-01",
+          "titulo": "Folga do START: arquivar campos e itens feitos do WORKFLOW sem subir o limite (decisao dele de 01/12/2026); abre o lote promovendo os itens planejados que couberem",
+          "criticidade": "CRITICA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [],
+          "origem": "auditoria: WORKFLOW a cerca de 90 bytes do guard de folga (teste do E92) e 900 do limite do START",
+          "entrega": "docs/governanca/E103_FOLGA_DO_START_WORKFLOW.md"
+        },
+        {
+          "id": "AUD-02",
+          "titulo": "Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05)",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [
+            "AUD-01"
+          ],
+          "bloqueio": [],
+          "origem": "auditoria: START de engenharia le cerca de 223 KB; PENDENCIAS sem teto"
+        },
+        {
+          "id": "AUD-03",
+          "titulo": "Corrigir textos e contagens velhos (SIM-04, SIM-05, E100 fonte do horario, nota RM-06 102 IDs x E71 27 cenarios, 34 testes do runner) e travar por teste",
+          "criticidade": "MEDIA",
+          "importancia": "MEDIA",
+          "depende_de": [
+            "AUD-01"
+          ],
+          "bloqueio": [],
+          "origem": "auditoria: documentos desatualizados e contagens divergentes"
+        },
+        {
+          "id": "AUD-04",
+          "titulo": "Inventario das 108 branches remotas e da issue 75 (o verifica_token.sh depende dela); apagar ou fechar so com decisao dele",
+          "criticidade": "BAIXA",
+          "importancia": "BAIXA",
+          "depende_de": [
+            "AUD-01"
+          ],
+          "bloqueio": [
+            "decisao dele (acao destrutiva)"
+          ],
+          "origem": "auditoria: SIM-09 concluido mas 108 branches e issue 75 aberta"
+        }
+      ],
+      "ordem": 4
+    },
+    {
+      "id": "B5-QUALIDADE-ADVERSARIAL",
+      "ordem": 5,
+      "titulo": "Qualidade adversarial ponta a ponta (RM-06 e RM-07)",
+      "roadmap": [
+        "RM-06",
+        "RM-07"
+      ],
+      "itens": [
+        "PP-10",
+        "PEND-01",
+        "PEND-05",
+        "PEND-08"
+      ],
+      "gate": [
+        "G5.1: cada cenario marcado PASS tem teste canonico ponta a ponta e evidencia (um teste unitario correlato leva so a PARTIAL, nunca a PASS); o relatorio publica quantos PASS, PARTIAL e sem teste, sem meta numerica inventada",
+        "G5.2: reauditoria independente do RM-07 (tipo X): sem auditor externo o bloco fica 'executado', nao 'validado'",
+        "G5.3: os achados 1, 2, 3 e 5 da reauditoria (E102) viram testes que falham antes da correcao e passam depois, e os numeros de mutantes ficam reproduzivel por script"
+      ],
+      "validacao": "docs/governanca/E89_BLOCO_QUALIDADE_ADVERSARIAL_VALIDADO.md",
+      "depende_de_atos_dele": [
+        "G5.2: auditor independente"
+      ],
+      "classificacao": {
+        "prioridade": "P0",
+        "criticidade": "CRITICA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [
+          "B6-HIGIENE-BOOTSTRAP"
+        ],
+        "justificativa": "os gates nao tem chamador (E71 0 PASS) e a auditoria G5.2 achou lacunas reais (C24, verificadores, ordem do plano): o Tutor pode entregar efeito ou afirmacao sem barreira testada",
+        "acao_agora": "livre: AUD-05 a AUD-07; a ligacao do PEND-01 espera o ato dele (acao do entrada)"
+      },
+      "planejados": [
+        {
+          "id": "AUD-05",
+          "titulo": "Testes e correcoes dos achados 1, 2, 3 e 5 em gates_entrada (limite que ignora campos de comando, verificadores vazio, plano posterior ou futuro ou igual a leitura, chaves como texto)",
+          "criticidade": "CRITICA",
+          "importancia": "ALTA",
+          "depende_de": [
+            "AUD-01"
+          ],
+          "bloqueio": [],
+          "origem": "E102 achados 1, 2, 3 e 5"
+        },
+        {
+          "id": "AUD-06",
+          "titulo": "Harness de mutacao reproduzivel no repositorio e guard de chamador que enxergue ligacao por contexto",
+          "criticidade": "ALTA",
+          "importancia": "MEDIA",
+          "depende_de": [
+            "AUD-05"
+          ],
+          "bloqueio": [],
+          "origem": "E102 achado 6: mutantes sem script e guard so por import"
+        },
+        {
+          "id": "AUD-07",
+          "titulo": "Contrato dos segredos do Corretor (nomes, 64 hex, bytes.fromhex) em documento e cadastra_chaves_corretor.sh versionado com teste",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [
+            "AUD-01"
+          ],
+          "bloqueio": [],
+          "origem": "auditoria: nomes so em PENDENCIAS e script so no Termux dele"
+        },
+        {
+          "id": "AUD-08",
+          "titulo": "Decisao dele: regra uniforme de validacao de bloco (B5 como o B4, ou so com tudo fechado)",
+          "criticidade": "MEDIA",
+          "importancia": "MEDIA",
+          "depende_de": [],
+          "bloqueio": [
+            "decisao dele"
+          ],
+          "origem": "auditoria: B4 validado com PEND-09 aberto, B5 mantido executado"
+        },
+        {
+          "id": "AUD-09",
+          "titulo": "Decisao dele sobre o achado 4: aceitar o limite do texto livre falso ou exigir alegacao estruturada",
+          "criticidade": "MEDIA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "decisao dele"
+          ],
+          "origem": "E102 achado 4"
+        }
       ]
     },
     {
       "id": "B2-CICLO-REAL",
-      "ordem": 5,
+      "ordem": 6,
       "titulo": "Ciclo real de estudo com dados consentidos (RM-02 a RM-05, RM-08, RM-10)",
       "roadmap": [
         "RM-02",
@@ -138,7 +349,8 @@
         "G2.1: janela do piloto (PJ) aprovada por ele citando PR e head e depois fechada; o atalho Mesclar nao vale",
         "G2.2: leitura real do desempenho no TEC (PP-07) e no Qconcursos (PP-08), so leitura, sem gravar; resultado individual nunca vai ao repositorio publico",
         "G2.3: ciclo F1 a F8 com um resultado real consentido e readback (PP-09), mais a prova minima da S22 e o controle de mudanca dos contratos (CM)",
-        "G2.4: RM-02 a RM-05, RM-08 e RM-10 so podem sair de 'implementado_nao_homologado' ou 'bloqueado' com a evidencia real deste ciclo"
+        "G2.4: RM-02 a RM-05, RM-08 e RM-10 so podem sair de 'implementado_nao_homologado' ou 'bloqueado' com a evidencia real deste ciclo",
+        "G2.x: o caminho minimo do estudo ate a prova esta decidido por ele e registrado, e a validade dos tokens esta confirmada antes de qualquer janela"
       ],
       "validacao": "docs/governanca/E86_BLOCO_CICLO_REAL_VALIDADO.md",
       "depende_de_atos_dele": [
@@ -147,7 +359,167 @@
         "resultado real consentido",
         "pedido expresso 'Criar a tarefa S22' e um horario",
         "CM: identidade propria do agente e CODEOWNERS"
+      ],
+      "classificacao": {
+        "prioridade": "P0",
+        "criticidade": "CRITICA",
+        "importancia": "MAXIMA",
+        "depende_de_blocos": [
+          "B5-QUALIDADE-ADVERSARIAL"
+        ],
+        "justificativa": "e o proposito do produto e a prova objetiva e em 17/01/2027 (47 dias em 01/12/2026) com CURRENT em E0 e zero resultados; a dependencia do B5 e proposta minha, a aprovar (gates ligados antes de dado pessoal real)",
+        "acao_agora": "P11 nao espera ninguem (so leitura do TEC); P12 e decisao dele; AUD-10 e AUD-11"
+      },
+      "planejados": [
+        {
+          "id": "AUD-10",
+          "titulo": "Caminho minimo do estudo ate 17/01/2027 (47 dias em 01/12): decisao dele sobre estudar em modo manual consentido enquanto a ponte nao liga, com P11 como primeiro passo",
+          "criticidade": "CRITICA",
+          "importancia": "MAXIMA",
+          "depende_de": [],
+          "bloqueio": [
+            "decisao dele"
+          ],
+          "origem": "auditoria: prova em 17/01/2027, CURRENT em E0, zero resultados"
+        },
+        {
+          "id": "AUD-11",
+          "titulo": "P9: confirmar a validade dos tokens e a proxima renovacao (aviso 04/12, vencimento 18/12) antes de qualquer janela",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "ato dele"
+          ],
+          "origem": "auditoria: P9 consta feito, mas o bloqueio do ZAPIA-LIGAR e o roteiro P9 falam em nova renovacao"
+        }
       ]
+    },
+    {
+      "id": "B7-EDITAL-CANONICO",
+      "titulo": "Edital canonico, retificacoes e vigia ate a prova (RM-01)",
+      "roadmap": [
+        "RM-01"
+      ],
+      "itens": [],
+      "gate": [
+        "G7.1: a decisao dele sobre adotar o consolidado oficial como novo canonico esta registrada com a fonte, o hash e a pagina",
+        "G7.2: se adotado, a busca, os chunks e os indices ficam coerentes com a versao adotada, com contraprova de que o texto antigo nao e citado",
+        "G7.3: o ALERTA-DOC-01 so fecha com publicacao oficial identificada, e o vigia cobre os atos novos ate a prova"
+      ],
+      "validacao": "docs/governanca/E107_BLOCO_EDITAL_CANONICO_VALIDADO.md",
+      "depende_de_atos_dele": [
+        "AUD-12: adotar ou nao o consolidado oficial como canonico",
+        "AUD-14: conferir DOU e Boletim"
+      ],
+      "classificacao": {
+        "prioridade": "P1",
+        "criticidade": "ALTA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [],
+        "justificativa": "o canonico do repositorio (47 paginas) nao incorpora a retificacao 168 e o consolidado oficial (50 paginas, hash 9cc5b39e) existe; o defeito de datas do Anexo II persiste na fonte oficial; prova em 17/01/2027",
+        "acao_agora": "livre: AUD-15 (vigia); AUD-12 e AUD-14 sao decisao e ato dele"
+      },
+      "planejados": [
+        {
+          "id": "AUD-15",
+          "titulo": "Vigia do edital ate a prova: incluir o Edital 171 e atos novos no monitor (provas em 17/01/2027)",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [
+            "AUD-01"
+          ],
+          "bloqueio": [],
+          "origem": "auditoria: o monitor so conhece 3 itens da listagem da FAPEC",
+          "entrega": "docs/governanca/E104_VIGIA_EDITAL_ATE_A_PROVA.md"
+        },
+        {
+          "id": "AUD-12",
+          "titulo": "Decisao dele: adotar o consolidado oficial (50 paginas, 9cc5b39e) como novo canonico",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "decisao dele"
+          ],
+          "origem": "auditoria: canonico sem a retificacao 168"
+        },
+        {
+          "id": "AUD-13",
+          "titulo": "Migracao do canonico (se adotado): versao nova imutavel, reindexar chunks e indices, mover o alerta da p. 13 para a p. 14, busca sem aviso obsoleto",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [
+            "AUD-12"
+          ],
+          "bloqueio": [],
+          "origem": "auditoria: consolidado tem 3 paginas a mais e o alerta mudou de pagina"
+        },
+        {
+          "id": "AUD-14",
+          "titulo": "Conferencia dele no DOU e no Boletim Oficial; o alerta so fecha com publicacao oficial",
+          "criticidade": "MEDIA",
+          "importancia": "MEDIA",
+          "depende_de": [],
+          "bloqueio": [
+            "ato dele (DOU inacessivel pelo proxy da sessao)"
+          ],
+          "origem": "E93: DOU nao lido e Boletim so na pagina inicial"
+        }
+      ],
+      "ordem": 7
+    },
+    {
+      "id": "B8-HOOKS-SESSAO",
+      "titulo": "Hooks e preparo de sessao (E94)",
+      "roadmap": [
+        "RM-00"
+      ],
+      "itens": [],
+      "gate": [
+        "G8.1: o inicio de sessao confere pasta de trabalho, plano B e clone do entrada e avisa o que falta, com contraprova",
+        "G8.2: o bloqueio do Stop pelo guard tem teste sintetico e o que nao foi observado no claude real fica declarado"
+      ],
+      "validacao": "docs/governanca/E108_BLOCO_HOOKS_SESSAO_VALIDADO.md",
+      "depende_de_atos_dele": [],
+      "classificacao": {
+        "prioridade": "P2",
+        "criticidade": "MEDIA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [],
+        "justificativa": "regra permanente dele de provar todos os hooks; a pasta oscila, o plano B some em container novo e o clone do entrada falta; o bloqueio do Stop nao foi observado",
+        "acao_agora": "livre: AUD-16"
+      },
+      "planejados": [
+        {
+          "id": "AUD-16",
+          "titulo": "Preparo de sessao: conferir pasta de trabalho, plano B e clone do entrada no inicio e avisar o que falta",
+          "criticidade": "MEDIA",
+          "importancia": "ALTA",
+          "depende_de": [
+            "AUD-01"
+          ],
+          "bloqueio": [],
+          "origem": "E94 lacunas 1 a 3",
+          "entrega": "docs/governanca/E105_PREPARO_DE_SESSAO.md"
+        },
+        {
+          "id": "AUD-17",
+          "titulo": "Guard arma tambem antes do limite e teste sintetico do bloqueio do Stop; observar o hook de perguntas sem pedido",
+          "criticidade": "MEDIA",
+          "importancia": "MEDIA",
+          "depende_de": [
+            "AUD-16"
+          ],
+          "bloqueio": [
+            "observacao no claude real depende do uso"
+          ],
+          "origem": "E94: bloqueio do Stop e perguntas sem pedido nao observados; guard arma por prompt"
+        }
+      ],
+      "ordem": 8
     }
-  ]
+  ],
+  "regra_de_promocao": "Itens em `planejados` ainda NAO estao em state/WORKFLOW.json: o WORKFLOW esta a cerca de 90 bytes do guard de folga (teste do E92, 62 KiB menos 800) e do limite do START, que nao sobe por decisao dele. O AUD-01 abre o proximo lote: primeiro arquiva o WORKFLOW (sem enfraquecer o guard), depois promove a work_queue os itens planejados que couberem, um bloco por vez. Um bloco so com `planejados` e aceito no plano, mas so vale como validado com todos os itens promovidos e entregues. Nunca promover item sem folga.",
+  "atualizacao_20261201": "Auditoria do repositorio de 01/12/2026: blocos B6, B7 e B8 novos, itens planejados AUD-02 a AUD-17 nos blocos, classificacao por criticidade e importancia. Sem limiar numerico inventado; a dependencia B2 depende de B5 e proposta. Decisao dele no mesmo dia: ponte em primeiro (B1), PP-05 por hook recorrente, limiares propostos por mim e aprovados por ele; planejados PTE-01 a PTE-04."
 }

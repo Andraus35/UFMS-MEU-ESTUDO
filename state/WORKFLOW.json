@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B3-FONTE-EDITAL-2: PEND-03 ALERTA-DOC-01 (Boletim e DOU) e bytes dos PDFs da FAPEC, so fonte oficial com pagina e trecho; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B4-HOOKS-AUDITORIA: PEND-06 hooks, registro G5.2 e plano de blocos da auditoria (B6 a B8); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "claude/hooks-entrada-bootstrap-ys0af4",
-    "pr_number": 248,
+    "pr_number": 249,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #247 integrado em main no merge commit 204c9869413ad679972cef095da16b0377fe2393. Frente única ativa: RM-09 (Lote B3-FONTE-EDITAL-2: PEND-03 ALERTA-DOC-01 (Boletim e DOU) e bytes dos PDFs da FAPEC, so fonte oficial com pagina e trecho; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/hooks-entrada-bootstrap-ys0af4, PR #248. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #248 integrado em main no merge commit 958c53dafab8961cf57ce029c3809bfdf9ccb4c9. Frente única ativa: RM-09 (Lote B4-HOOKS-AUDITORIA: registro da reauditoria G5.2 (relato do auditor como dado, aceita pelo proprietario como G5.2) e PEND-06 hooks de sessao; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/hooks-entrada-bootstrap-ys0af4, PR #249. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 247,
-    "merge_commit_sha": "204c9869413ad679972cef095da16b0377fe2393"
+    "pr_number": 248,
+    "merge_commit_sha": "958c53dafab8961cf57ce029c3809bfdf9ccb4c9"
   },
   "work_queue": [
     {
@@ -1419,7 +1419,7 @@
         "PP-04"
       ],
       "blocking_inputs": [
-        "decisao do proprietario: hook recorrente com guardas ou rodadas repetidas"
+        "decidido 01/12: hook recorrente; antes PTE-01 (guardas)"
       ],
       "optional_inputs": []
     },
