@@ -189,6 +189,29 @@ def agora_utc() -> datetime:
     return datetime.now(timezone.utc)
 
 
+def passo(entrada, ops: Operacoes, *, kit_dir: Path, root: Path = ROOT, agora=None, efetivar: bool = False) -> dict:
+    """UM passo do chamador: sincroniza o `entrada`, pergunta ao decisor e, só com `efetivar` e ordem EXECUTAR, executa UMA vez. Sem `efetivar` é ensaio (nenhum efeito além do `pull`)."""
+    ops.sincronizar(Path(entrada))
+    acao = decidir_proxima(entrada, agora or agora_utc(), root=root)
+    if acao.get("acao") != "EXECUTAR" or not efetivar:
+        return {"decisao": acao, "executado": False}
+    return {"decisao": acao, "executado": True, "resultado": executar(entrada, acao, ops, kit_dir=kit_dir, root=root)}
+
+
+def main(argv=None) -> int:
+    import argparse
+    import tempfile
+    p = argparse.ArgumentParser(description="PTE-06: um passo do chamador da amostra da ponte (ensaio por padrão).")
+    p.add_argument("--entrada", required=True, help="clone do repositório `entrada` (com permissão de escrita)")
+    p.add_argument("--efetivar", action="store_true", help="executa UMA ordem EXECUTAR (escreve no entrada, abre a issue N1X e espera a resposta); sem isto é só ensaio")
+    a = p.parse_args(argv)
+    with tempfile.TemporaryDirectory() as kit:
+        r = passo(Path(a.entrada), OperacoesReais(), kit_dir=Path(kit) / "kit", efetivar=a.efetivar)
+    print(json.dumps(r, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+
 class OperacoesReais(Operacoes):
     """Implementação com git e gh. O executor (`run`) e a espera (`dormir`) são injetados: os testes usam falsos. Sem credencial aqui: usa o que o ambiente já tem."""
 
@@ -235,3 +258,7 @@ class OperacoesReais(Operacoes):
 
     def sincronizar(self, entrada: Path) -> None:
         self._cmd(["git", "-C", str(entrada), "pull", "--ff-only"])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

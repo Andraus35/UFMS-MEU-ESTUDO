@@ -246,6 +246,44 @@ class ExecutarTest(unittest.TestCase):
         self.assertEqual(c.proximo_prefixo(self.e), "n1k")
 
 
+class PassoTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.e, self.kit = Path(self.tmp.name) / "entrada", Path(self.tmp.name) / "kit"
+        self.e.mkdir()
+        rodada(self.e, "n1j")
+
+    def test_ensaio_so_sincroniza_e_decide_sem_executar(self):
+        ops = OpsFalsa()
+        r = c.passo(self.e, ops, kit_dir=self.kit, agora=AGORA)
+        self.assertFalse(r["executado"])
+        self.assertEqual(r["decisao"]["acao"], "EXECUTAR")
+        self.assertEqual([x[0] for x in ops.chamadas], ["sincronizar"])
+        self.assertFalse((self.e / c.N1X / "n1k").exists())
+
+    def test_efetivar_executa_uma_vez_a_ordem_do_decisor(self):
+        ops = OpsFalsa()
+        with mock.patch.object(c.canal_n1x, "conferir_rodada", side_effect=lambda e, p: relatorio_ok(p, f"{p}-{r_prompt[0]}")) as _:
+            r_prompt = []
+            acao = c.decidir_proxima(self.e, AGORA)
+            r_prompt.append(acao["prompt"])
+            r = c.passo(self.e, ops, kit_dir=self.kit, agora=AGORA, efetivar=True)
+        self.assertTrue(r["executado"])
+        self.assertEqual(r["resultado"]["eng_id"], acao["eng_id"])
+        self.assertEqual([x[0] for x in ops.chamadas].count("abrir_issue"), 1)
+
+    def test_efetivar_nao_executa_quando_o_decisor_manda_esperar_ou_parar(self):
+        ops = OpsFalsa()
+        r = c.passo(self.e, ops, kit_dir=self.kit, agora=datetime(2026, 12, 1, 10, 4, tzinfo=timezone.utc), efetivar=True)  # 2 min depois da última: intervalo mínimo
+        self.assertFalse(r["executado"])
+        self.assertEqual(r["decisao"]["acao"], "ESPERAR")
+        self.assertEqual([x[0] for x in ops.chamadas], ["sincronizar"])
+        r = c.passo(self.e, ops, kit_dir=self.kit, agora=AGORA, root=Path(self.tmp.name), efetivar=True)  # sem limites aprovados
+        self.assertEqual(r["decisao"]["acao"], "PARAR")
+        self.assertFalse(r["executado"])
+
+
 class Resultado:
     def __init__(self, saida="", codigo=0):
         self.stdout, self.returncode = saida, codigo

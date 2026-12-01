@@ -2,100 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-01T00:32:09Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-02 — [P0 ALTA] Promover a retificacao 168 a verified_amendments.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "245",
-        "estado": "em_andamento",
-        "proximo": "PEND-02"
-      },
-      "respostas": [
-        "Fonte do horário do plano: primeira observação do runner",
-        "#245: mesclar o que está pronto e abrir lote próprio da ligação",
-        "Chaves do Corretor: ele gera e cadastra; eu entrego o roteiro (E100)",
-        "E71: 0 PASS até existir chamador real, rotulando prova e regra de processo"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T02:10:16Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #246) em 'em_andamento'; próximo item da fila: PEND-02.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "246",
-        "estado": "em_andamento",
-        "proximo": "PEND-02"
-      },
-      "respostas": [
-        "Merge do PR #245 no head 52d589f6: mesclar agora (feito, 18b6a675)",
-        "Limite do START: arquivar campos de itens feitos, sem mudar a política (o limite não sobe)",
-        "PEND-02: promover os 8 efeitos aprovados (E1 a E8) a verified_amendments",
-        "Ordem das frentes: PEND-02, depois PEND-04, PEND-03 e a ligação do PEND-01 quando as chaves existirem",
-        "Pasta de trabalho: seguir com o plano B e caminhos absolutos"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T02:32:39Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #246) em 'em_andamento'; próximo item da fila: PEND-04 — [P1 ALTA] Roteiro unico dos atos dele.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "246",
-        "estado": "em_andamento",
-        "proximo": "PEND-04"
-      },
-      "respostas": [
-        "PEND-02 entregue (E92): retificação nº 168 adotada; ALERTA-DOC-01 segue aberto"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T08:14:46Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #247) em 'em_andamento'; próximo item da fila: PEND-04 — [P1 ALTA] Roteiro unico dos atos dele.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "247",
-        "estado": "em_andamento",
-        "proximo": "PEND-04"
-      },
-      "respostas": [
-        "Sessão/plano B: Autorizar plano B --apply",
-        "Próxima frente: PEND-04",
-        "Atos a destravar: Chaves do Corretor (PEND-01), Auditor do G5.2 (PEND-05), PEND-08 / PEND-09",
-        "Limite START: Arquivar campos"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T10:35:10Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #248) em 'em_andamento'; próximo item da fila: PEND-03 — [P1 ALTA] ALERTA-DOC-01 (Boletim e DOU) e bytes oficiais dos PDFs da FAPEC.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "248",
-        "estado": "em_andamento",
-        "proximo": "PEND-03"
-      },
-      "respostas": [
-        "PEND-03: Começar",
-        "Pasta: Seguir com caminhos absolutos",
-        "Auditoria: Rodar em primeiro plano",
-        "Atos: Chaves do Corretor, Auditor do G5.2, P11 / P12"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T12:02:31Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #249) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "249",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "G5.2: Aceitar como G5.2 (relatório do auditor, mesma família)",
-        "Próximo lote: Registro da auditoria + PEND-06",
-        "Correções dos achados: No lote da ligação",
-        "Atos: Auditor humano/outra família, P11 e P12, Ação do entrada (E100)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-01T12:14:50Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #249) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -156,6 +62,106 @@
         "Hook: Eu derivo por código; arquitetura: ordem pelo orquestrador",
         "AUD-08: Validar com gates ok; AUD-09: Exigir alegação estruturada; AUD-12: Adotar o consolidado; AUD-10: Esperar a ponte",
         "PEND-08: Implementar com testes; PEND-09: Manter como está; AUD-04: Listar e propor"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T17:18:07Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "253",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "PTE-07: formato das rodadas reais n1k em diante: Alternar prompts isolados",
+        "Quem faz a 1a execucao real do chamador: Vc fara (o orquestrador, num lote proprio)",
+        "Merge do #252: Mesclar o #252 (head 684237bc)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T17:31:12Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "253",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Execucoes reais da amostra: Uma por vez, na sessao",
+        "Mudar prompt da fonte: Nao, manter a vigente",
+        "Colagem do hook: Depois de ~10 execucoes do chamador",
+        "Atos antigos dele: pediu instrucoes claras, objetivas e passo a passo de cada pendencia (entregues no E113)",
+        "Proxima frente apos o merge: Blocos B6, B5, B2, B7, B8",
+        "Autorrelato da Zapia com n pequeno: Aceitar e rotular B",
+        "Merge do #253: ele pede citando PR e head"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T18:57:01Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "253",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "P11 (leitura do TEC, so leitura): Autorizo agora",
+        "P12 (janela do piloto): Explicar o roteiro em linguagem simples",
+        "Sessao em /home/user sem AGENTS.md: Voce reabre em /home/user/UFMS-MEU-ESTUDO",
+        "Proxima frente apos o #253: Sim, AUD-01 primeiro"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T19:42:06Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "253",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Hook recorrente (PTE-05): Confirmo antecipar a colagem",
+        "Parada de ambiente nas execucoes: Pedir diagnostico a Zapia pelo canal (limite E79)",
+        "AUD-01 antes de mais rodadas: Sim, AUD-01 primeiro",
+        "PEND-05: Aceitar a G5.2 atual como definitiva (mesma familia, limite aceito)",
+        "Hook para sozinho na 1a parada de ambiente, falha grave ou pendente vencida: Sim, parar e avisar",
+        "Hook ativo so apos ler de volta o que a Zapia gravou: Sim",
+        "Pendencias antes da reabertura: PEND-09, ALERTA-DOC-01, PEND-08"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T19:42:06Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "253",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Criterio da prova da ponte: Manter o G4 aprovado",
+        "Paradas: Rodadas isoladas alternadas (PTE-07)",
+        "Execucoes nesta sessao: Ate 3, uma por vez"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T19:56:45Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "253",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Inscricao FAPEC (prazos 04/12 e 07/12): Ja inscrito e taxa paga/isento",
+        "ALERTA-DOC-01 apos pesquisa FAPEC e web: Manter aberto e avisar",
+        "Reabertura da sessao: Voce reabre em /home/user/UFMS-MEU-ESTUDO",
+        "Atos dele a seguir: Pedir merge do #253, P12, PEND-05, colagem do hook"
       ]
     }
   ]

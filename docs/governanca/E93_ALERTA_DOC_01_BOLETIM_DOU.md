@@ -26,3 +26,11 @@ Também: o PDF do edital original em `www.ufms.br/wp-content/uploads/2026/10/SEI
 
 ## Efeito e próximos passos
 `ALERTA-DOC-01` permanece `unresolved_source_inconsistency`; o Tutor continua a **avisar** o aluno. Se ele quiser fechar o alerta, é preciso a publicação oficial que declare a correção; o validador exige que a retificação o declare e que a revisão humana o cite. Opcional dele: conferir o Boletim e o DOU e os bytes dos três PDFs com a fonte oficial.
+
+## Acréscimo de 01/12/2026 (tarde): pesquisa na web e no site da FAPEC (pedido dele)
+- **Listagem da FAPEC** (`portal.concurso.fundacaofapec.org.br/edital/ver/22`, lida hoje, 5 itens): além dos 3 de antes, **dois editais de 01/12/2026**: **nº 174** e **nº 176**.
+- **Edital nº 174** (PDF `6a093ef2…1a1f.pdf`, 2 páginas, SHA-256 `0af4b7437091ac28ac61c4fa104ab9b1822e3235ada3a35889b8b0aa72a1136f`, SEI 6842564, assinado em 01/12/2026 14:09): retifica o **item 7 (PPIQ)** do 152: na alínea a), troca "e" por "ou" ("Documento de identificação civil... com indicação de pertencimento étnico; ~~e~~ ou"). **Não altera datas.**
+- **Edital nº 176** (PDF `039a259c…6dc1.pdf`, 257 páginas, SHA-256 `4c49eb09da933c662b1d61a190ae2641ddf27766d111615cf15c31202161e801`, SEI 6844252): resultado **definitivo das isenções**; **quem teve a isenção indeferida deve pagar a taxa até 07/12/2026**, senão é excluído. Busca de "cronograma", "recurso", "heteroidentifica", "11 e 12" e "10/02/2027": **sem ocorrência**. Só os termos foram buscados; as 257 páginas (listas com nomes de terceiros) **não foram lidas nem guardadas**.
+- **Inscrições:** 04/11/2026 08:00 a 04/12/2026 23:59 (página da FAPEC). A página **não mostra cronograma nem data de prova**.
+- **Web (buscador):** nenhuma retificação do 152/2026 além das da FAPEC; agregadores (ValorFinal) reproduzem a mesma anomalia do Anexo II (recurso 11 e 12/01/2027, resultado 10/02/2027), **terceiros, não confirmação**. Dois links do Boletim da UFMS (ids 577747 e 577726) eram de outros editais (fiscais 2025 e mestrado e doutorado 2026/1).
+- **Conclusão:** `ALERTA-DOC-01` **segue ABERTO**; decisão dele: manter aberto e avisar. **Não provado:** DOU e arquivo do Boletim (inacessíveis); equivalência de bytes com o oficial; as 257 páginas do nº 176.
