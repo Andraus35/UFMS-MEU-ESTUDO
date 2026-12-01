@@ -1,5 +1,5 @@
-"""WIP (01/12/2026): SEM TESTES e NÃO USAR em produção; ver as pendências abaixo e em memory/PENDENCIAS_ABERTAS.md.
-Pendências deste módulo: (1) testes com `Operacoes` falsa; (2) backfill de `execucoes.json` das rodadas n1f a n1j (horários das issues do GitHub), sem o que o decisor para por histórico sem horário; (3) identidade do prompt para o G4: o `hash_corpo` DIFERE entre n1h, n1i e n1j (o nome do comando entra no corpo), então é preciso agrupar pelo arquivo de propostas e pelo tipo, não pelo hash; (4) `Operacoes` real (git e gh).
+"""PTE-06 (PP-05), 01/12/2026: testado com `Operacoes` falsa (tests/test_ponte_chamador.py); `OperacoesReais` (git e gh) só testada com executor falso, SEM execução real.
+Identidade do prompt para o G4: SHA-256 do texto `params.prompt` do comando (o `hash_corpo` muda a cada rodada porque o nome do comando entra no corpo). Só entra na amostra a versão VIGENTE do prompt (a da rodada mais recente); rodadas de versão anterior (n1f e n1g) ficam de fora e aparecem em `rodadas_excluidas`.
 
 PTE-06 (PP-05): CHAMADOR do orquestrador da amostra da ponte. Automatiza os passos que o orquestrador fez à mão na rodada n1j, com as guardas em CÓDIGO.
 
@@ -12,9 +12,13 @@ Limites (honestos): o horário `em` vem da issue criada (relógio do GitHub, lid
 forjar arquivos: integridade por hash do comando, não autenticidade); ainda precisa de uma sessão do orquestrador viva a cada passo; autorrelato da Zapia (B)."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
+import subprocess
+import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -47,10 +51,21 @@ def carregar_limites(root: Path = ROOT):
     return _json(Path(root) / LIMITES)
 
 
-def ler_execucoes(entrada) -> list:
-    """Histórico no formato do decisor, de `comandos/engenharia/n1x/<rodada>/{registro,ids,execucoes}.json`. Item sem horário fica sem `em` (o decisor para)."""
-    saida, base = [], Path(entrada) / N1X
-    for pasta in sorted(p for p in (base.iterdir() if base.is_dir() else []) if p.is_dir()):
+def _prompt_sha(entrada, comando: str):
+    """SHA-256 do texto do prompt do comando validado no `entrada` (None se ilegível): é a identidade do prompt para o G4."""
+    d = _json(Path(entrada) / "comandos" / "validados" / (comando + ".json"))
+    prompt = ((d or {}).get("params") or {}).get("prompt") if isinstance(d, dict) else None
+    return hashlib.sha256(prompt.encode("utf-8")).hexdigest() if isinstance(prompt, str) else None
+
+
+def _chave_rodada(prefixo: str):
+    return (len(prefixo), prefixo)
+
+
+def _historico(entrada):
+    """(itens, vigentes): todos os itens com a identidade do prompt e o SHA da versão vigente por tipo de prompt (rodada mais recente)."""
+    itens, base, vigentes = [], Path(entrada) / N1X, {}
+    for pasta in sorted((p for p in (base.iterdir() if base.is_dir() else []) if p.is_dir()), key=lambda p: _chave_rodada(p.name)):
         registro, tempos = _json(pasta / "registro.json"), _json(pasta / "execucoes.json") or {}
         if not isinstance(registro, dict):
             continue
@@ -58,10 +73,25 @@ def ler_execucoes(entrada) -> list:
             chave = nome.removesuffix(".json")
             m = _NOME.match(chave)
             marca = tempos.get(chave) or {}
-            saida.append({"prompt": m.group(2) if m else None, "comando": chave, "estado": item.get("estado"), "codigo_parada": item.get("codigo_parada"),
-                          "codigos_gates": item.get("codigos_gates") or [], "codigos_finos": item.get("codigos_finos") or [], "conferencia": item.get("conferencia"),
-                          "pedido_eng": item.get("pedido_eng"), "em": marca.get("em")})
-    return saida
+            sha = _prompt_sha(entrada, chave)
+            if m and sha:
+                vigentes[m.group(2)] = sha  # a rodada mais recente por último vence
+            itens.append({"prompt": m.group(2) if m else None, "comando": chave, "rodada": pasta.name, "prompt_sha256": sha, "estado": item.get("estado"),
+                          "codigo_parada": item.get("codigo_parada"), "codigos_gates": item.get("codigos_gates") or [], "codigos_finos": item.get("codigos_finos") or [],
+                          "conferencia": item.get("conferencia"), "pedido_eng": item.get("pedido_eng"), "em": marca.get("em")})
+    return itens, vigentes
+
+
+def ler_execucoes(entrada) -> list:
+    """Histórico no formato do decisor, só da versão VIGENTE de cada prompt. Item vigente sem horário fica sem `em` (o decisor para)."""
+    itens, vigentes = _historico(entrada)
+    return [i for i in itens if i["prompt"] is None or i["prompt_sha256"] is None or i["prompt_sha256"] == vigentes.get(i["prompt"])]
+
+
+def rodadas_excluidas(entrada) -> list:
+    """Rodadas com itens de versão anterior do prompt (fora da amostra do G4), para o relatório."""
+    itens, vigentes = _historico(entrada)
+    return sorted({i["rodada"] for i in itens if i["prompt"] and i["prompt_sha256"] and i["prompt_sha256"] != vigentes.get(i["prompt"])})
 
 
 def proximo_prefixo(entrada) -> str:
@@ -72,7 +102,9 @@ def proximo_prefixo(entrada) -> str:
     validados = Path(entrada) / "comandos" / "validados"
     for p in (validados.glob("n1*-*.json") if validados.is_dir() else []):
         usados.add(p.name.split("-", 1)[0])
-    for a in LETRAS:
+    usadas = [x[2] for x in usados if re.fullmatch(r"n1[a-z]", x)]
+    inicio = LETRAS.index(max(usadas)) + 1 if usadas else 0  # sempre depois da maior letra já usada (n1j -> n1k), nunca reaproveita lacuna antiga
+    for a in LETRAS[inicio:]:
         if (cand := "n1" + a) not in usados:
             return cand
     raise ChamadorErro("sem prefixo livre de uma letra")
@@ -80,7 +112,8 @@ def proximo_prefixo(entrada) -> str:
 
 def decidir_proxima(entrada, agora, *, root: Path = ROOT, parada_manual: bool = False) -> dict:
     """Ação do decisor com os limites do repositório (ausentes: PARAR) e os ids já usados no `entrada`."""
-    return guardas.decidir(ler_execucoes(entrada), carregar_limites(root), agora, parada_manual=parada_manual)
+    usados = [i["pedido_eng"] for i in _historico(entrada)[0] if i["pedido_eng"]]  # ids de TODAS as rodadas (inclusive de versão antiga) nunca se repetem
+    return guardas.decidir(ler_execucoes(entrada), carregar_limites(root), agora, parada_manual=parada_manual, eng_ids_usados=usados)
 
 
 def meta_reduzida(meta: dict, nome: str) -> dict:
@@ -117,6 +150,11 @@ def executar(entrada, acao: dict, ops: Operacoes, *, kit_dir: Path, root: Path =
     meta = _json(kit_dir / "meta.json")
     if not isinstance(meta, dict):
         raise ChamadorErro("kit sem meta.json")
+    comando_kit = _json(kit_dir / arquivo)
+    kit_sha = hashlib.sha256((((comando_kit or {}).get("params") or {}).get("prompt") or "").encode("utf-8")).hexdigest() if isinstance(comando_kit, dict) else None
+    vigente = _historico(entrada)[1].get(prompt)
+    if kit_sha is None or (vigente is not None and kit_sha != vigente):
+        raise ChamadorErro("prompt do kit difere da versão vigente da amostra: mudar o prompt reinicia a amostra e é decisão dele")
     alvos = {f"comandos/validados/{arquivo}": kit_dir / arquivo, f"comandos/recibos/{arquivo}": kit_dir / (nome + ".recibo.json"),
              f"{N1X}/{prefixo}/meta.json": None, f"{N1X}/{prefixo}/ids.json": None}
     for rel in alvos:
@@ -149,3 +187,51 @@ def executar(entrada, acao: dict, ops: Operacoes, *, kit_dir: Path, root: Path =
 
 def agora_utc() -> datetime:
     return datetime.now(timezone.utc)
+
+
+class OperacoesReais(Operacoes):
+    """Implementação com git e gh. O executor (`run`) e a espera (`dormir`) são injetados: os testes usam falsos. Sem credencial aqui: usa o que o ambiente já tem."""
+
+    def __init__(self, root: Path = ROOT, propostas: str = "config/propostas_tutor_n1h.json", repo: str = "Andraus35/ufms-meu-estudo-entrada",
+                 run=subprocess.run, dormir=time.sleep, espera_max_s: int = 900, sondagem_s: int = 20):
+        self.root, self.propostas, self.repo, self.run, self.dormir = Path(root), propostas, repo, run, dormir
+        self.espera_max_s, self.sondagem_s = espera_max_s, sondagem_s
+
+    def _cmd(self, args: list, cwd=None) -> str:
+        r = self.run(args, cwd=cwd, capture_output=True, text=True, timeout=300)
+        if r.returncode != 0:
+            raise ChamadorErro(f"falhou: {' '.join(args[:3])} (código {r.returncode})")
+        return r.stdout
+
+    def preparar_kit(self, prefixo: str, saida: Path) -> None:
+        self._cmd([sys.executable, str(self.root / "scripts" / "zapia_n1_prep.py"), "--saida", str(saida), "--prefixo", prefixo, "--propostas", str(self.root / self.propostas)])
+
+    def publicar(self, entrada: Path, caminhos: list, mensagem: str) -> None:
+        git = ["git", "-C", str(entrada)]
+        self._cmd(git + ["add", "--"] + list(caminhos))
+        self._cmd(git + ["commit", "-m", mensagem])
+        self._cmd(git + ["push", "origin", "HEAD"])
+        local = self._cmd(git + ["rev-parse", "HEAD"]).strip()
+        ramo = self._cmd(git + ["rev-parse", "--abbrev-ref", "HEAD"]).strip()
+        remoto = self._cmd(git + ["ls-remote", "origin", f"refs/heads/{ramo}"]).split()
+        if not remoto or remoto[0] != local:  # leitura de volta: o remoto precisa ter o commit
+            raise ChamadorErro("leitura de volta: o remoto não tem o commit publicado")
+
+    def abrir_issue(self, titulo: str) -> str:
+        return self._cmd(["gh", "api", f"repos/{self.repo}/issues", "-f", f"title={titulo}", "--jq", ".created_at"]).strip()
+
+    def esperar_resposta(self, eng_id: str):
+        limite = 0
+        while True:
+            saida = self._cmd(["gh", "api", f"repos/{self.repo}/issues?state=all&per_page=30&sort=created&direction=desc", "--jq",
+                               f'.[]|select(.title=="RESP {eng_id}")|.created_at'])
+            achados = saida.split()
+            if achados:
+                return achados[0]
+            if limite >= self.espera_max_s:
+                return None
+            self.dormir(self.sondagem_s)
+            limite += self.sondagem_s
+
+    def sincronizar(self, entrada: Path) -> None:
+        self._cmd(["git", "-C", str(entrada), "pull", "--ff-only"])

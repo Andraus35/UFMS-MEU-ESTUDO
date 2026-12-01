@@ -172,7 +172,8 @@
           "depende_de": [],
           "bloqueio": [],
           "origem": "decisao dele de 01/12/2026: tratar a causa antes de gastar a amostra (E111)",
-          "decisao_dele": "01/12/2026: tratar a causa primeiro"
+          "decisao_dele": "01/12/2026: tratar a causa primeiro",
+          "estado_parcial": "01/12/2026 (E112): scripts/ponte_ativacao_fria.py (contabilidade por codigo, posicao e intervalo; 9 testes) PRONTO; achado: posicao e prompt estao confundidos (fonte sempre 1a), repetir so a fonte isolada nao separa; FALTAM as rodadas reais n1k em diante (outro prompt na posicao 1)"
         },
         {
           "id": "PTE-05",
@@ -198,7 +199,7 @@
             "ato dele: colagem unica do hook"
           ],
           "origem": "decisao dele de 01/12/2026: eu derivo por codigo",
-          "estado_parcial": "WIP: scripts/ponte_chamador.py sem testes (commit WIP de 01/12/2026); pendencias no proprio modulo"
+          "estado_parcial": "01/12/2026 (E112): chamador testado com Operacoes falsa (28 testes, mutantes mortos), identidade do prompt por SHA do texto, backfill n1h a n1j gravado no entrada (225cede); OperacoesReais so com executor falso, SEM execucao real; falta a colagem unica do hook (ato dele) e a 1a execucao real"
         }
       ]
     },
