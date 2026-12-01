@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-01T00:16:33Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-01 — [P0 CRITICA] Ponto de entrada dos gates, teste ponta a ponta e ressalvas C1, C4, C17, C24.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "245",
-        "estado": "em_andamento",
-        "proximo": "PEND-01"
-      },
-      "respostas": [
-        "Micro tarefa 4 do PEND-01: seguir",
-        "Próxima frente depois do #245: PEND-02, retificação nº 168",
-        "Limite do plano (ordem antes do comando, não antes da leitura): aceitar e registrar no E71",
-        "Pasta de trabalho em /home/user: seguir com o plano B"
-      ]
-    },
-    {
       "registrado_em": "2026-12-01T00:32:09Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #245) em 'em_andamento'; próximo item da fila: PEND-02 — [P0 ALTA] Promover a retificacao 168 a verified_amendments.",
       "chave": {
@@ -154,6 +138,24 @@
         "Denominador do n: Pior caso",
         "Merge #250: ele pede depois",
         "Próxima frente: seguir na ponte"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-01T13:13:49Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #251) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "251",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Merge #250: Mesclar",
+        "Limites E111: Aprovar como propostos",
+        "Paradas: Tratar a causa primeiro",
+        "Hook: Eu derivo por código; arquitetura: ordem pelo orquestrador",
+        "AUD-08: Validar com gates ok; AUD-09: Exigir alegação estruturada; AUD-12: Adotar o consolidado; AUD-10: Esperar a ponte",
+        "PEND-08: Implementar com testes; PEND-09: Manter como está; AUD-04: Listar e propor"
       ]
     }
   ]

@@ -55,16 +55,16 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
         self.assertEqual(problemas(BLOCOS, {i["id"] for i in WORKFLOW["work_queue"]}), [])
 
     def test_os_17_itens_da_auditoria_e_os_4_da_ponte_existem_uma_vez(self):
-        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(1, 18)] + [f"PTE-{n:02d}" for n in range(1, 5)])
+        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(1, 18)] + [f"PTE-{n:02d}" for n in range(1, 8)])
 
     def test_ordem_e_topologica_e_os_novos_blocos_existem(self):
         self.assertEqual(BLOCOS["ordem_aprovada"][:3], ["B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B1-PONTE"])  # decisão dele de 01/12/2026: ponte primeiro
         for novo in ("B6-HIGIENE-BOOTSTRAP", "B7-EDITAL-CANONICO", "B8-HOOKS-SESSAO"):
             self.assertIn(novo, BLOCOS["ordem_aprovada"])
 
-    def test_o_pte_01_e_o_proximo_planejado_e_a_regra_de_promocao_existe(self):
+    def test_o_pte_07_e_o_proximo_planejado_e_a_regra_de_promocao_existe(self):
         d = next_task.compute(ROOT)["blocos"]
-        self.assertEqual(d["proximo_planejado"], {"bloco": "B1-PONTE", "item": "PTE-01"})  # decisão dele de 01/12/2026: ponte primeiro; depois dela o AUD-01 abre o B6
+        self.assertEqual(d["proximo_planejado"], {"bloco": "B1-PONTE", "item": "PTE-07"})  # decisão dele de 01/12/2026: ponte primeiro; depois dela o AUD-01 abre o B6
         self.assertIn("Nunca promover item sem folga", BLOCOS["regra_de_promocao"])
 
     def test_nenhum_item_planejado_foi_promovido_sem_folga(self):  # o guard de folga do WORKFLOW é do E92 (62 KiB menos 800); promover é tarefa do AUD-01
@@ -77,7 +77,7 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
             self.assertIn(x["id"], DOC)
         for n in range(1, 18):
             self.assertIn(f"AUD-{n:02d}", DOC)
-        for n in range(1, 5):
+        for n in range(1, 8):
             self.assertIn(f"PTE-{n:02d}", DOC)
         self.assertIn("Cobertura: cada achado da auditoria tem destino", DOC)
         self.assertNotRegex(DOC, r"\b\d+\s?%")  # nenhum percentual inventado

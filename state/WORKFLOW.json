@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B1-PONTE: PTE-04 diagnostico da CONTA_ERRADA (rodada n1j) e PTE-01 guardas do hook recorrente; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B1-PONTE-2: PTE-02 limites aprovados (config) e hook recorrente da amostra (texto derivado e chamador); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "claude/hooks-entrada-bootstrap-ys0af4",
-    "pr_number": 250,
+    "pr_number": 251,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #249 integrado em main no merge commit c79fc0dcb86bade13ff671c659f0bc861431e5ad. Frente única ativa: RM-09 (Lote B1-PONTE: PTE-04 diagnostico da CONTA_ERRADA (rodada n1j) e PTE-01 guardas do hook recorrente; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/hooks-entrada-bootstrap-ys0af4, PR #250. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #250 integrado em main no merge commit b328d54bda83ac9e1ac55e20784924393ec5dab0. Frente única ativa: RM-09 (Lote B1-PONTE-2: PTE-02 limites aprovados (config) e hook recorrente da amostra (texto derivado e chamador); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch claude/hooks-entrada-bootstrap-ys0af4, PR #251. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 249,
-    "merge_commit_sha": "c79fc0dcb86bade13ff671c659f0bc861431e5ad"
+    "pr_number": 250,
+    "merge_commit_sha": "b328d54bda83ac9e1ac55e20784924393ec5dab0"
   },
   "work_queue": [
     {
