@@ -243,9 +243,10 @@
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [
-            "ato dele: enviar o prompt do E117 a Zapia e confirmar a recepcao do teste no app"
+            "ato dele: dizer se o WhatsApp termina em 34 e se recebeu a notificacao da n1p; decidir nova colagem do hook N1X com texto so-app"
           ],
-          "origem": "E117 (02/12/2026): relato da Zapia sobre n1p-fonte; pedido dele"
+          "origem": "E117 (02/12/2026): relato da Zapia sobre n1p-fonte; pedido dele",
+          "estado_parcial": "02/12/2026 (E117): Zapia respondeu por arquivo (parcial): hook APP, ultima por WHATSAPP, final informado nulo, teste nao feito; texto do hook novo (PTE-05) ja manda avisar so no app; hooks N1X ja colados ainda dizem notification"
         },
         {
           "id": "PTE-05",

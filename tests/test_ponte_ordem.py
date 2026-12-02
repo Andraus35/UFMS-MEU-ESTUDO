@@ -112,6 +112,14 @@ class Hook(unittest.TestCase):
         from canal_engenharia import CONTA_GOOGLE_NOTEBOOK
         self.assertIn(CONTA_GOOGLE_NOTEBOOK, self.texto())
 
+    def test_aviso_so_pelo_app(self):
+        """E117: a notificação dos hooks divergiu para WHATSAPP (autorrelato); o texto novo manda avisar só na conversa do app e nada por outro canal."""
+        t = self.texto()
+        for trecho in ("THIS app conversation", "never through WhatsApp, Telegram", "send nothing elsewhere"):
+            self.assertIn(trecho, t)
+        self.assertNotIn("Send exactly one notification", t)
+        self.assertLessEqual(len(t), o.LIMITE_TAREFA_HOOK)
+
     def test_falha_fechada(self):
         for kw in ({"repo": "a b"}, {"credencial": "x y"}, {"fonte_arquivo": "../x"}, {"fonte_nome": "a\nb"}, {"fonte_nome": ""}):
             with self.subTest(kw=kw), self.assertRaises(ValueError):
