@@ -3,7 +3,10 @@
   "natureza": "Plano: agrupa as micro tarefas de state/WORKFLOW.json em 5 blocos validados inteiros (decisao do proprietario de 30/11/2026). Nao e estado de ciclo: o item ativo, a branch e o PR continuam so em state/WORKFLOW.json. Os gates sao PROPOSTAS por evidencia (testes, CI, leitura de volta) a aprovar por ele no PR da unificacao; nenhum limiar numerico foi inventado.",
   "regra_do_lote": "Um bloco e um lote: micro tarefas coesas da mesma frente, uma por vez, no mesmo PR draft; o bloco so e 'validado' quando a entrega de validacao existe e cada gate tem evidencia. Mesclar antes de mudar de bloco (AGENTS.md).",
   "ordem_aprovada": [
-    "B9-FLUXO-ESTUDO-REVISAO",
+    "B9A-FLUXO-ESPECIFICACAO",
+    "B9B-FLUXO-GATES-CODIGO",
+    "B9C-FLUXO-STUDIO-CANAL",
+    "B9D-FLUXO-MEDICAO-DADOS",
     "B4-GOVERNANCA-PRIVACIDADE",
     "B3-FONTE-EDITAL",
     "B1-PONTE",
@@ -13,24 +16,23 @@
     "B7-EDITAL-CANONICO",
     "B8-HOOKS-SESSAO"
   ],
-  "ordem_nota": "Decisao dele de 02/12/2026: o B9 (fluxo de estudo e revisao com medicao dos formatos) passa a PRIORIDADE MAXIMA e nenhum outro lote comeca antes de o lote do B9 em andamento estar testado e VALIDADO (scripts/lote_validacao_gate.py); o #255 (ponte) e mesclado antes. Decisao dele de 01/12/2026: a ponte (B1) passa a prioridade e vem logo depois dos blocos validados; os demais seguem a ordem topologica por dependencia, com desempate por criticidade e importancia (proposta minha, a aprovar): B6, B5, B2, B7, B8. Depois da ponte voltamos a esses blocos. Criterios em docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md.",
+  "ordem_nota": "Decisao dele de 02/12/2026: os blocos B9A a B9D (fluxo de estudo e revisao com medicao dos formatos, E118) passam a PRIORIDADE MAXIMA, em cadeia, e nenhum bloco comeca antes de o anterior estar testado e VALIDADO (scripts/bloco_ordem_gate.py); o #255 (ponte) e mesclado antes. Decisao dele de 01/12/2026: a ponte (B1) passa a prioridade e vem logo depois dos blocos validados; os demais seguem a ordem topologica por dependencia, com desempate por criticidade e importancia (proposta minha, a aprovar): B6, B5, B2, B7, B8. Depois da ponte voltamos a esses blocos. Criterios em docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md.",
   "blocos": [
     {
-      "id": "B9-FLUXO-ESTUDO-REVISAO",
-      "titulo": "Fluxo de estudo (TEC) e revisao (Gemini Studio) com medicao dos formatos e mensagens so no app (E118)",
+      "id": "B9A-FLUXO-ESPECIFICACAO",
+      "titulo": "Fluxo de estudo (TEC) e revisao (Gemini Studio): especificacao do delta sobre o que ja existe (E118)",
       "roadmap": [
         "RM-09"
       ],
       "itens": [],
       "gate": [
-        "G9.1: cada lote so comeca com o anterior VALIDADO (scripts/lote_validacao_gate.py)",
-        "G9.2: toda saida probabilistica do fluxo tem gate de execucao que falha fechado (matriz saidas_probabilisticas)",
-        "G9.3: nenhum formato e declarado superior sem a regra de medicao aprovada por ele e sem dados reais"
+        "G9A.1: tabela de reaproveitamento sem duplicar S1, S10, S14, S18, delivery_gate e canal_engenharia; cada requisito novo cita o que muda",
+        "G9A.2: DEC-FLX-1 e DEC-FLX-6 respondidas e registradas",
+        "G9A.3: documentos coerentes e testes de blocos passam (doc_cohesion, tests de fila e de ordem de blocos)"
       ],
-      "validacao": "docs/governanca/E123_BLOCO_FLUXO_ESTUDO_REVISAO_VALIDADO.md",
+      "validacao": "docs/governanca/E119_BLOCO_FLUXO_ESPECIFICACAO_VALIDADO.md",
       "depende_de_atos_dele": [
-        "decisoes 1 a 6 do E118",
-        "exportacao do TEC pela Zapia (FLX-D)"
+        "P13: responder as decisoes DEC-FLX do E118 deste bloco"
       ],
       "classificacao": {
         "prioridade": "P0",
@@ -38,264 +40,164 @@
         "criticidade": "ALTA",
         "importancia": "MAXIMA",
         "depende_de_blocos": [],
-        "justificativa": "decisao dele de 02/12/2026: prioridade maxima e sem passar a outro lote sem testar e validar; a prova objetiva e em 17/01/2027 e o ciclo real so existe com o fluxo estudo e revisao",
-        "acao_agora": "depois do merge do #255: FLX-A (so texto), quando ele responder as decisoes 1 e 6"
+        "justificativa": "decisao dele de 02/12/2026: prioridade maxima e nenhum bloco seguinte sem o anterior testado e validado (scripts/bloco_ordem_gate.py); so texto, reaproveita o que existe",
+        "acao_agora": "depois do merge do #255: FLX-A, quando ele responder DEC-FLX-1 e DEC-FLX-6"
       },
-      "principio": "LLM livre na cognicao probabilistica, mas so entrega por gates deterministicos, na construcao E PRINCIPALMENTE na execucao real (decisao dele de 02/12/2026): sem PASS do gate de execucao, nenhum efeito externo (mensagem, pedido ao Studio, gravacao, conclusao de medicao).",
-      "validacao_entre_lotes": true,
-      "decisoes_dele": [
-        {
-          "id": "D1",
-          "lote": "FLX-A",
-          "texto": "Aprovar o rumo e a ordem dos lotes FLX-A a FLX-D",
-          "estado": "pendente",
-          "resposta": null
-        },
-        {
-          "id": "D6",
-          "lote": "FLX-A",
-          "texto": "Destino da amostra do chat (n=10, G4): teste tecnico da ponte, fora da revisao",
-          "estado": "pendente",
-          "resposta": null
-        },
-        {
-          "id": "D5",
-          "lote": "FLX-B",
-          "texto": "Aprovar o PTE-10 (esquema fechado com fato registrado e interpretacao) e decidir a colagem do hook so-app",
-          "estado": "pendente",
-          "resposta": null
-        },
-        {
-          "id": "D3",
-          "lote": "FLX-C",
-          "texto": "Aprovar as operacoes notebook_studio_gerar e notebook_studio_relatar (contrato do canal)",
-          "estado": "pendente",
-          "resposta": null
-        },
-        {
-          "id": "D4",
-          "lote": "FLX-C",
-          "texto": "Autorizar a mensagem sintetica de teste com link no app",
-          "estado": "pendente",
-          "resposta": null
-        },
-        {
-          "id": "D2",
-          "lote": "FLX-D",
-          "texto": "Onde guardar resultados individuais para medir (a politica atual nao permite nem no repositorio privado)",
-          "estado": "pendente",
-          "resposta": null
-        }
-      ],
-      "saidas_probabilisticas": [
-        {
-          "id": "S1",
-          "produzida_por": "Tutor: formato do Studio e justificativa",
-          "lote": "FLX-B",
-          "gate_de_execucao": "formato dentro da lista verificada, evidencia citada existe nos dados ingeridos ou a escolha e marcada hipotese; sem dado, hipotese a testar",
-          "gate_script": "scripts/formato_revisao_gate.py",
-          "falha": "fechada"
-        },
-        {
-          "id": "S2",
-          "produzida_por": "Tutor e Coach: campos da mensagem (fase, fato registrado, interpretacao)",
-          "lote": "FLX-B",
-          "gate_de_execucao": "mensagem renderizada por codigo a partir de campos fechados; link so da lista permitida; canal so app; fase igual a calculada por codigo; fato so de dado existente",
-          "gate_script": "scripts/mensagem_fase_gate.py",
-          "falha": "fechada"
-        },
-        {
-          "id": "S3",
-          "produzida_por": "codigo recebe a analise do experimento proposta pelo Tutor",
-          "lote": "FLX-B",
-          "gate_de_execucao": "a conclusao sobre formato e calculada por codigo com regra de n minimo aprovada por ele; o LLM nao conclui nem calcula",
-          "gate_script": "scripts/experimento_formatos_gate.py",
-          "falha": "fechada"
-        },
-        {
-          "id": "S4",
-          "produzida_por": "Zapia (autorrelato): item gerado no Studio",
-          "lote": "FLX-C",
-          "gate_de_execucao": "relato de volta conferido por codigo (tipo, titulo, hora, existencia) antes de qualquer mensagem de revisao pronta; sem relato conferido, nada e afirmado",
-          "gate_script": "scripts/studio_relato_gate.py",
-          "falha": "fechada"
-        },
-        {
-          "id": "S5",
-          "produzida_por": "Zapia (autorrelato): exportacao de desempenho do TEC",
-          "lote": "FLX-D",
-          "gate_de_execucao": "conversor recalcula totais e recusa dado fora do contrato; sem PASS nada entra no plano",
-          "gate_script": "scripts/tec_export_converter.py",
-          "falha": "fechada"
-        }
-      ],
       "planejados": [
         {
           "id": "FLX-A",
-          "titulo": "Especificacao e decisoes (so texto): decisoes dele registradas, especificacao do fluxo e da medicao, matriz saida do LLM -> gate de execucao completa",
+          "titulo": "Especificacao e emendas propostas (so texto): fluxo por fase, tabela de reaproveitamento, desenho da medicao N-of-1 (S18-R9); emendas de S10 e S14-R5 so propostas",
           "criticidade": "ALTA",
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [
-            "decisoes D1 e D6 dele",
+            "DEC-FLX-1 e DEC-FLX-6 dele",
             "#255 mesclado"
           ],
-          "origem": "E118 (02/12/2026): pedido dele; validacao obrigatoria entre lotes",
-          "estado": "planejado",
-          "gates": [
-            {
-              "id": "A1",
-              "regra": "cadeia de lotes e matriz de saidas validas",
-              "comando": "python scripts/lote_validacao_gate.py --check"
-            },
-            {
-              "id": "A2",
-              "regra": "documentos coerentes com o plano",
-              "comando": "python scripts/doc_cohesion.py --check"
-            },
-            {
-              "id": "A3",
-              "regra": "estado de governanca sincronizado",
-              "comando": "python scripts/governance_sync_gate.py"
-            },
-            {
-              "id": "A4",
-              "regra": "testes de blocos e fila",
-              "comando": "python -m unittest tests.test_fila_blocos tests.test_fila_blocos_auditoria tests.test_lote_validacao_gate"
-            }
-          ],
-          "validacao_do_lote": "docs/governanca/E119_FLX_A_VALIDADO.md",
-          "recibo": null,
-          "gates_executados": null
-        },
-        {
-          "id": "FLX-B",
-          "titulo": "Codigo offline com dados sinteticos e GATES DE EXECUCAO: seletor de fase, tabela evidencia -> formato, renderizador da mensagem, desenho e analise do experimento, com contraprovas e mutantes",
-          "criticidade": "ALTA",
-          "importancia": "ALTA",
-          "depende_de": [
-            "FLX-A"
-          ],
-          "bloqueio": [
-            "decisao D5 dele"
-          ],
-          "origem": "E118 (02/12/2026): pedido dele; validacao obrigatoria entre lotes",
-          "estado": "planejado",
-          "gates": [
-            {
-              "id": "B1",
-              "regra": "gate de formato (S1) com contraprovas",
-              "comando": "python -m unittest tests.test_formato_revisao_gate"
-            },
-            {
-              "id": "B2",
-              "regra": "gate da mensagem (S2) com contraprovas",
-              "comando": "python -m unittest tests.test_mensagem_fase_gate"
-            },
-            {
-              "id": "B3",
-              "regra": "gate do experimento (S3) com contraprovas",
-              "comando": "python -m unittest tests.test_experimento_formatos_gate"
-            },
-            {
-              "id": "B4",
-              "regra": "mutantes mortos nos tres gates",
-              "comando": "python scripts/mutar_gates_fluxo.py"
-            },
-            {
-              "id": "B5",
-              "regra": "suite inteira como na CI",
-              "comando": "python -m unittest discover -s tests"
-            }
-          ],
-          "validacao_do_lote": "docs/governanca/E120_FLX_B_VALIDADO.md",
-          "recibo": null,
-          "gates_executados": null,
-          "produz_saida_probabilistica": true
-        },
-        {
-          "id": "FLX-C",
-          "titulo": "Canal do Studio: duas operacoes novas (contrato), UM teste real de gerar item, teste da mensagem com link no app, gate de relato (S4)",
-          "criticidade": "ALTA",
-          "importancia": "ALTA",
-          "depende_de": [
-            "FLX-B"
-          ],
-          "bloqueio": [
-            "decisoes D3 e D4 dele",
-            "colagem do hook so-app (ato dele)"
-          ],
-          "origem": "E118 (02/12/2026): pedido dele; validacao obrigatoria entre lotes",
-          "estado": "planejado",
-          "gates": [
-            {
-              "id": "C1",
-              "regra": "gate do relato do Studio (S4) com contraprovas",
-              "comando": "python -m unittest tests.test_studio_relato_gate"
-            },
-            {
-              "id": "C2",
-              "regra": "operacoes novas na lista fechada com contraprova",
-              "comando": "python -m unittest tests.test_canal_engenharia"
-            },
-            {
-              "id": "C3",
-              "regra": "execucao real conferida por codigo no entrada",
-              "comando": "python scripts/studio_relato_gate.py --entrada <clone>"
-            },
-            {
-              "id": "C4",
-              "regra": "suite inteira como na CI",
-              "comando": "python -m unittest discover -s tests"
-            }
-          ],
-          "validacao_do_lote": "docs/governanca/E121_FLX_C_VALIDADO.md",
-          "recibo": null,
-          "gates_executados": null,
-          "produz_saida_probabilistica": true
-        },
-        {
-          "id": "FLX-D",
-          "titulo": "Ingestao e guarda dos resultados (exportacao do TEC pela Zapia) e execucao do experimento; conclusoes so por codigo",
-          "criticidade": "ALTA",
-          "importancia": "ALTA",
-          "depende_de": [
-            "FLX-C"
-          ],
-          "bloqueio": [
-            "decisao D2 dele",
-            "ato dele: exportacao do TEC pela Zapia"
-          ],
-          "origem": "E118 (02/12/2026): pedido dele; validacao obrigatoria entre lotes",
-          "estado": "planejado",
-          "gates": [
-            {
-              "id": "D1",
-              "regra": "conversor do TEC (S5) com dado real conferido",
-              "comando": "python -m unittest tests.test_tec_export_converter"
-            },
-            {
-              "id": "D2",
-              "regra": "gate do experimento com dados reais e n minimo",
-              "comando": "python scripts/experimento_formatos_gate.py --check"
-            },
-            {
-              "id": "D3",
-              "regra": "suite inteira como na CI",
-              "comando": "python -m unittest discover -s tests"
-            }
-          ],
-          "validacao_do_lote": "docs/governanca/E122_FLX_D_VALIDADO.md",
-          "recibo": null,
-          "gates_executados": null,
-          "produz_saida_probabilistica": true
+          "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
+          "estado": "planejado"
         }
       ],
       "ordem": 1
     },
     {
+      "id": "B9B-FLUXO-GATES-CODIGO",
+      "titulo": "Fluxo estudo e revisao: codigo offline com dados sinteticos e gates de entrega pela S14 (E118)",
+      "roadmap": [
+        "RM-09"
+      ],
+      "itens": [],
+      "gate": [
+        "G9B.1: fase calculada por codigo sobre a projecao existente, sem o LLM escolher",
+        "G9B.2: escolha de formato validada por codigo (tabela evidencia para formato; sem evidencia, hipotese a testar), com contraprova",
+        "G9B.3: mensagem de estudo ou revisao como envelope do delivery_gate (S14-R5, R8 so URL da lista, R15 so no app) com contraprovas",
+        "G9B.4: conclusao sobre formato so por codigo com regra de n minimo aprovada por ele (S18-R9)",
+        "G9B.5: suite inteira como na CI e mutantes mortos"
+      ],
+      "validacao": "docs/governanca/E120_BLOCO_FLUXO_GATES_CODIGO_VALIDADO.md",
+      "depende_de_atos_dele": [
+        "P13: responder as decisoes DEC-FLX do E118 deste bloco"
+      ],
+      "classificacao": {
+        "prioridade": "P0",
+        "prioridade_por_decisao": true,
+        "criticidade": "ALTA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [
+          "B9A-FLUXO-ESPECIFICACAO"
+        ],
+        "justificativa": "decisao dele de 02/12/2026: prioridade maxima e nenhum bloco seguinte sem o anterior testado e validado (scripts/bloco_ordem_gate.py)",
+        "acao_agora": "depois de B9A validado"
+      },
+      "planejados": [
+        {
+          "id": "FLX-B",
+          "titulo": "Codigo offline: seletor de fase, tabela evidencia para formato, mensagem como envelope da S14, analise do experimento, com contraprovas e mutantes",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "DEC-FLX-5 dele (PTE-10)"
+          ],
+          "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
+          "estado": "planejado"
+        }
+      ],
+      "ordem": 2
+    },
+    {
+      "id": "B9C-FLUXO-STUDIO-CANAL",
+      "titulo": "Fluxo estudo e revisao: operacoes do Studio no canal e teste real (E118)",
+      "roadmap": [
+        "RM-09"
+      ],
+      "itens": [],
+      "gate": [
+        "G9C.1: duas operacoes do Studio na lista fechada de canal_engenharia, com contraprova (contrato do canal)",
+        "G9C.2: um item gerado de verdade e conferido de volta por codigo no entrada; sem relato conferido nada e afirmado",
+        "G9C.3: mensagem sintetica com link no app observada por ele; nenhum botao afirmado sem confirmacao",
+        "G9C.4: suite inteira como na CI"
+      ],
+      "validacao": "docs/governanca/E121_BLOCO_FLUXO_STUDIO_CANAL_VALIDADO.md",
+      "depende_de_atos_dele": [
+        "P13: responder as decisoes DEC-FLX do E118 deste bloco"
+      ],
+      "classificacao": {
+        "prioridade": "P0",
+        "prioridade_por_decisao": true,
+        "criticidade": "ALTA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [
+          "B9B-FLUXO-GATES-CODIGO"
+        ],
+        "justificativa": "decisao dele de 02/12/2026: prioridade maxima e nenhum bloco seguinte sem o anterior testado e validado (scripts/bloco_ordem_gate.py)",
+        "acao_agora": "depois de B9B validado"
+      },
+      "planejados": [
+        {
+          "id": "FLX-C",
+          "titulo": "Canal do Studio: duas operacoes, um teste real, mensagem com link no app",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "DEC-FLX-3 e DEC-FLX-4 dele",
+            "colagem do hook so-app (ato dele)"
+          ],
+          "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
+          "estado": "planejado"
+        }
+      ],
+      "ordem": 3
+    },
+    {
+      "id": "B9D-FLUXO-MEDICAO-DADOS",
+      "titulo": "Fluxo estudo e revisao: dados do TEC e medicao dos formatos (E118)",
+      "roadmap": [
+        "RM-09"
+      ],
+      "itens": [],
+      "gate": [
+        "G9D.1: exportacao do TEC conferida por tec_export_converter (S9-R6, R7)",
+        "G9D.2: resultados guardados conforme a decisao dele sem violar a politica de dados",
+        "G9D.3: experimento executado e analisado so por codigo; resultado declarado indicativo",
+        "G9D.4: suite inteira como na CI"
+      ],
+      "validacao": "docs/governanca/E122_BLOCO_FLUXO_MEDICAO_DADOS_VALIDADO.md",
+      "depende_de_atos_dele": [
+        "P13: responder as decisoes DEC-FLX do E118 deste bloco"
+      ],
+      "classificacao": {
+        "prioridade": "P0",
+        "prioridade_por_decisao": true,
+        "criticidade": "ALTA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [
+          "B9C-FLUXO-STUDIO-CANAL"
+        ],
+        "justificativa": "decisao dele de 02/12/2026: prioridade maxima e nenhum bloco seguinte sem o anterior testado e validado (scripts/bloco_ordem_gate.py)",
+        "acao_agora": "depois de B9C validado"
+      },
+      "planejados": [
+        {
+          "id": "FLX-D",
+          "titulo": "Ingestao e guarda dos resultados do TEC e execucao do experimento; conclusoes so por codigo",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "DEC-FLX-2 dele",
+            "ato dele: exportacao do TEC pela Zapia"
+          ],
+          "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
+          "estado": "planejado"
+        }
+      ],
+      "ordem": 4
+    },
+    {
       "id": "B4-GOVERNANCA-PRIVACIDADE",
-      "ordem": 2,
+      "ordem": 5,
       "titulo": "Governanca e privacidade do repositorio publico (RM-00)",
       "roadmap": [
         "RM-00"
@@ -329,7 +231,7 @@
     },
     {
       "id": "B3-FONTE-EDITAL",
-      "ordem": 3,
+      "ordem": 6,
       "titulo": "Fonte oficial e edital (RM-01)",
       "roadmap": [
         "RM-01"
@@ -361,7 +263,7 @@
     },
     {
       "id": "B1-PONTE",
-      "ordem": 4,
+      "ordem": 7,
       "titulo": "Ponte agentes internos -> Zapia -> Gemini Notebook (gate C8 do E81)",
       "roadmap": [
         "RM-09"
@@ -586,11 +488,11 @@
         "acao_agora": "livre: AUD-01 e o proximo item da fila"
       },
       "planejados": [],
-      "ordem": 5
+      "ordem": 8
     },
     {
       "id": "B5-QUALIDADE-ADVERSARIAL",
-      "ordem": 6,
+      "ordem": 9,
       "titulo": "Qualidade adversarial ponta a ponta (RM-06 e RM-07)",
       "roadmap": [
         "RM-06",
@@ -682,7 +584,7 @@
     },
     {
       "id": "B2-CICLO-REAL",
-      "ordem": 7,
+      "ordem": 10,
       "titulo": "Ciclo real de estudo com dados consentidos (RM-02 a RM-05, RM-08, RM-10)",
       "roadmap": [
         "RM-02",
@@ -824,7 +726,7 @@
           "origem": "E93: DOU nao lido e Boletim so na pagina inicial"
         }
       ],
-      "ordem": 8
+      "ordem": 11
     },
     {
       "id": "B8-HOOKS-SESSAO",
@@ -874,10 +776,10 @@
           "origem": "E94: bloqueio do Stop e perguntas sem pedido nao observados; guard arma por prompt"
         }
       ],
-      "ordem": 9
+      "ordem": 12
     }
   ],
   "regra_de_promocao": "Itens em `planejados` ainda NAO estao em state/WORKFLOW.json: o WORKFLOW esta a cerca de 90 bytes do guard de folga (teste do E92, 62 KiB menos 800) e do limite do START, que nao sobe por decisao dele. O AUD-01 abre o proximo lote: primeiro arquiva o WORKFLOW (sem enfraquecer o guard), depois promove a work_queue os itens planejados que couberem, um bloco por vez. Um bloco so com `planejados` e aceito no plano, mas so vale como validado com todos os itens promovidos e entregues. Nunca promover item sem folga.",
   "atualizacao_20261201": "Auditoria do repositorio de 01/12/2026: blocos B6, B7 e B8 novos, itens planejados AUD-02 a AUD-17 nos blocos, classificacao por criticidade e importancia. Sem limiar numerico inventado; a dependencia B2 depende de B5 e proposta. Decisao dele no mesmo dia: ponte em primeiro (B1), PP-05 por hook recorrente, limiares propostos por mim e aprovados por ele; planejados PTE-01 a PTE-04. Decisoes dele (01/12, perguntas automatizadas): limites do E111 aprovados; tratar a causa das paradas primeiro (PTE-07); ordem pelo orquestrador (PTE-05 e PTE-06); AUD-08 validar com gates ok; AUD-09 exigir alegacao estruturada; AUD-12 adotar o consolidado; AUD-10 esperar a ponte; PEND-08 implementar com testes; PEND-09 manter como esta; AUD-04 listar e propor.",
-  "atualizacao_20261202": "B9 persistido em 02/12/2026 (E118): 4 lotes encadeados FLX-A a FLX-D, matriz de saidas probabilisticas com gate de execucao, decisoes dele D1 a D6 pendentes; nada aprovado."
+  "atualizacao_20261202": "B9A a B9D persistidos em 02/12/2026 (E118, revisado para reaproveitar S1, S10, S14, S18 e o delivery_gate): 4 blocos em cadeia, 1 item cada (FLX-A a FLX-D), decisoes DEC-FLX-1 a 6 pendentes (ato P13); nada aprovado."
 }

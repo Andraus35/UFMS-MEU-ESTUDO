@@ -53,7 +53,7 @@ class PrioridadesDoProprietarioTests(unittest.TestCase):
         wf["owner_priorities"][0]["estado"] = "feito"
         wf["owner_priorities"] = list(reversed(wf["owner_priorities"]))
         r = next_task.owner_priorities(wf)
-        self.assertEqual([i["id"] for i in r], ["P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10", "P11", "P12"])  # feito sai; a ordem vem do rank, não da posição
+        self.assertEqual([i["id"] for i in r], ["P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10", "P11", "P12", "P13"])  # P13 (02/12/2026, DEC-FLX do E118); feito sai; a ordem vem do rank, não da posição
         self.assertEqual(next_task.owner_priorities({}), [])
 
     def test_a_saida_do_script_traz_a_lista_e_nao_altera_a_fila(self):

@@ -425,6 +425,16 @@
       "depende_de": [],
       "esforco": "1 aprovacao",
       "estado": "pendente"
+    },
+    {
+      "rank": 13,
+      "id": "P13",
+      "ato": "Responder as decisoes DEC-FLX-1 a DEC-FLX-6 do E118 (fluxo de estudo no TEC e revisao no Gemini Studio, medicao dos formatos); cada bloco B9A a B9D so depende das suas",
+      "destrava": "Abre o B9A (especificacao) e, em cadeia, B9B a B9D; sem elas nenhum deles comeca",
+      "destrava_itens": [],
+      "depende_de": [],
+      "esforco": "6 respostas",
+      "estado": "pendente"
     }
   ],
   "owner_priorities_note": "Prioridade persistente (decisão do proprietário, 18/11/2026): ordem dos atos e decisões dele que mais destravam trabalho. A sessão lembra a lista no início e a atualiza quando um item for feito (estado feito); não é fila de engenharia e não cria branch nem PR."

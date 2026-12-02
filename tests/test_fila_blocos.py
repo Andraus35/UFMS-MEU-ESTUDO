@@ -14,7 +14,7 @@ import next_task  # noqa: E402
 
 BLOCOS = json.loads((ROOT / "state/BLOCOS.json").read_text(encoding="utf-8"))
 WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
-IDS_BLOCOS = ["B9-FLUXO-ESTUDO-REVISAO", "B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B1-PONTE", "B6-HIGIENE-BOOTSTRAP", "B5-QUALIDADE-ADVERSARIAL", "B2-CICLO-REAL", "B7-EDITAL-CANONICO", "B8-HOOKS-SESSAO"]  # 01/12/2026: auditoria (B6 a B8) e decisão dele: a ponte (B1) passa à frente; os demais em ordem topológica
+IDS_BLOCOS = ["B9A-FLUXO-ESPECIFICACAO", "B9B-FLUXO-GATES-CODIGO", "B9C-FLUXO-STUDIO-CANAL", "B9D-FLUXO-MEDICAO-DADOS", "B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B1-PONTE", "B6-HIGIENE-BOOTSTRAP", "B5-QUALIDADE-ADVERSARIAL", "B2-CICLO-REAL", "B7-EDITAL-CANONICO", "B8-HOOKS-SESSAO"]  # 01/12/2026: auditoria (B6 a B8) e decisão dele: a ponte (B1) passa à frente; os demais em ordem topológica
 
 
 def validar(blocos: dict, workflow: dict, pendentes: list) -> list:
@@ -82,8 +82,8 @@ class BlocosTest(unittest.TestCase):
         self.assertEqual(d["bloco_em_foco"], "B1-PONTE")  # decisão dele de 01/12/2026: a ponte é a prioridade (antes: B5); B6 só tem itens planejados  # B6 só tem itens planejados (AUD-01 ainda fora do WORKFLOW por falta de folga): o foco dos itens da fila segue no B5; o `proximo_planejado` aponta o AUD-01  # os blocos 4 (E88) e 3 (E87) estão validados; o bloco 5 está executado (PP-10, E71) mas não validado (G5.2) e ganhou PEND-01, PEND-05 e PEND-08 (30/11): o foco fica nele
         self.assertEqual(d["itens_sem_bloco"], [])
         self.assertEqual([b["id"] for b in d["blocos"]], IDS_BLOCOS)
-        self.assertEqual([b["validado"] for b in d["blocos"]], [False, True, True, False, False, False, False, False, False])  # o B9 vem primeiro (02/12/2026) e ainda não validou; os blocos 4 e 3 têm a entrega de validação (E88, E87)
-        self.assertEqual(d["blocos"][1]["livres"], [])  # os 4 itens do bloco 4 estão entregues (E90, E74, E77, E76)
+        self.assertEqual([b["validado"] for b in d["blocos"]], [False, False, False, False, True, True, False, False, False, False, False, False])  # os 4 blocos B9 vêm primeiro (02/12/2026) e ainda não validaram; os blocos 4 e 3 têm a entrega de validação (E88, E87)
+        self.assertEqual(d["blocos"][4]["livres"], [])  # os 4 itens do bloco 4 estão entregues (E90, E74, E77, E76)
         self.assertEqual(fila_helper.id_do_proximo(fila), fila_helper.PROXIMO_ESPERADO)
 
     def test_item_esperando_dependencia_nao_e_livre(self):  # RT depende do PJ, CM do RT: não são "livres" só por não terem bloqueio declarado

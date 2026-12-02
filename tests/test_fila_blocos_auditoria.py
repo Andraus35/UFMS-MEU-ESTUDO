@@ -59,7 +59,7 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
         self.assertTrue({f"AUD-{n:02d}" for n in range(1, 5)} <= {i["id"] for i in WORKFLOW["work_queue"]})
 
     def test_ordem_e_topologica_e_os_novos_blocos_existem(self):
-        self.assertEqual(BLOCOS["ordem_aprovada"][:4], ["B9-FLUXO-ESTUDO-REVISAO", "B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B1-PONTE"])  # 02/12/2026: B9 passa à frente por decisão dele; 01/12/2026: ponte antes dos demais
+        self.assertEqual(BLOCOS["ordem_aprovada"][4:7], ["B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B1-PONTE"])  # 02/12/2026: B9 passa à frente por decisão dele; 01/12/2026: ponte antes dos demais
         for novo in ("B6-HIGIENE-BOOTSTRAP", "B7-EDITAL-CANONICO", "B8-HOOKS-SESSAO"):
             self.assertIn(novo, BLOCOS["ordem_aprovada"])
 
