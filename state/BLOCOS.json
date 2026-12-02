@@ -237,6 +237,17 @@
           "estado_parcial": "02/12/2026 (E116): RESOLVIDO: VALIDACAO_PENDENTE vira ambiente, freios mantidos (3 seguidas, 2 tentativas), 22 de 22 mutantes mortos; causa da validacao desconhecida"
         },
         {
+          "id": "PTE-14",
+          "titulo": "Notificacao da Zapia nao confirmada (ferramenta informou numero diferente do chat proprio; D-21 diz app como unico canal): prompt unico de diagnostico no E117, resposta por arquivo no entrada; so depois a mensagem diaria simulada",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "ato dele: enviar o prompt do E117 a Zapia e confirmar a recepcao do teste no app"
+          ],
+          "origem": "E117 (02/12/2026): relato da Zapia sobre n1p-fonte; pedido dele"
+        },
+        {
           "id": "PTE-05",
           "titulo": "Texto do hook recorrente da amostra derivado por codigo (ordem com hash escrita pelo orquestrador; o hook so executa ordem valida, nao vencida e sem arquivo de parada), dentro do limite de 4000 caracteres, com guardas herdadas do N1X; OPCIONAL: a ordem do orquestrador nao da mais autonomia que o N1X de hoje (as duas dependem de uma sessao do orquestrador viva); so vale com ordens em lote e guardas de texto",
           "criticidade": "ALTA",
