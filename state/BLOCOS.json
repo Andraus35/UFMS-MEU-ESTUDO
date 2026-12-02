@@ -460,10 +460,10 @@
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [
-            "ato dele: dizer se o WhatsApp termina em 34 e se recebeu a notificacao da n1p; decidir nova colagem do hook N1X com texto so-app"
+            "ato dele: colar as 3 mensagens (canal_n1x.py --mensagens-atualizar 6894e510); ler de volta"
           ],
           "origem": "E117 (02/12/2026): relato da Zapia sobre n1p-fonte; pedido dele",
-          "estado_parcial": "02/12/2026 (E117): Zapia respondeu por arquivo (parcial): hook APP, ultima por WHATSAPP, final informado nulo, teste nao feito; texto do hook novo (PTE-05) ja manda avisar so no app; hooks N1X ja colados ainda dizem notification"
+          "estado_parcial": "02/12/2026 (E117, E118): texto so-app do hook N1X pronto no codigo (3935 caracteres, guarda never through WhatsApp, leitura de volta com (f)); NAO colado; hooks ENG e ASK ainda dizem notification"
         },
         {
           "id": "PTE-05",
