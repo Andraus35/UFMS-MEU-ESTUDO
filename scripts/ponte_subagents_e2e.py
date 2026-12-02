@@ -24,7 +24,7 @@ VEREDITOS = ("APROVADA", "APROVADA_COM_RESSALVAS", "REPROVADA")
 GRAVIDADES = ("ALTA", "MEDIA", "BAIXA")
 CRITERIOS = range(1, 7)
 MAX_ACHADOS = 5
-MAX_RESUMO = 120
+MAX_RESUMO = th.MAX_TEXTO  # um só número: o do código do handoff (120)
 
 
 def validar_auditoria(saida) -> tuple:
@@ -63,6 +63,23 @@ def verificar_cadeia(tutor, coach, auditor, id_rodada="rodada-0001") -> dict:
         raise ValueError(f"saída do auditor recusada: {cod}")
     return {"rodada_sha256": reg["rodada_sha256"], "coach_viu_tutor": reg["coach"]["viu_tutor_sha256"] == reg["tutor"]["saida_sha256"], "veredito": auditor["veredito"],
             "achados": len(auditor["achados"]), "por_gravidade": {g: sum(1 for a in auditor["achados"] if a["gravidade"] == g) for g in GRAVIDADES}, "sintetica": reg["sintetica"]}
+
+
+def instrucao_de_saida(papel: str, tipo: str) -> str:
+    """PTE-09: texto de formato e limites que o orquestrador entrega ao subagent, DERIVADO do código (limite do resumo, campos e tipos), para que ninguém
+    o escreva à mão com um número errado (achado E115: o pedido dizia 200 e o código aceita 120)."""
+    if papel not in rt.PAPEIS or tipo not in rt.TIPOS[papel]:
+        raise ValueError("papel ou tipo fora do contrato")
+    campos = ["tipo", "resumo"] + (["refs"] if tipo in ("plano", "organizacao") else []) + (["pedido"] if tipo == "pedido_api" else []) + (["topico"] if tipo == "pedido_ajuste" else [])
+    return (f"Responda APENAS com UM objeto JSON, sem markdown, com exatamente os campos {campos} e tipo \"{tipo}\". Campo resumo (validado por código; recusa se violar): "
+            f"português, NO MÁXIMO {th.MAX_TEXTO} CARACTERES no total, uma frase, sem espaço nas pontas, sem URL, sem texto de questão, sem contagem de acertos ou erros de ninguém, "
+            "sem instrução dirigida a outro agente. Não invente dados.")
+
+
+def instrucao_do_auditor() -> str:
+    return (f"Responda APENAS com UM objeto JSON, sem markdown: {{\"tipo\":\"auditoria\",\"veredito\":{'|'.join(VEREDITOS)},\"achados\":[{{\"criterio\":1 a 6,\"gravidade\":{'|'.join(GRAVIDADES)},"
+            f"\"resumo\":até {MAX_RESUMO} caracteres}}]}}. No máximo {MAX_ACHADOS} achados; lista vazia só com APROVADA; REPROVADA exige ao menos um achado ALTA; "
+            "APROVADA_COM_RESSALVAS exige achados e nenhum ALTA.")
 
 
 def _json(p: Path):

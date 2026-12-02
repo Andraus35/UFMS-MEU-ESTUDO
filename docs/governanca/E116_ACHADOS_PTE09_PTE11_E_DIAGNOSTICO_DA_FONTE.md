@@ -1,0 +1,25 @@
+# E116 — Achados do E115 resolvidos (PTE-09, PTE-11) e diagnóstico do prompt da fonte, 02/12/2026
+
+Lote B1-PONTE-5 (PR #255). **Registro de engenharia, não contrato.** Autorrelato da Zapia (B); n pequeno.
+
+## PTE-09 (limite fora do pacote): RESOLVIDO em código
+`scripts/ponte_subagents_e2e.py`: `instrucao_de_saida(papel, tipo)` e `instrucao_do_auditor()` derivam do código o texto de formato e limites (hoje 120 caracteres, lido de `tutor_coach_handoff.MAX_TEXTO`), e `MAX_RESUMO` passou a ser esse mesmo número (antes havia um segundo `120` solto). O orquestrador deve usar essas funções no pedido ao subagent, não escrever o número à mão. 5 testes novos (limite vem do código, campos batem com o validador, papel ou tipo fora do contrato recusados).
+
+## PTE-11 (lembrete sem rotina autorizada): sem lacuna de código; fronteira provada por teste
+O achado do Auditor leu a saída `organizacao` do Coach como se fosse um envio. Ela é só texto de plano. O Coach **não tem** `criar_lembrete` nem `agendar_rotina` na rodada (só `tec_*`; `validar_saida` recusa com `OPERACAO_NAO_PERMITIDA_AO_PAPEL`) e a idempotência do efeito externo fica no `tool_gateway` (`IDEMPOTENT_REPLAY`). 3 testes de fronteira. **Limite:** isto prova a fronteira da rodada, não que a rotina diária real exista (a Zapia não é interface implantada).
+
+## Diagnóstico: por que a `fonte` falha por conteúdo (2 de 5)
+- As duas falhas de conteúdo (n1i e n1k) são `SEM_CITACAO_ABERTA`: a resposta veio como RESPONDIDO com **citação vazia**. A falha de ambiente (n1j, `SALVAR_FALHOU`) é outra causa. As conferidas (n1h, n1n) trouxeram a citação.
+- **Causa provável (hipótese, não provada):** o prompt manda "uma única pergunta" e a dica só se eu pedir; a exigência "cite o trecho literal" está ligada à **dica**. Numa resposta só com a pergunta o Notebook não precisa citar, e o conferidor (`notebook_response_check.conferir`) exige citação aberta na fonte. O hook também diz que sem citação não é erro de execução, mas o conferidor recusa: as duas regras não combinam.
+- **Armadilha achada:** a correção óbvia, mandar mostrar o trecho antes da pergunta, **revelaria a resposta** (o trecho do art. 37 enumera os cinco princípios que a pergunta quer fazer lembrar) e anularia a recuperação ativa. Não propor isso.
+- **Candidato B (NÃO aplicado; validado por `notebook_prompt_validator`: `PROMPT_ACEITO`):** muda só dois campos do prompt da fonte.
+  - `exigencia_fonte`: "Baseie-se só na fonte enviada, sem conhecimento de fora nem pesquisa na web. Fundamente a pergunta com o recurso de citação do Notebook, sem copiar o trecho no texto. Se o ponto não estiver na fonte, responda: não consta nas fontes." (232 caracteres, limite 300)
+  - `formato_saida`: "Uma única pergunta em parágrafo curto, sem lista nem tabela, com a citação do Notebook ligada ao trecho. Dica só se eu pedir, com a palavra do trecho entre aspas." (162, limite 300)
+- **Riscos do candidato:** não há prova de que o Notebook passe a abrir a citação; o efeito só aparece numa nova amostra. **Aplicar muda o prompt vigente e reinicia a amostra da fonte** (regra do chamador; decisão dele). A contraprova e a questão não mudam.
+
+## Decisão dele (pendente)
+Aprovar o candidato B para a fonte (nova amostra só da fonte) ou manter o prompt e seguir a amostra atual. PTE-10 (esquema fechado da rodada) segue dependendo de decisão dele.
+
+## Lacunas que continuam abertas
+- Restrição de ferramentas dos subagents só por instrução (o Agent não aceita lista de ferramentas por código aqui).
+- Auditor da mesma família; n = 1 rodada; mensagem diária simulada ainda não feita.

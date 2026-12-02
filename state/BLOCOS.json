@@ -192,7 +192,8 @@
           "importancia": "MEDIA",
           "depende_de": [],
           "bloqueio": [],
-          "origem": "E115 (02/12/2026): achado da cadeia Tutor, Coach e Auditor com subagents reais"
+          "origem": "E115 (02/12/2026): achado da cadeia Tutor, Coach e Auditor com subagents reais",
+          "estado_parcial": "02/12/2026 (E116): RESOLVIDO em codigo: instrucao_de_saida e instrucao_do_auditor derivam o limite do codigo (5 testes)"
         },
         {
           "id": "PTE-10",
@@ -212,7 +213,19 @@
           "importancia": "MEDIA",
           "depende_de": [],
           "bloqueio": [],
-          "origem": "E115 (02/12/2026): achado da cadeia Tutor, Coach e Auditor com subagents reais"
+          "origem": "E115 (02/12/2026): achado da cadeia Tutor, Coach e Auditor com subagents reais",
+          "estado_parcial": "02/12/2026 (E116): sem lacuna de codigo; fronteira provada por teste (Coach sem criar_lembrete nem agendar_rotina; idempotencia no tool_gateway); nao prova rotina real"
+        },
+        {
+          "id": "PTE-12",
+          "titulo": "Prompt da fonte falha por SEM_CITACAO_ABERTA (2 de 5): candidato B validado e NAO aplicado (fundamentar pelo recurso de citacao sem copiar o trecho; mostrar o trecho revelaria a resposta); aplicar reinicia a amostra da fonte",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "decisao dele: aprovar o candidato B e a nova amostra da fonte"
+          ],
+          "origem": "E116 (02/12/2026): diagnostico pedido por ele"
         },
         {
           "id": "PTE-05",
