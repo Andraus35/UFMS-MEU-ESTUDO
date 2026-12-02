@@ -222,11 +222,9 @@
           "criticidade": "ALTA",
           "importancia": "ALTA",
           "depende_de": [],
-          "bloqueio": [
-            "PTE-13: codigo VALIDACAO_PENDENTE desconhecido para o decisor (amostra parada)"
-          ],
+          "bloqueio": [],
           "origem": "E116 (02/12/2026): diagnostico pedido por ele",
-          "estado_parcial": "02/12/2026 (E116): aprovacao gravada (hash 1237018a); 1a execucao n1o PARADO VALIDACAO_PENDENTE antes da resposta: prompt novo ainda NAO testado"
+          "estado_parcial": "02/12/2026 (E116): aprovacao gravada; n1o parada VALIDACAO_PENDENTE (ambiente); n1p CONFERIDA com citacao: 1 de 2 execucoes do prompt novo; n pequeno"
         },
         {
           "id": "PTE-13",
@@ -234,10 +232,9 @@
           "criticidade": "ALTA",
           "importancia": "ALTA",
           "depende_de": [],
-          "bloqueio": [
-            "decisao dele: classificar VALIDACAO_PENDENTE (ambiente) ou manter desconhecido"
-          ],
-          "origem": "E116 (02/12/2026): execucao real n1o"
+          "bloqueio": [],
+          "origem": "E116 (02/12/2026): execucao real n1o",
+          "estado_parcial": "02/12/2026 (E116): RESOLVIDO: VALIDACAO_PENDENTE vira ambiente, freios mantidos (3 seguidas, 2 tentativas), 22 de 22 mutantes mortos; causa da validacao desconhecida"
         },
         {
           "id": "PTE-05",
