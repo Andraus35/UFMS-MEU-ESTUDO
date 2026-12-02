@@ -24,7 +24,7 @@ except ModuleNotFoundError:  # uso como pacote
     from scripts import notebook_gates
 
 PROMPTS = ("fonte", "contraprova", "questao")  # ordem fixa de desempate
-CODIGOS_AMBIENTE = frozenset({"SALVAR_FALHOU", "CONTA_ERRADA"})  # observados na n1i e na n1j (E109); lista FECHADA, o resto é DESCONHECIDO
+CODIGOS_AMBIENTE = frozenset({"SALVAR_FALHOU", "CONTA_ERRADA", "VALIDACAO_PENDENTE"})  # n1i e n1j (E109); VALIDACAO_PENDENTE na n1o (E116, 02/12/2026, a pedido dele: "Resolver agora"); lista FECHADA, o resto é DESCONHECIDO
 PREFIXOS_GATE_GRAVE = ("G2_", "G0_RESPONDEU_FORA_DA_FONTE", "G1_OFERTA_DE_WEB")  # vazamento do gabarito ou dos termos; resposta de fora da fonte; web
 FAIXA_IDS = (9000, 9999)
 _ENG = re.compile(r"^eng-(\d{4})$")

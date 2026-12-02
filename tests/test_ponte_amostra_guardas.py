@@ -90,6 +90,17 @@ class DecidirTest(unittest.TestCase):
         self.assertEqual(g.decidir([ex("fonte", gates=["G2_LETRA_REVELADA"])], LIM, AGORA)["motivo"], "GATE_GRAVE")
         self.assertEqual(g.decidir([ex("fonte", "PARADO", "NOVO_CODIGO")], LIM, AGORA)["motivo"], "CODIGO_DESCONHECIDO")
 
+    def test_validacao_pendente_e_ambiente_e_os_freios_continuam(self):
+        """PTE-13 (E116): o código novo da n1o conta como ambiente (pior caso no n) e NÃO desliga os freios: 3 seguidas param, 2 tentativas por comando esgotam."""
+        self.assertEqual(g.classificar(ex("fonte", "PARADO", "VALIDACAO_PENDENTE")), "AMBIENTE")
+        self.assertEqual(g.classificar(ex("fonte", "PARADO", "VALIDACAO_PENDENTE ")), "DESCONHECIDO")  # só o texto exato
+        self.assertEqual(g.classificar(ex("fonte", "PARADO", "validacao_pendente")), "DESCONHECIDO")
+        h = [ex("fonte", "PARADO", "VALIDACAO_PENDENTE", -300 + i, f"eng-900{i}") for i in range(3)]
+        self.assertEqual(g.decidir(h, LIM, AGORA)["motivo"], "PARADAS_DE_AMBIENTE_SEGUIDAS")
+        h2 = [ex("fonte", "PARADO", "VALIDACAO_PENDENTE", -300, "eng-9000"), ex("contraprova", minutos=-290, eng="eng-9001"), ex("fonte", "PARADO", "VALIDACAO_PENDENTE", -280, "eng-9002")]
+        self.assertEqual(g.decidir(h2, LIM, AGORA), {"acao": "PARAR", "motivo": "TENTATIVAS_ESGOTADAS", "prompt": "fonte"})
+        self.assertEqual(g.decidir([ex("fonte", "PARADO", "VALIDACAO_PENDENTE", -300, "eng-9000")], LIM, AGORA)["acao"], "EXECUTAR")  # 1 parada: a amostra segue
+
     def test_paradas_de_ambiente_seguidas_param(self):
         h = [ex("fonte", "PARADO", "SALVAR_FALHOU", -300 + i, f"eng-900{i}") for i in range(3)]
         self.assertEqual(g.decidir(h, LIM, AGORA)["motivo"], "PARADAS_DE_AMBIENTE_SEGUIDAS")
