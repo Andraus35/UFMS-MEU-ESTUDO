@@ -223,10 +223,21 @@
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [
-            "decisao dele: confirmar o texto final da fonte (hash 1237018a) para gravar a aprovacao"
+            "PTE-13: codigo VALIDACAO_PENDENTE desconhecido para o decisor (amostra parada)"
           ],
           "origem": "E116 (02/12/2026): diagnostico pedido por ele",
-          "estado_parcial": "02/12/2026 (E116): codigo e testes prontos; nenhuma execucao com o prompt novo"
+          "estado_parcial": "02/12/2026 (E116): aprovacao gravada (hash 1237018a); 1a execucao n1o PARADO VALIDACAO_PENDENTE antes da resposta: prompt novo ainda NAO testado"
+        },
+        {
+          "id": "PTE-13",
+          "titulo": "Codigo de parada novo VALIDACAO_PENDENTE (n1o, 1a execucao do prompt novo da fonte): decisor parou por CODIGO_DESCONHECIDO; decidir se entra na lista de ambiente ou se a conta do Notebook precisa de verificacao antes",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "decisao dele: classificar VALIDACAO_PENDENTE (ambiente) ou manter desconhecido"
+          ],
+          "origem": "E116 (02/12/2026): execucao real n1o"
         },
         {
           "id": "PTE-05",

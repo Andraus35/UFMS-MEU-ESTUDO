@@ -55,7 +55,7 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
         self.assertEqual(problemas(BLOCOS, {i["id"] for i in WORKFLOW["work_queue"]}), [])
 
     def test_os_17_itens_da_auditoria_e_os_4_da_ponte_existem_uma_vez(self):
-        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(5, 18)] + [f"PTE-{n:02d}" for n in range(1, 13)])  # PTE-08 a PTE-12: E115 e E116 (02/12/2026); AUD-01 a AUD-04 foram promovidos à fila (lote B6, 02/12/2026)
+        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(5, 18)] + [f"PTE-{n:02d}" for n in range(1, 14)])  # PTE-08 a PTE-13: E115 e E116 (02/12/2026); AUD-01 a AUD-04 foram promovidos à fila (lote B6, 02/12/2026)
         self.assertTrue({f"AUD-{n:02d}" for n in range(1, 5)} <= {i["id"] for i in WORKFLOW["work_queue"]})
 
     def test_ordem_e_topologica_e_os_novos_blocos_existem(self):

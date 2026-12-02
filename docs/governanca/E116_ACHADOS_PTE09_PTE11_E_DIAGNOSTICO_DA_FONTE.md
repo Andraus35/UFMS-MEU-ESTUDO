@@ -32,3 +32,11 @@ Aprovar o candidato B para a fonte (nova amostra só da fonte) ou manter o promp
 - **Mecanismo (código):** `config/ponte_prompts_aprovados.json` (hoje **vazio**) + `ponte_chamador.prompts_aprovados`. Uma entrada (prompt, sha256, propostas, `aprovado_por=proprietario`, data) troca o prompt vigente do tipo, **reinicia a amostra só desse tipo** (a versão anterior sai da conta, aparece em `rodadas_excluidas`), faz o kit usar o arquivo de propostas aprovado e só executa se o kit tiver exatamente esse hash. Arquivo malformado, prompt antigo depois da aprovação, prompt novo sem aprovação e arquivos de propostas conflitantes falham fechados (9 testes novos).
 - **Por que vazio:** a aprovação dele foi do candidato B como eu descrevi; o texto final é a variante do Tutor. Só gravo a aprovação depois que ele confirmar este texto exato. Nenhuma execução com o prompt novo foi feita.
 - **Não provado:** que o Notebook passe a abrir a citação; só uma nova amostra da fonte mostra.
+
+## 1ª execução com o prompt novo da fonte (n1o, eng-9010, 02/12/2026): PARADO `VALIDACAO_PENDENTE`
+- Aprovação dele gravada (`config/ponte_prompts_aprovados.json`, hash `1237018a…`); o chamador executou **uma** vez (`n1o-fonte`): a Zapia gravou `estado: PARADO`, `codigo_parada: VALIDACAO_PENDENTE`, texto e citação vazios (resposta em 3 min, issue `RESP eng-9010`). Registro no `entrada`.
+- **O prompt novo NÃO foi testado:** a parada veio antes da resposta do Notebook. A fonte nova tem 0 conferidas, 0 de conteúdo, 0 de ambiente.
+- **O decisor mandou PARAR (`CODIGO_DESCONHECIDO`):** `VALIDACAO_PENDENTE` não está na lista fechada de códigos de ambiente (`SALVAR_FALHOU`, `CONTA_ERRADA`), e qualquer código fora dela vira DESCONHECIDO e para a amostra (desenho do E111). Não ampliei a lista sozinho.
+- O canal de pergunta (`explicar_parada`) não ajuda: a Zapia não guarda registro da execução (E79, E109).
+- **Hipótese (não provada):** o Notebook ou o Google pediu uma validação (verificação de conta ou de segurança) antes de aceitar a fonte. É autorrelato da Zapia (B) com um código só, sem texto de apoio.
+- **Decisão dele (PTE-13):** tratar `VALIDACAO_PENDENTE` como ambiente (a amostra segue) ou manter como desconhecido (a amostra fica parada até alguém verificar a conta no Notebook).
