@@ -31,6 +31,7 @@ except ModuleNotFoundError:  # uso como pacote
 ROOT = Path(__file__).resolve().parents[1]
 N1X = Path("comandos/engenharia/n1x")
 LIMITES = Path("config/ponte_amostra_limites.json")
+APROVADOS = Path("config/ponte_prompts_aprovados.json")  # PTE-12: troca de prompt só com aprovação dele, por hash
 _NOME = re.compile(r"^(n1[a-z0-9]{1,3})-(fonte|contraprova|questao)$")
 LETRAS = "abcdefghijklmnopqrstuvwxyz"
 
@@ -51,6 +52,25 @@ def carregar_limites(root: Path = ROOT):
     return _json(Path(root) / LIMITES)
 
 
+def prompts_aprovados(root: Path = ROOT) -> dict:
+    """PTE-12: {prompt: {"sha256", "propostas"}} da ÚLTIMA aprovação de cada tipo de prompt (arquivo ausente: nada aprovado). Arquivo malformado levanta
+    ChamadorErro (falha fechada: nada executa). Uma aprovação troca o prompt vigente do tipo e REINICIA a amostra dele (itens da versão anterior saem da conta)."""
+    caminho = Path(root) / APROVADOS
+    if not caminho.is_file():
+        return {}
+    dados = _json(caminho)
+    lista = dados.get("aprovados") if isinstance(dados, dict) else None
+    if not isinstance(lista, list):
+        raise ChamadorErro("prompts aprovados ilegíveis")
+    saida = {}
+    for a in lista:
+        if (not isinstance(a, dict) or a.get("prompt") not in guardas.PROMPTS or not re.fullmatch(r"[0-9a-f]{64}", str(a.get("sha256"))) or a.get("aprovado_por") != "proprietario"
+                or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(a.get("aprovado_em"))) or not re.fullmatch(r"config/[A-Za-z0-9_.-]+\.json", str(a.get("propostas")))):
+            raise ChamadorErro("aprovação de prompt malformada")
+        saida[a["prompt"]] = {"sha256": a["sha256"], "propostas": a["propostas"]}
+    return saida
+
+
 def _prompt_sha(entrada, comando: str):
     """SHA-256 do texto do prompt do comando validado no `entrada` (None se ilegível): é a identidade do prompt para o G4."""
     d = _json(Path(entrada) / "comandos" / "validados" / (comando + ".json"))
@@ -62,8 +82,8 @@ def _chave_rodada(prefixo: str):
     return (len(prefixo), prefixo)
 
 
-def _historico(entrada):
-    """(itens, vigentes): todos os itens com a identidade do prompt e o SHA da versão vigente por tipo de prompt (rodada mais recente)."""
+def _historico(entrada, root: Path = ROOT):
+    """(itens, vigentes): todos os itens com a identidade do prompt e o SHA da versão vigente por tipo de prompt (rodada mais recente, ou a aprovada por ele em `prompts_aprovados`)."""
     itens, base, vigentes = [], Path(entrada) / N1X, {}
     for pasta in sorted((p for p in (base.iterdir() if base.is_dir() else []) if p.is_dir()), key=lambda p: _chave_rodada(p.name)):
         registro, tempos = _json(pasta / "registro.json"), _json(pasta / "execucoes.json") or {}
@@ -79,18 +99,20 @@ def _historico(entrada):
             itens.append({"prompt": m.group(2) if m else None, "comando": chave, "rodada": pasta.name, "prompt_sha256": sha, "estado": item.get("estado"),
                           "codigo_parada": item.get("codigo_parada"), "codigos_gates": item.get("codigos_gates") or [], "codigos_finos": item.get("codigos_finos") or [],
                           "conferencia": item.get("conferencia"), "pedido_eng": item.get("pedido_eng"), "em": marca.get("em")})
+    for tipo, a in prompts_aprovados(root).items():
+        vigentes[tipo] = a["sha256"]  # a aprovação dele vence a rodada mais recente: a versão anterior sai da amostra
     return itens, vigentes
 
 
-def ler_execucoes(entrada) -> list:
+def ler_execucoes(entrada, root: Path = ROOT) -> list:
     """Histórico no formato do decisor, só da versão VIGENTE de cada prompt. Item vigente sem horário fica sem `em` (o decisor para)."""
-    itens, vigentes = _historico(entrada)
+    itens, vigentes = _historico(entrada, root)
     return [i for i in itens if i["prompt"] is None or i["prompt_sha256"] is None or i["prompt_sha256"] == vigentes.get(i["prompt"])]
 
 
-def rodadas_excluidas(entrada) -> list:
+def rodadas_excluidas(entrada, root: Path = ROOT) -> list:
     """Rodadas com itens de versão anterior do prompt (fora da amostra do G4), para o relatório."""
-    itens, vigentes = _historico(entrada)
+    itens, vigentes = _historico(entrada, root)
     return sorted({i["rodada"] for i in itens if i["prompt"] and i["prompt_sha256"] and i["prompt_sha256"] != vigentes.get(i["prompt"])})
 
 
@@ -112,8 +134,8 @@ def proximo_prefixo(entrada) -> str:
 
 def decidir_proxima(entrada, agora, *, root: Path = ROOT, parada_manual: bool = False) -> dict:
     """Ação do decisor com os limites do repositório (ausentes: PARAR) e os ids já usados no `entrada`."""
-    usados = [i["pedido_eng"] for i in _historico(entrada)[0] if i["pedido_eng"]]  # ids de TODAS as rodadas (inclusive de versão antiga) nunca se repetem
-    return guardas.decidir(ler_execucoes(entrada), carregar_limites(root), agora, parada_manual=parada_manual, eng_ids_usados=usados)
+    usados = [i["pedido_eng"] for i in _historico(entrada, root)[0] if i["pedido_eng"]]  # ids de TODAS as rodadas (inclusive de versão antiga) nunca se repetem
+    return guardas.decidir(ler_execucoes(entrada, root), carregar_limites(root), agora, parada_manual=parada_manual, eng_ids_usados=usados)
 
 
 def meta_reduzida(meta: dict, nome: str) -> dict:
@@ -152,7 +174,7 @@ def executar(entrada, acao: dict, ops: Operacoes, *, kit_dir: Path, root: Path =
         raise ChamadorErro("kit sem meta.json")
     comando_kit = _json(kit_dir / arquivo)
     kit_sha = hashlib.sha256((((comando_kit or {}).get("params") or {}).get("prompt") or "").encode("utf-8")).hexdigest() if isinstance(comando_kit, dict) else None
-    vigente = _historico(entrada)[1].get(prompt)
+    vigente = _historico(entrada, root)[1].get(prompt)
     if kit_sha is None or (vigente is not None and kit_sha != vigente):
         raise ChamadorErro("prompt do kit difere da versão vigente da amostra: mudar o prompt reinicia a amostra e é decisão dele")
     alvos = {f"comandos/validados/{arquivo}": kit_dir / arquivo, f"comandos/recibos/{arquivo}": kit_dir / (nome + ".recibo.json"),
@@ -226,8 +248,15 @@ class OperacoesReais(Operacoes):
             raise ChamadorErro(f"falhou: {' '.join(args[:3])} (código {r.returncode})")
         return r.stdout
 
+    def _propostas_vigentes(self) -> str:
+        """Arquivo de propostas do kit: o padrão, ou o único arquivo citado pelas aprovações dele (arquivos diferentes: falha fechada)."""
+        arquivos = {a["propostas"] for a in prompts_aprovados(self.root).values()}
+        if len(arquivos) > 1:
+            raise ChamadorErro("aprovações apontam para arquivos de propostas diferentes")
+        return next(iter(arquivos)) if arquivos else self.propostas
+
     def preparar_kit(self, prefixo: str, saida: Path) -> None:
-        self._cmd([sys.executable, str(self.root / "scripts" / "zapia_n1_prep.py"), "--saida", str(saida), "--prefixo", prefixo, "--propostas", str(self.root / self.propostas)])
+        self._cmd([sys.executable, str(self.root / "scripts" / "zapia_n1_prep.py"), "--saida", str(saida), "--prefixo", prefixo, "--propostas", str(self.root / self._propostas_vigentes())])
 
     def publicar(self, entrada: Path, caminhos: list, mensagem: str) -> None:
         git = ["git", "-C", str(entrada)]

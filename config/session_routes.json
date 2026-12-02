@@ -57,6 +57,36 @@
           "tipo": "aviso_se",
           "condicao": "gravacao_pessoal_bloqueada",
           "mensagem": "Não gravar resultados pessoais: entregar o conteúdo ou a operação pendente (AGENTS.md, passo 7)."
+        },
+        {
+          "id": "ST10",
+          "tipo": "aviso_se",
+          "condicao": "sempre",
+          "mensagem": "O fluxo estudo (TEC) e revisão (Gemini Studio) do E118 é PROPOSTA, não vigente: até o proprietário responder as DEC-FLX (ato P13) a revisão no Notebook segue o contrato atual (S10, enviar_prompt_notebook) e as mensagens seguem a S14-R15 (só no app, só com atividade pendente)."
+        },
+        {
+          "id": "ST11",
+          "tipo": "consultar_se",
+          "arquivo": "docs/especificacoes/S14_RUNTIME_OPERACIONAL.md",
+          "quando": "for entregar mensagem, lembrete ou qualquer saída externa: envelope tipado, só no app, URL só da lista, fail-closed"
+        },
+        {
+          "id": "ST12",
+          "tipo": "consultar_se",
+          "arquivo": "docs/especificacoes/S18_INTELIGENCIA_MOTIVACIONAL_COACH.md",
+          "quando": "for medir eficácia de formato, técnica ou intervenção: N-of-1 e só com medida; efeito é hipótese"
+        },
+        {
+          "id": "ST13",
+          "tipo": "consultar_se",
+          "arquivo": "docs/especificacoes/S10_NOTEBOOK_TUTOR.md",
+          "quando": "for conduzir a revisão no Gemini Notebook (contrato vigente)"
+        },
+        {
+          "id": "ST14",
+          "tipo": "consultar_se",
+          "arquivo": "docs/governanca/E118_FRENTE_FLUXO_ESTUDO_REVISAO_STUDIO.md",
+          "quando": "o proprietário perguntar do fluxo estudo e revisão com Studio, formatos ou medição: é proposta pendente das DEC-FLX"
         }
       ]
     },
@@ -110,6 +140,11 @@
           "comando": "python scripts/single_flow_gate.py --check"
         },
         {
+          "id": "EN8B",
+          "tipo": "executar",
+          "comando": "python scripts/bloco_ordem_gate.py --check"
+        },
+        {
           "id": "EN9",
           "tipo": "executar",
           "comando": "python scripts/next_task.py"
@@ -119,6 +154,24 @@
           "tipo": "consultar_se",
           "arquivo": "docs/especificacoes/README.md",
           "quando": "o próximo item for uma especificação (pesquisa obrigatória)"
+        },
+        {
+          "id": "EN11",
+          "tipo": "consultar_se",
+          "arquivo": "docs/governanca/E118_FRENTE_FLUXO_ESTUDO_REVISAO_STUDIO.md",
+          "quando": "o item for dos blocos B9A a B9D ou criar mecanismo de fase, formato, mensagem, medição ou gate do fluxo estudo e revisão: ler a tabela de reaproveitamento (ACH-FLX) antes de criar qualquer coisa"
+        },
+        {
+          "id": "EN12",
+          "tipo": "consultar_se",
+          "arquivo": "docs/especificacoes/S14_RUNTIME_OPERACIONAL.md",
+          "quando": "o item criar gate, entrega, mensagem ou rotina do run efetivo (envelope tipado, só no app, URL só da lista, fail-closed): reaproveitar a S14 e o delivery_gate, sem regra nova"
+        },
+        {
+          "id": "EN13",
+          "tipo": "consultar_se",
+          "arquivo": "docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md",
+          "quando": "escolher o próximo bloco ou promover item planejado: ordem, criticidade e cobertura dos achados"
         }
       ]
     },

@@ -2,90 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-01T12:52:14Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #250) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "250",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "PTE-02: Preparar proposta (eu proponho, ele aprova)",
-        "Denominador do n: Pior caso",
-        "Merge #250: ele pede depois",
-        "Próxima frente: seguir na ponte"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T13:13:49Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #251) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "251",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Merge #250: Mesclar",
-        "Limites E111: Aprovar como propostos",
-        "Paradas: Tratar a causa primeiro",
-        "Hook: Eu derivo por código; arquitetura: ordem pelo orquestrador",
-        "AUD-08: Validar com gates ok; AUD-09: Exigir alegação estruturada; AUD-12: Adotar o consolidado; AUD-10: Esperar a ponte",
-        "PEND-08: Implementar com testes; PEND-09: Manter como está; AUD-04: Listar e propor"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T17:18:07Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "253",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "PTE-07: formato das rodadas reais n1k em diante: Alternar prompts isolados",
-        "Quem faz a 1a execucao real do chamador: Vc fara (o orquestrador, num lote proprio)",
-        "Merge do #252: Mesclar o #252 (head 684237bc)"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T17:31:12Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "253",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Execucoes reais da amostra: Uma por vez, na sessao",
-        "Mudar prompt da fonte: Nao, manter a vigente",
-        "Colagem do hook: Depois de ~10 execucoes do chamador",
-        "Atos antigos dele: pediu instrucoes claras, objetivas e passo a passo de cada pendencia (entregues no E113)",
-        "Proxima frente apos o merge: Blocos B6, B5, B2, B7, B8",
-        "Autorrelato da Zapia com n pequeno: Aceitar e rotular B",
-        "Merge do #253: ele pede citando PR e head"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T18:57:01Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "253",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "P11 (leitura do TEC, so leitura): Autorizo agora",
-        "P12 (janela do piloto): Explicar o roteiro em linguagem simples",
-        "Sessao em /home/user sem AGENTS.md: Voce reabre em /home/user/UFMS-MEU-ESTUDO",
-        "Proxima frente apos o #253: Sim, AUD-01 primeiro"
-      ]
-    },
-    {
       "registrado_em": "2026-12-01T19:42:06Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -165,6 +81,82 @@
         "Ordem: Mesclar o #254 primeiro, depois o lote da ponte",
         "Subagents do fluxo ponta a ponta: Tutor, Coach e Auditor sinteticos",
         "Ensino diario: Simular a mensagem diaria pelo canal N1X/ENG"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-02T03:50:55Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "255",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "PENDENCIAS #255: Continuar o lote (Recomendado)",
+        "ROADMAP/FILA AUD-02: Depois do lote da ponte (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-02T04:07:51Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "255",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "PASTA DE TRABALHO: Setup script + plano B (Recomendado)",
+        "FILA proximo trabalho: Subagents sinteticos (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-02T04:11:02Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "255",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Setup script do ambiente: Mostrar o texto e decidir (Recomendado)",
+        "Amostra G4: Diagnosticar a fonte antes",
+        "Proximo lote apos #255: Ativacao do hook (PTE-05)",
+        "TEC e FAPEC: Lote proprio depois do #255 (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-02T11:35:25Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "255",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "FONTE PTE-12: Aprovar o candidato B (Recomendado)",
+        "Mensagem diaria simulada: Comando enviar_prompt_notebook (Recomendado)",
+        "Setup script: Mostrar o texto agora (Recomendado)",
+        "Merge #255: Fechar depois da fonte e da mensagem (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-02T11:57:15Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "255",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Texto da fonte PTE-12: Confirmar o texto do Tutor (Recomendado)",
+        "Setup script: Adiar ate reincidir (Recomendado)",
+        "Mensagem diaria simulada: Uma execucao real, sintetica (Recomendado)",
+        "Merge #255: Depois da 1a execucao da fonte nova (Recomendado)"
       ]
     }
   ]

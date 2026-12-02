@@ -1,0 +1,13 @@
+{
+  "_nota": "PTE-12: aprovacoes dele para trocar o prompt vigente de um tipo (reinicia a amostra do tipo). Fonte aprovada em 02/12/2026 (texto final do Tutor, hash 1237018a74588d49c8c396eb14934b92625607634f6b5be2386bbe5a629885ee). Formato de cada entrada: prompt, sha256, propostas, aprovado_por=proprietario, aprovado_em.",
+  "aprovados": [
+    {
+      "prompt": "fonte",
+      "sha256": "1237018a74588d49c8c396eb14934b92625607634f6b5be2386bbe5a629885ee",
+      "propostas": "config/propostas_tutor_pte12.json",
+      "aprovado_por": "proprietario",
+      "aprovado_em": "2026-12-02",
+      "motivo": "PTE-12 (E116): texto final revisado pelo Tutor, confirmado por ele por pergunta automatizada em 02/12/2026"
+    }
+  ]
+}

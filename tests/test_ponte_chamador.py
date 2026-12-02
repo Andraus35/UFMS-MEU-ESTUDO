@@ -41,6 +41,19 @@ def rodada(entrada: Path, prefixo, textos=TEXTO, estados=None, hora="2026-12-01T
         escreve(entrada / c.N1X / prefixo / "execucoes.json", tempos)
 
 
+def isolado(cls):
+    """Os testes antigos não dependem das aprovações REAIS do repositório (config/ponte_prompts_aprovados.json): sem aprovação, como antes do PTE-12."""
+    original = cls.setUp
+
+    def setUp(self):
+        p = mock.patch.object(c, "prompts_aprovados", return_value={})
+        p.start()
+        self.addCleanup(p.stop)
+        original(self)
+    cls.setUp = setUp
+    return cls
+
+
 class OpsFalsa(c.Operacoes):
     def __init__(self, resposta="2026-12-02T12:03:00Z", textos=TEXTO, meta_ok=True):
         self.chamadas, self.resposta, self.textos, self.meta_ok = [], resposta, textos, meta_ok
@@ -76,6 +89,7 @@ def relatorio_ok(prefixo, nome):
     return {"prefixo": prefixo, "veredito": "N1_NAO_PROVADO", "itens": {f"{nome}.json": {"estado": "CONFERIDA", "conferencia": None, "codigo_parada": None}}}
 
 
+@isolado
 class IdentidadeDoPromptTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -137,6 +151,7 @@ class IdentidadeDoPromptTest(unittest.TestCase):
         self.assertEqual(c.decidir_proxima(self.e, AGORA, root=Path(vazio.name))["acao"], "PARAR")
 
 
+@isolado
 class ExecutarTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -246,6 +261,7 @@ class ExecutarTest(unittest.TestCase):
         self.assertEqual(c.proximo_prefixo(self.e), "n1k")
 
 
+@isolado
 class PassoTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -301,6 +317,7 @@ class ExecutorFalso:
         return Resultado("")
 
 
+@isolado
 class OperacoesReaisTest(unittest.TestCase):
     def ops(self, ex, **kw):
         return c.OperacoesReais(root=ROOT, run=ex, dormir=lambda s: None, **kw)
@@ -359,3 +376,94 @@ class OperacoesReaisTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class PromptsAprovadosTest(unittest.TestCase):
+    """PTE-12: trocar o prompt de um tipo só com a aprovação dele (por hash); a aprovação reinicia a amostra do tipo. Dados SINTÉTICOS."""
+    NOVO = "PROMPT FONTE v3"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        base = Path(self.tmp.name)
+        self.e, self.kit, self.root = base / "entrada", base / "kit", base / "repo"
+        (self.root / "config").mkdir(parents=True)
+        self.e.mkdir()
+        rodada(self.e, "n1j")
+        self.sha = hashlib.sha256(self.NOVO.encode("utf-8")).hexdigest()
+
+    def aprova(self, **mut):
+        a = {"prompt": "fonte", "sha256": self.sha, "propostas": "config/propostas_x.json", "aprovado_por": "proprietario", "aprovado_em": "2026-12-02"}
+        a.update(mut)
+        (self.root / c.APROVADOS).write_text(json.dumps({"aprovados": [a]}), encoding="utf-8")
+
+    def test_sem_arquivo_nada_muda(self):
+        self.assertEqual(c.prompts_aprovados(self.root), {})
+        self.assertEqual(len(c.ler_execucoes(self.e, self.root)), 3)
+
+    def test_aprovacao_reinicia_a_amostra_so_do_tipo_aprovado(self):
+        self.aprova()
+        tipos = sorted(i["prompt"] for i in c.ler_execucoes(self.e, self.root))
+        self.assertEqual(tipos, ["contraprova", "questao"])  # a fonte antiga saiu da conta; os outros tipos seguem
+        self.assertEqual(c.rodadas_excluidas(self.e, self.root), ["n1j"])
+
+    def test_executa_so_o_prompt_aprovado(self):
+        self.aprova()
+        ops = OpsFalsa(textos={**TEXTO, "fonte": self.NOVO})
+        with mock.patch.object(c.canal_n1x, "conferir_rodada", side_effect=lambda e, p: relatorio_ok(p, f"{p}-fonte")):
+            r = c.executar(self.e, {"acao": "EXECUTAR", "prompt": "fonte", "eng_id": "eng-9007"}, ops, kit_dir=self.kit, root=self.root)
+        self.assertEqual(r["estado"], "CONFERIDA")
+
+    def test_prompt_antigo_e_recusado_depois_da_aprovacao(self):
+        self.aprova()
+        ops = OpsFalsa()  # texto antigo da fonte
+        with self.assertRaisesRegex(c.ChamadorErro, "versão vigente"):
+            c.executar(self.e, {"acao": "EXECUTAR", "prompt": "fonte", "eng_id": "eng-9007"}, ops, kit_dir=self.kit, root=self.root)
+        self.assertNotIn("publicar", [x[0] for x in ops.chamadas])
+
+    def test_prompt_novo_sem_aprovacao_e_recusado(self):
+        ops = OpsFalsa(textos={**TEXTO, "fonte": self.NOVO})
+        with self.assertRaisesRegex(c.ChamadorErro, "versão vigente"):
+            c.executar(self.e, {"acao": "EXECUTAR", "prompt": "fonte", "eng_id": "eng-9007"}, ops, kit_dir=self.kit, root=self.root)
+
+    def test_aprovacao_malformada_falha_fechada(self):
+        for mut in ({"aprovado_por": "orquestrador"}, {"sha256": "A" * 64}, {"sha256": "a" * 63}, {"prompt": "outro"}, {"aprovado_em": "ontem"},
+                    {"propostas": "../x.json"}, {"propostas": "/etc/x.json"}, {"propostas": "config/x.txt"}):
+            with self.subTest(mut=mut):
+                self.aprova(**mut)
+                with self.assertRaises(c.ChamadorErro):
+                    c.prompts_aprovados(self.root)
+                with self.assertRaises(c.ChamadorErro):
+                    c.ler_execucoes(self.e, self.root)
+        (self.root / c.APROVADOS).write_text("{", encoding="utf-8")
+        with self.assertRaises(c.ChamadorErro):
+            c.prompts_aprovados(self.root)
+
+    def test_kit_usa_o_arquivo_de_propostas_aprovado_e_recusa_conflito(self):
+        ex = ExecutorFalso({})
+        ops = c.OperacoesReais(root=self.root, run=ex, dormir=lambda s: None)
+        self.assertEqual(ops._propostas_vigentes(), "config/propostas_tutor_n1h.json")
+        self.aprova()
+        self.assertEqual(ops._propostas_vigentes(), "config/propostas_x.json")
+        lista = [{"prompt": "fonte", "sha256": self.sha, "propostas": "config/a.json", "aprovado_por": "proprietario", "aprovado_em": "2026-12-02"},
+                 {"prompt": "questao", "sha256": self.sha, "propostas": "config/b.json", "aprovado_por": "proprietario", "aprovado_em": "2026-12-02"}]
+        (self.root / c.APROVADOS).write_text(json.dumps({"aprovados": lista}), encoding="utf-8")
+        with self.assertRaisesRegex(c.ChamadorErro, "diferentes"):
+            ops._propostas_vigentes()
+
+
+class ArquivosRealesDoPte12Test(unittest.TestCase):
+    def test_propostas_do_pte12_carregam_e_so_a_fonte_mudou(self):
+        import zapia_n1_prep as prep
+        novo, _ = prep.carregar_propostas(str(ROOT / "config" / "propostas_tutor_pte12.json"))
+        velho, _ = prep.carregar_propostas(str(ROOT / "config" / "propostas_tutor_n1h.json"))
+        difere = sorted(k for k in novo if novo[k] != velho[k])
+        self.assertEqual(difere, ["n1-fonte.json"])
+        self.assertEqual({k for k in novo[difere[0]] if novo[difere[0]][k] != velho[difere[0]][k]}, {"exigencia_fonte", "formato_saida"})
+
+    def test_hash_do_texto_da_fonte_do_pte12_bate_com_o_registrado_e_aprovacao_real_confere(self):
+        import notebook_prompt_validator as npv
+        d = json.loads((ROOT / "config" / "propostas_tutor_pte12.json").read_text(encoding="utf-8"))
+        sha = hashlib.sha256(npv.validar(d["itens"][0]["prompt"]).texto.encode("utf-8")).hexdigest()
+        self.assertIn(sha, json.loads((ROOT / c.APROVADOS).read_text(encoding="utf-8"))["_nota"])
+        for tipo, a in c.prompts_aprovados(ROOT).items():  # vazio até ele confirmar; se preenchido, o hash aprovado precisa ser o do texto do arquivo
+            self.assertEqual((tipo, a["sha256"]), ("fonte", sha))

@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #253; SHA 7d24030c19fd0a6fa1eb9d61b1212b0d8b7f81db
-- Frente ativa: **RM-09 / PR #254**; branch `ccr-d4d7c432-uuwyac`; base main; fase review.
+- Último merge comprovado: PR #254; SHA cba0d3bcbd68b000ad2075e99b3655e5d02dda82
+- Frente ativa: **RM-09 / PR #255**; branch `ccr-d4d7c432-uuwyac`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.
@@ -107,6 +107,8 @@ Mapa do que impede cada frente pedagógica e do que é autônomo: `docs/pedagogi
 | RM-10 | P2 | ENG-08 / GP-5: piloto | bloqueado | Privacidade, autorização, observações reais e avaliação prudente de utilidade |
 
 **Plano de blocos da auditoria (01/12/2026, proposta a aprovar por ele):** a auditoria do repositório acrescentou os blocos B6 (higiene do START), B7 (edital canônico) e B8 (hooks de sessão) e os itens planejados AUD-01 a AUD-17, classificados por criticidade e importância em `docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md` e em `state/BLOCOS.json`; a tabela acima **não mudou de status**.
+
+**Frente B9 (02/12/2026, prioridade máxima por decisão dele; E118; proposta, nada aprovado):** fluxo de estudo (TEC) e revisão (Gemini Studio) com medição dos formatos e mensagens só no app, **reaproveitando** S1, S10, S14, S18 e o `delivery_gate` (a máxima de entrega por gate determinístico já é de 19/11/2026). Quatro blocos em cadeia em `state/BLOCOS.json`: `B9A`, `B9B`, `B9C`, `B9D`; cada um só começa com o anterior **validado** (`scripts/bloco_ordem_gate.py`). Vem depois do merge do #255. **Ligação à leitura (E118):** necessidades e achados têm ID (NEC-FLX, ACH-FLX) com destino em gate de B9A a B9D (`tests/test_cobertura_b9.py`); o construtor recebe a frente pela rota `engineering` (`bloco_ordem_gate`, E118, S14) e os agentes do run pela rota `study` (aviso de **proposta não vigente**, S10, S14, S18).
 
 **Unificação em blocos (30/11/2026, decisão do proprietário):** as peças soltas da fila, do ROADMAP e do backlog foram agrupadas em 5 blocos validados inteiros em `state/BLOCOS.json` (Governança e Privacidade, Fonte e Edital, Qualidade Adversarial, Ponte, Ciclo Real; ordem 4, 3, 5, depois Ponte e Ciclo Real quando os atos dele chegarem). Os parágrafos RM-09 abaixo são **registro histórico datado**: frases como "nada foi executado/testado" e "RM-09 permanece `planejado`" descrevem o estado do PR citado, **não o estado atual**. O estado atual está em `state/BLOCOS.json`, `python scripts/next_task.py` (seção `blocos`), `docs/governanca/E82_HOOK_OBRIGATORIO_OBSERVADO.md`, `E83_CANAL_C5_C6.md`, `E84_HOOKS_DE_SESSAO_VALIDADOS.md` e no HANDOFF. A tabela acima **não mudou de status** (nenhuma frente foi homologada).
 
