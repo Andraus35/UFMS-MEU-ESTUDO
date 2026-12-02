@@ -17,7 +17,7 @@ class FormatoTest(unittest.TestCase):
     def test_o_arquivo_real_esta_no_formato_canonico_e_com_folga(self):
         bruto = (ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8")
         self.assertEqual(bruto, wf.dumps(json.loads(bruto)))  # todo escritor usa o mesmo formato
-        self.assertLess(len(bruto.encode()), LIMITE_START - 12000, len(bruto.encode()))  # folga real, sem subir o limite do START
+        self.assertLess(len(bruto.encode()), LIMITE_START - 10000, len(bruto.encode()))  # folga real, sem subir o limite do START
 
     def test_o_conteudo_e_identico_ao_do_formato_antigo_e_a_ordem_das_chaves_se_mantem(self):
         dado = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))

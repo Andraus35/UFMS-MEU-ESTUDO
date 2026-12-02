@@ -209,7 +209,12 @@
       "roadmap": [
         "RM-00"
       ],
-      "itens": [],
+      "itens": [
+        "AUD-01",
+        "AUD-02",
+        "AUD-03",
+        "AUD-04"
+      ],
       "gate": [
         "G6.1: o WORKFLOW ganha folga medida por teste sem subir o limite do START (decisao dele de 01/12/2026) e a regra de promover itens planejados so com folga",
         "G6.2: teto por teste para PENDENCIAS_ABERTAS, ROADMAP e HANDOFF e leitura seletiva do START de engenharia (SIM-05)",
@@ -227,54 +232,7 @@
         "justificativa": "o WORKFLOW esta a cerca de 900 bytes do limite do START: o proximo item novo quebra o teste e a abertura de qualquer lote; PENDENCIAS (39 KB), ROADMAP (57 KB) e HANDOFF (51 KB) crescem sem teto",
         "acao_agora": "livre: AUD-01 e o proximo item da fila"
       },
-      "planejados": [
-        {
-          "id": "AUD-01",
-          "titulo": "Folga do START: arquivar campos e itens feitos do WORKFLOW sem subir o limite (decisao dele de 01/12/2026); abre o lote promovendo os itens planejados que couberem",
-          "criticidade": "CRITICA",
-          "importancia": "ALTA",
-          "depende_de": [],
-          "bloqueio": [],
-          "origem": "auditoria: WORKFLOW a cerca de 90 bytes do guard de folga (teste do E92) e 900 do limite do START",
-          "entrega": "docs/governanca/E103_FOLGA_DO_START_WORKFLOW.md"
-        },
-        {
-          "id": "AUD-02",
-          "titulo": "Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05)",
-          "criticidade": "ALTA",
-          "importancia": "ALTA",
-          "depende_de": [
-            "AUD-01"
-          ],
-          "bloqueio": [],
-          "origem": "auditoria: START de engenharia le cerca de 223 KB; PENDENCIAS sem teto"
-        },
-        {
-          "id": "AUD-03",
-          "titulo": "Corrigir textos e contagens velhos (SIM-04, SIM-05, E100 fonte do horario, nota RM-06 102 IDs x E71 27 cenarios, 34 testes do runner) e travar por teste",
-          "criticidade": "MEDIA",
-          "importancia": "MEDIA",
-          "depende_de": [
-            "AUD-01"
-          ],
-          "bloqueio": [],
-          "origem": "auditoria: documentos desatualizados e contagens divergentes"
-        },
-        {
-          "id": "AUD-04",
-          "titulo": "Inventario das 108 branches remotas e da issue 75 com candidatas a limpeza; apagar so com aprovacao expressa dele",
-          "criticidade": "BAIXA",
-          "importancia": "BAIXA",
-          "depende_de": [
-            "AUD-01"
-          ],
-          "bloqueio": [
-            "decisao dele (acao destrutiva)"
-          ],
-          "origem": "auditoria: SIM-09 concluido mas 108 branches e issue 75 aberta",
-          "decisao_dele": "01/12/2026: listar e propor, sem apagar"
-        }
-      ],
+      "planejados": [],
       "ordem": 4
     },
     {
