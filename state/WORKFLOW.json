@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B6-HIGIENE-BOOTSTRAP: AUD-01 folga do START (arquivar campos feitos do WORKFLOW, limite igual); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B1-PONTE-5: até 3 execuções reais do chamador (uma por vez, prompts isoladas alternadas), PTE-05 com testes, subagents sintéticos Tutor, Coach e Auditor ponta a ponta, mensagem diária simulada pelo N1X; achados viram itens de tratamento em state/BLOCOS.json; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 254,
+    "pr_number": 255,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #253 integrado em main no merge commit 7d24030c19fd0a6fa1eb9d61b1212b0d8b7f81db. Frente única ativa: RM-09 (Lote B6-HIGIENE-BOOTSTRAP: AUD-01 folga do START (arquivar campos feitos do WORKFLOW, limite igual); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #254. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #254 integrado em main no merge commit cba0d3bcbd68b000ad2075e99b3655e5d02dda82. Frente única ativa: RM-09 (Lote B1-PONTE-5: até 3 execuções reais do chamador (uma por vez, prompts isoladas alternadas), PTE-05 com testes, subagents sintéticos Tutor, Coach e Auditor ponta a ponta, mensagem diária simulada pelo N1X; achados viram itens de tratamento em state/BLOCOS.json; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #255. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 253,
-    "merge_commit_sha": "7d24030c19fd0a6fa1eb9d61b1212b0d8b7f81db"
+    "pr_number": 254,
+    "merge_commit_sha": "cba0d3bcbd68b000ad2075e99b3655e5d02dda82"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
