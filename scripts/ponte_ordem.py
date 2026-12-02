@@ -19,6 +19,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from canal_engenharia import CONTA_GOOGLE_NOTEBOOK  # noqa: E402  (única fonte da conta; sem e-mail novo no repositório)
 ORDEM = "comandos/engenharia/ordens/proxima.json"
 PARADA = "comandos/engenharia/PARAR"
 REPO_ENTRADA = "Andraus35/ufms-meu-estudo-entrada"
@@ -116,7 +118,7 @@ _MODELO = (
     "and GET https://api.github.com/repos/{REPO}/contents/comandos/fontes/{FONTE_ARQUIVO}. Proceed only if the receipt field hash_corpo is exactly the same text as the "
     "order hash_corpo (compare the text, compute nothing) and the command is enviar_prompt_notebook with origin exactly tutor; else write nothing, report which and stop. "
     "Step 4: In the Gemini Notebook of your own signed-in browser session (never ask for or reveal any Google credential), first select the Google account "
-    "andraus.dev@gmail.com (else PARADO CONTA_ERRADA, stop). Create ONE disposable notebook (else SEM_CADERNO) with the exact source text as its only source via "
+    "{CONTA} (else PARADO CONTA_ERRADA, stop). Create ONE disposable notebook (else SEM_CADERNO) with the exact source text as its only source via "
     "'Texto copiado' (missing: MENU_SEM_TEXTO_COLADO; paste failed: COLAR_FALHOU). After 'Inserir' wait 10 s: source added = its text is in the Fontes list; "
     "SALVAR_FALHOU only if it is absent. Paste params.prompt of the command into the chat EXACTLY as written. Send no feedback, do not share, never repeat in a loop. "
     "Never accept a web search or suggestion the chat offers. Copy the answer literally. Open ONE citation, if any, and copy it character by character (max two sentences); "
@@ -135,7 +137,7 @@ def renderizar_hook(*, repo: str = REPO_ENTRADA, credencial: str = CREDENCIAL, f
     if (not re.fullmatch(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+", repo or "") or not re.fullmatch(r"[A-Za-z0-9_]{1,64}", credencial or "")
             or not re.fullmatch(r"[A-Za-z0-9._-]{1,60}", fonte_arquivo or "") or not re.fullmatch(r"[A-Za-zÀ-ÿ0-9 ,.()-]{1,120}", fonte_nome or "")):
         raise ValueError("parâmetro inválido")
-    valores = {"REPO": repo, "CREDENCIAL": credencial, "PARADA": PARADA, "ORDEM": ORDEM, "FONTE_ARQUIVO": fonte_arquivo, "FONTE_NOME": fonte_nome}
+    valores = {"CONTA": CONTA_GOOGLE_NOTEBOOK, "REPO": repo, "CREDENCIAL": credencial, "PARADA": PARADA, "ORDEM": ORDEM, "FONTE_ARQUIVO": fonte_arquivo, "FONTE_NOME": fonte_nome}
     texto = re.sub(r"\{([A-Z_0-9]+)\}", lambda m: valores.get(m.group(1), m.group(0)), _MODELO)
     if re.search(r"\{[A-Z_0-9]+\}", texto):
         raise ValueError("marcador sem valor no modelo")

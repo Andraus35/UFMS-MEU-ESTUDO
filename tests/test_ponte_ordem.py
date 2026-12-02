@@ -108,6 +108,10 @@ class Hook(unittest.TestCase):
         self.assertNotRegex(t, r"\{[A-Z_0-9]+\}")
         self.assertNotRegex(t, r"(?i)ghp_|github_pat_|bearer [a-z0-9]{10}")
 
+    def test_conta_vem_da_fonte_unica(self):
+        from canal_engenharia import CONTA_GOOGLE_NOTEBOOK
+        self.assertIn(CONTA_GOOGLE_NOTEBOOK, self.texto())
+
     def test_falha_fechada(self):
         for kw in ({"repo": "a b"}, {"credencial": "x y"}, {"fonte_arquivo": "../x"}, {"fonte_nome": "a\nb"}, {"fonte_nome": ""}):
             with self.subTest(kw=kw), self.assertRaises(ValueError):
