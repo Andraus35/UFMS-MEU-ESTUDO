@@ -55,7 +55,8 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
         self.assertEqual(problemas(BLOCOS, {i["id"] for i in WORKFLOW["work_queue"]}), [])
 
     def test_os_17_itens_da_auditoria_e_os_4_da_ponte_existem_uma_vez(self):
-        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(1, 18)] + [f"PTE-{n:02d}" for n in range(1, 8)])
+        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(5, 18)] + [f"PTE-{n:02d}" for n in range(1, 8)])  # AUD-01 a AUD-04 foram promovidos à fila (lote B6, 02/12/2026)
+        self.assertTrue({f"AUD-{n:02d}" for n in range(1, 5)} <= {i["id"] for i in WORKFLOW["work_queue"]})
 
     def test_ordem_e_topologica_e_os_novos_blocos_existem(self):
         self.assertEqual(BLOCOS["ordem_aprovada"][:3], ["B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B1-PONTE"])  # decisão dele de 01/12/2026: ponte primeiro
@@ -98,14 +99,14 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
     def test_planejado_sem_origem_ou_dependencia_inexistente_reprova(self):
         import copy
         b = copy.deepcopy(BLOCOS)
-        p = next(x for x in b["blocos"] if x["id"] == "B6-HIGIENE-BOOTSTRAP")["planejados"][1]
+        p = next(x for x in b["blocos"] if x["id"] == "B5-QUALIDADE-ADVERSARIAL")["planejados"][1]
         p["origem"] = ""
         p["depende_de"] = ["AUD-99"]
         e = problemas(b, set())
         self.assertTrue(any("sem origem" in x for x in e) and any("AUD-99" in x for x in e))
 
     def test_item_planejado_que_ja_esta_na_fila_reprova(self):
-        self.assertTrue(any("nos planejados e na fila" in e for e in problemas(BLOCOS, {"AUD-01"})))
+        self.assertTrue(any("nos planejados e na fila" in e for e in problemas(BLOCOS, {"AUD-05"})))
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@ FEITOS = {"PP-02", "PP-03", "PP-04", "PP-10", "PP-11", "PP-13", "PP-14", "PP-15"
 
 def validar(queue):
     """Devolve a lista de problemas da fila PP; vazia quando a estrutura está correta."""
-    queue = [i for i in queue if not i["id"].startswith("PEND-")]  # itens de pendências (30/11/2026) vêm depois; ver FILA_PENDENCIAS_PRIORIDADE
+    queue = [i for i in queue if not i["id"].startswith(("PEND-", "AUD-"))]  # itens de pendências (30/11/2026) vêm depois; ver FILA_PENDENCIAS_PRIORIDADE
     erros, ids = [], [i["id"] for i in queue]
     if ids[-len(PP):] != PP:
         erros.append("os 17 itens PP-01 a PP-17 precisam ser os últimos, em ordem")

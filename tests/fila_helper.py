@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PROXIMO_ESPERADO = None  # (01/12/2026: a auditoria não pôs itens na fila por falta de folga; o AUD-01 é o `proximo_planejado` em BLOCOS.json)  # (PEND-06 entregue (E94); nenhum item livre) antes: "PEND-06"  # (PEND-03 entregue (E93)) antes: "PEND-03"  # (PEND-04 entregue (E98)) antes: "PEND-04"  # (PEND-02 entregue (E92); a ordem dele é PEND-04 antes de PEND-03) antes: "PEND-02"  # (01/12/2026: PEND-01 ficou bloqueado pelo ato dele; o primeiro livre é a retificação nº 168) antes: "PEND-01"  # (30/11/2026, lote B-FILA-PENDENCIAS: o primeiro item livre é o ponto de entrada dos gates) antes: None  # nenhum item LIVRE: PASSAGEM-AUDITORIA (E90), PP-14 (E74) e PP-17 (E77) entregues em 30/11/2026; o bloco 4 tem os quatro itens entregues (PP-16 = E76) e falta só a validação (E88); E82, E83, E83A e E84 entregues
-PENDENTES_ESPERADOS = ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-12", "PEND-01", "PEND-05", "PEND-07", "PEND-08", "PEND-09"]
+PROXIMO_ESPERADO = "AUD-02"  # (02/12/2026, lote B6: AUD-01 entregue (E103) e AUD-02 a AUD-04 promovidos à fila; o primeiro item livre é o AUD-02) antes: None
+PENDENTES_ESPERADOS = ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-12", "PEND-01", "PEND-05", "PEND-07", "PEND-08", "PEND-09", "AUD-02", "AUD-03", "AUD-04"]
 BLOQUEADOS_ESPERADOS = ["PJ", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-12", "PEND-01", "PEND-05", "PEND-08", "PEND-09"]
 
 
@@ -48,3 +48,15 @@ def campo_integral(item: dict, campo: str, posicao: int = 0) -> str:
     arquivo = ROOT / "docs" / "governanca" / "ARQUIVO_CAMPOS_WORKFLOW_20261201.md"
     secoes = dict(re.findall(r"### (\S+)\n\n(.*?)\n(?=\n###|\Z)", arquivo.read_text(encoding="utf-8"), flags=re.S))
     return secoes[f"{item['id']}#{campo}#{posicao}"].strip()
+
+
+def prioridade_integral(item: dict, campo: str) -> str:
+    """Texto integral de `ato`, `destrava` ou `nota` de uma prioridade dele já feita: se foi encurtado com ` … [arq-20261201]`, lê a seção `### <id>#<campo>` de
+    `docs/governanca/ARQUIVO_PRIORIDADES_WORKFLOW_20261201.md` (AUD-01, decisão do proprietário de 01/12/2026)."""
+    import re
+    texto = item[campo]
+    if not re.search(r" … \[arq-20261201\]\s*$", texto):
+        return texto
+    arquivo = ROOT / "docs" / "governanca" / "ARQUIVO_PRIORIDADES_WORKFLOW_20261201.md"
+    secoes = dict(re.findall(r"### (\S+)\n\n(.*?)\n(?=\n###|\Z)", arquivo.read_text(encoding="utf-8"), flags=re.S))
+    return secoes[f"{item['id']}#{campo}"].strip()

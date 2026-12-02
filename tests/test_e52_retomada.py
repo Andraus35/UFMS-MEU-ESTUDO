@@ -88,7 +88,7 @@ class RetomadaE56Test(unittest.TestCase):
 
     def test_p8_registra_que_o_entrada_voltou_ao_app(self):
         p8 = next(i for i in WORKFLOW["owner_priorities"] if i["id"] == "P8")
-        self.assertIn("VOLTOU ao Claude GitHub App", p8["nota"])
+        self.assertIn("VOLTOU ao Claude GitHub App", fila_helper.prioridade_integral(p8, "nota"))
 
 
 class PendenciasE57Test(unittest.TestCase):

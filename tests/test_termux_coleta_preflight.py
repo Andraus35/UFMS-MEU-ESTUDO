@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -110,7 +111,8 @@ class ExecucaoComGhFalsoTest(unittest.TestCase):
         self.assertNotIn("== 9.", r.stdout)
 
     def test_token_com_validade_curta_fica_ambar_no_item_tokens(self):
-        saida = self.rodar(entrada="2026-12-01\n2027-07-31\n").stdout
+        curta = (date.today() + timedelta(days=3)).isoformat()  # relativa a hoje: com data fixa o teste quebrava quando a data passava
+        saida = self.rodar(entrada=f"{curta}\n2099-07-31\n").stdout
         corpo = json.loads(saida[saida.index("{"):saida.rindex("}") + 1])
         self.assertEqual({i["id"]: i["resultado"] for i in corpo["itens"]}["tokens"], "AMBAR")
 
