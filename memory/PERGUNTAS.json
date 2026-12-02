@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-01T12:52:14Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #250) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "250",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "PTE-02: Preparar proposta (eu proponho, ele aprova)",
-        "Denominador do n: Pior caso",
-        "Merge #250: ele pede depois",
-        "Próxima frente: seguir na ponte"
-      ]
-    },
-    {
       "registrado_em": "2026-12-01T13:13:49Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #251) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -165,6 +149,20 @@
         "Ordem: Mesclar o #254 primeiro, depois o lote da ponte",
         "Subagents do fluxo ponta a ponta: Tutor, Coach e Auditor sinteticos",
         "Ensino diario: Simular a mensagem diaria pelo canal N1X/ENG"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-02T03:50:55Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "255",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "PENDENCIAS #255: Continuar o lote (Recomendado)",
+        "ROADMAP/FILA AUD-02: Depois do lote da ponte (Recomendado)"
       ]
     }
   ]
