@@ -176,6 +176,45 @@
           "estado_parcial": "02/12/2026 (E114): 3 execucoes reais do chamador (n1l ok, n1m parada SALVAR_FALHOU, n1n ok); n=13, 8 ok, paradas de ambiente 3, conteudo 2; hipotese de ativacao fria nao provada nem refutada; G4 nao liberado"
         },
         {
+          "id": "PTE-08",
+          "titulo": "Cadeia Tutor, Coach e Auditor com subagents reais validada em codigo (scripts/ponte_subagents_e2e.py, 8 testes, fixtures sinteticas): 1 rodada; auditor da mesma familia (independencia limitada)",
+          "criticidade": "MEDIA",
+          "importancia": "ALTA",
+          "estado_parcial": "02/12/2026 (E115): PRONTO e testado; n=1 rodada; nao prova Tutor e Coach reais com o estudante",
+          "depende_de": [],
+          "bloqueio": [],
+          "origem": "E115 (02/12/2026): achado da cadeia Tutor, Coach e Auditor com subagents reais"
+        },
+        {
+          "id": "PTE-09",
+          "titulo": "O pacote do subagent nao informa o limite de 120 caracteres do campo resumo: a 1a saida real do Tutor (187) foi recusada por codigo; tratar levando os limites ao pacote ou a instrucao do papel",
+          "criticidade": "MEDIA",
+          "importancia": "MEDIA",
+          "depende_de": [],
+          "bloqueio": [],
+          "origem": "E115 (02/12/2026): achado da cadeia Tutor, Coach e Auditor com subagents reais"
+        },
+        {
+          "id": "PTE-10",
+          "titulo": "Saidas fechadas (plano e organizacao so com refs e resumo de 120 caracteres) forcam respostas vagas, sem topico, quantidade, tecnica, justificativa, incerteza nem dias (achado MEDIA x2 do Auditor); decidir se o esquema deve ganhar campos estruturados (decisao dele)",
+          "criticidade": "MEDIA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "decisao dele: mudar o esquema fechado da rodada"
+          ],
+          "origem": "E115 (02/12/2026): achado da cadeia Tutor, Coach e Auditor com subagents reais"
+        },
+        {
+          "id": "PTE-11",
+          "titulo": "Coach propoe lembrete sem indicar rotina previamente autorizada nem idempotencia (achado BAIXA do Auditor); conferir se o gateway de rotina cobre isso antes de qualquer mensagem diaria",
+          "criticidade": "BAIXA",
+          "importancia": "MEDIA",
+          "depende_de": [],
+          "bloqueio": [],
+          "origem": "E115 (02/12/2026): achado da cadeia Tutor, Coach e Auditor com subagents reais"
+        },
+        {
           "id": "PTE-05",
           "titulo": "Texto do hook recorrente da amostra derivado por codigo (ordem com hash escrita pelo orquestrador; o hook so executa ordem valida, nao vencida e sem arquivo de parada), dentro do limite de 4000 caracteres, com guardas herdadas do N1X; OPCIONAL: a ordem do orquestrador nao da mais autonomia que o N1X de hoje (as duas dependem de uma sessao do orquestrador viva); so vale com ordens em lote e guardas de texto",
           "criticidade": "ALTA",
