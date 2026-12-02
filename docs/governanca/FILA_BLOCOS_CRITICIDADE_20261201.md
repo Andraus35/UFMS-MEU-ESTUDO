@@ -20,20 +20,29 @@ O `state/WORKFLOW.json` está a cerca de 90 bytes do guard de folga (teste do E9
 ## Fila de blocos classificada
 | Ordem | Bloco | Prioridade | Criticidade | Importância | Depende de blocos | Por quê | Ação agora |
 |---|---|---|---|---|---|---|---|
-| 1 | `B4-GOVERNANCA-PRIVACIDADE` | P3 | BAIXA | MEDIA | - | validado (E88); resta so PEND-09, decisao dele sem dano imediato | manutencao: decisao dele no PEND-09 |
-| 2 | `B3-FONTE-EDITAL` | P3 | BAIXA | ALTA | - | validado (E87); a continuacao esta no B7 (canonico e alerta) | nenhuma |
-| 3 | `B1-PONTE` | P0 (por decisão dele) | MEDIA | ALTA | - | DECISAO DELE de 01/12/2026: a ponte Agentes, Zapia e Gemini Notebook passa a prioridade (a classificacao por criterio era P2 MEDIA/MEDIA); a dependencia do B2 que eu tinha proposto cai. n=1 por prompt; PP-05 decidido: hook recorrente com guardas | livre: PTE-01 (guardas do hook recorrente) e PTE-04 (causa da CONTA_ERRADA); PTE-02 e PTE-03 pedem ele |
-| 4 | `B6-HIGIENE-BOOTSTRAP` | P0 | CRITICA | ALTA | - | o WORKFLOW esta a cerca de 900 bytes do limite do START: o proximo item novo quebra o teste e a abertura de qualquer lote; PENDENCIAS (39 KB), ROADMAP (57 KB) e HANDOFF (51 KB) crescem sem teto | livre: AUD-01 e o proximo item da fila |
-| 5 | `B5-QUALIDADE-ADVERSARIAL` | P0 | CRITICA | ALTA | B6-HIGIENE-BOOTSTRAP | os gates nao tem chamador (E71 0 PASS) e a auditoria G5.2 achou lacunas reais (C24, verificadores, ordem do plano): o Tutor pode entregar efeito ou afirmacao sem barreira testada | livre: AUD-05 a AUD-07; a ligacao do PEND-01 espera o ato dele (acao do entrada) |
-| 6 | `B2-CICLO-REAL` | P0 | CRITICA | MAXIMA | B5-QUALIDADE-ADVERSARIAL | e o proposito do produto e a prova objetiva e em 17/01/2027 (47 dias em 01/12/2026) com CURRENT em E0 e zero resultados; a dependencia do B5 e proposta minha, a aprovar (gates ligados antes de dado pessoal real) | P11 nao espera ninguem (so leitura do TEC); P12 e decisao dele; AUD-10 e AUD-11 |
-| 7 | `B7-EDITAL-CANONICO` | P1 | ALTA | ALTA | - | o canonico do repositorio (47 paginas) nao incorpora a retificacao 168 e o consolidado oficial (50 paginas, hash 9cc5b39e) existe; o defeito de datas do Anexo II persiste na fonte oficial; prova em 17/01/2027 | livre: AUD-15 (vigia); AUD-12 e AUD-14 sao decisao e ato dele |
-| 8 | `B8-HOOKS-SESSAO` | P2 | MEDIA | ALTA | - | regra permanente dele de provar todos os hooks; a pasta oscila, o plano B some em container novo e o clone do entrada falta; o bloqueio do Stop nao foi observado | livre: AUD-16 |
+| 1 | `B9-FLUXO-ESTUDO-REVISAO` | P0 (por decisão dele) | ALTA | MAXIMA | - | decisao dele de 02/12/2026: fluxo de estudo (TEC) e revisao (Gemini Studio) com medicao dos formatos e mensagens so no app; prioridade maxima e nenhum lote seguinte sem o anterior testado e VALIDADO por codigo (scripts/lote_validacao_gate.py); toda saida do LLM passa por gate determinístico na construcao e na execucao real; PROPOSTA, nada aprovado (E118) | depois do merge do #255: FLX-A (so texto), quando ele responder D1 e D6 |
+| 2 | `B4-GOVERNANCA-PRIVACIDADE` | P3 | BAIXA | MEDIA | - | validado (E88); resta so PEND-09, decisao dele sem dano imediato | manutencao: decisao dele no PEND-09 |
+| 3 | `B3-FONTE-EDITAL` | P3 | BAIXA | ALTA | - | validado (E87); a continuacao esta no B7 (canonico e alerta) | nenhuma |
+| 4 | `B1-PONTE` | P0 (por decisão dele) | MEDIA | ALTA | - | DECISAO DELE de 01/12/2026: a ponte Agentes, Zapia e Gemini Notebook passa a prioridade (a classificacao por criterio era P2 MEDIA/MEDIA); a dependencia do B2 que eu tinha proposto cai. n=1 por prompt; PP-05 decidido: hook recorrente com guardas | livre: PTE-01 (guardas do hook recorrente) e PTE-04 (causa da CONTA_ERRADA); PTE-02 e PTE-03 pedem ele |
+| 5 | `B6-HIGIENE-BOOTSTRAP` | P0 | CRITICA | ALTA | - | o WORKFLOW esta a cerca de 900 bytes do limite do START: o proximo item novo quebra o teste e a abertura de qualquer lote; PENDENCIAS (39 KB), ROADMAP (57 KB) e HANDOFF (51 KB) crescem sem teto | livre: AUD-01 e o proximo item da fila |
+| 6 | `B5-QUALIDADE-ADVERSARIAL` | P0 | CRITICA | ALTA | B6-HIGIENE-BOOTSTRAP | os gates nao tem chamador (E71 0 PASS) e a auditoria G5.2 achou lacunas reais (C24, verificadores, ordem do plano): o Tutor pode entregar efeito ou afirmacao sem barreira testada | livre: AUD-05 a AUD-07; a ligacao do PEND-01 espera o ato dele (acao do entrada) |
+| 7 | `B2-CICLO-REAL` | P0 | CRITICA | MAXIMA | B5-QUALIDADE-ADVERSARIAL | e o proposito do produto e a prova objetiva e em 17/01/2027 (47 dias em 01/12/2026) com CURRENT em E0 e zero resultados; a dependencia do B5 e proposta minha, a aprovar (gates ligados antes de dado pessoal real) | P11 nao espera ninguem (so leitura do TEC); P12 e decisao dele; AUD-10 e AUD-11 |
+| 8 | `B7-EDITAL-CANONICO` | P1 | ALTA | ALTA | - | o canonico do repositorio (47 paginas) nao incorpora a retificacao 168 e o consolidado oficial (50 paginas, hash 9cc5b39e) existe; o defeito de datas do Anexo II persiste na fonte oficial; prova em 17/01/2027 | livre: AUD-15 (vigia); AUD-12 e AUD-14 sao decisao e ato dele |
+| 9 | `B8-HOOKS-SESSAO` | P2 | MEDIA | ALTA | - | regra permanente dele de provar todos os hooks; a pasta oscila, o plano B some em container novo e o clone do entrada falta; o bloqueio do Stop nao foi observado | livre: AUD-16 |
 
 **Observação sobre a ordem (blocos B6, B5, B2, B7 e B8, depois da ponte):** o B2 (ciclo real) tem a maior importância (MAXIMA), mas fica depois do B5 porque a dependência proposta é que os gates estejam ligados antes de dado pessoal real. **Essa dependência é minha, não dele**; se ele a recusar, o B2 passa à frente do B5 e do B6. O ato P11 (só leitura do TEC) não espera ninguém.
 
 ## Itens planejados por bloco
 
-### B1-PONTE (ordem 3, P0)
+### B9-FLUXO-ESTUDO-REVISAO (ordem 1, P0 por decisão dele)
+| Item | Criticidade | Importância | Depende de | Estado ou bloqueio | Origem |
+|---|---|---|---|---|---|
+| **FLX-A** Especificacao e decisoes (so texto): decisoes dele, especificacao do fluxo e da medicao, matriz saida do LLM e gate de execucao | ALTA | ALTA | - | planejado; bloqueado por D1 e D6 dele e pelo merge do #255 | E118 (02/12/2026) |
+| **FLX-B** Codigo offline com dados sinteticos e gates de execucao (formato, mensagem, experimento), contraprovas e mutantes | ALTA | ALTA | FLX-A | planejado; bloqueado por D5 dele | E118 |
+| **FLX-C** Canal do Studio: duas operacoes novas, um teste real, mensagem com link no app, gate do relato | ALTA | ALTA | FLX-B | planejado; bloqueado por D3, D4 e a colagem do hook so-app | E118 |
+| **FLX-D** Ingestao e guarda dos resultados do TEC e execucao do experimento, conclusoes so por codigo | ALTA | ALTA | FLX-C | planejado; bloqueado por D2 e pela exportacao do TEC | E118 |
+
+### B1-PONTE (ordem 4, P0)
 | Item | Criticidade | Importância | Depende de | Estado ou bloqueio | Origem |
 |---|---|---|---|---|---|
 | **PTE-01** Desenho e guardas do hook recorrente do PP-05 (limite de rodadas, parada por codigo, idempotencia, orcamento, horario do runner) com testes e contraprova | ALTA | ALTA | - | entregue | decisao dele de 01/12/2026: PP-05 por hook recorrente |
@@ -44,7 +53,7 @@ O `state/WORKFLOW.json` está a cerca de 90 bytes do guard de folga (teste do E9
 | **PTE-05** Texto do hook recorrente da amostra derivado por codigo (ordem com hash escrita pelo orquestrador; o hook so executa ordem valida, nao vencida e sem arquivo de parada), dentro do limite de 4000 caracteres, com guardas herdadas do N1X | ALTA | ALTA | PTE-07 | livre (decisão dele 01/12/2026: ordem pelo orquestrador) | decisao dele de 01/12/2026: ordem assinada pelo orquestrador (integridade por hash, nao autenticidade) |
 | **PTE-06** Chamador do orquestrador: le registro.json, roda o decisor, grava a ordem no entrada e confere o resultado, com idempotencia e leitura de volta; a colagem unica do hook e ato dele | ALTA | ALTA | PTE-05 | ato dele: colagem unica do hook | decisao dele de 01/12/2026: eu derivo por codigo |
 
-### B6-HIGIENE-BOOTSTRAP (ordem 4, P0)
+### B6-HIGIENE-BOOTSTRAP (ordem 5, P0)
 | Item | Criticidade | Importância | Depende de | Estado ou bloqueio | Origem |
 |---|---|---|---|---|---|
 | **AUD-01** Folga do START: arquivar campos e itens feitos do WORKFLOW sem subir o limite (decisao dele de 01/12/2026); abre o lote promovendo os itens planejados que couberem | CRITICA | ALTA | - | livre | auditoria: WORKFLOW a cerca de 90 bytes do guard de folga (teste do E92) e 900 do limite do START |
@@ -52,7 +61,7 @@ O `state/WORKFLOW.json` está a cerca de 90 bytes do guard de folga (teste do E9
 | **AUD-03** Corrigir textos e contagens velhos (SIM-04, SIM-05, E100 fonte do horario, nota RM-06 102 IDs x E71 27 cenarios, 34 testes do runner) e travar por teste | MEDIA | MEDIA | AUD-01 | livre | auditoria: documentos desatualizados e contagens divergentes |
 | **AUD-04** Inventario das 108 branches remotas e da issue 75 com candidatas a limpeza; apagar so com aprovacao expressa dele | BAIXA | BAIXA | AUD-01 | decisao dele (acao destrutiva) (decisão dele 01/12/2026: listar e propor, sem apagar) | auditoria: SIM-09 concluido mas 108 branches e issue 75 aberta |
 
-### B5-QUALIDADE-ADVERSARIAL (ordem 5, P0)
+### B5-QUALIDADE-ADVERSARIAL (ordem 6, P0)
 | Item | Criticidade | Importância | Depende de | Estado ou bloqueio | Origem |
 |---|---|---|---|---|---|
 | **AUD-05** Testes e correcoes dos achados 1, 2, 3 e 5 em gates_entrada (limite que ignora campos de comando, verificadores vazio, plano posterior ou futuro ou igual a leitura, chaves como texto) | CRITICA | ALTA | AUD-01 | livre | E102 achados 1, 2, 3 e 5 |
@@ -61,13 +70,13 @@ O `state/WORKFLOW.json` está a cerca de 90 bytes do guard de folga (teste do E9
 | **AUD-08** Validar o B5 (E89) pela regra decidida: bloco validado com entrega e gates com evidencia; item novo aberto depois nao revoga | MEDIA | MEDIA | - | decidido (decisão dele 01/12/2026: validar com gates ok) | auditoria: B4 validado com PEND-09 aberto, B5 mantido executado |
 | **AUD-09** Exigir alegacao estruturada no Tutor: texto que cita edital, data ou regra sem alegacao fica 'nao verificado' e o Tutor avisa (gates), com testes | MEDIA | ALTA | AUD-05 | livre (decisão dele 01/12/2026: exigir alegacao estruturada) | E102 achado 4 |
 
-### B2-CICLO-REAL (ordem 6, P0)
+### B2-CICLO-REAL (ordem 7, P0)
 | Item | Criticidade | Importância | Depende de | Estado ou bloqueio | Origem |
 |---|---|---|---|---|---|
 | **AUD-10** Estudo guiado so depois da ponte: decidido esperar a ponte (sem modo manual); a ponte e a prioridade e o P11 segue opcional | CRITICA | MAXIMA | - | decidido (decisão dele 01/12/2026: esperar a ponte) | auditoria: prova em 17/01/2027, CURRENT em E0, zero resultados |
 | **AUD-11** P9: confirmar a validade dos tokens e a proxima renovacao (aviso 04/12, vencimento 18/12) antes de qualquer janela | ALTA | ALTA | - | ato dele | auditoria: P9 consta feito, mas o bloqueio do ZAPIA-LIGAR e o roteiro P9 falam em nova renovacao |
 
-### B7-EDITAL-CANONICO (ordem 7, P1)
+### B7-EDITAL-CANONICO (ordem 8, P1)
 | Item | Criticidade | Importância | Depende de | Estado ou bloqueio | Origem |
 |---|---|---|---|---|---|
 | **AUD-15** Vigia do edital ate a prova: incluir o Edital 171 e atos novos no monitor (provas em 17/01/2027) | ALTA | ALTA | AUD-01 | livre | auditoria: o monitor so conhece 3 itens da listagem da FAPEC |
@@ -75,7 +84,7 @@ O `state/WORKFLOW.json` está a cerca de 90 bytes do guard de folga (teste do E9
 | **AUD-13** Migracao do canonico (se adotado): versao nova imutavel, reindexar chunks e indices, mover o alerta da p. 13 para a p. 14, busca sem aviso obsoleto | ALTA | ALTA | AUD-12 | livre | auditoria: consolidado tem 3 paginas a mais e o alerta mudou de pagina |
 | **AUD-14** Conferencia dele no DOU e no Boletim Oficial; o alerta so fecha com publicacao oficial | MEDIA | MEDIA | - | ato dele (DOU inacessivel pelo proxy da sessao) | E93: DOU nao lido e Boletim so na pagina inicial |
 
-### B8-HOOKS-SESSAO (ordem 8, P2)
+### B8-HOOKS-SESSAO (ordem 9, P2)
 | Item | Criticidade | Importância | Depende de | Estado ou bloqueio | Origem |
 |---|---|---|---|---|---|
 | **AUD-16** Preparo de sessao: conferir pasta de trabalho, plano B e clone do entrada no inicio e avisar o que falta | MEDIA | ALTA | AUD-01 | livre | E94 lacunas 1 a 3 |

@@ -55,11 +55,11 @@ class PlanoDeBlocosDaAuditoriaTest(unittest.TestCase):
         self.assertEqual(problemas(BLOCOS, {i["id"] for i in WORKFLOW["work_queue"]}), [])
 
     def test_os_17_itens_da_auditoria_e_os_4_da_ponte_existem_uma_vez(self):
-        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(5, 18)] + [f"PTE-{n:02d}" for n in range(1, 15)])  # PTE-08 a PTE-14: E115 e E116 (02/12/2026); AUD-01 a AUD-04 foram promovidos à fila (lote B6, 02/12/2026)
+        self.assertEqual(sorted(p["id"] for p in planejados(BLOCOS)), [f"AUD-{n:02d}" for n in range(5, 18)] + [f"FLX-{c}" for c in "ABCD"] + [f"PTE-{n:02d}" for n in range(1, 15)])  # PTE-08 a PTE-14: E115 e E116 (02/12/2026); AUD-01 a AUD-04 foram promovidos à fila (lote B6, 02/12/2026)
         self.assertTrue({f"AUD-{n:02d}" for n in range(1, 5)} <= {i["id"] for i in WORKFLOW["work_queue"]})
 
     def test_ordem_e_topologica_e_os_novos_blocos_existem(self):
-        self.assertEqual(BLOCOS["ordem_aprovada"][:3], ["B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B1-PONTE"])  # decisão dele de 01/12/2026: ponte primeiro
+        self.assertEqual(BLOCOS["ordem_aprovada"][:4], ["B9-FLUXO-ESTUDO-REVISAO", "B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL", "B1-PONTE"])  # 02/12/2026: B9 passa à frente por decisão dele; 01/12/2026: ponte antes dos demais
         for novo in ("B6-HIGIENE-BOOTSTRAP", "B7-EDITAL-CANONICO", "B8-HOOKS-SESSAO"):
             self.assertIn(novo, BLOCOS["ordem_aprovada"])
 
