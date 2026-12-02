@@ -1,0 +1,4 @@
+{
+  "_nota": "PTE-12: aprovacoes dele para trocar o prompt vigente de um tipo (reinicia a amostra do tipo). Vazio ate ele confirmar o texto final da fonte revisado pelo Tutor (config/propostas_tutor_pte12.json, sha256 do texto enviado 1237018a74588d49c8c396eb14934b92625607634f6b5be2386bbe5a629885ee). Formato de cada entrada: prompt, sha256, propostas, aprovado_por=proprietario, aprovado_em.",
+  "aprovados": []
+}

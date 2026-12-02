@@ -218,14 +218,15 @@
         },
         {
           "id": "PTE-12",
-          "titulo": "Prompt da fonte falha por SEM_CITACAO_ABERTA (2 de 5): candidato B validado e NAO aplicado (fundamentar pelo recurso de citacao sem copiar o trecho; mostrar o trecho revelaria a resposta); aplicar reinicia a amostra da fonte",
+          "titulo": "Prompt da fonte falha por SEM_CITACAO_ABERTA (2 de 5): texto revisado pelo Tutor pronto (config/propostas_tutor_pte12.json) e mecanismo de aprovacao por hash pronto (config/ponte_prompts_aprovados.json, vazio); falta ele confirmar o texto final; aplicar reinicia a amostra da fonte",
           "criticidade": "ALTA",
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [
-            "decisao dele: aprovar o candidato B e a nova amostra da fonte"
+            "decisao dele: confirmar o texto final da fonte (hash 1237018a) para gravar a aprovacao"
           ],
-          "origem": "E116 (02/12/2026): diagnostico pedido por ele"
+          "origem": "E116 (02/12/2026): diagnostico pedido por ele",
+          "estado_parcial": "02/12/2026 (E116): codigo e testes prontos; nenhuma execucao com o prompt novo"
         },
         {
           "id": "PTE-05",

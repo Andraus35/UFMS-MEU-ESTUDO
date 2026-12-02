@@ -2,25 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-01T17:31:12Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "253",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Execucoes reais da amostra: Uma por vez, na sessao",
-        "Mudar prompt da fonte: Nao, manter a vigente",
-        "Colagem do hook: Depois de ~10 execucoes do chamador",
-        "Atos antigos dele: pediu instrucoes claras, objetivas e passo a passo de cada pendencia (entregues no E113)",
-        "Proxima frente apos o merge: Blocos B6, B5, B2, B7, B8",
-        "Autorrelato da Zapia com n pequeno: Aceitar e rotular B",
-        "Merge do #253: ele pede citando PR e head"
-      ]
-    },
-    {
       "registrado_em": "2026-12-01T18:57:01Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -160,6 +141,22 @@
         "Amostra G4: Diagnosticar a fonte antes",
         "Proximo lote apos #255: Ativacao do hook (PTE-05)",
         "TEC e FAPEC: Lote proprio depois do #255 (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-02T11:35:25Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "255",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "FONTE PTE-12: Aprovar o candidato B (Recomendado)",
+        "Mensagem diaria simulada: Comando enviar_prompt_notebook (Recomendado)",
+        "Setup script: Mostrar o texto agora (Recomendado)",
+        "Merge #255: Fechar depois da fonte e da mensagem (Recomendado)"
       ]
     }
   ]

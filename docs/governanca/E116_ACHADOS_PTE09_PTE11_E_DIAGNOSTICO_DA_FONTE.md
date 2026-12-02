@@ -23,3 +23,12 @@ Aprovar o candidato B para a fonte (nova amostra só da fonte) ou manter o promp
 ## Lacunas que continuam abertas
 - Restrição de ferramentas dos subagents só por instrução (o Agent não aceita lista de ferramentas por código aqui).
 - Auditor da mesma família; n = 1 rodada; mensagem diária simulada ainda não feita.
+
+## PTE-12 (continuação, 02/12/2026): texto final revisado pelo Tutor, mecanismo de aprovação por hash
+- Ele aprovou o **candidato B** (a ideia). O gate de propostas exige autoria `subagent_tutor`, então pedi a revisão ao Tutor (subagent) com o diagnóstico e as restrições. O Tutor devolveu uma **variante mais forte**: exige a citação **já na pergunta inicial** e também na dica. O validador deu `PROMPT_ACEITO`; `config/propostas_tutor_pte12.json` muda só `exigencia_fonte` e `formato_saida` da fonte (contraprova e questão idênticas).
+  - `exigencia_fonte`: "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes."
+  - `formato_saida`: "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+  - SHA-256 do texto enviado: `1237018a74588d49c8c396eb14934b92625607634f6b5be2386bbe5a629885ee`.
+- **Mecanismo (código):** `config/ponte_prompts_aprovados.json` (hoje **vazio**) + `ponte_chamador.prompts_aprovados`. Uma entrada (prompt, sha256, propostas, `aprovado_por=proprietario`, data) troca o prompt vigente do tipo, **reinicia a amostra só desse tipo** (a versão anterior sai da conta, aparece em `rodadas_excluidas`), faz o kit usar o arquivo de propostas aprovado e só executa se o kit tiver exatamente esse hash. Arquivo malformado, prompt antigo depois da aprovação, prompt novo sem aprovação e arquivos de propostas conflitantes falham fechados (9 testes novos).
+- **Por que vazio:** a aprovação dele foi do candidato B como eu descrevi; o texto final é a variante do Tutor. Só gravo a aprovação depois que ele confirmar este texto exato. Nenhuma execução com o prompt novo foi feita.
+- **Não provado:** que o Notebook passe a abrir a citação; só uma nova amostra da fonte mostra.
