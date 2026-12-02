@@ -26,9 +26,9 @@
       ],
       "itens": [],
       "gate": [
-        "G9A.1: tabela de reaproveitamento sem duplicar S1, S10, S14, S18, delivery_gate e canal_engenharia; cada requisito novo cita o que muda",
-        "G9A.2: DEC-FLX-1 e DEC-FLX-6 respondidas e registradas",
-        "G9A.3: documentos coerentes e testes de blocos passam (doc_cohesion, tests de fila e de ordem de blocos)"
+        "G9A.1: tabela de reaproveitamento sem duplicar S1, S10, S14, S18, delivery_gate e canal_engenharia; cada requisito novo cita o que muda [cobre: NEC-FLX-2, ACH-FLX-2, ACH-FLX-8]",
+        "G9A.2: DEC-FLX-1 e DEC-FLX-6 respondidas e registradas [cobre: NEC-FLX-6]",
+        "G9A.3: documentos coerentes e testes de blocos passam (doc_cohesion, tests de fila e de ordem de blocos) [cobre: NEC-FLX-6, ACH-FLX-9]"
       ],
       "validacao": "docs/governanca/E119_BLOCO_FLUXO_ESPECIFICACAO_VALIDADO.md",
       "depende_de_atos_dele": [
@@ -55,7 +55,14 @@
             "#255 mesclado"
           ],
           "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
-          "estado": "planejado"
+          "estado": "planejado",
+          "cobre": [
+            "ACH-FLX-2",
+            "ACH-FLX-8",
+            "ACH-FLX-9",
+            "NEC-FLX-2",
+            "NEC-FLX-6"
+          ]
         }
       ],
       "ordem": 1
@@ -68,11 +75,11 @@
       ],
       "itens": [],
       "gate": [
-        "G9B.1: fase calculada por codigo sobre a projecao existente, sem o LLM escolher",
-        "G9B.2: escolha de formato validada por codigo (tabela evidencia para formato; sem evidencia, hipotese a testar), com contraprova",
-        "G9B.3: mensagem de estudo ou revisao como envelope do delivery_gate (S14-R5, R8 so URL da lista, R15 so no app) com contraprovas",
-        "G9B.4: conclusao sobre formato so por codigo com regra de n minimo aprovada por ele (S18-R9)",
-        "G9B.5: suite inteira como na CI e mutantes mortos"
+        "G9B.1: fase calculada por codigo sobre a projecao existente, sem o LLM escolher [cobre: NEC-FLX-1, ACH-FLX-1]",
+        "G9B.2: escolha de formato validada por codigo (tabela evidencia para formato; sem evidencia, hipotese a testar), com contraprova [cobre: NEC-FLX-2, ACH-FLX-3]",
+        "G9B.3: mensagem de estudo ou revisao como envelope do delivery_gate (S14-R5, R8 so URL da lista, R15 so no app) com contraprovas [cobre: NEC-FLX-4, NEC-FLX-5, ACH-FLX-5, ACH-FLX-8, PTE-10]",
+        "G9B.4: conclusao sobre formato so por codigo com regra de n minimo aprovada por ele (S18-R9) [cobre: NEC-FLX-3, ACH-FLX-4]",
+        "G9B.5: suite inteira como na CI e mutantes mortos [cobre: NEC-FLX-6]"
       ],
       "validacao": "docs/governanca/E120_BLOCO_FLUXO_GATES_CODIGO_VALIDADO.md",
       "depende_de_atos_dele": [
@@ -100,7 +107,21 @@
             "DEC-FLX-5 dele (PTE-10)"
           ],
           "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
-          "estado": "planejado"
+          "estado": "planejado",
+          "cobre": [
+            "ACH-FLX-1",
+            "ACH-FLX-3",
+            "ACH-FLX-4",
+            "ACH-FLX-5",
+            "ACH-FLX-8",
+            "NEC-FLX-1",
+            "NEC-FLX-2",
+            "NEC-FLX-3",
+            "NEC-FLX-4",
+            "NEC-FLX-5",
+            "NEC-FLX-6",
+            "PTE-10"
+          ]
         }
       ],
       "ordem": 2
@@ -113,10 +134,10 @@
       ],
       "itens": [],
       "gate": [
-        "G9C.1: duas operacoes do Studio na lista fechada de canal_engenharia, com contraprova (contrato do canal)",
-        "G9C.2: um item gerado de verdade e conferido de volta por codigo no entrada; sem relato conferido nada e afirmado",
-        "G9C.3: mensagem sintetica com link no app observada por ele; nenhum botao afirmado sem confirmacao",
-        "G9C.4: suite inteira como na CI"
+        "G9C.1: duas operacoes do Studio na lista fechada de canal_engenharia, com contraprova (contrato do canal) [cobre: NEC-FLX-2, ACH-FLX-2]",
+        "G9C.2: um item gerado de verdade e conferido de volta por codigo no entrada; sem relato conferido nada e afirmado [cobre: NEC-FLX-2, ACH-FLX-2]",
+        "G9C.3: mensagem sintetica com link no app observada por ele; nenhum botao afirmado sem confirmacao [cobre: NEC-FLX-4, ACH-FLX-5, ACH-FLX-6, PTE-14]",
+        "G9C.4: suite inteira como na CI [cobre: NEC-FLX-6]"
       ],
       "validacao": "docs/governanca/E121_BLOCO_FLUXO_STUDIO_CANAL_VALIDADO.md",
       "depende_de_atos_dele": [
@@ -145,7 +166,16 @@
             "colagem do hook so-app (ato dele)"
           ],
           "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
-          "estado": "planejado"
+          "estado": "planejado",
+          "cobre": [
+            "ACH-FLX-2",
+            "ACH-FLX-5",
+            "ACH-FLX-6",
+            "NEC-FLX-2",
+            "NEC-FLX-4",
+            "NEC-FLX-6",
+            "PTE-14"
+          ]
         }
       ],
       "ordem": 3
@@ -158,10 +188,10 @@
       ],
       "itens": [],
       "gate": [
-        "G9D.1: exportacao do TEC conferida por tec_export_converter (S9-R6, R7)",
-        "G9D.2: resultados guardados conforme a decisao dele sem violar a politica de dados",
-        "G9D.3: experimento executado e analisado so por codigo; resultado declarado indicativo",
-        "G9D.4: suite inteira como na CI"
+        "G9D.1: exportacao do TEC conferida por tec_export_converter (S9-R6, R7) [cobre: ACH-FLX-7]",
+        "G9D.2: resultados guardados conforme a decisao dele sem violar a politica de dados [cobre: ACH-FLX-7]",
+        "G9D.3: experimento executado e analisado so por codigo; resultado declarado indicativo [cobre: NEC-FLX-3, ACH-FLX-4]",
+        "G9D.4: suite inteira como na CI [cobre: NEC-FLX-6]"
       ],
       "validacao": "docs/governanca/E122_BLOCO_FLUXO_MEDICAO_DADOS_VALIDADO.md",
       "depende_de_atos_dele": [
@@ -190,7 +220,13 @@
             "ato dele: exportacao do TEC pela Zapia"
           ],
           "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
-          "estado": "planejado"
+          "estado": "planejado",
+          "cobre": [
+            "ACH-FLX-4",
+            "ACH-FLX-7",
+            "NEC-FLX-3",
+            "NEC-FLX-6"
+          ]
         }
       ],
       "ordem": 4
