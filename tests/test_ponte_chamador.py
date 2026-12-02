@@ -41,6 +41,19 @@ def rodada(entrada: Path, prefixo, textos=TEXTO, estados=None, hora="2026-12-01T
         escreve(entrada / c.N1X / prefixo / "execucoes.json", tempos)
 
 
+def isolado(cls):
+    """Os testes antigos não dependem das aprovações REAIS do repositório (config/ponte_prompts_aprovados.json): sem aprovação, como antes do PTE-12."""
+    original = cls.setUp
+
+    def setUp(self):
+        p = mock.patch.object(c, "prompts_aprovados", return_value={})
+        p.start()
+        self.addCleanup(p.stop)
+        original(self)
+    cls.setUp = setUp
+    return cls
+
+
 class OpsFalsa(c.Operacoes):
     def __init__(self, resposta="2026-12-02T12:03:00Z", textos=TEXTO, meta_ok=True):
         self.chamadas, self.resposta, self.textos, self.meta_ok = [], resposta, textos, meta_ok
@@ -76,6 +89,7 @@ def relatorio_ok(prefixo, nome):
     return {"prefixo": prefixo, "veredito": "N1_NAO_PROVADO", "itens": {f"{nome}.json": {"estado": "CONFERIDA", "conferencia": None, "codigo_parada": None}}}
 
 
+@isolado
 class IdentidadeDoPromptTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -137,6 +151,7 @@ class IdentidadeDoPromptTest(unittest.TestCase):
         self.assertEqual(c.decidir_proxima(self.e, AGORA, root=Path(vazio.name))["acao"], "PARAR")
 
 
+@isolado
 class ExecutarTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -246,6 +261,7 @@ class ExecutarTest(unittest.TestCase):
         self.assertEqual(c.proximo_prefixo(self.e), "n1k")
 
 
+@isolado
 class PassoTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -301,6 +317,7 @@ class ExecutorFalso:
         return Resultado("")
 
 
+@isolado
 class OperacoesReaisTest(unittest.TestCase):
     def ops(self, ex, **kw):
         return c.OperacoesReais(root=ROOT, run=ex, dormir=lambda s: None, **kw)
