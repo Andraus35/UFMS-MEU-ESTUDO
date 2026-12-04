@@ -161,8 +161,10 @@
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [
-            "#257 mesclado (B9B validado)",
-            "colagem do hook so-app (ato dele)"
+            "#258 mesclado (B9C validado)",
+            "colagem do hook so-app (ato dele)",
+            "aprovacao expressa dele para cada emenda seguinte",
+            "DEC-FLX-7 (questao literal) so se ele mandar aplicar"
           ],
           "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
           "estado": "planejado",
@@ -174,7 +176,8 @@
             "NEC-FLX-4",
             "NEC-FLX-6",
             "PTE-14"
-          ]
+          ],
+          "estado_parcial": "04/12/2026: S10-R13 APLICADA (emenda 1 de 3, aprovada por ele); proximas: operacao notebook_studio_relatar, depois notebook_studio_gerar e tipo RECOMENDACAO_REVISAO da S14-R5; DEC-FLX-7 (questao literal) e decisao a parte, nao aplicada"
         }
       ],
       "ordem": 3
