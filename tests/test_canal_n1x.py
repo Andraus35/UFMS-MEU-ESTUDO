@@ -8,6 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,6 +120,17 @@ class HookTest(unittest.TestCase):
         self.assertNotIn("commands/", self.t)
         self.assertNotRegex(self.t, r"ghp_|github_pat_|Bearer\s+[A-Za-z0-9]")
 
+    def test_leitura_de_volta_do_hook_pergunta_pela_frase_so_app(self):
+        ultima = c.mensagens_atualizar("6894e510")[2]
+        self.assertIn("(f) contém 'never through WhatsApp'?", ultima)
+        self.assertIn("(e) NÃO, (f) SIM", ultima)
+
+    def test_aviso_so_pelo_app_e_sem_canal_de_notificacao(self):
+        """E117 e PTE-14: a última notificação saiu por WhatsApp (autorrelato); o hook agora manda avisar só no chat do app."""
+        self.assertIn("Report once in this app chat only, never through WhatsApp, with only <name> and estado.", self.t)
+        self.assertNotIn("notification", self.t.lower())
+        self.assertLessEqual(len(self.t), c.LIMITE)
+
     def test_ascii_fora_do_nome_da_fonte(self):
         self.assertEqual(set(c for c in self.t if ord(c) > 127), set("çã"))
 
@@ -152,6 +164,15 @@ class DerivacaoFalhaAltoTest(unittest.TestCase):
     def test_criterio_da_fonte_v6_no_modelo_faz_o_n1x_falhar(self):
         with self.assertRaisesRegex(ValueError, "perdeu guarda"):
             self.deriva(lambda t: t.replace("(ignore the header counter and the chat)", "and the chat answer cites it; ignore the header counter"))
+
+    def test_sem_a_regra_so_app_no_texto_o_n1x_falha(self):
+        """A guarda `never through WhatsApp` está na lista: se o modelo ou a derivação a perderem, a derivação falha."""
+        self.assertIn("never through WhatsApp", c.GUARDAS)
+        antigo = c._troca
+        with unittest.mock.patch.object(c, "GUARDAS", c.GUARDAS + ("frase que o texto nao tem",)):
+            with self.assertRaisesRegex(ValueError, "perdeu guarda"):
+                c.hook_n1x()
+        self.assertIs(c._troca, antigo)
 
     def test_contraprova_sem_a_regra_no_modelo_faz_o_n1x_falhar(self):
         with self.assertRaisesRegex(ValueError, "perdeu guarda"):

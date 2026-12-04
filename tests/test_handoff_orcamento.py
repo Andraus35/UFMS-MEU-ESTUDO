@@ -1,4 +1,4 @@
-"""O HANDOFF é lido inteiro em todo START e o ponto de entrada recusa documento acima de 64 KiB: o orçamento fica fixado em teste."""
+"""O HANDOFF é lido inteiro em todo START e o ponto de entrada recusa documento acima de 96 KiB (64 KiB até 02/12/2026, E124): o orçamento fica fixado em teste."""
 import re
 import unittest
 from pathlib import Path
@@ -6,14 +6,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HANDOFF = (ROOT / "memory" / "HANDOFF.md").read_text(encoding="utf-8")
 ARQUIVO = (ROOT / "docs" / "governanca" / "ARQUIVO_HANDOFF_RODADAS_20261118.md").read_text(encoding="utf-8")
-LIMITE_DO_BROKER = 64 * 1024
-ORCAMENTO = 60 * 1024  # folga de 4 KiB abaixo do limite do ponto de entrada
+LIMITE_DO_BROKER = 96 * 1024  # 64 KiB até 02/12/2026 (E124)
+ORCAMENTO = 92 * 1024  # folga de 4 KiB abaixo do limite do ponto de entrada (60 KiB até 02/12/2026)
 
 
 class OrcamentoDoHandoffTests(unittest.TestCase):
     def test_o_limite_do_broker_e_o_que_este_teste_assume(self):
         fonte = (ROOT / "scripts" / "agent_entrypoint.py").read_text(encoding="utf-8")
-        self.assertIn("len(raw) > 64 * 1024", fonte)
+        self.assertIn("len(raw) > 96 * 1024", fonte)
 
     def test_handoff_dentro_do_orcamento(self):
         tamanho = len(HANDOFF.encode("utf-8"))

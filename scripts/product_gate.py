@@ -16,7 +16,7 @@ except ModuleNotFoundError:
     from scripts.core import ROOT
 
 NAME = "PRODUCT.md"
-MAX_BYTES = 40 * 1024
+MAX_BYTES = 48 * 1024  # 40 KiB até 02/12/2026; 48 KiB por decisão dele no mesmo dia (E124)
 TITLE = "# PRODUCT — UFMS MEU ESTUDO"
 HEADINGS = (
     "## 0. Como ler", "## 1. Propósito", "## 2. Atores e responsabilidades",

@@ -19,7 +19,7 @@ import fila_helper  # noqa: E402  auxiliar único da fila
 class RetomadaE52Test(unittest.TestCase):
     def test_o_handoff_aponta_para_o_registro_no_inicio_e_arquiva_os_blocos_antigos(self):
         i = HANDOFF.index("E52_RETOMADA_PROXIMA_SESSAO_20261128.md")
-        self.assertLess(i, 4500)  # visível no começo do arquivo lido no START
+        self.assertLess(i, 7000)  # visível no começo do arquivo lido no START (4500 até 02/12/2026; 7000 por decisão dele no mesmo dia, E124)
         self.assertIn("LEITURA OBRIGATÓRIA DA PRÓXIMA SESSÃO", HANDOFF[i - 100:i])
         self.assertLess(i, HANDOFF.index("E46_RETOMADA_PROXIMA_SESSAO_20261125_26.md"))
         arq = (ROOT / "docs/governanca/ARQUIVO_HANDOFF_SESSAO_20261125_26.md").read_text(encoding="utf-8")

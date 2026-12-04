@@ -2,56 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-01T19:42:06Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "253",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Hook recorrente (PTE-05): Confirmo antecipar a colagem",
-        "Parada de ambiente nas execucoes: Pedir diagnostico a Zapia pelo canal (limite E79)",
-        "AUD-01 antes de mais rodadas: Sim, AUD-01 primeiro",
-        "PEND-05: Aceitar a G5.2 atual como definitiva (mesma familia, limite aceito)",
-        "Hook para sozinho na 1a parada de ambiente, falha grave ou pendente vencida: Sim, parar e avisar",
-        "Hook ativo so apos ler de volta o que a Zapia gravou: Sim",
-        "Pendencias antes da reabertura: PEND-09, ALERTA-DOC-01, PEND-08"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T19:42:06Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "253",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Criterio da prova da ponte: Manter o G4 aprovado",
-        "Paradas: Rodadas isoladas alternadas (PTE-07)",
-        "Execucoes nesta sessao: Ate 3, uma por vez"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-01T19:56:45Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #253) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "253",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Inscricao FAPEC (prazos 04/12 e 07/12): Ja inscrito e taxa paga/isento",
-        "ALERTA-DOC-01 apos pesquisa FAPEC e web: Manter aberto e avisar",
-        "Reabertura da sessao: Voce reabre em /home/user/UFMS-MEU-ESTUDO",
-        "Atos dele a seguir: Pedir merge do #253, P12, PEND-05, colagem do hook"
-      ]
-    },
-    {
       "registrado_em": "2026-12-02T02:32:17Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #254) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -157,6 +107,54 @@
         "Setup script: Adiar ate reincidir (Recomendado)",
         "Mensagem diaria simulada: Uma execucao real, sintetica (Recomendado)",
         "Merge #255: Depois da 1a execucao da fonte nova (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-02T18:34:46Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #256) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "256",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Merge #255: Mesclar agora (Recomendado)",
+        "DEC-FLX-1 e DEC-FLX-6: Aprovar as duas (Recomendado)",
+        "DEC-FLX-2 dados medidos: Faça auditoria no repo (ufms-meu-estudo-dados, ja pronto)",
+        "PTE-14 so app: Preparar o texto so-app para voce colar (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-02T20:40:09Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #256) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "256",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Limite START 64 KiB: Subir o limite de 64 KiB",
+        "Repo de dados DEC-FLX-2: Eu libero o acesso e voce audita (Recomendado)",
+        "Hook so-app: Voce cola o N1X; eu preparo ENG e ASK depois (Recomendado)",
+        "Proxima frente FLX-A: Seguir o FLX-A e pedir DEC-FLX-3, 4 e 5 so no fim (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-04T21:51:53Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #256) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "256",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "DEC-FLX-3 operacoes do Estudio e emenda S10: Aprovar como propostas (Recomendado)",
+        "DEC-FLX-4 mensagem sintetica de teste com link: Autorizar o teste (Recomendado)",
+        "DEC-FLX-5 envelope RECOMENDACAO_REVISAO e PTE-10: Aprovar o envelope e o PTE-10 (Recomendado)",
+        "Fechamento do B9A: Validar agora e voce pede o merge (Recomendado)"
       ]
     }
   ]
