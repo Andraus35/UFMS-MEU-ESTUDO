@@ -186,7 +186,7 @@ class ReadOnlyAgentBroker:
             if candidate.is_symlink() or not candidate.resolve().is_relative_to(self._root):
                 raise StartBlocked("Caminho obrigatório redirecionado")
             raw = candidate.read_bytes()
-            if len(raw) > 64 * 1024:
+            if len(raw) > 96 * 1024:  # 64 KiB até 02/12/2026; 96 KiB por decisão dele no mesmo dia (E124)
                 raise StartBlocked("Documento extenso demais para START automático")
             if hashlib.sha256(raw).hexdigest() != current["hashes"][name]:
                 raise StartBlocked("Documento mudou entre validação e entrega")

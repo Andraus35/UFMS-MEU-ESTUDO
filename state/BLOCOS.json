@@ -62,7 +62,9 @@
             "ACH-FLX-9",
             "NEC-FLX-2",
             "NEC-FLX-6"
-          ]
+          ],
+          "entrega": "docs/governanca/E125_FLX_A_EMENDAS_PROPOSTAS_E_MEDICAO.md",
+          "estado_parcial": "04/12/2026 (E125): especificacao do delta escrita; emendas so propostas; DEC-FLX-1 e 6 respondidas; faltam DEC-FLX-3, 4 e 5 (B9B e B9C) e a validacao do bloco"
         }
       ],
       "ordem": 1

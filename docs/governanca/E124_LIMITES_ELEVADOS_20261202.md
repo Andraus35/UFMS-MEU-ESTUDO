@@ -24,3 +24,9 @@
 
 ## Limites desta mudança
 Subir um teto não reduz o consumo: o START lê mais bytes quando o documento cresce. Os novos tetos são margem, não folga permanente (o HANDOFF e o PRODUCT voltam a esgotar no ritmo de crescimento atual, cerca de 1 a 2 KiB por sessão).
+
+## Adendo (02/12/2026, depois da pergunta automatizada): limite de documento do START sobe de 64 para 96 KiB
+Ele escolheu **"Subir o limite de 64 KiB"**. **O número (96 KiB, +32 KiB) é proposta minha; ele não o informou**, ajustável. O que mudou: `scripts/agent_entrypoint.py` (o broker recusa documento do START acima de 96 KiB; antes 64) e `tests/test_handoff_orcamento.py` (limite do broker 96 KiB; **orçamento do HANDOFF 92 KiB**, mantida a folga de 4 KiB; antes 60 KiB).
+- **O que NÃO mudou de propósito:** a política de tamanho do `state/WORKFLOW.json` (guard de folga do E92, 62 KiB menos 800 B; está em 53 KiB, não esgotado) e os testes que a repetem; `AGENTS.md` (24 KiB); `memory/PENDENCIAS_ABERTAS.md` segue sem teto; `.claude/context-guard.json` ainda cita "60 KiB" para o HANDOFF (arquivo protegido, não toquei; a instrução fica conservadora).
+- **Efeito:** o ROADMAP (58,4 KB) passa de 89% para 61% do limite; o HANDOFF (50,8 KB) tem 41 KiB de orçamento. **Isso não reduz o que o START lê**: só dá espaço para crescer. O AUD-02 (arquivar e propor tetos) continua valendo.
+- **Limite da prova:** o broker confere o tamanho **depois** de conferir o hash do START (mudança de arquivo é recusada antes), então o limite de 96 KiB só é testado pelo texto-fonte (`test_handoff_orcamento`), não por um documento real acima de 96 KiB.
