@@ -1,0 +1,13 @@
+{
+  "_nota": "B9B (E118, E125): limites do fluxo estudo (TEC) e revisao (Gemini Studio). Numeros PROPOSTOS por mim e APROVADOS por ele em 04/12/2026 (perguntas automatizadas). Lidos por scripts/fluxo_revisao.py; sem este arquivo aprovado, os gates recusam (falha fechada).",
+  "interpretacao_max": 240,
+  "fatos_max": 5,
+  "fato_valor_max": 40,
+  "n_min_topicos_por_formato": 3,
+  "verificacoes_dias": [7, 15],
+  "aprovado_por": "proprietario",
+  "aprovado_em": "2026-12-04",
+  "formatos_vistos": ["Resumo em Áudio", "Apresentação", "Resumo em Vídeo", "Mapa mental", "Relatório", "Cartões didáticos", "Teste", "Infográfico"],
+  "links": {"TEC": "https://www.tecconcursos.com.br/", "NOTEBOOK": "https://notebook.google.com/"},
+  "proximas_acoes": ["estudar_questoes", "fazer_revisao", "aguardar"]
+}
