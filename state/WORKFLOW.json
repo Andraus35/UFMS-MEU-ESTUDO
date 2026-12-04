@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B9A-FLUXO-ESPECIFICACAO FLX-A: especificação do fluxo estudo (TEC) e revisão (Gemini Studio) como delta sobre S1, S10, S14 e S18, só texto, com emendas só propostas; inclui auditoria do repositório de dados (DEC-FLX-2) e texto só-app dos hooks N1X (PTE-14); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B9B-FLUXO-GATES-CODIGO FLX-B: código offline com dados sintéticos e gates da S14 do fluxo estudo e revisão: fase por código, tabela evidência para formato, mensagem como envelope, análise N-of-1; só dados sintéticos; sem aplicar emendas de contrato; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 256,
+    "pr_number": 257,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #255 integrado em main no merge commit 502cc557d11ba3c1420018278bee6b685d19be3f. Frente única ativa: RM-09 (Lote B9A-FLUXO-ESPECIFICACAO FLX-A: especificação do fluxo estudo (TEC) e revisão (Gemini Studio) como delta sobre S1, S10, S14 e S18, só texto, com emendas só propostas; inclui auditoria do repositório de dados (DEC-FLX-2) e texto só-app dos hooks N1X (PTE-14); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #256. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #256 integrado em main no merge commit cdf75104c5e8e95118d79473b2a66c32f3293edb. Frente única ativa: RM-09 (Lote B9B-FLUXO-GATES-CODIGO FLX-B: código offline com dados sintéticos e gates da S14 do fluxo estudo e revisão: fase por código, tabela evidência para formato, mensagem como envelope, análise N-of-1; só dados sintéticos; sem aplicar emendas de contrato; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #257. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 255,
-    "merge_commit_sha": "502cc557d11ba3c1420018278bee6b685d19be3f"
+    "pr_number": 256,
+    "merge_commit_sha": "cdf75104c5e8e95118d79473b2a66c32f3293edb"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
