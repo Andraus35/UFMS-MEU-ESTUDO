@@ -42,7 +42,8 @@ class PlanoReal(unittest.TestCase):
     def test_blocos_ja_validados_continuam_validados_pela_convencao_existente(self):
         for bid in ("B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL"):
             self.assertTrue(g.validado(bloco(BLOCOS, bid), ROOT), bid)  # E88 e E87 citam cada gate
-        self.assertFalse(g.validado(bloco(BLOCOS, "B9A-FLUXO-ESPECIFICACAO"), ROOT))
+        self.assertTrue(g.validado(bloco(BLOCOS, "B9A-FLUXO-ESPECIFICACAO"), ROOT))  # E119 (04/12/2026) cita G9A.1 a G9A.3
+        self.assertFalse(g.validado(bloco(BLOCOS, "B9B-FLUXO-GATES-CODIGO"), ROOT))
 
     def test_cli(self):
         self.assertEqual(g.main(["--check"]), 0)
