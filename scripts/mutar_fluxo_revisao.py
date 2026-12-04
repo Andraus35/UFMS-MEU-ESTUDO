@@ -22,9 +22,7 @@ MUT = [
     ('        if chave in chaves:', '        if False:'),
     ('d.get("aprovado_por") != "proprietario"', 'False'),
     ('len(fatos) > limites["fatos_max"]', 'False'),
-    ('set(f) if False else None', 'None'),
 ]
-MUT = [m for m in MUT if not m[0].startswith("set(f)")]
 if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:
     sys.exit("BLOQUEADO: o alvo tem alteração não commitada; commite antes de mutar")
 orig = open(ALVO, encoding="utf-8").read()

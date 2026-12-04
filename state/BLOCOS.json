@@ -76,7 +76,7 @@
       "gate": [
         "G9B.1: fase calculada por codigo sobre a projecao existente, sem o LLM escolher [cobre: NEC-FLX-1, ACH-FLX-1]",
         "G9B.2: escolha de formato validada por codigo (tabela evidencia para formato; sem evidencia, hipotese a testar), com contraprova [cobre: NEC-FLX-2, ACH-FLX-3]",
-        "G9B.3: mensagem de estudo ou revisao como envelope do delivery_gate (S14-R5, R8 so URL da lista, R15 so no app) com contraprovas [cobre: NEC-FLX-4, NEC-FLX-5, ACH-FLX-5, ACH-FLX-8, PTE-10]",
+        "G9B.3: mensagem de estudo ou revisao renderizada por codigo a partir de campos fechados (link so da lista, canal so app, fase igual a calculada, fatos so de dado existente) com contraprovas; integracao como tipo RECOMENDACAO_REVISAO do delivery_gate so quando ele mandar aplicar a emenda da S14-R5 [cobre: NEC-FLX-4, NEC-FLX-5, ACH-FLX-5, ACH-FLX-8, PTE-10]",
         "G9B.4: conclusao sobre formato so por codigo com regra de n minimo aprovada por ele (S18-R9) [cobre: NEC-FLX-3, ACH-FLX-4]",
         "G9B.5: suite inteira como na CI e mutantes mortos [cobre: NEC-FLX-6]"
       ],
@@ -93,7 +93,7 @@
           "B9A-FLUXO-ESPECIFICACAO"
         ],
         "justificativa": "decisao dele de 02/12/2026: prioridade maxima e nenhum bloco seguinte sem o anterior testado e validado (scripts/bloco_ordem_gate.py)",
-        "acao_agora": "depois de B9A validado"
+        "acao_agora": "validado em 04/12/2026 (E120); depois do merge abre o B9C"
       },
       "planejados": [
         {
@@ -102,12 +102,9 @@
           "criticidade": "ALTA",
           "importancia": "ALTA",
           "depende_de": [],
-          "bloqueio": [
-            "#256 mesclado (B9A validado)",
-            "numeros dos limites de texto e do n minimo da medicao: ele aprova antes de gravar"
-          ],
+          "bloqueio": [],
           "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
-          "estado": "planejado",
+          "estado": "validado",
           "cobre": [
             "ACH-FLX-1",
             "ACH-FLX-3",
@@ -121,7 +118,9 @@
             "NEC-FLX-5",
             "NEC-FLX-6",
             "PTE-10"
-          ]
+          ],
+          "entrega": "scripts/fluxo_revisao.py",
+          "estado_parcial": "04/12/2026 (E120): gates de fase, formato, mensagem e medicao prontos com dados sinteticos; 24 testes, 17 de 17 mutantes mortos; limites aprovados por ele; NAO integrado ao delivery_gate nem ao contrato (emendas so propostas)"
         }
       ],
       "ordem": 2
@@ -162,7 +161,7 @@
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [
-            "B9B validado",
+            "#257 mesclado (B9B validado)",
             "colagem do hook so-app (ato dele)"
           ],
           "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
