@@ -462,7 +462,7 @@
             "ato dele: colar as 3 mensagens (canal_n1x.py --mensagens-atualizar 6894e510); ler de volta"
           ],
           "origem": "E117 (02/12/2026): relato da Zapia sobre n1p-fonte; pedido dele",
-          "estado_parcial": "02/12/2026 (E117, E118): texto so-app do hook N1X pronto no codigo (3935 caracteres, guarda never through WhatsApp, leitura de volta com (f)); NAO colado; hooks ENG e ASK ainda dizem notification"
+          "estado_parcial": "02/12/2026 (E117, E118): texto so-app do hook N1X pronto no codigo (3935 caracteres, guarda never through WhatsApp, leitura de volta com (f)); NAO colado; hooks ENG e ASK ainda dizem notification | 04/12/2026 (E126): guia passo a passo pelo Termux pronto; colagem ainda e ato dele"
         },
         {
           "id": "PTE-05",

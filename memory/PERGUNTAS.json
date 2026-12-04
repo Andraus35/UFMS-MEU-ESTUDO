@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-02T02:32:17Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #254) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "254",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Lote #254: Promover AUD-02, 03 e 04 no mesmo PR, depois mesclar",
-        "AUD-02 tetos: Eu proponho numeros a partir dos tamanhos atuais (ele aprova antes de gravar)",
-        "Ponte: Depois do B6",
-        "AUD-04: Listar e separar candidatas seguras (sem apagar)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-02T03:09:46Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #254) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -155,6 +139,22 @@
         "DEC-FLX-4 mensagem sintetica de teste com link: Autorizar o teste (Recomendado)",
         "DEC-FLX-5 envelope RECOMENDACAO_REVISAO e PTE-10: Aprovar o envelope e o PTE-10 (Recomendado)",
         "Fechamento do B9A: Validar agora e voce pede o merge (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-04T23:29:23Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #258) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "258",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Merge #257: Mesclar agora (Recomendado)",
+        "Aplicar emendas: Aplicar no B9C, uma por vez (Recomendado)",
+        "Atos dele: colar hook N1X e liberar repo de dados; passo a passo guiado, preferencialmente Termux",
+        "Proxima frente: B9C Estudio no canal (Recomendado)"
       ]
     }
   ]
