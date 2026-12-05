@@ -197,3 +197,51 @@ def conferir_hook(entrada, id_: str, config: Path = CONFIG, repo: str = REPO_ENT
         r["estado_da_resposta"] = resposta["estado"]
         r["codigo_parada"] = resposta.get("codigo_parada")
     return r
+
+
+def _conta_padrao() -> str:
+    """A conta que recebe os eventos do Gmail, lida do padrão que o N1X já usa (sem repetir o e-mail pessoal neste arquivo: gate PP-14)."""
+    import inspect
+    import canal_n1x
+    return inspect.signature(canal_n1x.mensagens_atualizar).parameters["conta"].default
+
+
+def mensagens_criar_hook(repo: str = REPO_ENTRADA, conta: "str | None" = None, config: Path = CONFIG) -> list:
+    """As 3 mensagens (formato permitido <<<INÍCIO PARTE k/3>>>) para CRIAR o hook HOOK, a única colagem desta via (uma vez). Reprodutível por código; não atualiza nenhum outro hook."""
+    import canal_pergunta as cp
+    conta = conta or _conta_padrao()
+    texto = hook_hook(repo, config=config)
+    partes = cp.dividir_em_3(texto)
+    cab = {
+        1: "Vou te enviar uma instrução em 3 mensagens (PARTE 1/3, 2/3 e 3/3). Nas partes 1 e 2: apenas GUARDE o texto entre os marcadores, sem editar, sem resumir e SEM executar nada. Responda só 'PARTE 1/3 recebida'.",
+        2: "PARTE 2/3: apenas GUARDE o texto entre os marcadores, sem editar e SEM alterar nada. Responda só 'PARTE 2/3 recebida'.",
+        3: (f"Esta é a PARTE 3/3. Agora MONTE a instrução juntando as partes 1, 2 e 3 na ordem, com UM espaço entre elas, sem acrescentar nem remover nada. Confira que tem as 3 partes; se não tiver, PARE e relate quantas tem. "
+            f"Se tiver, CRIE UM hook de Gmail NOVO e RECORRENTE (não de uso único) na conta {conta}, com senders = notifications@github.com e subject_contains = \"[{repo}] {FILTRO}\", e como tarefa EXATAMENTE o texto montado. "
+            f"Não altere nenhum outro hook (o ENG, o N1X e os demais ficam como estão), não crie rotina nem lembrete e não execute a tarefa agora. Se a ferramenta só criar de uso único, diga isso literalmente e NÃO crie. "
+            f"Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve. Depois de salvar, mostre lidos de volta: o ID, a conta, os filtros, se é recorrente, se está habilitado, o total de caracteres "
+            f"(esperado {len(texto)}) e os primeiros e últimos 40 caracteres do texto salvo, e responda SIM ou NÃO: (a) contém 'NEVER change this hook'? (b) contém 'NAO_ATUALIZA'? (c) contém 'Handle one id per activation'? "
+            f"Esperado: tudo SIM. Não envie e-mail nem abra issue."),
+    }
+    msgs = []
+    for k in (1, 2, 3):
+        corpo = f"<<<INÍCIO PARTE {k}/3>>>\n{partes[k - 1]}\n<<<FIM PARTE {k}/3>>>\n"
+        msgs.append((corpo + "\n" + cab[k] + "\n") if k == 3 else (cab[k] + "\n\n" + corpo))
+    return msgs
+
+
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="HOOK-VIA: textos do hook HOOK (só imprime; não cria nada).")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--hook", action="store_true", help="imprime só o texto da tarefa do hook HOOK")
+    g.add_argument("--mensagens-criar", action="store_true", help="as 3 mensagens para CRIAR o hook HOOK (separadas por uma linha =====)")
+    a = ap.parse_args(argv)
+    if a.hook:
+        print(hook_hook())
+    else:
+        print("\n=====\n".join(mensagens_criar_hook()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

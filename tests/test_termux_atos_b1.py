@@ -15,7 +15,7 @@ class AtosB1Tests(unittest.TestCase):
 
     def test_cada_uso_traz_o_diretorio(self):
         usos = [l for l in TXT.splitlines() if l.startswith("#   cd ")]
-        self.assertGreaterEqual(len(usos), 8)
+        self.assertGreaterEqual(len(usos), 9)
         for l in usos:
             self.assertIn("cd ~/UFMS-MEU-ESTUDO &&", l)
 
@@ -33,6 +33,15 @@ class AtosB1Tests(unittest.TestCase):
         self.assertIn("NAO traga a resposta dela", bloco)
         self.assertNotIn("gh api", bloco)
         self.assertNotIn("exit 3", bloco)
+
+    def test_hook_via_criar_usa_as_3_partes_e_nao_atualiza_outros_hooks(self):
+        i = TXT.index("  hook-via-criar)")
+        bloco = TXT[i:TXT.index("    ;;\n", i)]
+        self.assertIn("canal_hook.py --mensagens-criar", bloco)
+        self.assertIn("for i in 1 2 3", bloco)
+        self.assertIn("NAO atualiza nenhum outro hook", bloco)
+        self.assertIn("NAO traga a resposta dela", bloco)
+        self.assertNotIn("gh api", bloco)
 
     def test_rotulagem_grava_so_localmente_e_o_resumo_nao_leva_texto(self):
         i = TXT.index("  rotular)")

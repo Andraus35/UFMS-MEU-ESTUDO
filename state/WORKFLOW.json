@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote HOOK-VIA (frente canal de engenharia): via fechada para o Claude pedir a atualizacao de hooks da Zapia e receber o resultado pelo mesmo canal; hook proprio HOOK com operacao hook_atualizar so sobre ENG, N1X e ORDEM; micro tarefas uma por vez; cada arquivo de contrato so com aprovacao expressa dele no momento; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/ sem autorizacao expressa propria",
+    "scope": "Lote HOOK-VIA (frente canal de engenharia): via fechada para o Claude pedir a atualizacao de hooks da Zapia e receber o resultado pelo mesmo canal; hook proprio HOOK com operacao hook_atualizar so sobre ENG, N1X e ORDEM; micro tarefas uma por vez; cada arquivo de contrato so com aprovacao expressa dele no momento; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
     "branch": "ccr-d4d7c432-uuwyac",
     "pr_number": 272,
     "base": "main",
@@ -113,7 +113,7 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #271 integrado em main no merge commit 645369636152310dbdef20a59fa19e430cfcc6cf. Frente única ativa: RM-09 (Lote HOOK-VIA (frente canal de engenharia): via fechada para o Claude pedir a atualizacao de hooks da Zapia e receber o resultado pelo mesmo canal; hook proprio HOOK com operacao hook_atualizar so sobre ENG, N1X e ORDEM; micro tarefas uma por vez; cada arquivo de contrato so com aprovacao expressa dele no momento; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/ sem autorizacao expressa propria), branch ccr-d4d7c432-uuwyac, PR #272. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #271 integrado em main no merge commit 645369636152310dbdef20a59fa19e430cfcc6cf. Frente única ativa: RM-09 (Lote HOOK-VIA (frente canal de engenharia): via fechada para o Claude pedir a atualizacao de hooks da Zapia e receber o resultado pelo mesmo canal; hook proprio HOOK com operacao hook_atualizar so sobre ENG, N1X e ORDEM; micro tarefas uma por vez; cada arquivo de contrato so com aprovacao expressa dele no momento; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele), branch ccr-d4d7c432-uuwyac, PR #272. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",

@@ -103,6 +103,25 @@ class PedidoTests(Base):
             self.assertNotIn(outro, h.FILTRO)
 
 
+class CriacaoDoHookTests(Base):
+    def test_tres_partes_remontam_o_texto_do_hook_e_protegem_os_outros_hooks(self):
+        import re
+        msgs = h.mensagens_criar_hook(config=self.cfg)
+        self.assertEqual(len(msgs), 3)
+        partes = [re.search(r"<<<INÍCIO PARTE %d/3>>>\n(.*?)\n<<<FIM PARTE %d/3>>>" % (k, k), m, re.S).group(1) for k, m in enumerate(msgs, 1)]
+        self.assertEqual(" ".join(partes), h.hook_hook(config=self.cfg))
+        m3 = msgs[2]
+        for trecho in ('subject_contains = "[Andraus35/ufms-meu-estudo-entrada] HOOK"', "RECORRENTE", "não de uso único", "Não altere nenhum outro hook", "não execute a tarefa agora",
+                       "NÃO crie", "lidos de volta", "NEVER change this hook"):
+            self.assertIn(trecho, m3, trecho)
+
+    def test_o_proprio_hook_nao_esta_na_lista_de_alvos(self):
+        t = h.hook_hook(config=self.cfg)
+        self.assertNotIn("hook", [n for n in h.NOMES])
+        self.assertNotIn("HOOK", h.NOMES)
+        self.assertTrue(t.count("NEVER change this hook") == 1)
+
+
 class RespostaTests(Base):
     def setUp(self):
         super().setUp()
