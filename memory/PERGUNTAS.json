@@ -2,20 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-02T04:07:51Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "255",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "PASTA DE TRABALHO: Setup script + plano B (Recomendado)",
-        "FILA proximo trabalho: Subagents sinteticos (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-02T04:11:02Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -155,6 +141,22 @@
       "respostas": [
         "Merge #259: Mesclar #259 no head 659fb5d5",
         "Forks do repo de dados: Me dê o script"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T07:19:14Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "259",
+        "estado": "encerrado_recibo_pendente",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Notificação da execução real do chamador (eng-9012): Não chegou",
+        "Parada CONTA_ERRADA: Zapia pode trocar de conta",
+        "Hook ENG (relatar + gerar): Colo agora",
+        "B9E DEC-FLX-7: Aprovar o B9E (por arquivo, quando eu pedir)"
       ]
     }
   ]
