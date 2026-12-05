@@ -2,20 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-05T18:36:14Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #267) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "267",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "B1 primeiro item: PTE-07 causa das paradas",
-        "Atos dele no B1: roteiro com comandos prontos agora"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T18:56:06Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #268) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -152,6 +138,21 @@
         "Terminal: tentar claude remote-control no Termux",
         "Regra R4 no hook Stop: aprovada como proposta (TERMINAL_NECESSARIO)",
         "AGENTS.md: aprovada a regra curta em Autonomia e limites"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T23:15:53Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #273) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "273",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Hook HOOK: Criado (Recomendado)",
+        "RM-08: Protocolo do auditor ChatGPT (Recomendado)",
+        "Fila: Fechar apos a prova real (Recomendado)"
       ]
     }
   ]
