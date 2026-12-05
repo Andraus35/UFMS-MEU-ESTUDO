@@ -5,6 +5,10 @@
 > **Regra dele (05/12/2026): todo comando vem com o diretório incluso (`cd ...`).** No Termux o repositório fica em `~/UFMS-MEU-ESTUDO` (E113).
 > **Atalho (05/12/2026):** `cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_dele.sh hook` faz os passos 1 a 3 abaixo (atualiza, gera e separa as 3 mensagens, copia uma por vez com Enter) e `cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_dele.sh dados` confere o repositório de dados e mostra o passo de acesso. O script **não cola, não envia e não grava nada no repositório** (`tests/test_termux_atos_dele.py`).
 
+> **Enquanto o #258 não for mesclado (05/12/2026):** o script e o texto só-app do hook estão na **branch** `ccr-d4d7c432-uuwyac`, não na `main` (o `git pull` da `main` não os traz; erro "No such file or directory"). Use uma cópia da branch sem mexer no seu clone:
+> `cd ~/UFMS-MEU-ESTUDO && git fetch origin ccr-d4d7c432-uuwyac && git worktree add ~/ufms-b9c origin/ccr-d4d7c432-uuwyac`
+> e depois `cd ~/ufms-b9c && bash scripts/termux_atos_dele.sh hook --sem-pull`. Para atualizar a cópia mais tarde: `cd ~/ufms-b9c && git fetch origin ccr-d4d7c432-uuwyac && git checkout --detach origin/ccr-d4d7c432-uuwyac`.
+
 ## A. Hook N1X só-app (PTE-14; três mensagens para a Zapia)
 **Por que:** o hook `6894e510` ainda manda "uma notificação neste chat", e a última saiu por WhatsApp (autorrelato, E117). O texto novo (3935 caracteres, derivado por código) manda avisar **só neste chat do app**. Colar é a única colagem permitida (E80).
 1. **Atualizar o clone e gerar as mensagens** (Termux):

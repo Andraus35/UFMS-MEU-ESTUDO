@@ -526,8 +526,8 @@
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [
-            "DEC-FLX-2 dele",
-            "ato dele: exportacao do TEC pela Zapia"
+            "ato dele: exportacao do TEC pela Zapia",
+            "habilitar a escrita de resultados pelo caminho da S7-R11 (decisao dele, separada; auditoria de leitura feita no E128)"
           ],
           "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
           "estado": "planejado",

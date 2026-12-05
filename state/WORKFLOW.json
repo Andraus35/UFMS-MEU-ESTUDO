@@ -429,7 +429,7 @@
     {
       "rank": 13,
       "id": "P13",
-      "ato": "Responder as decisoes DEC-FLX-1 a DEC-FLX-6 do E118 (fluxo de estudo no TEC e revisao no Gemini Studio, medicao dos formatos); respondidas ate 04/12/2026: DEC-FLX-1, 3, 4, 5 e 6; falta DEC-FLX-2 e a nova DEC-FLX-7 (enunciado e alternativas literais do TEC, mudanca de politica a parte) (acesso ao repo de dados) e a colagem do hook so-app",
+      "ato": "Responder as decisoes DEC-FLX-1 a DEC-FLX-6 do E118 (fluxo de estudo no TEC e revisao no Gemini Studio, medicao dos formatos); respondidas ate 05/12/2026: DEC-FLX-1, 2 (auditoria do repo de dados feita, E128), 3, 4, 5 e 6; falta a colagem do hook so-app e a nova DEC-FLX-7 (bloco B9E, aprovacao por arquivo)",
       "destrava": "Abre o B9A (especificacao) e, em cadeia, B9B a B9D; sem elas nenhum deles comeca",
       "destrava_itens": [],
       "depende_de": [],
