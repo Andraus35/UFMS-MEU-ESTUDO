@@ -8,7 +8,7 @@
 #   cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh branches-apagar    # cria a tag arquivo/branches/<nome> e só então apaga a branch
 #   cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh pp01               # rótulo formal da n1e: imprime só veredito e códigos
 #   cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh status             # estado do clone e das branches (leitura)
-#   cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh hook-recorrente    # gera o texto do hook recorrente (PTE-05) e copia para colar UMA vez na Zapia
+#   cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh hook-recorrente    # DESATIVADO ate o gatilho ser decidido e o formato de 3 partes existir
 # Variáveis opcionais: UFMS_REPO (clone deste repositório), UFMS_ENTRADA (clone do entrada), UFMS_N1 (pasta com meta.json e fonte-n1.txt).
 set -u
 cmd="${1:-}"
@@ -48,12 +48,9 @@ case "$cmd" in
     echo "Copie ao agente só o veredito e os códigos acima (nunca texto do Notebook)."
     ;;
   hook-recorrente)
-    precisa python python
-    git pull --ff-only
-    python scripts/ponte_ordem.py --hook --fonte-arquivo n1.txt --fonte-nome "Constituição Federal, art. 37, caput (texto oficial)" > "$HOME/hook-recorrente.txt" || { echo "falhou ao gerar o texto"; exit 2; }
-    echo "caracteres: $(wc -m < "$HOME/hook-recorrente.txt") (limite 4000); arquivo: $HOME/hook-recorrente.txt"
-    if command -v termux-clipboard-set >/dev/null 2>&1; then termux-clipboard-set < "$HOME/hook-recorrente.txt" && echo "copiado para a área de transferência"; else echo "sem termux-clipboard-set: abra o arquivo acima e copie"; fi
-    echo "Cole UMA vez no hook recorrente da Zapia e diga 'colado'. Eu leio de volta o que ela salvou. Esta etapa NÃO cria ordem nem ativa rodada."
+    # DESATIVADO (05/12/2026): o texto cru nao e o formato de colagem permitido (partes <<<INICIO PARTE k/3>>>) e o gatilho do hook recorrente ainda nao foi decidido.
+    echo "hook-recorrente: ainda NAO disponivel. Falta (1) o gatilho do hook recorrente (decisao dele) e (2) o gerador no formato de 3 partes. Nao cole nada na Zapia por este comando."
+    exit 3
     ;;
   status)
     git status -sb | head -3
