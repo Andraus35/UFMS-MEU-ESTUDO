@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-05T07:19:14Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "259",
-        "estado": "encerrado_recibo_pendente",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "Notificação da execução real do chamador (eng-9012): Não chegou",
-        "Parada CONTA_ERRADA: Zapia pode trocar de conta",
-        "Hook ENG (relatar + gerar): Colo agora",
-        "B9E DEC-FLX-7: Aprovar o B9E (por arquivo, quando eu pedir)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T07:37:33Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -154,6 +138,22 @@
         "AUD-04 apagar: so a ccr-eb485ab2-i6bdf9",
         "Issue 75: fechar",
         "Validar B6: agora, com limites declarados"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T18:09:51Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #266) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "266",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Apagar 61 branches: ele roda no Termux, primeiro a simulacao",
+        "PR #94 (ccr-9699853e-b5gizp): manter e registrar como arquivo",
+        "archive/pre-saneamento: manter por ora",
+        "Merge #266: mesclar apos a CI do novo head 042aa63f"
       ]
     }
   ]
