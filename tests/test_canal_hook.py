@@ -46,6 +46,22 @@ class PedidoTests(Base):
         with self.assertRaises(ValueError):
             h.montar_pedido("eng-0027", "eng", "ver <script>", self.cfg)
 
+    def test_texto_acima_do_limite_ou_nao_ascii_no_eng_nao_gera_pedido(self):
+        from unittest import mock
+        with mock.patch.object(h, "texto_do_hook", return_value="a" * 4001):
+            with self.assertRaises(ValueError):
+                h.montar_pedido("eng-0027", "n1x", "", self.cfg)
+        with mock.patch.object(h, "texto_do_hook", return_value="ação " * 10):
+            with self.assertRaises(ValueError):
+                h.montar_pedido("eng-0027", "eng", "", self.cfg)  # eng exige ASCII
+            self.assertEqual(h.montar_pedido("eng-0027", "n1x", "", self.cfg)["params"]["caracteres"], "50")  # os outros aceitam acentos
+
+    def test_frase_de_controle_ausente_do_texto_esperado_falha_fechada(self):
+        from unittest import mock
+        with mock.patch.dict(h.CONTROLES, {"eng": ("frase que nao existe no texto", "never delete", "Handle one id")}):
+            with self.assertRaises(ValueError):
+                h.itens_esperados("eng")
+
     def test_hook_sem_id_no_config_nao_gera_pedido(self):
         self.cfg.write_text(json.dumps({"hooks": {"eng": {"id": "9f622bbf"}, "n1x": {"id": "6894e510"}, "ordem": {"id": None}}}), encoding="utf-8")
         with self.assertRaises(ValueError):
