@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-05T15:14:35Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #264) em 'em_andamento'; próximo item da fila: AUD-03 — [MEDIA MEDIA] Corrigir textos e contagens velhos (SIM-04, SIM-05, E100 fonte do horario, nota RM-06 x E71, testes do runner) e travar por teste.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "264",
-        "estado": "em_andamento",
-        "proximo": "AUD-03"
-      },
-      "respostas": [
-        "Merge #264: Mesclar o PR #264 no head c5893434",
-        "START seletivo: lote proprio depois, com aprovacao do AGENTS.md",
-        "Colaboradores do repo de dados: nao, so ele e o app Claude",
-        "Ordem da fila: S7-R11, AUD-03/04, B1-PONTE, B9D, B5, B2, B7, B8"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T15:35:58Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #265) em 'em_andamento'; próximo item da fila: AUD-03 — [MEDIA MEDIA] Corrigir textos e contagens velhos (SIM-04, SIM-05, E100 fonte do horario, nota RM-06 x E71, testes do runner) e travar por teste.",
       "chave": {
@@ -156,6 +140,21 @@
         "Gatilho do hook recorrente: assunto proprio ORDEM",
         "PP-06: eu preparo o material e um script de rotulagem",
         "Atos antigos: P11 autorizo a leitura, P13 revisar DEC-FLX restantes, PEND-05 indicar auditor externo"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T21:42:00Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #271) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "271",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Via de alterar hook: desenho estreito aprovado (hook HOOK proprio; atualiza so ENG, N1X e ORDEM; sem criar nem apagar)",
+        "Arquivos de contrato da via: aprovar por arquivo no momento",
+        "Ordem: mesclar o #271 antes e abrir o lote do canal"
       ]
     }
   ]
