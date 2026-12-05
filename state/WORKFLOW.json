@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote AGENTES-TOM-TRATAMENTO: tom humano, amigavel, com emoji, sincero e firme ao corrigir, motivador ao incentivar, e saudacao com o nome dele, em agents/TUTOR.md e agents/COACH.md, aprovado por ele em 05/12/2026 para esses dois arquivos; sem tocar AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote AGENTES-TOM-TRATAMENTO: tom humano, amigavel, com emoji, sincero e firme ao corrigir, motivador ao incentivar, e saudacao com o nome dele, em agents/TUTOR.md e agents/COACH.md, com autorizacao expressa dele em 05/12/2026 so para esses dois arquivos de agents/; sem tocar AGENTS.md, PRODUCT.md, agents/ZAPIA.md nem .claude/",
     "branch": "ccr-d4d7c432-uuwyac",
     "pr_number": 261,
     "base": "main",
@@ -113,7 +113,7 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #260 integrado em main no merge commit 7d6702abd1a5c513a13ca610146f840d8e13017e. Frente única ativa: RM-09 (Lote AGENTES-TOM-TRATAMENTO: tom humano, amigavel, com emoji, sincero e firme ao corrigir, motivador ao incentivar, e saudacao com o nome dele, em agents/TUTOR.md e agents/COACH.md, aprovado por ele em 05/12/2026 para esses dois arquivos; sem tocar AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #261. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #260 integrado em main no merge commit 7d6702abd1a5c513a13ca610146f840d8e13017e. Frente única ativa: RM-09 (Lote AGENTES-TOM-TRATAMENTO: tom humano, amigavel, com emoji, sincero e firme ao corrigir, motivador ao incentivar, e saudacao com o nome dele, em agents/TUTOR.md e agents/COACH.md, com autorizacao expressa dele em 05/12/2026 so para esses dois arquivos de agents/; sem tocar AGENTS.md, PRODUCT.md, agents/ZAPIA.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #261. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
