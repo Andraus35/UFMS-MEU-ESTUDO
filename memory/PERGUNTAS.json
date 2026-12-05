@@ -2,21 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-05T12:53:25Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #260) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "260",
-        "estado": "encerrado_recibo_pendente",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "Notificação do eng-9014: Só no app da Zapia",
-        "G9C.3: Preparar agora",
-        "Forks do repo de dados: (b) Emendar a S7-R11"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T13:15:44Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #261) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -153,6 +138,22 @@
         "Notificacao n1t: vi so no app",
         "Proxima tarefa B1: mais rodadas reais do PTE-07",
         "Limites a tratar apos B1: mensagem diaria, leitura seletiva do START, G9C.3 link/botao, validar B9E"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T19:13:22Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #269) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "269",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Merge #268: Mesclar o PR #268 no head 28e8c84c",
+        "Amostra G4: tratar o prompt da fonte antes de ampliar o n",
+        "Ordem pos-B1: mensagem diaria, leitura do START, G9C.3, B9E",
+        "Atos dele: pediu scripts completos com o repositorio"
       ]
     }
   ]
