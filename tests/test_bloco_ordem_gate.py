@@ -48,7 +48,8 @@ class PlanoReal(unittest.TestCase):
             self.assertTrue(g.validado(bloco(BLOCOS, bid), ROOT), bid)  # E88 e E87 citam cada gate
         self.assertTrue(g.validado(bloco(BLOCOS, "B9A-FLUXO-ESPECIFICACAO"), ROOT))  # E119 (04/12/2026) cita G9A.1 a G9A.3
         self.assertTrue(g.validado(bloco(BLOCOS, "B9B-FLUXO-GATES-CODIGO"), ROOT))  # E120 (04/12/2026) cita G9B.1 a G9B.5
-        self.assertFalse(g.validado(bloco(BLOCOS, "B9C-FLUXO-STUDIO-CANAL"), ROOT))
+        self.assertTrue(g.validado(bloco(BLOCOS, "B9C-FLUXO-STUDIO-CANAL"), ROOT))  # E121 (05/12/2026) cita G9C.1 a G9C.4; G9C.3 nao verificado por decisao dele
+        self.assertFalse(g.validado(bloco(BLOCOS, "B9E-POLITICA-QUESTAO"), ROOT))
 
     def test_cli(self):
         self.assertEqual(g.main(["--check"]), 0)
