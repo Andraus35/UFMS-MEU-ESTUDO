@@ -6,6 +6,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import next_task  # noqa: E402
@@ -81,7 +83,7 @@ class PrioridadesDoProprietarioTests(unittest.TestCase):
         self.assertEqual(WF["policy"], "single_branch_single_pr_single_merge")
 
     def test_handoff_cita_a_lista_persistente(self):
-        h = (ROOT / "memory" / "HANDOFF.md").read_text(encoding="utf-8")
+        h = arquivo_helper.handoff()
         self.assertIn("owner_priorities", h)
         for ident in ("P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9"):
             self.assertIn(ident, h, ident)

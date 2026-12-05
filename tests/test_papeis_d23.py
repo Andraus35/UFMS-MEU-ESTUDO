@@ -2,11 +2,13 @@
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def ler(caminho):
-    return (ROOT / caminho).read_text(encoding="utf-8")
+    return arquivo_helper.ler(ROOT / caminho)
 
 
 class PapeisD23Tests(unittest.TestCase):

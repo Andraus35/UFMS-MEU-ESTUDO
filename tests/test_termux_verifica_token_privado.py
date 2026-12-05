@@ -7,6 +7,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "termux" / "verifica_token.sh"
 PRIVADO = "Andraus35/ufms-meu-estudo-dados"
@@ -179,7 +181,7 @@ class VerificaTokenPrivadoTests(unittest.TestCase):
 
     def test_documentos_apontam_para_o_perfil_privado_e_exigem_validade(self):
         roteiro = (ROOT / "docs/governanca/PROMPTS_PRONTOS_ZAPIA_CONTA_NOVA_20261109.md").read_text(encoding="utf-8")
-        handoff = (ROOT / "memory/HANDOFF.md").read_text(encoding="utf-8")
+        handoff = arquivo_helper.handoff()
         for texto in (roteiro, handoff):
             self.assertIn("PERFIL=privado", texto)
         for trecho in ("Contents: Read and write", "Validade obrigatória", "nenhuma outra", "formulário seguro", "nunca vai no chat"):

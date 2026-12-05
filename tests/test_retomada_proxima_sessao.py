@@ -5,11 +5,13 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+
+import arquivo_helper
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fila_helper  # noqa: E402  auxiliar único da fila
 
 ROOT = Path(__file__).resolve().parents[1]
-HANDOFF = (ROOT / "memory" / "HANDOFF.md").read_text(encoding="utf-8")
+HANDOFF = arquivo_helper.handoff()
 WORKFLOW = json.loads((ROOT / "state" / "WORKFLOW.json").read_text(encoding="utf-8"))
 
 

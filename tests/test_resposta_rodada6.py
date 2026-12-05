@@ -3,6 +3,8 @@ import re
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
 DOC = (ROOT / "docs" / "governanca" / "RESPOSTA_RODADA6_ZAPIA_20261117.md").read_text(encoding="utf-8")
 TEXTO = DOC.replace("*", "").lower()
@@ -32,7 +34,7 @@ class Rodada6Tests(unittest.TestCase):
 
     def test_documentos_apontam_para_o_registro(self):
         for caminho in ("memory/HANDOFF.md",):
-            self.assertIn("RESPOSTA_RODADA6_ZAPIA_20261117.md", (ROOT / caminho).read_text(encoding="utf-8"), caminho)
+            self.assertIn("RESPOSTA_RODADA6_ZAPIA_20261117.md", arquivo_helper.ler(ROOT / caminho), caminho)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,8 @@ import re
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
 DOC = (ROOT / "docs" / "governanca" / "RESPOSTA_RODADA5B_ZAPIA_20261115.md").read_text(encoding="utf-8")
 PRODUCT = (ROOT / "PRODUCT.md").read_text(encoding="utf-8")
@@ -43,7 +45,7 @@ class Rodada5bTests(unittest.TestCase):
 
     def test_documentos_que_dependiam_da_consulta_foram_ajustados(self):
         for caminho in ("docs/PLATFORMS.md", "docs/especificacoes/S4_OPERACAO.md", "memory/HANDOFF.md"):
-            texto = (ROOT / caminho).read_text(encoding="utf-8")
+            texto = arquivo_helper.ler(ROOT / caminho)
             self.assertIn("D-22", texto, caminho)
         plataformas = (ROOT / "docs" / "PLATFORMS.md").read_text(encoding="utf-8")
         self.assertNotIn("exige consulta ao suporte do TEC (OPEN-12) e aprovação do proprietário", plataformas)
