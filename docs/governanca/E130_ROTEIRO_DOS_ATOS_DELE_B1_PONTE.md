@@ -21,3 +21,9 @@
 
 ## PTE-07: segunda execução real de 05/12/2026 (lote #268; autorrelato, confiança B)
 - Rodada `n1u` (comando `questao`, tentativa 2, `eng-9016`): **CONFERIDA**, `PRONTO_PARA_O_TUTOR`, resposta em cerca de 2,5 minutos. Contabilidade em seguida: **n = 15**; questão passa a **2/5** falhas (antes 2/4). A notificação da `n1t` foi vista por ele **só no app** (n=2 só-app). Ainda **não** prova nem refuta a ativação fria; o G4 segue não liberado.
+
+## Script único dos atos dele (lote #269, pedido dele de 05/12/2026: "scripts completos já com o repositório")
+`scripts/termux_atos_b1.sh` reúne os comandos, **cada um com o diretório** (`cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh <comando>`): `preparar` (atualiza o clone, confere `gh`, atualiza o `entrada`), `branches` (simulação da limpeza das 61), `branches-apagar` (pede que você digite `apagar`, cria a tag de arquivo e só então apaga), `pp01` (rótulo da n1e; imprime só veredito e códigos) e `status`. Variáveis opcionais: `UFMS_REPO`, `UFMS_ENTRADA` (padrão `~/ufms-meu-estudo-entrada`), `UFMS_N1` (padrão `~/n1`). **Não cola na Zapia, não leva segredo e não envia texto de estudo**; a limpeza usa o token do seu `gh`. Testes: `tests/test_termux_atos_b1.py`. Não foi executado por mim no Termux.
+
+## PTE-12 e PTE-13: estado real (E116, 02/12/2026)
+O prompt revisado da fonte **já foi aprovado e aplicado** e o código `VALIDACAO_PENDENTE` **já virou parada de ambiente** (22 de 22 mutantes mortos). O que falta **não é código**: execuções reais do prompt novo da fonte (1 de 2 conferida). O decisor do chamador as alterna com os outros prompts; a fonte é o prompt que mais falhou (3/5 no total, mistura prompt antigo e novo).
