@@ -100,7 +100,7 @@ class SpecS14Tests(unittest.TestCase):
         r = req(8)
         for trecho in ("única exceção", "prova de banca identificada", "ao notebook privado", "s10-r14", "nunca vai ao repositório público",
                        "comentário do professor, mapas, comentários de alunos e vídeos do tec continuam vetados",
-                       "delivery_gate segue recusando enunciado", "ainda veta", "não está implementada em código"):
+                       "delivery_gate segue recusando enunciado", "já aceita", "sem distinguir literal de reformulado", "não está implementada em código"):
             self.assertIn(trecho, r, trecho)
         # contraprova comportamental da recusa vigente: tests/test_delivery_gate.py::test_segredo_dado_pessoal_url_e_enunciado
         self.assertIn("enunciado_de_questao", (ROOT / "tests" / "test_delivery_gate.py").read_text(encoding="utf-8"))

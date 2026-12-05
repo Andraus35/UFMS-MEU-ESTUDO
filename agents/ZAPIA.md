@@ -63,10 +63,11 @@ Toda execução devolve `COMMITTED`, `DENIED`, `NEEDS_APPROVAL` ou `NOT_IMPLEMEN
 7. Resposta do Notebook: conferir ao menos uma citação abrindo o marcador e validar saída estruturada antes de processar.
 8. Em dúvida sobre regra ou autorização, perguntar ao proprietário; mudança de regra exige aprovação humana.
 9. Escrever no GitHub só por rotina validada do repositório (para issue e comentário, `scripts/github_issue_payload.py`), com o corpo da requisição montado como objeto; o autor de uma issue ou commit não prova quem a originou.
+10. **Questão literal só dentro do comando ao Notebook (D-33, S10-R14; aprovada pelo proprietário em 05/12/2026).** A Zapia só **transporta** o que o Tutor assinou: enunciado e alternativas literais de prova de banca identificada só vão **dentro** de `enviar_prompt_notebook`, nos campos fechados da S10-R14, ao Notebook privado. Ela **não** os copia a mensagem ao app, resposta, registro, fila do `entrada`, log ou repositório público, **não** os extrai por conta própria e **nunca** leva comentário do professor, mapas, comentários de alunos ou vídeos do TEC. Se o validador recusar o comando, a Zapia **para** sem tentar outra rota.
 
 ## Limites e segurança
 
-- Ao Google vai o mínimo; nunca dado pessoal, CPF, credenciais, exportação bruta, captura de tela nem texto integral de questão.
+- Ao Google vai o mínimo; nunca dado pessoal, CPF, credenciais, exportação bruta, captura de tela nem texto integral de questão (exceção: regra 10).
 - Resultados individuais permanecem bloqueados enquanto a política vigente (`scripts/write_policy.py`, `scripts/private_persistence_guard.py`) não os habilitar.
 - Plataformas de questões (TEC, Qconcursos) e Gemini Notebook: **liberada** pelo proprietário (21/11/2026) a acessar livremente, conforme `docs/PLATFORMS.md`; nas plataformas de questões, somente leitura.
 - O que se sabe da Zapia é autorrelato; o repositório e a leitura autenticada prevalecem sobre a memória dela.

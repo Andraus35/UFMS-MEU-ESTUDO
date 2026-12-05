@@ -28,9 +28,9 @@ class SpecS10Tests(unittest.TestCase):
         r = req(14)
         for trecho in ("enunciado e alternativas literais", "prova de banca identificada", "só no notebook privado",
                        "comentário do professor, mapas, comentários de alunos e vídeos do tec", "nunca vai ao repositório público",
-                       "não muda o código", "continuam recusando", "o comportamento vigente é o vetado", "não são verificáveis por código"):
+                       "não muda o código", "já aceita", "não distingue literal de reformulado", "não é conferida por código", "não são verificáveis por código"):
             self.assertIn(trecho, r, trecho)
-        # contraprova: o código vigente ainda recusa enunciado literal (a emenda não o liberou)
+        # contraprova: o filtro de mensagens e envelopes segue recusando enunciado (a emenda não o afrouxou)
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
         import agent_commands
