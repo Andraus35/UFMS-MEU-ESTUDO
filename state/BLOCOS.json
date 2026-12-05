@@ -563,7 +563,7 @@
         "importancia": "ALTA",
         "depende_de_blocos": [],
         "justificativa": "o WORKFLOW esta a cerca de 900 bytes do limite do START: o proximo item novo quebra o teste e a abertura de qualquer lote; PENDENCIAS (39 KB), ROADMAP (57 KB) e HANDOFF (51 KB) crescem sem teto",
-        "acao_agora": "AUD-02 (E104), AUD-03 (E105) e AUD-04 (E107, inventario) entregues em 05/12/2026; falta so apagar a branch segura e fechar a issue 75 por pedido expresso dele, e a validacao do bloco (E106)"
+        "acao_agora": "validado em 05/12/2026 (E106); limite declarado: leitura seletiva do START vira lote proprio; falta ele apagar a branch ccr-eb485ab2-i6bdf9 (proxy recusa escrita em refs)"
       },
       "planejados": [],
       "ordem": 9

@@ -2,20 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-05T03:35:02Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "259",
-        "estado": "encerrado_recibo_pendente",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "Merge #259: Mesclar #259 no head 659fb5d5",
-        "Forks do repo de dados: Me dê o script"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T07:19:14Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -153,6 +139,21 @@
         "AUD-03/04: no mesmo lote B6",
         "AUD-04: inventariar e apagar as seguras (confirmo a lista antes)",
         "Limites abertos a tratar depois do B6: B1-PONTE, leitura seletiva do START, G9C.3 link/botao, validar B9E"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T17:07:29Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #266) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "266",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "AUD-04 apagar: so a ccr-eb485ab2-i6bdf9",
+        "Issue 75: fechar",
+        "Validar B6: agora, com limites declarados"
       ]
     }
   ]

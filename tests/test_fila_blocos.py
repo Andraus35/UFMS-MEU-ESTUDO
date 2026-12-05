@@ -82,7 +82,7 @@ class BlocosTest(unittest.TestCase):
         self.assertEqual(d["bloco_em_foco"], "B1-PONTE")  # decisão dele de 01/12/2026: a ponte é a prioridade (antes: B5); B6 só tem itens planejados  # B6 só tem itens planejados (AUD-01 ainda fora do WORKFLOW por falta de folga): o foco dos itens da fila segue no B5; o `proximo_planejado` aponta o AUD-01  # os blocos 4 (E88) e 3 (E87) estão validados; o bloco 5 está executado (PP-10, E71) mas não validado (G5.2) e ganhou PEND-01, PEND-05 e PEND-08 (30/11): o foco fica nele
         self.assertEqual(d["itens_sem_bloco"], [])
         self.assertEqual([b["id"] for b in d["blocos"]], IDS_BLOCOS)
-        self.assertEqual([b["validado"] for b in d["blocos"]], [True, True, True, False, True, True, False, False, False, False, False, False, False])  # B9A a B9C (validado em E121, 05/12/2026) e B9E vêm primeiro (05/12/2026), B9D depois da Ponte; B9A e B9B validados (E119 e E120, 04/12/2026); os blocos 4 e 3 têm a entrega de validação (E88, E87)
+        self.assertEqual([b["validado"] for b in d["blocos"]], [True, True, True, False, True, True, False, False, True, False, False, False, False])  # B9A a B9C (validado em E121, 05/12/2026) e B9E vêm primeiro (05/12/2026), B9D depois da Ponte; B9A e B9B validados (E119 e E120, 04/12/2026); os blocos 4 e 3 têm a entrega de validação (E88, E87)
         self.assertEqual(d["blocos"][4]["livres"], [])  # os 4 itens do bloco 4 estão entregues (E90, E74, E77, E76)
         self.assertEqual(fila_helper.id_do_proximo(fila), fila_helper.PROXIMO_ESPERADO)
 
