@@ -26,6 +26,9 @@ GRUPOS = [
     ('if rotulo.startswith("formato"):', 'if rotulo.startswith(""):'),
     ('if not isinstance(itens, list) or len(itens) > 50:', 'if not isinstance(itens, list):'),
     ('len(fatos) > limites["fatos_max"]', 'False'),
+    ('if rotulo.startswith(ROTULOS_DE_FORMATO):', 'if rotulo.startswith("formato"):'),
+    ('valor = APELIDOS_DE_FORMATO.get(valor, valor)', 'valor = valor'),
+    ('ROTULOS_DE_FORMATO = ("formato", "estudio")', 'ROTULOS_DE_FORMATO = ("formato", "estudio", "")'),
     ]),
     ("scripts/delivery_gate.py", "tests.test_delivery_gate", [
         ('fluxo["fase_calculada"].get("fase") != est["fase"]', 'False'),

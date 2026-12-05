@@ -233,9 +233,13 @@ def renderizar_mensagem(msg, *, fase_calculada, atual, formatos_disponiveis=None
 
 
 # ------------------------------------------------------------------------------------------------------------------------------- relato do Estúdio (emenda 2 da S10-R13)
+# Observado no relato real eng-0023 (05/12/2026, autorrelato): a Zapia usa o rótulo `estudio N` e escreve dois formatos de outro jeito que a lista aprovada. O apelido só vale
+# se o destino estiver entre os formatos já vistos (a conferência `valor in vistos` continua depois); nada novo é aceito.
+ROTULOS_DE_FORMATO = ("formato", "estudio")  # rótulo normalizado (sem acento, minúsculo)
+APELIDOS_DE_FORMATO = {"Apresentação de slides": "Apresentação", "Relatórios": "Relatório"}
 def formatos_do_relato(itens, root: Path = ROOT) -> dict:
     """Confere por código o relato da operação `notebook_studio_relatar` (autorrelato da Zapia, dado NÃO confiável). `itens` = lista de {rotulo, valor}. Devolve
-    `formatos_disponiveis` (SÓ os valores de itens cujo rótulo começa por "formato" e que estão entre os formatos já vistos; nada é deduzido nem inventado),
+    `formatos_disponiveis` (SÓ os valores de itens cujo rótulo começa por "formato" ou "estudio" e que estão entre os formatos já vistos (ou são um dos apelidos conhecidos deles); nada é deduzido nem inventado),
     `formatos_ignorados` (valores de formato fora da lista vista: o Google pode ter acrescentado um e isso vira decisão dele) e `itens_gerados` (valores de itens cujo
     rótulo começa por "item" e que passam nos filtros de texto). Lista vazia de formatos faz a escolha de formato recusar (LISTA_DE_FORMATOS_INVALIDA)."""
     lim = carregar_limites(root)
@@ -246,7 +250,8 @@ def formatos_do_relato(itens, root: Path = ROOT) -> dict:
         if not isinstance(it, dict) or not isinstance(it.get("rotulo"), str) or not isinstance(it.get("valor"), str):
             raise FluxoErro("item do relato mal formado")
         rotulo, valor = content_filters.normalizar(it["rotulo"]).strip().lower(), it["valor"].strip()
-        if rotulo.startswith("formato"):
+        if rotulo.startswith(ROTULOS_DE_FORMATO):
+            valor = APELIDOS_DE_FORMATO.get(valor, valor)
             if valor in vistos:
                 if valor not in disponiveis:
                     disponiveis.append(valor)
