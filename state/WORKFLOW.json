@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B1-PONTE-NOTIFICACAO (bloco B1-PONTE): notificacao N1X e mensagem diaria; micro tarefas uma por vez; mensagem ao app so pelo canal ja existente; sem tocar AGENTS.md, PRODUCT.md, agents/ nem .claude/ sem autorizacao expressa propria",
+    "scope": "Lote B1-PONTE-NOTIFICACAO (bloco B1-PONTE): notificacao N1X e mensagem diaria; micro tarefas uma por vez; mensagem ao app so pelo canal ja existente; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "ccr-d4d7c432-uuwyac",
     "pr_number": 267,
     "base": "main",
@@ -113,7 +113,7 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #266 integrado em main no merge commit 5b76b02409455b034208456749767a71f8e3d0b6. Frente única ativa: RM-09 (Lote B1-PONTE-NOTIFICACAO (bloco B1-PONTE): notificacao N1X e mensagem diaria; micro tarefas uma por vez; mensagem ao app so pelo canal ja existente; sem tocar AGENTS.md, PRODUCT.md, agents/ nem .claude/ sem autorizacao expressa propria), branch ccr-d4d7c432-uuwyac, PR #267. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #266 integrado em main no merge commit 5b76b02409455b034208456749767a71f8e3d0b6. Frente única ativa: RM-09 (Lote B1-PONTE-NOTIFICACAO (bloco B1-PONTE): notificacao N1X e mensagem diaria; micro tarefas uma por vez; mensagem ao app so pelo canal ja existente; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #267. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
