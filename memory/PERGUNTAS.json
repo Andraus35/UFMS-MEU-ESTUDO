@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-02T20:40:09Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #256) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "256",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "Limite START 64 KiB: Subir o limite de 64 KiB",
-        "Repo de dados DEC-FLX-2: Eu libero o acesso e voce audita (Recomendado)",
-        "Hook so-app: Voce cola o N1X; eu preparo ENG e ASK depois (Recomendado)",
-        "Proxima frente FLX-A: Seguir o FLX-A e pedir DEC-FLX-3, 4 e 5 so no fim (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-04T21:51:53Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #256) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -154,6 +138,21 @@
         "Merge #261: Mesclar #261 no head a5459f25",
         "G9C.3: B, fechar sem o G9C.3",
         "Próximo lote: B9E política de questão"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T14:30:38Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #263) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "263",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Filtro de codigo do B9E: Deixar como convencao do Tutor (Recomendado)",
+        "Merge #263: Mesclar apos CI verde (Recomendado)",
+        "Proxima frente: AUD-02 depois do merge (Recomendado)"
       ]
     }
   ]
