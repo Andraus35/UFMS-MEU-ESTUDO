@@ -18,9 +18,9 @@ def req(n):
 
 
 class SpecS10Tests(unittest.TestCase):
-    def test_requisitos_r1_a_r12_cada_um_com_criterio(self):
+    def test_requisitos_r1_a_r13_cada_um_com_criterio(self):
         linhas = [l for l in REQUISITOS.splitlines() if re.match(r"\| S10-R\d+ \|", l)]
-        self.assertEqual([re.match(r"\| (S10-R\d+) ", l).group(1) for l in linhas], [f"S10-R{i}" for i in range(1, 13)])
+        self.assertEqual([re.match(r"\| (S10-R\d+) ", l).group(1) for l in linhas], [f"S10-R{i}" for i in range(1, 14)])
         for l in linhas:
             self.assertGreaterEqual(len([c for c in l.split("|") if c.strip()]), 3, l[:30])
 

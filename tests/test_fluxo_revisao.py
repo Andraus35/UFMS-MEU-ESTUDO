@@ -245,5 +245,60 @@ class Medicao(unittest.TestCase):
                 f.analisar_medicao(completo("Mapa mental", ["GER-LEG"]), root=Path(t))
 
 
+class RelatoDoEstudio(unittest.TestCase):
+    """Emenda 2 (S10-R13): a operação `notebook_studio_relatar` existe no canal (só leitura) e o relato é conferido por código antes de qualquer escolha."""
+    URL = "https://notebook.google.com/notebook/0123abcd-0123-4abc-8def-0123456789ab"
+
+    def test_operacao_existe_so_leitura_e_so_com_url_de_notebook(self):
+        import canal_engenharia as ce
+        self.assertIn("notebook_studio_relatar", ce.OPERACOES)
+        self.assertEqual(set(ce.OPERACOES["notebook_studio_relatar"]), {"url"})
+        pedido = ce.montar_pedido("eng-0001", "notebook_studio_relatar", {"url": self.URL}, "Relatar o Estudio.")
+        self.assertEqual(pedido["operacao"], "notebook_studio_relatar")
+        for ruim in ({}, {"url": "https://exemplo.com/x"}, {"url": self.URL, "extra": "x"}, {"url": "https://www.tecconcursos.com.br/"}):
+            with self.subTest(ruim=ruim), self.assertRaises(ValueError):
+                ce.montar_pedido("eng-0001", "notebook_studio_relatar", ruim, "x")
+
+    def test_so_o_tutor_pede_a_operacao_do_estudio(self):
+        import rodada_tutor_coach as rt
+        self.assertIn("notebook_studio_relatar", rt.OPERACOES_DO_PAPEL["tutor"])
+        self.assertNotIn("notebook_studio_relatar", rt.OPERACOES_DO_PAPEL["coach"])
+        c = {"tipo": "pedido_api", "resumo": "Relatar o Estudio.", "pedido": {"operacao": "notebook_studio_relatar", "params": {"url": self.URL}}}
+        self.assertEqual(rt.validar_saida("coach", c), (False, "OPERACAO_NAO_PERMITIDA_AO_PAPEL"))
+        self.assertEqual(rt.validar_saida("tutor", c), (True, None))
+
+    def test_o_hook_eng_continua_dentro_do_limite_e_sem_canal_de_notificacao(self):
+        import canal_engenharia as ce
+        h = ce.hook_engenharia(ce.REPO_ENTRADA)
+        self.assertLessEqual(len(h), ce.LIMITE_TAREFA)
+        self.assertIn("notebook_studio_relatar", h)
+        self.assertIn("Report once in this app chat only (never WhatsApp)", h)
+        self.assertNotIn("chat notification", h)
+
+    def test_relato_confere_so_formatos_ja_vistos_e_ignora_o_resto(self):
+        itens = [{"rotulo": "formato disponivel", "valor": "Mapa mental"}, {"rotulo": "Formato disponível", "valor": "Cartões didáticos"}, {"rotulo": "formato", "valor": "Mapa mental"},
+                 {"rotulo": "formato", "valor": "Podcast ao vivo"}, {"rotulo": "item gerado", "valor": "Mapa mental: Princípios da administração"},
+                 {"rotulo": "item", "valor": "ver https://x.com"}, {"rotulo": "outro", "valor": "Infográfico"}]
+        r = f.formatos_do_relato(itens)
+        self.assertEqual(r["formatos_disponiveis"], ["Mapa mental", "Cartões didáticos"])  # sem duplicata; "outro" não conta
+        self.assertEqual(r["formatos_ignorados"], ["Podcast ao vivo"])
+        self.assertEqual(r["itens_gerados"], ["Mapa mental: Princípios da administração"])
+        self.assertEqual(r["itens_rejeitados"], 1)
+        self.assertTrue(r["autorrelato"])
+
+    def test_relato_vazio_ou_ruim_nao_libera_formato(self):
+        self.assertEqual(f.formatos_do_relato([])["formatos_disponiveis"], [])
+        self.assertEqual(f.validar_escolha_de_formato(escolha(linha="L0", fatos=[], hipotese=True), formatos_disponiveis=f.formatos_do_relato([])["formatos_disponiveis"], atual=REAL),
+                         (False, "LISTA_DE_FORMATOS_INVALIDA"))
+        for ruim in ("texto", [1], [{"rotulo": "formato"}], [{"rotulo": 1, "valor": "x"}], [{"rotulo": "formato", "valor": "Mapa mental"}] * 51):
+            with self.subTest(ruim=ruim), self.assertRaises(f.FluxoErro):
+                f.formatos_do_relato(ruim)
+
+    def test_relato_conferido_alimenta_a_escolha_de_formato(self):
+        disp = f.formatos_do_relato([{"rotulo": "formato", "valor": "Cartões didáticos"}])["formatos_disponiveis"]
+        self.assertEqual(f.validar_escolha_de_formato(escolha(), formatos_disponiveis=disp, atual=com_dado()), (True, None))
+        self.assertEqual(f.validar_escolha_de_formato(escolha(formato="Teste"), formatos_disponiveis=disp, atual=com_dado()), (False, "FORMATO_FORA_DA_LISTA_DISPONIVEL"))
+
+
 if __name__ == "__main__":
     unittest.main()

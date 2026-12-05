@@ -2,38 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-02T02:32:17Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #254) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "254",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Lote #254: Promover AUD-02, 03 e 04 no mesmo PR, depois mesclar",
-        "AUD-02 tetos: Eu proponho numeros a partir dos tamanhos atuais (ele aprova antes de gravar)",
-        "Ponte: Depois do B6",
-        "AUD-04: Listar e separar candidatas seguras (sem apagar)"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-02T03:09:46Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #254) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "254",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "Leitura do TEC (403 no proxy): Exportacao manual pela Zapia",
-        "Ordem: Mesclar o #254 primeiro, depois o lote da ponte",
-        "Subagents do fluxo ponta a ponta: Tutor, Coach e Auditor sinteticos",
-        "Ensino diario: Simular a mensagem diaria pelo canal N1X/ENG"
-      ]
-    },
-    {
       "registrado_em": "2026-12-02T03:50:55Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -155,6 +123,38 @@
         "DEC-FLX-4 mensagem sintetica de teste com link: Autorizar o teste (Recomendado)",
         "DEC-FLX-5 envelope RECOMENDACAO_REVISAO e PTE-10: Aprovar o envelope e o PTE-10 (Recomendado)",
         "Fechamento do B9A: Validar agora e voce pede o merge (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-04T23:29:23Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #258) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "258",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Merge #257: Mesclar agora (Recomendado)",
+        "Aplicar emendas: Aplicar no B9C, uma por vez (Recomendado)",
+        "Atos dele: colar hook N1X e liberar repo de dados; passo a passo guiado, preferencialmente Termux",
+        "Proxima frente: B9C Estudio no canal (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T02:15:09Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #258) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "258",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Atos dele: me de agora os scripts para o Termux",
+        "Emenda 2 (notebook_studio_relatar): Aplicar ja, colar o hook ENG junto com a operacao gerar (Recomendado)",
+        "DEC-FLX-7 questao literal do TEC: Mudar a regra agora, como lote proprio",
+        "Fila depois do B9C: Ponte, B9D, AUD-02 a AUD-04, ALERTA-DOC-01 e B7 (todos entram)"
       ]
     }
   ]

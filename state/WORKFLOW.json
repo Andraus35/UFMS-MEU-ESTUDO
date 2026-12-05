@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B9B-FLUXO-GATES-CODIGO FLX-B: código offline com dados sintéticos e gates da S14 do fluxo estudo e revisão: fase por código, tabela evidência para formato, mensagem como envelope, análise N-of-1; só dados sintéticos; sem aplicar emendas de contrato; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B9C-FLUXO-STUDIO-CANAL FLX-C: aplicar, uma emenda por vez e cada uma com aprovação expressa dele no momento, a S10 (revisão só pelo Estúdio), as operações do Estúdio no canal (relatar, depois gerar) e o tipo RECOMENDACAO_REVISAO da S14-R5; teste real e mensagem com link no app só depois do hook só-app; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 257,
+    "pr_number": 258,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #256 integrado em main no merge commit cdf75104c5e8e95118d79473b2a66c32f3293edb. Frente única ativa: RM-09 (Lote B9B-FLUXO-GATES-CODIGO FLX-B: código offline com dados sintéticos e gates da S14 do fluxo estudo e revisão: fase por código, tabela evidência para formato, mensagem como envelope, análise N-of-1; só dados sintéticos; sem aplicar emendas de contrato; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #257. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #257 integrado em main no merge commit a7c6f589e9a3ffa08826cbca071626f8cd41c703. Frente única ativa: RM-09 (Lote B9C-FLUXO-STUDIO-CANAL FLX-C: aplicar, uma emenda por vez e cada uma com aprovação expressa dele no momento, a S10 (revisão só pelo Estúdio), as operações do Estúdio no canal (relatar, depois gerar) e o tipo RECOMENDACAO_REVISAO da S14-R5; teste real e mensagem com link no app só depois do hook só-app; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #258. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 256,
-    "merge_commit_sha": "cdf75104c5e8e95118d79473b2a66c32f3293edb"
+    "pr_number": 257,
+    "merge_commit_sha": "a7c6f589e9a3ffa08826cbca071626f8cd41c703"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
@@ -429,7 +429,7 @@
     {
       "rank": 13,
       "id": "P13",
-      "ato": "Responder as decisoes DEC-FLX-1 a DEC-FLX-6 do E118 (fluxo de estudo no TEC e revisao no Gemini Studio, medicao dos formatos); respondidas ate 04/12/2026: DEC-FLX-1, 3, 4, 5 e 6; falta DEC-FLX-2 (acesso ao repo de dados) e a colagem do hook so-app",
+      "ato": "Responder as decisoes DEC-FLX-1 a DEC-FLX-6 do E118 (fluxo de estudo no TEC e revisao no Gemini Studio, medicao dos formatos); respondidas ate 05/12/2026: DEC-FLX-1, 2 (auditoria do repo de dados feita, E128), 3, 4, 5 e 6; falta a colagem do hook so-app e a nova DEC-FLX-7 (bloco B9E, aprovacao por arquivo)",
       "destrava": "Abre o B9A (especificacao) e, em cadeia, B9B a B9D; sem elas nenhum deles comeca",
       "destrava_itens": [],
       "depende_de": [],

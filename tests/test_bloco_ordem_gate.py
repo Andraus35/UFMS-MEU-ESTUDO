@@ -35,9 +35,13 @@ def valida(b, bid, raiz, citar=True):
 class PlanoReal(unittest.TestCase):
     def test_plano_real_passa_e_o_b9_vem_primeiro_em_cadeia(self):
         self.assertEqual(g.verificar(BLOCOS, WF, ROOT), [])
-        self.assertEqual(BLOCOS["ordem_aprovada"][:4], ["B9A-FLUXO-ESPECIFICACAO", "B9B-FLUXO-GATES-CODIGO", "B9C-FLUXO-STUDIO-CANAL", "B9D-FLUXO-MEDICAO-DADOS"])
-        for ant, atual in zip(BLOCOS["ordem_aprovada"][:3], BLOCOS["ordem_aprovada"][1:4]):
+        self.assertEqual(BLOCOS["ordem_aprovada"][:4], ["B9A-FLUXO-ESPECIFICACAO", "B9B-FLUXO-GATES-CODIGO", "B9C-FLUXO-STUDIO-CANAL", "B9E-POLITICA-QUESTAO"])  # 05/12/2026: B9E (DEC-FLX-7) entra depois do B9C
+        for ant, atual in (("B9A-FLUXO-ESPECIFICACAO", "B9B-FLUXO-GATES-CODIGO"), ("B9B-FLUXO-GATES-CODIGO", "B9C-FLUXO-STUDIO-CANAL"), ("B9C-FLUXO-STUDIO-CANAL", "B9D-FLUXO-MEDICAO-DADOS")):
             self.assertEqual(bloco(BLOCOS, atual)["classificacao"]["depende_de_blocos"], [ant])
+        self.assertEqual(bloco(BLOCOS, "B9E-POLITICA-QUESTAO")["classificacao"]["depende_de_blocos"], [])  # lote próprio, por decisão dele
+        o = BLOCOS["ordem_aprovada"]
+        self.assertLess(o.index("B1-PONTE"), o.index("B9D-FLUXO-MEDICAO-DADOS"))  # decisão dele de 05/12/2026: a Ponte vem antes do B9D
+        self.assertLess(o.index("B9D-FLUXO-MEDICAO-DADOS"), o.index("B6-HIGIENE-BOOTSTRAP"))
 
     def test_blocos_ja_validados_continuam_validados_pela_convencao_existente(self):
         for bid in ("B4-GOVERNANCA-PRIVACIDADE", "B3-FONTE-EDITAL"):
