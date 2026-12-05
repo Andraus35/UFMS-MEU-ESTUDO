@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-02T04:11:02Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "255",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "Setup script do ambiente: Mostrar o texto e decidir (Recomendado)",
-        "Amostra G4: Diagnosticar a fonte antes",
-        "Proximo lote apos #255: Ativacao do hook (PTE-05)",
-        "TEC e FAPEC: Lote proprio depois do #255 (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-02T11:35:25Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -157,6 +141,22 @@
         "Parada CONTA_ERRADA: Zapia pode trocar de conta",
         "Hook ENG (relatar + gerar): Colo agora",
         "B9E DEC-FLX-7: Aprovar o B9E (por arquivo, quando eu pedir)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T07:37:33Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "259",
+        "estado": "encerrado_recibo_pendente",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Plano B: Aplicar",
+        "Guard fallback_written: Investigar (leitura)",
+        "Hook de perguntas: Auditar o hook",
+        "Hook ENG: Usar canal de Engenharia com a zapia"
       ]
     }
   ]
