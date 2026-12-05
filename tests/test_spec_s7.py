@@ -36,6 +36,23 @@ class SpecS7Tests(unittest.TestCase):
         for trecho in ("16/02/2027", "apagar o repositório privado inteiro", "forks desabilitados", "36 meses", "não elimina"):
             self.assertIn(trecho, TEXTO)
 
+    def test_r11_excecao_dos_forks_em_conta_pessoal_com_contraprova_do_preflight(self):
+        r = TEXTO.split("s7-r11 ", 1)[1].split("| s7-r12", 1)[0]
+        for trecho in ("exceção dos forks", "não permite desabilitar forks", "http 422", "sem colaboradores nem convites além do proprietário e do app claude",
+                       "conferido por leitura no preflight", "com colaborador, convite ou fork a exceção cai", "não cobre o ajuste `allow_forking`",
+                       "nem habilita a flag"):
+            self.assertIn(trecho.replace("`", ""), r.replace("`", ""), trecho)
+        # contraprova: o preflight derruba a exceção quando há colaborador, convite ou fork (AMBAR)
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import piloto_preflight as pp
+        base = {"private": True, "fork": False, "forks_count": 0, "colaboradores": 1, "convites": 0}
+        self.assertEqual(pp._repos({"repositorios": {"entrada": dict(base), "dados": dict(base)}})[1]["resultado"], pp.VERDE)
+        for mud in ({"colaboradores": 2}, {"convites": 1}, {"forks_count": 1}, {"fork": True}):
+            itens = pp._repos({"repositorios": {"entrada": dict(base), "dados": dict(base, **mud)}})
+            self.assertEqual(itens[1]["resultado"], pp.AMBAR, mud)
+        self.assertRegex((ROOT / "settings.json").read_text(encoding="utf-8"), r'"personal_results_writes_enabled":\s*false')
+
     def test_pesquisa_com_links_confianca_e_lacunas_honestas(self):
         pesquisa = DOC.split("## Pesquisa", 1)[1].split("## Plano", 1)[0]
         self.assertGreaterEqual(len(re.findall(r"https?://", pesquisa)), 7)

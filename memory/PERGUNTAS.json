@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-04T23:29:23Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #258) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "258",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "Merge #257: Mesclar agora (Recomendado)",
-        "Aplicar emendas: Aplicar no B9C, uma por vez (Recomendado)",
-        "Atos dele: colar hook N1X e liberar repo de dados; passo a passo guiado, preferencialmente Termux",
-        "Proxima frente: B9C Estudio no canal (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T02:15:09Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #258) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -153,6 +137,22 @@
         "Validar B9E: Manter nao validado, limite declarado",
         "Forks S7-R11: Sim, depois do merge e da AUD-02",
         "Proxima frente: AUD-02"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T15:14:35Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #264) em 'em_andamento'; próximo item da fila: AUD-03 — [MEDIA MEDIA] Corrigir textos e contagens velhos (SIM-04, SIM-05, E100 fonte do horario, nota RM-06 x E71, testes do runner) e travar por teste.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "264",
+        "estado": "em_andamento",
+        "proximo": "AUD-03"
+      },
+      "respostas": [
+        "Merge #264: Mesclar o PR #264 no head c5893434",
+        "START seletivo: lote proprio depois, com aprovacao do AGENTS.md",
+        "Colaboradores do repo de dados: nao, so ele e o app Claude",
+        "Ordem da fila: S7-R11, AUD-03/04, B1-PONTE, B9D, B5, B2, B7, B8"
       ]
     }
   ]
