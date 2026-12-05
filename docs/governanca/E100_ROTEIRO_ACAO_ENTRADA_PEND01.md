@@ -9,6 +9,9 @@
 `main()` não monta o gate. Para ligar é preciso: (1) ler as duas chaves do Corretor do ambiente; (2) montar `ler_arquivo` (a leitura da caixa), `horario` e `contexto_entrega_do_repositorio`; (3) passar `gate_entrada` ao `executar`. **Não alterei o `main()`** porque a escolha da fonte do horário (abaixo) é decisão dele e porque ligar sem o segredo cadastrado faria todo comando ser recusado.
 
 ## Decisão pendente que este roteiro NÃO resolve: a fonte do horário
+
+> **DECIDIDO (ele, 01/12/2026; E101): a fonte é a primeira observação do runner**, não a data do commit git. O texto abaixo é o registro da decisão pendente, mantido como histórico (corrigido em 05/12/2026, AUD-03).
+
 Ele decidiu "horário do commit". **Achado adversarial:** a data de um commit git é escolhida por quem commita e **pode ser antedatada**; só vale se o commit for feito pela **API do GitHub** (data do servidor). Opções, da mais forte à mais fraca: (a) **primeira observação do runner** (o runner grava `comandos/ledger/visto-...` com o relógio dele; o plano precisa ter sido visto em execução anterior à primeira observação do comando); (b) data de commit da **API do GitHub** (`committer.date` definida pelo servidor, só se a Zapia escreve pela API); (c) data do commit git (fraca). Recomendo (a). Sem resposta dele, a ligação não avança.
 
 ## Passos do ato dele (quando a decisão acima estiver tomada e o `main()` ligado)
