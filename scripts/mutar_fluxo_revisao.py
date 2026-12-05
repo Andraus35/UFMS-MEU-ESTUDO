@@ -48,7 +48,9 @@ GRUPOS = [
     ]),
     ("scripts/canal_engenharia.py", "tests.test_canal_engenharia", [
         ('if formato.strip() != pedido["params"]["formato"]:', 'if False:'),
-        ('if sorted(rotulos) != ["formato", "titulo"]:', 'if False:'),
+        ('if sorted(r for r in rotulos if r != "conta") != ["formato", "titulo"] or rotulos.count("conta") > 1:', 'if False:'),
+        ('or rotulos.count("conta") > 1:', ':'),
+        ('sorted(r for r in rotulos if r != "conta")', 'sorted(rotulos)'),
         ('    if not titulo.strip():', '    if False:'),
         ('if pedido["operacao"] == "notebook_studio_gerar" and resposta["estado"] == "RESPONDIDO":', 'if False:'),
         ('else re.compile(r"(?!)")', 'else re.compile(r".*")'),

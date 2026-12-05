@@ -162,8 +162,8 @@ def _gerou_um_item(itens, pedido) -> tuple:
     """B9C, emenda 3: a geração é UMA por pedido. A resposta RESPONDIDO traz exatamente um item `formato` IGUAL ao pedido e um item `titulo` (o item gerado); qualquer outro
     rótulo, repetição ou formato diferente recusa. É autorrelato da Zapia (B): o código confere a FORMA do relato, não que o item exista no Estúdio."""
     rotulos = [it["rotulo"].strip().lower() for it in itens]
-    if sorted(rotulos) != ["formato", "titulo"]:
-        return False, "GERACAO_FORA_DO_RELATO"
+    if sorted(r for r in rotulos if r != "conta") != ["formato", "titulo"] or rotulos.count("conta") > 1:
+        return False, "GERACAO_FORA_DO_RELATO"  # `conta` é o único rótulo extra aceito (a Zapia o inclui em toda resposta, eng-0023 e eng-0024; o hook manda "conta andraus.dev")
     formato = next(it["valor"] for it in itens if it["rotulo"].strip().lower() == "formato")
     titulo = next(it["valor"] for it in itens if it["rotulo"].strip().lower() == "titulo")
     if formato.strip() != pedido["params"]["formato"]:
