@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-04T21:51:53Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #256) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "256",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "DEC-FLX-3 operacoes do Estudio e emenda S10: Aprovar como propostas (Recomendado)",
-        "DEC-FLX-4 mensagem sintetica de teste com link: Autorizar o teste (Recomendado)",
-        "DEC-FLX-5 envelope RECOMENDACAO_REVISAO e PTE-10: Aprovar o envelope e o PTE-10 (Recomendado)",
-        "Fechamento do B9A: Validar agora e voce pede o merge (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-04T23:29:23Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #258) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -153,6 +137,22 @@
         "Filtro de codigo do B9E: Deixar como convencao do Tutor (Recomendado)",
         "Merge #263: Mesclar apos CI verde (Recomendado)",
         "Proxima frente: AUD-02 depois do merge (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T14:42:51Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #263) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "263",
+        "estado": "em_andamento",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Merge #263: Mesclar o PR #263 no head a9c1be80",
+        "Validar B9E: Manter nao validado, limite declarado",
+        "Forks S7-R11: Sim, depois do merge e da AUD-02",
+        "Proxima frente: AUD-02"
       ]
     }
   ]
