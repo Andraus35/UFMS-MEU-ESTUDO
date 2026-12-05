@@ -96,6 +96,15 @@ class SpecS14Tests(unittest.TestCase):
         for trecho in ("segredo", "dado pessoal", "enunciado", "url fora da lista", "nunca vai ao repositório público", "não vira instrução"):
             self.assertIn(trecho, r8, trecho)
 
+    def test_r8_excecao_da_questao_de_banca_so_ao_notebook_e_o_gate_ainda_recusa(self):
+        r = req(8)
+        for trecho in ("única exceção", "prova de banca identificada", "ao notebook privado", "s10-r14", "nunca vai ao repositório público",
+                       "comentário do professor, mapas, comentários de alunos e vídeos do tec continuam vetados",
+                       "delivery_gate segue recusando enunciado", "já aceita", "sem distinguir literal de reformulado", "não está implementada em código"):
+            self.assertIn(trecho, r, trecho)
+        # contraprova comportamental da recusa vigente: tests/test_delivery_gate.py::test_segredo_dado_pessoal_url_e_enunciado
+        self.assertIn("enunciado_de_questao", (ROOT / "tests" / "test_delivery_gate.py").read_text(encoding="utf-8"))
+
     def test_efeitos_so_pelo_portao_e_origem_nao_provada(self):
         r9 = req(9)
         for trecho in ("só por comando validado", "rotina versionada", "registrar_* ainda não existe", "origem do comando não é provada",

@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B9C-VALIDACAO: validacao do bloco B9C-FLUXO-STUDIO-CANAL (E121) com G9C.3 registrado como nao verificado por decisao dele (opcao B); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote QUESTAO-B9E (bloco B9E-POLITICA-QUESTAO, DEC-FLX-7): micro tarefas uma por vez; cada arquivo de contrato so com autorizacao expressa dele no momento (PRODUCT.md autorizado em 05/12/2026); sem tocar AGENTS.md; agents/ e .claude/ so com autorizacao expressa propria",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 262,
+    "pr_number": 263,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #261 integrado em main no merge commit 2fd2de799eb9acf36512017486fea0177fab544b. Frente única ativa: RM-09 (Lote B9C-VALIDACAO: validacao do bloco B9C-FLUXO-STUDIO-CANAL (E121) com G9C.3 registrado como nao verificado por decisao dele (opcao B); sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #262. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #262 integrado em main no merge commit 014d2c9ba169c662a212e11510b5af4141f6ba93. Frente única ativa: RM-09 (Lote QUESTAO-B9E (bloco B9E-POLITICA-QUESTAO, DEC-FLX-7): micro tarefas uma por vez; cada arquivo de contrato so com autorizacao expressa dele no momento (PRODUCT.md autorizado em 05/12/2026); sem tocar AGENTS.md; agents/ e .claude/ so com autorizacao expressa propria), branch ccr-d4d7c432-uuwyac, PR #263. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 261,
-    "merge_commit_sha": "2fd2de799eb9acf36512017486fea0177fab544b"
+    "pr_number": 262,
+    "merge_commit_sha": "014d2c9ba169c662a212e11510b5af4141f6ba93"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
