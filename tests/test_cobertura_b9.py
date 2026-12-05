@@ -48,7 +48,7 @@ class Cobertura(unittest.TestCase):
         for x in b:
             x["gate"] = [g.replace("ACH-FLX-9", "ACH-FLX-1") for g in x["gate"]]
             for it in x["planejados"]:
-                it["cobre"] = [c for c in it["cobre"] if c != "ACH-FLX-9"]
+                it["cobre"] = [c for c in it.get("cobre", []) if c != "ACH-FLX-9"]
         self.assertIn("ACH-FLX-9", IDS_DOC - cobertos(b))
 
     def test_decisoes_dele_estao_no_ato_p13(self):

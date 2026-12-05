@@ -6,17 +6,18 @@
     "B9A-FLUXO-ESPECIFICACAO",
     "B9B-FLUXO-GATES-CODIGO",
     "B9C-FLUXO-STUDIO-CANAL",
-    "B9D-FLUXO-MEDICAO-DADOS",
+    "B9E-POLITICA-QUESTAO",
     "B4-GOVERNANCA-PRIVACIDADE",
     "B3-FONTE-EDITAL",
     "B1-PONTE",
+    "B9D-FLUXO-MEDICAO-DADOS",
     "B6-HIGIENE-BOOTSTRAP",
     "B5-QUALIDADE-ADVERSARIAL",
     "B2-CICLO-REAL",
     "B7-EDITAL-CANONICO",
     "B8-HOOKS-SESSAO"
   ],
-  "ordem_nota": "Decisao dele de 02/12/2026: os blocos B9A a B9D (fluxo de estudo e revisao com medicao dos formatos, E118) passam a PRIORIDADE MAXIMA, em cadeia, e nenhum bloco comeca antes de o anterior estar testado e VALIDADO (scripts/bloco_ordem_gate.py); o #255 (ponte) e mesclado antes. Decisao dele de 01/12/2026: a ponte (B1) passa a prioridade e vem logo depois dos blocos validados; os demais seguem a ordem topologica por dependencia, com desempate por criticidade e importancia (proposta minha, a aprovar): B6, B5, B2, B7, B8. Depois da ponte voltamos a esses blocos. Criterios em docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md.",
+  "ordem_nota": "Decisao dele de 05/12/2026: fila depois do B9C = B9E (politica de questao, DEC-FLX-7, lote proprio), Ponte (B1), B9D (dados do TEC e medicao), AUD-02 a AUD-04 (B6) e ALERTA-DOC-01 e B7; B5, B2 e B8 mantem a ordem anterior (nao foram parte da pergunta). Decisao dele de 02/12/2026: os blocos B9A a B9D (fluxo de estudo e revisao com medicao dos formatos, E118) passam a PRIORIDADE MAXIMA, em cadeia, e nenhum bloco comeca antes de o anterior estar testado e VALIDADO (scripts/bloco_ordem_gate.py); o #255 (ponte) e mesclado antes. Decisao dele de 01/12/2026: a ponte (B1) passa a prioridade e vem logo depois dos blocos validados; os demais seguem a ordem topologica por dependencia, com desempate por criticidade e importancia (proposta minha, a aprovar): B6, B5, B2, B7, B8. Depois da ponte voltamos a esses blocos. Criterios em docs/governanca/FILA_BLOCOS_CRITICIDADE_20261201.md.",
   "blocos": [
     {
       "id": "B9A-FLUXO-ESPECIFICACAO",
@@ -183,52 +184,45 @@
       "ordem": 3
     },
     {
-      "id": "B9D-FLUXO-MEDICAO-DADOS",
-      "titulo": "Fluxo estudo e revisao: dados do TEC e medicao dos formatos (E118)",
+      "id": "B9E-POLITICA-QUESTAO",
+      "titulo": "Politica de questao do TEC como fonte: enunciado e alternativas literais, sem comentario do professor, mapas, comentarios de alunos e videos do TEC (DEC-FLX-7, E118)",
       "roadmap": [
         "RM-09"
       ],
       "itens": [],
       "gate": [
-        "G9D.1: exportacao do TEC conferida por tec_export_converter (S9-R6, R7) [cobre: ACH-FLX-7]",
-        "G9D.2: resultados guardados conforme a decisao dele sem violar a politica de dados [cobre: ACH-FLX-7]",
-        "G9D.3: experimento executado e analisado so por codigo; resultado declarado indicativo [cobre: NEC-FLX-3, ACH-FLX-4]",
-        "G9D.4: suite inteira como na CI [cobre: NEC-FLX-6]"
+        "G9E.1: contratos e filtros a mudar levantados e CADA arquivo com aprovacao expressa dele no momento (PRODUCT.md, agents/TUTOR, COACH e ZAPIA, S10-R3 e R4, S14-R8, guardrails, filtro texto_de_questao e os gates que o usam)",
+        "G9E.2: regra nova so para enunciado e alternativas de questao de PROVA DE BANCA identificada (banca, ano, cargo; S17-R5), com veto explicito e testado aos recursos proprios do TEC (comentario do professor, mapas, comentarios de alunos, videos)",
+        "G9E.3: texto de questao nunca vai ao repositorio publico nem a saida externa fora do Notebook (S14-R8 reescrito com a excecao exata), com contraprovas e mutantes",
+        "G9E.4: suite inteira como na CI"
       ],
-      "validacao": "docs/governanca/E122_BLOCO_FLUXO_MEDICAO_DADOS_VALIDADO.md",
+      "validacao": "docs/governanca/E127_BLOCO_POLITICA_QUESTAO_VALIDADO.md",
       "depende_de_atos_dele": [
-        "P13: responder as decisoes DEC-FLX do E118 deste bloco"
+        "aprovacao expressa dele para cada arquivo de contrato",
+        "pesar os riscos: termos do TEC, direitos das provas, repo publico"
       ],
       "classificacao": {
         "prioridade": "P0",
         "prioridade_por_decisao": true,
         "criticidade": "ALTA",
         "importancia": "ALTA",
-        "depende_de_blocos": [
-          "B9C-FLUXO-STUDIO-CANAL"
-        ],
-        "justificativa": "decisao dele de 02/12/2026: prioridade maxima e nenhum bloco seguinte sem o anterior testado e validado (scripts/bloco_ordem_gate.py)",
-        "acao_agora": "depois de B9C validado"
+        "depende_de_blocos": [],
+        "justificativa": "decisao dele de 05/12/2026 (DEC-FLX-7): mudar a regra agora, como lote proprio; hoje o texto integral de questao e vetado em PRODUCT.md, agents/, S10-R3/R4, S14-R8 e no filtro de codigo",
+        "acao_agora": "depois do merge do #258: levantar os contratos e pedir a aprovacao expressa de cada um, um por vez"
       },
       "planejados": [
         {
-          "id": "FLX-D",
-          "titulo": "Ingestao e guarda dos resultados do TEC e execucao do experimento; conclusoes so por codigo",
+          "id": "QST-01",
+          "titulo": "Levantar contratos e filtros, pesar os riscos e aplicar a regra nova um arquivo por vez, so para enunciado e alternativas de prova de banca identificada",
           "criticidade": "ALTA",
           "importancia": "ALTA",
           "depende_de": [],
           "bloqueio": [
-            "DEC-FLX-2 dele",
-            "ato dele: exportacao do TEC pela Zapia"
+            "#258 mesclado",
+            "aprovacao expressa dele por arquivo de contrato"
           ],
-          "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
-          "estado": "planejado",
-          "cobre": [
-            "ACH-FLX-4",
-            "ACH-FLX-7",
-            "NEC-FLX-3",
-            "NEC-FLX-6"
-          ]
+          "origem": "E118 DEC-FLX-7 (05/12/2026): decisao dele de mudar a regra agora, como lote proprio",
+          "estado": "planejado"
         }
       ],
       "ordem": 4
@@ -497,6 +491,57 @@
       ]
     },
     {
+      "id": "B9D-FLUXO-MEDICAO-DADOS",
+      "titulo": "Fluxo estudo e revisao: dados do TEC e medicao dos formatos (E118)",
+      "roadmap": [
+        "RM-09"
+      ],
+      "itens": [],
+      "gate": [
+        "G9D.1: exportacao do TEC conferida por tec_export_converter (S9-R6, R7) [cobre: ACH-FLX-7]",
+        "G9D.2: resultados guardados conforme a decisao dele sem violar a politica de dados [cobre: ACH-FLX-7]",
+        "G9D.3: experimento executado e analisado so por codigo; resultado declarado indicativo [cobre: NEC-FLX-3, ACH-FLX-4]",
+        "G9D.4: suite inteira como na CI [cobre: NEC-FLX-6]"
+      ],
+      "validacao": "docs/governanca/E122_BLOCO_FLUXO_MEDICAO_DADOS_VALIDADO.md",
+      "depende_de_atos_dele": [
+        "P13: responder as decisoes DEC-FLX do E118 deste bloco"
+      ],
+      "classificacao": {
+        "prioridade": "P0",
+        "prioridade_por_decisao": true,
+        "criticidade": "ALTA",
+        "importancia": "ALTA",
+        "depende_de_blocos": [
+          "B9C-FLUXO-STUDIO-CANAL"
+        ],
+        "justificativa": "decisao dele de 02/12/2026: prioridade maxima e nenhum bloco seguinte sem o anterior testado e validado (scripts/bloco_ordem_gate.py)",
+        "acao_agora": "depois de B9C validado e da Ponte (ordem decidida por ele em 05/12/2026)"
+      },
+      "planejados": [
+        {
+          "id": "FLX-D",
+          "titulo": "Ingestao e guarda dos resultados do TEC e execucao do experimento; conclusoes so por codigo",
+          "criticidade": "ALTA",
+          "importancia": "ALTA",
+          "depende_de": [],
+          "bloqueio": [
+            "DEC-FLX-2 dele",
+            "ato dele: exportacao do TEC pela Zapia"
+          ],
+          "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
+          "estado": "planejado",
+          "cobre": [
+            "ACH-FLX-4",
+            "ACH-FLX-7",
+            "NEC-FLX-3",
+            "NEC-FLX-6"
+          ]
+        }
+      ],
+      "ordem": 8
+    },
+    {
       "id": "B6-HIGIENE-BOOTSTRAP",
       "titulo": "Higiene do START e coerencia documental (auditoria de 01/12/2026)",
       "roadmap": [
@@ -526,11 +571,11 @@
         "acao_agora": "livre: AUD-01 e o proximo item da fila"
       },
       "planejados": [],
-      "ordem": 8
+      "ordem": 9
     },
     {
       "id": "B5-QUALIDADE-ADVERSARIAL",
-      "ordem": 9,
+      "ordem": 10,
       "titulo": "Qualidade adversarial ponta a ponta (RM-06 e RM-07)",
       "roadmap": [
         "RM-06",
@@ -622,7 +667,7 @@
     },
     {
       "id": "B2-CICLO-REAL",
-      "ordem": 10,
+      "ordem": 11,
       "titulo": "Ciclo real de estudo com dados consentidos (RM-02 a RM-05, RM-08, RM-10)",
       "roadmap": [
         "RM-02",
@@ -764,7 +809,7 @@
           "origem": "E93: DOU nao lido e Boletim so na pagina inicial"
         }
       ],
-      "ordem": 11
+      "ordem": 12
     },
     {
       "id": "B8-HOOKS-SESSAO",
@@ -814,10 +859,11 @@
           "origem": "E94: bloqueio do Stop e perguntas sem pedido nao observados; guard arma por prompt"
         }
       ],
-      "ordem": 12
+      "ordem": 13
     }
   ],
   "regra_de_promocao": "Itens em `planejados` ainda NAO estao em state/WORKFLOW.json: o WORKFLOW esta a cerca de 90 bytes do guard de folga (teste do E92, 62 KiB menos 800) e do limite do START, que nao sobe por decisao dele. O AUD-01 abre o proximo lote: primeiro arquiva o WORKFLOW (sem enfraquecer o guard), depois promove a work_queue os itens planejados que couberem, um bloco por vez. Um bloco so com `planejados` e aceito no plano, mas so vale como validado com todos os itens promovidos e entregues. Nunca promover item sem folga.",
   "atualizacao_20261201": "Auditoria do repositorio de 01/12/2026: blocos B6, B7 e B8 novos, itens planejados AUD-02 a AUD-17 nos blocos, classificacao por criticidade e importancia. Sem limiar numerico inventado; a dependencia B2 depende de B5 e proposta. Decisao dele no mesmo dia: ponte em primeiro (B1), PP-05 por hook recorrente, limiares propostos por mim e aprovados por ele; planejados PTE-01 a PTE-04. Decisoes dele (01/12, perguntas automatizadas): limites do E111 aprovados; tratar a causa das paradas primeiro (PTE-07); ordem pelo orquestrador (PTE-05 e PTE-06); AUD-08 validar com gates ok; AUD-09 exigir alegacao estruturada; AUD-12 adotar o consolidado; AUD-10 esperar a ponte; PEND-08 implementar com testes; PEND-09 manter como esta; AUD-04 listar e propor.",
-  "atualizacao_20261202": "B9A a B9D persistidos em 02/12/2026 (E118, revisado para reaproveitar S1, S10, S14, S18 e o delivery_gate): 4 blocos em cadeia, 1 item cada (FLX-A a FLX-D), decisoes DEC-FLX-1 a 6 pendentes (ato P13); nada aprovado."
+  "atualizacao_20261202": "B9A a B9D persistidos em 02/12/2026 (E118, revisado para reaproveitar S1, S10, S14, S18 e o delivery_gate): 4 blocos em cadeia, 1 item cada (FLX-A a FLX-D), decisoes DEC-FLX-1 a 6 pendentes (ato P13); nada aprovado.",
+  "atualizacao_20261205": "05/12/2026: B9E (politica de questao) planejado; fila reordenada conforme decisao dele; B9D vem depois da Ponte; nenhum bloco comeca sem as dependencias validadas (bloco_ordem_gate)."
 }

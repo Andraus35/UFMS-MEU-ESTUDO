@@ -21,6 +21,10 @@ MUT = [
     ('if o["total"] == 0 or o["acertos"] > o["total"]:', 'if False:'),
     ('        if chave in chaves:', '        if False:'),
     ('d.get("aprovado_por") != "proprietario"', 'False'),
+    ('            if valor in vistos:\n', '            if True:\n'),
+    ('                if valor not in disponiveis:\n', '                if True:\n'),
+    ('if rotulo.startswith("formato"):', 'if rotulo.startswith(""):'),
+    ('if not isinstance(itens, list) or len(itens) > 50:', 'if not isinstance(itens, list):'),
     ('len(fatos) > limites["fatos_max"]', 'False'),
 ]
 if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:

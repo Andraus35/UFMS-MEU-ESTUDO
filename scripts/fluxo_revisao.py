@@ -6,7 +6,7 @@ projeção `state/CURRENT.json` (`pending_cadernos`, `pending_reviews`), `config
 e 30 dias (D-11). NÃO altera `delivery_gate.py`, a S10 nem a S14: as emendas aprovadas como PROPOSTA (DEC-FLX-3 e 5) só entram no contrato quando ele mandar; este
 módulo é o que o envelope `RECOMENDACAO_REVISAO` e a medição N-of-1 (S18-R9) exigirão quando isso acontecer.
 
-Quatro gates (todos puros):
+Quatro gates (todos puros; mais a conferência do relato do Estúdio, `formatos_do_relato`):
  1. `calcular_fase`: a fase (ESTUDO, REVISAO ou nenhuma) sai da projeção; o modelo não a escolhe.
  2. `validar_escolha_de_formato`: formato dentro da lista RELATADA como disponível; linha da tabela evidência → formato; fatos que existem na projeção, ou a escolha
     é marcada hipótese. Sem dado (E0) toda escolha é hipótese.
@@ -230,6 +230,34 @@ def renderizar_mensagem(msg, *, fase_calculada, atual, formatos_disponiveis=None
     linhas.append(f"{ROTULOS[msg['fase']]}: {lim['links'][msg['link']]}")
     texto = "\n".join(linhas)
     return {"canal": "app", "texto": texto, "sha256": hashlib.sha256(texto.encode("utf-8")).hexdigest(), "link": lim["links"][msg["link"]], "botao": "NAO_VERIFICADO"}
+
+
+# ------------------------------------------------------------------------------------------------------------------------------- relato do Estúdio (emenda 2 da S10-R13)
+def formatos_do_relato(itens, root: Path = ROOT) -> dict:
+    """Confere por código o relato da operação `notebook_studio_relatar` (autorrelato da Zapia, dado NÃO confiável). `itens` = lista de {rotulo, valor}. Devolve
+    `formatos_disponiveis` (SÓ os valores de itens cujo rótulo começa por "formato" e que estão entre os formatos já vistos; nada é deduzido nem inventado),
+    `formatos_ignorados` (valores de formato fora da lista vista: o Google pode ter acrescentado um e isso vira decisão dele) e `itens_gerados` (valores de itens cujo
+    rótulo começa por "item" e que passam nos filtros de texto). Lista vazia de formatos faz a escolha de formato recusar (LISTA_DE_FORMATOS_INVALIDA)."""
+    lim = carregar_limites(root)
+    if not isinstance(itens, list) or len(itens) > 50:
+        raise FluxoErro("relato mal formado")
+    vistos, disponiveis, ignorados, gerados, rejeitados = set(lim["formatos_vistos"]), [], [], [], 0
+    for it in itens:
+        if not isinstance(it, dict) or not isinstance(it.get("rotulo"), str) or not isinstance(it.get("valor"), str):
+            raise FluxoErro("item do relato mal formado")
+        rotulo, valor = content_filters.normalizar(it["rotulo"]).strip().lower(), it["valor"].strip()
+        if rotulo.startswith("formato"):
+            if valor in vistos:
+                if valor not in disponiveis:
+                    disponiveis.append(valor)
+            elif valor and len(valor) <= 80 and not _texto_livre(valor, 80):
+                ignorados.append(valor)
+        elif rotulo.startswith("item"):
+            if valor and not _texto_livre(valor, 120):
+                gerados.append(valor)
+            else:
+                rejeitados += 1
+    return {"formatos_disponiveis": disponiveis, "formatos_ignorados": ignorados, "itens_gerados": gerados, "itens_rejeitados": rejeitados, "autorrelato": True}
 
 
 # -------------------------------------------------------------------------------------------------------------------------------------------------------- 4. medição
