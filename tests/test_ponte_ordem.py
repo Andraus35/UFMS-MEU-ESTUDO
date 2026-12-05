@@ -142,3 +142,42 @@ class Hook(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MensagensCriarHookTests(unittest.TestCase):
+    """Decisão dele (05/12/2026): gatilho próprio ORDEM; colagem única no formato permitido de 3 partes; nada ativa rodada."""
+
+    FONTE = dict(fonte_arquivo="n1.txt", fonte_nome="Constituição Federal, art. 37, caput (texto oficial)")
+
+    def test_tres_partes_remontam_o_texto_gerado_e_cabem_no_limite(self):
+        import re
+        msgs = o.mensagens_criar_hook(**self.FONTE)
+        self.assertEqual(len(msgs), 3)
+        partes = [re.search(r"<<<INÍCIO PARTE %d/3>>>\n(.*?)\n<<<FIM PARTE %d/3>>>" % (k, k), m, re.S).group(1) for k, m in enumerate(msgs, 1)]
+        self.assertEqual(" ".join(partes), o.renderizar_hook(**self.FONTE))
+        self.assertLessEqual(len(" ".join(partes)), o.LIMITE_TAREFA_HOOK)
+
+    def test_gatilho_proprio_nao_colide_com_os_outros_hooks(self):
+        self.assertEqual(o.FILTRO_ORDEM, "ORDEM")
+        for outro in ("ENG", "SINAL", "N1X", "ASK", "RESP"):
+            self.assertNotIn(outro, o.FILTRO_ORDEM)
+        self.assertIn('subject_contains = "[Andraus35/ufms-meu-estudo-entrada] ORDEM"', o.mensagens_criar_hook(**self.FONTE)[2])
+        self.assertEqual(o.titulo_campainha("n1v-fonte"), "ORDEM n1v-fonte")
+        for ruim in ("", "n1v", "n1v-outro", "../x", "ENG n1v-fonte"):
+            with self.assertRaises(ValueError):
+                o.titulo_campainha(ruim)
+
+    def test_terceira_parte_protege_os_outros_hooks_e_exige_leitura_de_volta(self):
+        m3 = o.mensagens_criar_hook(**self.FONTE)[2]
+        for trecho in ("RECORRENTE", "não de uso único", "ENG 9f622bbf e o N1X 6894e510 ficam como estão", "não execute a tarefa agora", "NÃO crie",
+                       "lidos de volta", "(a) contém 'at most ONE order per firing'", "Não envie e-mail nem abra issue"):
+            self.assertIn(trecho, m3, trecho)
+
+    def test_falha_fechada_com_fonte_invalida(self):
+        with self.assertRaises(ValueError):
+            o.mensagens_criar_hook(fonte_arquivo="../x", fonte_nome="ok")
+
+    def test_o_texto_do_hook_continua_sem_hash_nem_data_e_so_uma_ordem_por_disparo(self):
+        t = o.renderizar_hook(**self.FONTE)
+        for trecho in ("at most ONE order per firing", "Do NOT compute any hash", "SEM_ORDEM", "PARADA_ATIVA", "JA_RESPONDIDO"):
+            self.assertIn(trecho, t, trecho)

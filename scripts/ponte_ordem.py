@@ -147,12 +147,54 @@ def renderizar_hook(*, repo: str = REPO_ENTRADA, credencial: str = CREDENCIAL, f
     return texto
 
 
+FILTRO_ORDEM = "ORDEM"  # `subject_contains` do hook recorrente (decisão dele de 05/12/2026): NÃO contém "ENG", "SINAL", "N1X", "ASK" nem "RESP"
+CONTA_PADRAO = CONTA_GOOGLE_NOTEBOOK
+
+
+def titulo_campainha(nome: str) -> str:
+    """Título da issue-campainha que acorda o hook recorrente: `ORDEM <nome>` (o nome vem de uma ordem já validada)."""
+    if not _NOME.fullmatch(nome or ""):
+        raise ValueError("nome da ordem fora do padrão")
+    return f"{FILTRO_ORDEM} {nome}"
+
+
+def mensagens_criar_hook(*, repo: str = REPO_ENTRADA, conta: str = CONTA_PADRAO, fonte_arquivo: str, fonte_nome: str) -> list:
+    """As 3 mensagens para colar na Zapia (formato permitido <<<INÍCIO PARTE k/3>>>) e CRIAR o hook recorrente da amostra. As duas primeiras só guardam; a terceira monta,
+    cria e lê de volta. Reprodutível por código; nada aqui cria ordem nem ativa rodada (sem ordem VIGENTE o hook responde SEM_ORDEM)."""
+    import canal_pergunta as cp
+    texto = renderizar_hook(repo=repo, fonte_arquivo=fonte_arquivo, fonte_nome=fonte_nome)
+    partes = cp.dividir_em_3(texto)
+    cab = {
+        1: "Vou te enviar uma instrução em 3 mensagens (PARTE 1/3, 2/3 e 3/3). Nas partes 1 e 2: apenas GUARDE o texto entre os marcadores, sem editar, sem resumir e SEM executar nada. Responda só 'PARTE 1/3 recebida'.",
+        2: "PARTE 2/3: apenas GUARDE o texto entre os marcadores, sem editar e SEM alterar nada. Responda só 'PARTE 2/3 recebida'.",
+        3: (f"Esta é a PARTE 3/3. Agora MONTE a instrução juntando as partes 1, 2 e 3 na ordem, com UM espaço entre elas, sem acrescentar nem remover nada. Confira que tem as 3 partes; se não tiver, PARE e relate quantas tem. "
+            f"Se tiver, CRIE UM hook de Gmail NOVO e RECORRENTE (não de uso único) na conta {conta}, com senders = notifications@github.com e subject_contains = \"[{repo}] {FILTRO_ORDEM}\", e como tarefa EXATAMENTE o texto montado. "
+            f"Não altere nenhum outro hook (o ENG 9f622bbf e o N1X 6894e510 ficam como estão), não crie rotina nem lembrete e não execute a tarefa agora. Se a ferramenta só criar de uso único, diga isso literalmente e NÃO crie. "
+            f"Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve. Depois de salvar, mostre lidos de volta: o ID, a conta, os filtros, se é recorrente, se está habilitado, o total de caracteres "
+            f"(esperado {len(texto)}) e os primeiros e últimos 40 caracteres do texto salvo, e responda SIM ou NÃO: (a) contém 'at most ONE order per firing'? (b) contém 'SEM_ORDEM'? (c) contém 'Do NOT compute any hash'? "
+            f"(d) contém 'PARADA_ATIVA'? Esperado: tudo SIM. Não envie e-mail nem abra issue."),
+    }
+    msgs = []
+    for k in (1, 2, 3):
+        corpo = f"<<<INÍCIO PARTE {k}/3>>>\n{partes[k - 1]}\n<<<FIM PARTE {k}/3>>>\n"
+        msgs.append((corpo + "\n" + cab[k] + "\n") if k == 3 else (cab[k] + "\n\n" + corpo))
+    return msgs
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="PTE-05: ordem com hash e texto do hook recorrente (só imprime; não ativa nada).")
     ap.add_argument("--hook", action="store_true", help="imprime o texto do hook recorrente (exige --fonte-arquivo e --fonte-nome)")
+    ap.add_argument("--mensagens-criar", action="store_true", help="as 3 mensagens (formato permitido) para CRIAR o hook recorrente; separadas por uma linha =====")
     ap.add_argument("--fonte-arquivo")
     ap.add_argument("--fonte-nome")
     a = ap.parse_args(argv)
+    if a.mensagens_criar:
+        try:
+            print("\n=====\n".join(mensagens_criar_hook(fonte_arquivo=a.fonte_arquivo or "", fonte_nome=a.fonte_nome or "")))
+        except ValueError as exc:
+            print("FALHA: " + str(exc), file=sys.stderr)
+            return 2
+        return 0
     if not a.hook:
         ap.print_help()
         return 2
