@@ -8,6 +8,7 @@
 #   cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh branches-apagar    # cria a tag arquivo/branches/<nome> e só então apaga a branch
 #   cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh pp01               # rótulo formal da n1e: imprime só veredito e códigos
 #   cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh status             # estado do clone e das branches (leitura)
+#   cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh hook-recorrente    # gera o texto do hook recorrente (PTE-05) e copia para colar UMA vez na Zapia
 # Variáveis opcionais: UFMS_REPO (clone deste repositório), UFMS_ENTRADA (clone do entrada), UFMS_N1 (pasta com meta.json e fonte-n1.txt).
 set -u
 cmd="${1:-}"
@@ -46,6 +47,14 @@ case "$cmd" in
     python scripts/volta_n1.py --entrada "$entrada" --meta "$n1/meta.json" --fonte "$n1/fonte-n1.txt" --gates
     echo "Copie ao agente só o veredito e os códigos acima (nunca texto do Notebook)."
     ;;
+  hook-recorrente)
+    precisa python python
+    git pull --ff-only
+    python scripts/ponte_ordem.py --hook --fonte-arquivo n1.txt --fonte-nome "Constituição Federal, art. 37, caput (texto oficial)" > "$HOME/hook-recorrente.txt" || { echo "falhou ao gerar o texto"; exit 2; }
+    echo "caracteres: $(wc -m < "$HOME/hook-recorrente.txt") (limite 4000); arquivo: $HOME/hook-recorrente.txt"
+    if command -v termux-clipboard-set >/dev/null 2>&1; then termux-clipboard-set < "$HOME/hook-recorrente.txt" && echo "copiado para a área de transferência"; else echo "sem termux-clipboard-set: abra o arquivo acima e copie"; fi
+    echo "Cole UMA vez no hook recorrente da Zapia e diga 'colado'. Eu leio de volta o que ela salvou. Esta etapa NÃO cria ordem nem ativa rodada."
+    ;;
   status)
     git status -sb | head -3
     git log --oneline -1
@@ -53,7 +62,7 @@ case "$cmd" in
     gh api "repos/Andraus35/UFMS-MEU-ESTUDO/git/matching-refs/tags/arquivo/branches" --jq 'length' 2>/dev/null | sed 's/^/tags arquivo\/branches: /'
     ;;
   *)
-    echo "uso: bash scripts/termux_atos_b1.sh {preparar|branches|branches-apagar|pp01|status}" >&2
+    echo "uso: bash scripts/termux_atos_b1.sh {preparar|branches|branches-apagar|pp01|status|hook-recorrente}" >&2
     exit 2
     ;;
 esac

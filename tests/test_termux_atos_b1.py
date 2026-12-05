@@ -15,7 +15,7 @@ class AtosB1Tests(unittest.TestCase):
 
     def test_cada_uso_traz_o_diretorio(self):
         usos = [l for l in TXT.splitlines() if l.startswith("#   cd ")]
-        self.assertGreaterEqual(len(usos), 5)
+        self.assertGreaterEqual(len(usos), 6)
         for l in usos:
             self.assertIn("cd ~/UFMS-MEU-ESTUDO &&", l)
 
@@ -23,6 +23,18 @@ class AtosB1Tests(unittest.TestCase):
         i = TXT.index("branches-apagar)")
         bloco = TXT[i:TXT.index(";;", i)]
         self.assertLess(bloco.index('"$r" = "apagar"'), bloco.index("termux_limpar_branches.sh --apagar"))
+
+    def test_hook_recorrente_gera_o_texto_dentro_do_limite_sem_ativar_nada(self):
+        import sys
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import ponte_ordem
+        texto = ponte_ordem.renderizar_hook(fonte_arquivo="n1.txt", fonte_nome="Constituição Federal, art. 37, caput (texto oficial)")
+        self.assertLessEqual(len(texto), 4000)
+        self.assertNotIn("{", texto)
+        i = TXT.index("hook-recorrente)")
+        bloco = TXT[i:TXT.index(";;", i)]
+        self.assertIn("NÃO cria ordem nem ativa rodada", bloco)
+        self.assertNotIn("gh api", bloco)
 
     def test_sem_segredo_nem_texto_de_estudo(self):
         for proibido in ("ghp_", "github_pat_", "token=", "export GH_TOKEN"):
