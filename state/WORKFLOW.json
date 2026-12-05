@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote HOOK-VIA (frente canal de engenharia): via fechada para o Claude pedir a atualizacao de hooks da Zapia e receber o resultado pelo mesmo canal; hook proprio HOOK com operacao hook_atualizar so sobre ENG, N1X e ORDEM; micro tarefas uma por vez; cada arquivo de contrato so com aprovacao expressa dele no momento; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
+    "scope": "Lote HOOK-VIA-REAL (mesma frente do canal de engenharia, 2a etapa): registrar o id do hook ORDEM (172c37ae, criado por ele na Zapia), provar a via HOOK com a Zapia real (primeira atualizacao real, ex. N1X, e verificacao do efeito pelo canal) e registrar o auditor externo indicado por ele (ChatGPT, PEND-05); micro tarefas uma por vez; nenhum arquivo de contrato sem aprovacao expressa",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 272,
+    "pr_number": 273,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #271 integrado em main no merge commit 645369636152310dbdef20a59fa19e430cfcc6cf. Frente única ativa: RM-09 (Lote HOOK-VIA (frente canal de engenharia): via fechada para o Claude pedir a atualizacao de hooks da Zapia e receber o resultado pelo mesmo canal; hook proprio HOOK com operacao hook_atualizar so sobre ENG, N1X e ORDEM; micro tarefas uma por vez; cada arquivo de contrato so com aprovacao expressa dele no momento; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele), branch ccr-d4d7c432-uuwyac, PR #272. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #272 integrado em main no merge commit 1719d07430a1015a77da8b4d83bf20a8a92f006f. Frente única ativa: RM-09 (Lote HOOK-VIA-REAL (mesma frente do canal de engenharia, 2a etapa): registrar o id do hook ORDEM (172c37ae, criado por ele na Zapia), provar a via HOOK com a Zapia real (primeira atualizacao real, ex. N1X, e verificacao do efeito pelo canal) e registrar o auditor externo indicado por ele (ChatGPT, PEND-05); micro tarefas uma por vez; nenhum arquivo de contrato sem aprovacao expressa), branch ccr-d4d7c432-uuwyac, PR #273. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 271,
-    "merge_commit_sha": "645369636152310dbdef20a59fa19e430cfcc6cf"
+    "pr_number": 272,
+    "merge_commit_sha": "1719d07430a1015a77da8b4d83bf20a8a92f006f"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
