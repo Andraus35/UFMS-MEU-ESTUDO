@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-05T15:35:58Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #265) em 'em_andamento'; próximo item da fila: AUD-03 — [MEDIA MEDIA] Corrigir textos e contagens velhos (SIM-04, SIM-05, E100 fonte do horario, nota RM-06 x E71, testes do runner) e travar por teste.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "265",
-        "estado": "em_andamento",
-        "proximo": "AUD-03"
-      },
-      "respostas": [
-        "Merge #265: Mesclar o PR #265 no head f5c1fa7b",
-        "AUD-03/04: no mesmo lote B6",
-        "AUD-04: inventariar e apagar as seguras (confirmo a lista antes)",
-        "Limites abertos a tratar depois do B6: B1-PONTE, leitura seletiva do START, G9C.3 link/botao, validar B9E"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T17:07:29Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #266) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -155,6 +139,19 @@
         "Via de alterar hook: desenho estreito aprovado (hook HOOK proprio; atualiza so ENG, N1X e ORDEM; sem criar nem apagar)",
         "Arquivos de contrato da via: aprovar por arquivo no momento",
         "Ordem: mesclar o #271 antes e abrir o lote do canal"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T21:49:48Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #272) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "272",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Merge #271: Mesclar o PR #271 no head ed781cdf"
       ]
     }
   ]

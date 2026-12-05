@@ -1,0 +1,8 @@
+{
+  "nota": "Hooks da Zapia que a via HOOK pode ATUALIZAR (lista fechada; HOOK-VIA, 05/12/2026). O proprio hook HOOK nunca entra aqui. O id do ORDEM so existe depois da colagem unica que o cria.",
+  "hooks": {
+    "eng": {"id": "9f622bbf"},
+    "n1x": {"id": "6894e510"},
+    "ordem": {"id": null}
+  }
+}
