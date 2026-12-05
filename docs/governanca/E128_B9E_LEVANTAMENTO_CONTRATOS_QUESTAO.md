@@ -1,0 +1,20 @@
+# E128 — B9E: levantamento dos contratos e filtros do texto de questão (G9E.1), 05/12/2026
+
+**Registro de engenharia, não contrato. Nada foi aplicado.** Levantamento por leitura (grep) em 05/12/2026 para a DEC-FLX-7 (enunciado e alternativas literais de questão de prova de banca, vetando comentário do professor, mapas, comentários de alunos e vídeos do TEC). **Cada arquivo abaixo só muda com aprovação expressa dele, um por vez.**
+
+| # | Arquivo | Onde veta hoje | Observação |
+|---|---|---|---|
+| 1 | `PRODUCT.md` | linha 49 ("texto integral de questões ou comentários de professores" em lugar nenhum); PR-005 (linha 104) | decisão nova D-nn; arquivo de contrato |
+| 2 | `docs/especificacoes/S10_NOTEBOOK_TUTOR.md` | S10-R3 (proibido texto integral de questão) e Emenda C1 (reformulado, chave `enunciado`/`questao` proibida) | S10-R4 (fonte só pública e oficial) a conferir |
+| 3 | `docs/especificacoes/S14_RUNTIME_OPERACIONAL.md` | S14-R8 (nenhuma entrega leva enunciado) | exceção exata: só no Notebook, nunca repositório público nem saída externa |
+| 4 | `agents/TUTOR.md` | regra 9 (campos reformulados), regras 14, itens de Google e web | |
+| 5 | `agents/COACH.md` | regra 12 e consulta web | |
+| 6 | `agents/ZAPIA.md` | "nem texto integral de questão" | |
+| 7 | `guardrails/` | a conferir (`CORE.md`, `SOURCES.md`) | |
+| 8 | código `scripts/agent_commands.py::texto_de_questao` | usado em `fluxo_revisao`, `tutor_coach_handoff`, `volta_n1`, `zapia_entrega`, `rodada_tutor_coach` e `notebook_prompt_validator` | não é arquivo de contrato, mas é gate; mudança com contraprova e mutantes |
+
+**Achado herdado:** `fluxo_revisao.renderizar_mensagem` não aplica o marcador `enunciado:`.
+
+**Riscos a pesar por ele (não decididos):** termos de uso do TEC e direitos das provas; o repositório é público (questão nunca pode ir a ele); o Notebook pode gerar áudio e vídeo sobre texto de questão sem verificação por código; "reformulado" não é verificável por código (S10 Emenda C1).
+
+**Próximo passo:** pedir a aprovação expressa do arquivo 1 (`PRODUCT.md`), depois os demais, um por vez.
