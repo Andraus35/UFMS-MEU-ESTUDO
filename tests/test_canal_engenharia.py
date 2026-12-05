@@ -512,6 +512,18 @@ class GerarNoEstudioTest(unittest.TestCase):
         self.assertIsNotNone(ce._lista_fechada(["Teste"]).fullmatch("Teste"))
         self.assertIsNone(ce._lista_fechada(["Teste"]).fullmatch("Teste2"))
 
+    def test_fonte_ilegivel_falha_fechada_e_nenhum_valor_passa(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(ce, "RAIZ", Path(d)):
+            for fabrica, valor in ((ce._formatos_do_estudio, "Teste"), (ce._topicos, "GER-ING"), (ce._lacunas, "p32-c01")):
+                self.assertIsNone(fabrica().fullmatch(valor), fabrica.__name__)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(ce, "RAIZ", Path(d)):
+            (Path(d) / "config").mkdir()
+            (Path(d) / "config/fluxo_revisao_limites.json").write_text("{nao e json", encoding="utf-8")
+            (Path(d) / "config/topics.csv").write_text("outra_coluna\nx\n", encoding="utf-8")
+            self.assertIsNone(ce._formatos_do_estudio().fullmatch("Teste"))
+            self.assertIsNone(ce._topicos().fullmatch("x"))
+
     def test_resposta_com_um_item_do_formato_pedido_passa(self):
         p = self.pedido()
         ok = resp(p, itens=[{"rotulo": "formato", "valor": "Cartões didáticos"}, {"rotulo": "titulo", "valor": "Cartões: Língua Inglesa"}])
