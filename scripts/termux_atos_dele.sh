@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Atos dele no Termux (E126): prepara a colagem do hook N1X só-app e confere o repositório de dados. NÃO cola, NÃO envia, NÃO grava no repositório; só gera arquivos em ~ e copia para a área de transferência.
-# Uso:  bash scripts/termux_atos_dele.sh hook      # gera m1.txt, m2.txt, m3.txt e copia uma de cada vez (Enter para a próxima)
+# Uso (sempre com o diretório; regra dele de 05/12/2026):
+#       cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_dele.sh hook      # gera m1.txt, m2.txt, m3.txt e copia uma de cada vez (Enter para a próxima)
 #       bash scripts/termux_atos_dele.sh dados     # confere se o repositório de dados existe e é privado e mostra o passo de acesso
 # Por padrão o repositório é o que contém este script (ou UFMS_REPO).
 # Opções (para teste): --sem-pull, --sem-espera, --sem-clipboard, --saida DIR, --hook-id ID

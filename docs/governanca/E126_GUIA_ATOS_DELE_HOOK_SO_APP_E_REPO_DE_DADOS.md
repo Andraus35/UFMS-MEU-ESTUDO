@@ -2,7 +2,8 @@
 
 **Registro de engenharia, não contrato.** Pedido dele em 04/12/2026: passo a passo guiado, preferindo o Termux, para (A) colar o hook N1X só-app e (B) liberar o repositório de dados ao aplicativo Claude GitHub. Reaproveita o fluxo do `E113` (clone do repositório no Termux). A sessão **não** vê o celular dele: os comandos abaixo são para ele rodar.
 
-> **Atalho (05/12/2026):** `bash scripts/termux_atos_dele.sh hook` faz os passos 1 a 3 abaixo (atualiza, gera e separa as 3 mensagens, copia uma por vez com Enter) e `bash scripts/termux_atos_dele.sh dados` confere o repositório de dados e mostra o passo de acesso. O script **não cola, não envia e não grava nada no repositório** (`tests/test_termux_atos_dele.py`).
+> **Regra dele (05/12/2026): todo comando vem com o diretório incluso (`cd ...`).** No Termux o repositório fica em `~/UFMS-MEU-ESTUDO` (E113).
+> **Atalho (05/12/2026):** `cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_dele.sh hook` faz os passos 1 a 3 abaixo (atualiza, gera e separa as 3 mensagens, copia uma por vez com Enter) e `cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_dele.sh dados` confere o repositório de dados e mostra o passo de acesso. O script **não cola, não envia e não grava nada no repositório** (`tests/test_termux_atos_dele.py`).
 
 ## A. Hook N1X só-app (PTE-14; três mensagens para a Zapia)
 **Por que:** o hook `6894e510` ainda manda "uma notificação neste chat", e a última saiu por WhatsApp (autorrelato, E117). O texto novo (3935 caracteres, derivado por código) manda avisar **só neste chat do app**. Colar é a única colagem permitida (E80).
