@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-02T11:35:25Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "255",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "FONTE PTE-12: Aprovar o candidato B (Recomendado)",
-        "Mensagem diaria simulada: Comando enviar_prompt_notebook (Recomendado)",
-        "Setup script: Mostrar o texto agora (Recomendado)",
-        "Merge #255: Fechar depois da fonte e da mensagem (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-02T11:57:15Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -157,6 +141,21 @@
         "Guard fallback_written: Investigar (leitura)",
         "Hook de perguntas: Auditar o hook",
         "Hook ENG: Usar canal de Engenharia com a zapia"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T08:14:06Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #260) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "260",
+        "estado": "encerrado_recibo_pendente",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Merge #260: Mesclar #260 no head 6d567b68",
+        "Próxima frente: B9E política de questão",
+        "Atos dele: forks, onde a notificação chegou, confirmar hook N1X; pediu ser guiado"
       ]
     }
   ]
