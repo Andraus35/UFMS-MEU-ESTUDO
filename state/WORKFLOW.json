@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B1-PONTE-HOOK-RECORRENTE (bloco B1-PONTE): PTE-05 e PTE-06, ordem com hash e texto do hook recorrente gerados por codigo para a colagem unica dele, e a mensagem diaria simulada; micro tarefas uma por vez; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B1-PONTE-ORDEM (bloco B1-PONTE): PTE-05 gerador das 3 partes do hook recorrente com gatilho ORDEM e PTE-03 material e script de rotulagem do PP-06; micro tarefas uma por vez; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 270,
+    "pr_number": 271,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #269 integrado em main no merge commit a90d0c1fee1289b98cbf5f8a24a4ef1169b23914. Frente única ativa: RM-09 (Lote B1-PONTE-HOOK-RECORRENTE (bloco B1-PONTE): PTE-05 e PTE-06, ordem com hash e texto do hook recorrente gerados por codigo para a colagem unica dele, e a mensagem diaria simulada; micro tarefas uma por vez; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #270. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #270 integrado em main no merge commit d90fd98308bafde4e69bf755b558347acc7765de. Frente única ativa: RM-09 (Lote B1-PONTE-ORDEM (bloco B1-PONTE): PTE-05 gerador das 3 partes do hook recorrente com gatilho ORDEM e PTE-03 material e script de rotulagem do PP-06; micro tarefas uma por vez; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #271. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 269,
-    "merge_commit_sha": "a90d0c1fee1289b98cbf5f8a24a4ef1169b23914"
+    "pr_number": 270,
+    "merge_commit_sha": "d90fd98308bafde4e69bf755b558347acc7765de"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
