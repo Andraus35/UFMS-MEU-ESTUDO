@@ -152,7 +152,7 @@
           "B9B-FLUXO-GATES-CODIGO"
         ],
         "justificativa": "decisao dele de 02/12/2026: prioridade maxima e nenhum bloco seguinte sem o anterior testado e validado (scripts/bloco_ordem_gate.py)",
-        "acao_agora": "depois de B9B validado"
+        "acao_agora": "validado em 05/12/2026 (E121, G9C.3 nao verificado por decisao dele); depois do merge abre o B9E"
       },
       "planejados": [
         {
@@ -161,14 +161,9 @@
           "criticidade": "ALTA",
           "importancia": "ALTA",
           "depende_de": [],
-          "bloqueio": [
-            "#258 mesclado (B9C validado)",
-            "colagem do hook so-app (ato dele)",
-            "aprovacao expressa dele para cada emenda seguinte",
-            "DEC-FLX-7 (questao literal) so se ele mandar aplicar"
-          ],
+          "bloqueio": [],
           "origem": "E118 (02/12/2026): pedido dele; reaproveita S1, S10, S14, S18 e o delivery_gate",
-          "estado": "planejado",
+          "estado": "validado",
           "cobre": [
             "ACH-FLX-2",
             "ACH-FLX-5",
@@ -178,7 +173,7 @@
             "NEC-FLX-6",
             "PTE-14"
           ],
-          "estado_parcial": "05/12/2026 (PR #260; G9C.2 observado em eng-0024: Mapa mental gerado, ACEITA por codigo, autorrelato; falta G9C.3): as 3 emendas aprovadas por ele estao APLICADAS (#259 mesclado) (S10-R13; notebook_studio_relatar; notebook_studio_gerar + tipo RECOMENDACAO_REVISAO da S14-R5), com contraprovas e 44 mutantes mortos; faltam a CI no head, G9C.2 (item gerado de verdade) e G9C.3 (mensagem com link no app), que dependem da colagem unica do hook ENG e do hook N1X so-app (atos dele); DEC-FLX-7 (questao literal) e decisao a parte, nao aplicada"
+          "estado_parcial": "05/12/2026 (E121): G9C.1, G9C.2 e G9C.4 PASS (item gerado eng-0024, lido de volta no eng-0025; autorrelato B; 49 mutantes mortos); G9C.3 NAO verificado por decisao dele (opcao B): link clicavel e botao no app seguem nao provados; sem operacao de envio no canal"
         }
       ],
       "ordem": 3
