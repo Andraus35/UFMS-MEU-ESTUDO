@@ -531,6 +531,15 @@ class GerarNoEstudioTest(unittest.TestCase):
         invertido = resp(p, itens=[{"rotulo": "titulo", "valor": "Cartões: Língua Inglesa"}, {"rotulo": "Formato", "valor": "Cartões didáticos"}])
         self.assertEqual(ce.validar_resposta(invertido, p), (True, None))
 
+    def test_o_item_conta_da_resposta_real_eng_0024_passa_mas_so_um(self):
+        p = self.pedido()
+        f, t = {"rotulo": "formato", "valor": "Cartões didáticos"}, {"rotulo": "titulo", "valor": "Cartões: Língua Inglesa"}
+        c = {"rotulo": "conta", "valor": "conta andraus.dev"}
+        self.assertEqual(ce.validar_resposta(resp(p, itens=[c, f, t]), p), (True, None))
+        self.assertEqual(ce.validar_resposta(resp(p, itens=[c, c, f, t]), p), (False, "GERACAO_FORA_DO_RELATO"))
+        self.assertEqual(ce.validar_resposta(resp(p, itens=[c, f]), p), (False, "GERACAO_FORA_DO_RELATO"))  # sem titulo não é geração
+        self.assertEqual(ce.validar_resposta(resp(p, itens=[c, f, t, {"rotulo": "link", "valor": "x y"}]), p), (False, "GERACAO_FORA_DO_RELATO"))
+
     def test_resposta_que_nao_e_uma_geracao_so_recusa(self):
         p = self.pedido()
         f, t = {"rotulo": "formato", "valor": "Cartões didáticos"}, {"rotulo": "titulo", "valor": "Cartões: Língua Inglesa"}

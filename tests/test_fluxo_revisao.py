@@ -300,5 +300,24 @@ class RelatoDoEstudio(unittest.TestCase):
         self.assertEqual(f.validar_escolha_de_formato(escolha(formato="Teste"), formatos_disponiveis=disp, atual=com_dado()), (False, "FORMATO_FORA_DA_LISTA_DISPONIVEL"))
 
 
+    def test_relato_real_eng_0023_libera_os_8_formatos_vistos(self):
+        # itens do relato real do Estúdio (05/12/2026, autorrelato da Zapia), sem a conta e sem o link do notebook: rótulo `estudio N` e dois nomes diferentes da lista aprovada
+        real = [{"rotulo": "conta", "valor": "conta andraus.dev"}] + [{"rotulo": f"estudio {i}", "valor": v} for i, v in enumerate(
+            ["Resumo em Áudio", "Apresentação de slides", "Resumo em Vídeo", "Mapa mental", "Relatórios", "Cartões didáticos", "Teste", "Infográfico"], 1)]
+        r = f.formatos_do_relato(real)
+        self.assertEqual(r["formatos_disponiveis"], ["Resumo em Áudio", "Apresentação", "Resumo em Vídeo", "Mapa mental", "Relatório", "Cartões didáticos", "Teste", "Infográfico"])
+        self.assertEqual(sorted(r["formatos_disponiveis"]), sorted(f.carregar_limites()["formatos_vistos"]))
+        self.assertEqual((r["formatos_ignorados"], r["itens_rejeitados"]), ([], 0))
+        self.assertEqual(f.validar_escolha_de_formato(escolha(), formatos_disponiveis=r["formatos_disponiveis"], atual=com_dado()), (True, None))
+
+    def test_apelido_e_rotulo_estudio_nao_abrem_brecha(self):
+        self.assertEqual(f.formatos_do_relato([{"rotulo": "Estúdio 1", "valor": "Relatórios"}])["formatos_disponiveis"], ["Relatório"])
+        self.assertEqual(f.formatos_do_relato([{"rotulo": "estudio", "valor": "Podcast ao vivo"}])["formatos_ignorados"], ["Podcast ao vivo"])  # fora da lista continua ignorado
+        self.assertEqual(f.formatos_do_relato([{"rotulo": "estudios", "valor": "Apresentações"}])["formatos_disponiveis"], [])  # só os apelidos conhecidos
+        self.assertEqual(f.formatos_do_relato([{"rotulo": "notebook", "valor": "Relatórios"}])["formatos_disponiveis"], [])  # rótulo que não é de formato
+        self.assertEqual(f.formatos_do_relato([{"rotulo": "estudio 1", "valor": "Relatório"}, {"rotulo": "estudio 2", "valor": "Relatórios"}])["formatos_disponiveis"], ["Relatório"])  # sem duplicata
+        self.assertTrue(set(f.APELIDOS_DE_FORMATO.values()) <= set(f.carregar_limites()["formatos_vistos"]))  # todo apelido aponta para um formato já visto
+
+
 if __name__ == "__main__":
     unittest.main()

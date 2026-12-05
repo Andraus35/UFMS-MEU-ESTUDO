@@ -2,50 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-02T03:50:55Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "255",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "PENDENCIAS #255: Continuar o lote (Recomendado)",
-        "ROADMAP/FILA AUD-02: Depois do lote da ponte (Recomendado)"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-02T04:07:51Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "255",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "PASTA DE TRABALHO: Setup script + plano B (Recomendado)",
-        "FILA proximo trabalho: Subagents sinteticos (Recomendado)"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-02T04:11:02Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "255",
-        "estado": "em_andamento",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "Setup script do ambiente: Mostrar o texto e decidir (Recomendado)",
-        "Amostra G4: Diagnosticar a fonte antes",
-        "Proximo lote apos #255: Ativacao do hook (PTE-05)",
-        "TEC e FAPEC: Lote proprio depois do #255 (Recomendado)"
-      ]
-    },
-    {
       "registrado_em": "2026-12-02T11:35:25Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #255) em 'em_andamento'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -155,6 +111,52 @@
         "Emenda 2 (notebook_studio_relatar): Aplicar ja, colar o hook ENG junto com a operacao gerar (Recomendado)",
         "DEC-FLX-7 questao literal do TEC: Mudar a regra agora, como lote proprio",
         "Fila depois do B9C: Ponte, B9D, AUD-02 a AUD-04, ALERTA-DOC-01 e B7 (todos entram)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T03:35:02Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "259",
+        "estado": "encerrado_recibo_pendente",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Merge #259: Mesclar #259 no head 659fb5d5",
+        "Forks do repo de dados: Me dê o script"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T07:19:14Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "259",
+        "estado": "encerrado_recibo_pendente",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Notificação da execução real do chamador (eng-9012): Não chegou",
+        "Parada CONTA_ERRADA: Zapia pode trocar de conta",
+        "Hook ENG (relatar + gerar): Colo agora",
+        "B9E DEC-FLX-7: Aprovar o B9E (por arquivo, quando eu pedir)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T07:37:33Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "259",
+        "estado": "encerrado_recibo_pendente",
+        "proximo": "AUD-02"
+      },
+      "respostas": [
+        "Plano B: Aplicar",
+        "Guard fallback_written: Investigar (leitura)",
+        "Hook de perguntas: Auditar o hook",
+        "Hook ENG: Usar canal de Engenharia com a zapia"
       ]
     }
   ]

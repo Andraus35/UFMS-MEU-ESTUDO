@@ -178,7 +178,7 @@
             "NEC-FLX-6",
             "PTE-14"
           ],
-          "estado_parcial": "05/12/2026 (PR #259): as 3 emendas aprovadas por ele estao APLICADAS (S10-R13; notebook_studio_relatar; notebook_studio_gerar + tipo RECOMENDACAO_REVISAO da S14-R5), com contraprovas e 44 mutantes mortos; faltam a CI no head, G9C.2 (item gerado de verdade) e G9C.3 (mensagem com link no app), que dependem da colagem unica do hook ENG e do hook N1X so-app (atos dele); DEC-FLX-7 (questao literal) e decisao a parte, nao aplicada"
+          "estado_parcial": "05/12/2026 (PR #260; G9C.2 observado em eng-0024: Mapa mental gerado, ACEITA por codigo, autorrelato; falta G9C.3): as 3 emendas aprovadas por ele estao APLICADAS (#259 mesclado) (S10-R13; notebook_studio_relatar; notebook_studio_gerar + tipo RECOMENDACAO_REVISAO da S14-R5), com contraprovas e 44 mutantes mortos; faltam a CI no head, G9C.2 (item gerado de verdade) e G9C.3 (mensagem com link no app), que dependem da colagem unica do hook ENG e do hook N1X so-app (atos dele); DEC-FLX-7 (questao literal) e decisao a parte, nao aplicada"
         }
       ],
       "ordem": 3
