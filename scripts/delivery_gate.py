@@ -29,6 +29,7 @@ import agent_commands
 import command_idempotency
 import command_params_schema
 import delivery_receipt_binding
+import fluxo_revisao
 import gates_mot
 import notebook_prompt_validator
 from private_persistence_guard import PersistenceBlocked
@@ -37,7 +38,7 @@ from session_read_guard import check_projection, conferir_idade
 ROOT = Path(__file__).resolve().parents[1]
 ACEITA, AVISO, RECUSADA = "ACEITA", "AVISO", "RECUSADA"
 MODOS = ("sombra", "bloqueio")
-TIPOS = ("ORIENTACAO", "RECOMENDACAO_CADERNO", "LEMBRETE", "COMANDO", "PROMPT_NOTEBOOK")
+TIPOS = ("ORIENTACAO", "RECOMENDACAO_CADERNO", "RECOMENDACAO_REVISAO", "LEMBRETE", "COMANDO", "PROMPT_NOTEBOOK")  # B9C, emenda 3 (S14-R5, aprovada por ele em 05/12/2026): RECOMENDACAO_REVISAO
 PAPEIS = ("tutor", "coach", "zapia")
 TOPO_OBRIGATORIO = {"tipo", "papel", "sha_contrato", "recibo", "corpo", "alegacoes"}
 TOPO = TOPO_OBRIGATORIO | {"estruturado"}
@@ -49,6 +50,7 @@ PRESCRICAO_DIAS = (7, 15, 30)  # padrão do D-11
 PLATAFORMAS = ("TEC", "Qconcursos")
 DIFICULDADES = ("facil", "medio", "dificil")
 CAMPOS_CADERNO = {"atividade_id", "plataforma", "filtros", "assunto", "dificuldade", "quantidade", "justificativa"}
+CAMPOS_REVISAO = {"fase", "topico", "fatos", "interpretacao", "hipotese", "link"}  # E125 seção 2; `formato` entra SÓ na fase REVISAO (o limite de cada campo vem de config/fluxo_revisao_limites.json)
 # S7-R1 e S6: quem pode assinar cada operação de comando
 ORIGEM_DA_OPERACAO = {"registrar_resultado": ("tutor",), "registrar_exportacao_desempenho": ("tutor",), "registrar_plano": ("tutor",),
                       "registrar_acompanhamento": ("coach",), "enviar_mensagem": ("tutor", "coach"),
@@ -226,6 +228,49 @@ def _caderno(est, contexto, motivos, avisos):
         avisos.append("assunto_fora_da_lista_de_topicos")
 
 
+def _revisao(est, contexto, motivos, avisos):
+    """B9C, emenda 3 (S14-R5, aprovada por ele em 05/12/2026): `RECOMENDACAO_REVISAO` (classe ORIENTACAO). Campos FECHADOS (E125, seção 2): fase, topico, fatos, interpretacao,
+    hipotese, link e, só na fase REVISAO, formato. Tudo o que depende de dado de fora chega INJETADO em `contexto["fluxo_revisao"]` = {fase_calculada, formatos_disponiveis,
+    projecao_atual}: a fase sai de `fluxo_revisao.calcular_fase` (o modelo não a escolhe), a lista de formatos sai do relato do Estúdio conferido por código
+    (`formatos_do_relato`) e os fatos são conferidos contra a projeção (`state/CURRENT.json`). Sem esse contexto a entrega é recusada (falha fechada). Os limites
+    (interpretação, fatos) são os aprovados por ele em config/fluxo_revisao_limites.json. NÃO avalia a qualidade pedagógica nem prova que o formato exista no Estúdio."""
+    if not (isinstance(est, dict) and set(est) in (CAMPOS_REVISAO, CAMPOS_REVISAO | {"formato"}) and est["fase"] in fluxo_revisao.FASES and isinstance(est["hipotese"], bool)
+            and isinstance(est["topico"], str) and isinstance(est["link"], str)):
+        motivos.append("recomendacao_de_revisao_fora_da_lista_fechada")
+        return
+    fluxo = contexto.get("fluxo_revisao")
+    try:
+        lim, validos = fluxo_revisao.carregar_limites(ROOT), fluxo_revisao.topicos(ROOT)
+    except (fluxo_revisao.FluxoErro, OSError, KeyError):
+        lim = validos = None
+    if not (lim and isinstance(fluxo, dict) and isinstance(fluxo.get("fase_calculada"), dict) and isinstance(fluxo.get("formatos_disponiveis"), list)
+            and isinstance(fluxo.get("projecao_atual"), dict)):
+        motivos.append("contexto_do_fluxo_ausente_ou_invalido")
+        return
+    if fluxo["fase_calculada"].get("fase") != est["fase"]:
+        motivos.append("fase_diferente_da_calculada")
+    if est["link"] != fluxo_revisao.LINK_DA_FASE[est["fase"]]:
+        motivos.append("link_fora_da_lista_ou_da_fase")  # enum TEC ou NOTEBOOK por fase; URL livre nunca
+    formatos = fluxo["formatos_disponiveis"]
+    if est["fase"] == "ESTUDO":
+        if "formato" in est:
+            motivos.append("formato_fora_da_regra_da_fase")
+    elif est.get("formato") not in formatos or not set(formatos) <= set(lim["formatos_vistos"]):
+        motivos.append("formato_fora_da_regra_da_fase")
+    if est["topico"] not in validos:
+        motivos.append("topico_desconhecido")
+    try:
+        fatos_ok = fluxo_revisao._checa_fatos(est["fatos"], lim, fluxo["projecao_atual"]) is None
+    except (TypeError, KeyError, AttributeError):
+        fatos_ok = False
+    if not fatos_ok:
+        motivos.append("fatos_da_revisao_invalidos")
+    elif not est["fatos"] and not est["hipotese"]:
+        motivos.append("interpretacao_sem_fato_sem_hipotese")  # sem fato que exista a interpretação é hipótese a testar
+    if fluxo_revisao._texto_livre(est["interpretacao"], lim["interpretacao_max"]) or _QUESTAO.search(est["interpretacao"]) or _DISPONIB.search(est["interpretacao"]):
+        motivos.append("interpretacao_da_revisao_invalida")  # além dos filtros do fluxo, os mesmos de enunciado/gabarito e de disponibilidade do corpo (R7, R8)
+
+
 def _ids_do_lembrete(est):
     """Lista de atividades do LEMBRETE (GA-4): `atividade_ids` (1 a 5, sem repetição) ou a forma antiga `atividade_id`; None se malformado."""
     if isinstance(est, dict) and set(est) == {"atividade_ids"} and command_idempotency.lista_de_atividades_valida(est["atividade_ids"]):
@@ -363,6 +408,8 @@ def _verificar(env, contexto, agora=None):
         _corpo(env["corpo"], est, declarado, contexto, motivos, avisos)
     if tipo == "RECOMENDACAO_CADERNO":
         _caderno(est, contexto, motivos, avisos)
+    elif tipo == "RECOMENDACAO_REVISAO":
+        _revisao(est, contexto, motivos, avisos)
     elif tipo == "LEMBRETE":
         _lembrete(est, env["corpo"], contexto, motivos)
     elif tipo == "COMANDO":
@@ -378,7 +425,7 @@ def _verificar(env, contexto, agora=None):
 def _risco(tipo, op):
     if tipo == "COMANDO":
         return RISCO_DA_OPERACAO.get(op, "SENSIVEL")
-    return {"ORIENTACAO": "ORIENTACAO", "RECOMENDACAO_CADERNO": "ORIENTACAO", "LEMBRETE": "ROTINA_AUTORIZADA", "PROMPT_NOTEBOOK": "ROTINA_AUTORIZADA"}.get(tipo, "SENSIVEL")
+    return {"ORIENTACAO": "ORIENTACAO", "RECOMENDACAO_CADERNO": "ORIENTACAO", "RECOMENDACAO_REVISAO": "ORIENTACAO", "LEMBRETE": "ROTINA_AUTORIZADA", "PROMPT_NOTEBOOK": "ROTINA_AUTORIZADA"}.get(tipo, "SENSIVEL")
 
 
 def verificar_entrega(envelope, contexto, modo="sombra", agora=None):

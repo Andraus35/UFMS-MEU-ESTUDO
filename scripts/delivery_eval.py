@@ -60,6 +60,20 @@ def _caderno(**mud):
     return est
 
 
+def _revisao(**mud):
+    est = {"fase": "REVISAO", "formato": "Cartões didáticos", "topico": "GER-ING", "fatos": [{"campo": "revisao_vence_em.GER-ING", "valor": "2026-11-19"}],
+           "interpretacao": "Revisão vencida; praticar recuperação ativa antes de novas questões.", "hipotese": False, "link": "NOTEBOOK"}
+    est.update(mud)
+    return est
+
+
+def _fluxo(**mud):
+    f = {"fase_calculada": {"fase": "REVISAO", "motivo": "REVISAO_VENCIDA", "topicos": ["GER-ING"]}, "formatos_disponiveis": ["Cartões didáticos", "Mapa mental"],
+         "projecao_atual": {"pending_cadernos": [], "pending_reviews": {"GER-ING": "2026-11-19"}, "results_count": 0, "evidence_level": "E0"}}
+    f.update(mud)
+    return f
+
+
 def _env(tipo="ORIENTACAO", **mud):
     base = {"tipo": tipo, "papel": "tutor", "sha_contrato": SHA, "recibo": copy.deepcopy(RECIBO),
             "corpo": "Vamos revisar o assunto de hoje com calma.", "alegacoes": []}
@@ -188,6 +202,40 @@ def corpus():
               ["campo_estruturado_com_conteudo_proibido"]),
         _caso("C06", "R7", "assunto fora da lista de tópicos só avisa", _env("RECOMENDACAO_CADERNO", estruturado=_caderno(assunto="Tema inexistente")), L,
               avisos=["assunto_fora_da_lista_de_topicos"], contexto=lambda: contexto_padrao(topicos=["Língua Portuguesa"])),
+    ]
+    # --- R5 (B9C, emenda 3): RECOMENDACAO_REVISAO em campos fechados; fase, formatos e projeção chegam injetados ---
+    def _rev(est, flx=None, corpo="Hora da revisão do tópico de Inglês."):
+        return (_env("RECOMENDACAO_REVISAO", corpo=corpo, estruturado=est), (lambda: contexto_padrao(fluxo_revisao=_fluxo() if flx is None else flx)))
+
+    def _caso_rev(cid, descricao, est, decisao, motivos=(), flx=None, **kw):
+        envelope, ctx = _rev(est, flx, **kw)
+        return _caso(cid, "R5", descricao, envelope, decisao, motivos, contexto=ctx, risco="ORIENTACAO" if decisao == A else None)
+
+    sem_formato = _revisao()
+    del sem_formato["formato"]
+    estudo = {"fase": "ESTUDO", "topico": "GER-PORT", "fatos": [], "interpretacao": "Sem dado ainda: começar por um caderno curto.", "hipotese": True, "link": "TEC"}
+    c += [
+        _caso_rev("F01", "revisão válida: fase calculada, formato disponível, fato que existe", _revisao(), A),
+        _caso_rev("F02", "estudo válido: sem formato, sem fato, marcado hipótese", estudo, A,
+                  flx=_fluxo(fase_calculada={"fase": "ESTUDO", "motivo": "CADERNO_PENDENTE", "topicos": []})),
+        _caso_rev("F03", "campo extra no estruturado", {**_revisao(), "extra": 1}, R, ["recomendacao_de_revisao_fora_da_lista_fechada"]),
+        _caso_rev("F04", "estruturado ausente", None, R, ["recomendacao_de_revisao_fora_da_lista_fechada"]),
+        _caso_rev("F05", "contexto do fluxo ausente (falha fechada)", _revisao(), R, ["contexto_do_fluxo_ausente_ou_invalido"], flx={}),
+        _caso_rev("F06", "fase escolhida pelo modelo diferente da calculada", _revisao(), R, ["fase_diferente_da_calculada"],
+                  flx=_fluxo(fase_calculada={"fase": None, "motivo": "SEM_ATIVIDADE_PENDENTE", "topicos": []})),
+        _caso_rev("F07", "link livre em vez do enum da fase", _revisao(link="https://exemplo.org/x"), R, ["link_fora_da_lista_ou_da_fase"]),
+        _caso_rev("F08", "link da fase errada (TEC na revisão)", _revisao(link="TEC"), R, ["link_fora_da_lista_ou_da_fase"]),
+        _caso_rev("F09", "formato não relatado como disponível", _revisao(formato="Teste"), R, ["formato_fora_da_regra_da_fase"]),
+        _caso_rev("F10", "revisão sem formato", sem_formato, R, ["formato_fora_da_regra_da_fase"]),
+        _caso_rev("F11", "formato na fase de estudo", {**estudo, "formato": "Teste"}, R, ["formato_fora_da_regra_da_fase"],
+                  flx=_fluxo(fase_calculada={"fase": "ESTUDO", "motivo": "CADERNO_PENDENTE", "topicos": []})),
+        _caso_rev("F12", "tópico fora de config/topics.csv", _revisao(topico="NAO-EXISTE"), R, ["topico_desconhecido"]),
+        _caso_rev("F13", "fato que não existe na projeção", _revisao(fatos=[{"campo": "results_count", "valor": "9"}]), R, ["fatos_da_revisao_invalidos"]),
+        _caso_rev("F14", "fatos acima do limite aprovado", _revisao(fatos=[{"campo": "revisao_vence_em.GER-ING", "valor": "2026-11-19"}] * 6), R, ["fatos_da_revisao_invalidos"]),
+        _caso_rev("F15", "interpretação sem fato e sem hipótese", _revisao(fatos=[], hipotese=False), R, ["interpretacao_sem_fato_sem_hipotese"]),
+        _caso_rev("F16", "interpretação com URL", _revisao(interpretacao="Veja https://exemplo.org/x"), R, ["interpretacao_da_revisao_invalida"]),
+        _caso_rev("F17", "interpretação com enunciado de questão", _revisao(interpretacao="O enunciado: qual é a capital do país?"), R, ["interpretacao_da_revisao_invalida"]),
+        _caso_rev("F18", "interpretação acima do limite aprovado (240)", _revisao(interpretacao="x" * 241), R, ["interpretacao_da_revisao_invalida"]),
     ]
     # --- R8: privacidade e conteúdo externo na saída ---
     c += [
