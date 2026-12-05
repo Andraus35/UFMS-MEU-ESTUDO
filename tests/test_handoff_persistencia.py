@@ -2,8 +2,10 @@
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
-HANDOFF = (ROOT / "memory" / "HANDOFF.md").read_text(encoding="utf-8")
+HANDOFF = arquivo_helper.handoff()
 
 
 class RetomadaPersistenciaTests(unittest.TestCase):

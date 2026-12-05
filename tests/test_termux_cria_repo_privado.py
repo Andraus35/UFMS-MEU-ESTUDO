@@ -11,6 +11,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import private_persistence_guard as guard  # noqa: E402
@@ -182,7 +184,7 @@ class CriaRepoPrivadoTests(unittest.TestCase):
     def test_documentos_apontam_para_o_script_e_a_flag_continua_falsa(self):
         for caminho in ("docs/governanca/ADR013_PERSISTENCIA_PRIVADA_DESENHO_20261107.md", "memory/HANDOFF.md",
                         "docs/governanca/PROMPTS_PRONTOS_ZAPIA_CONTA_NOVA_20261109.md"):
-            self.assertIn("cria_repo_privado.sh", (ROOT / caminho).read_text(encoding="utf-8"), caminho)
+            self.assertIn("cria_repo_privado.sh", arquivo_helper.ler(ROOT / caminho), caminho)
         configuracao = json.loads((ROOT / "settings.json").read_text(encoding="utf-8"))
         self.assertIs(re.search(r'"personal_results_writes_enabled":\s*false', json.dumps(configuracao, indent=2)) is not None, True)
 

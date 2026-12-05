@@ -4,9 +4,11 @@ import re
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
-DOC = (ROOT / "memory/PENDENCIAS_ABERTAS.md").read_text(encoding="utf-8")
-HANDOFF = (ROOT / "memory/HANDOFF.md").read_text(encoding="utf-8")
+DOC = arquivo_helper.pendencias()
+HANDOFF = arquivo_helper.handoff()
 WORKFLOW = json.loads((ROOT / "state/WORKFLOW.json").read_text(encoding="utf-8"))
 BLOCOS = json.loads((ROOT / "state/BLOCOS.json").read_text(encoding="utf-8"))
 

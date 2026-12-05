@@ -5,6 +5,8 @@ Não testa Zapia, gateway ou eficácia pedagógica em produção.
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
 FILES = ("ROADMAP.md", "AGENTS.md", "docs/OPERACAO.md")
 
@@ -25,11 +27,11 @@ class AutonomiaContratoTests(unittest.TestCase):
                 self.assertIn("sem aprovação humana por mensagem", content)
 
     def test_zapia_nao_e_alegada_como_ativa(self):
-        roadmap = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+        roadmap = arquivo_helper.roadmap()
         self.assertIn("não constitui integração real com Zapia", roadmap)
 
     def test_rm00_prioriza_gates_de_entrega_sem_estrutura_corporativa(self):
-        roadmap = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+        roadmap = arquivo_helper.roadmap()
         row = next(line for line in roadmap.splitlines() if line.startswith("| RM-00 |"))
         self.assertIn("gates automáticos de entrega", row)
         self.assertNotIn("gate independente de workflow alterável", row)

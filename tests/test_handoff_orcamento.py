@@ -3,8 +3,10 @@ import re
 import unittest
 from pathlib import Path
 
+import arquivo_helper
+
 ROOT = Path(__file__).resolve().parents[1]
-HANDOFF = (ROOT / "memory" / "HANDOFF.md").read_text(encoding="utf-8")
+HANDOFF = arquivo_helper.handoff()
 ARQUIVO = (ROOT / "docs" / "governanca" / "ARQUIVO_HANDOFF_RODADAS_20261118.md").read_text(encoding="utf-8")
 LIMITE_DO_BROKER = 96 * 1024  # 64 KiB até 02/12/2026 (E124)
 ORCAMENTO = 92 * 1024  # folga de 4 KiB abaixo do limite do ponto de entrada (60 KiB até 02/12/2026)
