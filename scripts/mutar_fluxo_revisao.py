@@ -23,7 +23,7 @@ GRUPOS = [
     ('d.get("aprovado_por") != "proprietario"', 'False'),
     ('            if valor in vistos:\n', '            if True:\n'),
     ('                if valor not in disponiveis:\n', '                if True:\n'),
-    ('if rotulo.startswith("formato"):', 'if rotulo.startswith(""):'),
+    ('if rotulo.startswith(ROTULOS_DE_FORMATO):', 'if rotulo.startswith(""):'),
     ('if not isinstance(itens, list) or len(itens) > 50:', 'if not isinstance(itens, list):'),
     ('len(fatos) > limites["fatos_max"]', 'False'),
     ('if rotulo.startswith(ROTULOS_DE_FORMATO):', 'if rotulo.startswith("formato"):'),
