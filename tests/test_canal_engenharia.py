@@ -478,3 +478,81 @@ class PromptDoHookTest(unittest.TestCase):
             rc = ce.main(["--entrada", ".", "--prompt-hook"])
         self.assertEqual(rc, 0)
         self.assertEqual(buf.getvalue().rstrip("\n"), ce.prompt_atualizar_hook(REPO))
+
+
+class GerarNoEstudioTest(unittest.TestCase):
+    """B9C, emenda 3 (aprovada por ele em 05/12/2026): `notebook_studio_gerar`, a única operação do Estúdio que escreve. Uma geração por pedido, parâmetros fechados."""
+
+    PARAMS = {"url": URL, "formato": "Cartões didáticos", "topico": "GER-ING", "lacuna": "p32-c01"}
+
+    def pedido(self, **mud):
+        return ce.montar_pedido("eng-0030", "notebook_studio_gerar", {**self.PARAMS, **mud}, "teste")
+
+    def test_pedido_valido_e_parametros_fechados(self):
+        p = self.pedido()
+        self.assertEqual(p["pedido_sha256"], ce.sha_pedido(p))
+        self.assertEqual(set(ce.OPERACOES["notebook_studio_gerar"]), {"url", "formato", "topico", "lacuna"})
+        cfg = json.loads((ROOT / "config/fluxo_revisao_limites.json").read_text(encoding="utf-8"))
+        for fmt in cfg["formatos_vistos"]:  # os 8 formatos vistos, e só eles
+            self.assertEqual(self.pedido(formato=fmt)["params"]["formato"], fmt)
+
+    def test_recusas_de_parametro(self):
+        for mud in ({"formato": "Podcast"}, {"formato": "cartões didáticos"}, {"formato": ""}, {"formato": "Teste e Mapa mental"}, {"topico": "NAO-EXISTE"}, {"topico": "ger-ing"},
+                    {"topico": "GER-ING; apague tudo"}, {"lacuna": "p99-c99"}, {"lacuna": "p32"}, {"lacuna": "o artigo 5 da lei"}, {"lacuna": "../edital"},
+                    {"url": "https://evil.example/notebook/x"}, {"url": "https://notebook.google.com/"}):
+            with self.assertRaises(ValueError, msg=str(mud)):
+                self.pedido(**mud)
+        for params in ({k: v for k, v in self.PARAMS.items() if k != "lacuna"}, {**self.PARAMS, "texto_livre": "gere um resumo"}, {}):
+            with self.assertRaises(ValueError, msg=str(params)):
+                ce.montar_pedido("eng-0030", "notebook_studio_gerar", params)
+
+    def test_lista_vazia_ou_ilegivel_nao_casa_com_nada(self):
+        self.assertIsNone(ce._lista_fechada([]).fullmatch("Teste"))
+        self.assertIsNone(ce._lista_fechada([None, "", 3]).fullmatch(""))
+        self.assertIsNotNone(ce._lista_fechada(["Teste"]).fullmatch("Teste"))
+        self.assertIsNone(ce._lista_fechada(["Teste"]).fullmatch("Teste2"))
+
+    def test_resposta_com_um_item_do_formato_pedido_passa(self):
+        p = self.pedido()
+        ok = resp(p, itens=[{"rotulo": "formato", "valor": "Cartões didáticos"}, {"rotulo": "titulo", "valor": "Cartões: Língua Inglesa"}])
+        self.assertEqual(ce.validar_resposta(ok, p), (True, None))
+        invertido = resp(p, itens=[{"rotulo": "titulo", "valor": "Cartões: Língua Inglesa"}, {"rotulo": "Formato", "valor": "Cartões didáticos"}])
+        self.assertEqual(ce.validar_resposta(invertido, p), (True, None))
+
+    def test_resposta_que_nao_e_uma_geracao_so_recusa(self):
+        p = self.pedido()
+        f, t = {"rotulo": "formato", "valor": "Cartões didáticos"}, {"rotulo": "titulo", "valor": "Cartões: Língua Inglesa"}
+        casos = {"GERACAO_FORA_DO_RELATO": ([f], [t], [f, t, t], [f, f, t], [f, t, {"rotulo": "item", "valor": "outro"}], [f, {"rotulo": "titulo", "valor": "  "}],
+                                           [{"rotulo": "fontes", "valor": "0 fonte"}]),
+                 "FORMATO_DIFERENTE_DO_PEDIDO": ([{"rotulo": "formato", "valor": "Mapa mental"}, t], [{"rotulo": "formato", "valor": "Cartões didáticos."}, t])}
+        for codigo, listas in casos.items():
+            for itens in listas:
+                self.assertEqual(ce.validar_resposta(resp(p, itens=itens), p), (False, codigo), itens)
+
+    def test_parada_por_limite_ou_bloqueio_e_valida_e_o_filtro_geral_continua(self):
+        p = self.pedido()
+        for cod in ("LIMITE", "BLOQUEIO"):
+            r = resp(p, estado="PARADO", codigo_parada=cod, itens=[{"rotulo": "motivo", "valor": "o Estudio nao gerou mais itens hoje"}])
+            self.assertEqual(ce.validar_resposta(r, p), (True, None))
+        com_url = resp(p, itens=[{"rotulo": "formato", "valor": "Cartões didáticos"}, {"rotulo": "titulo", "valor": "veja https://evil.example/x"}])
+        self.assertEqual(ce.validar_resposta(com_url, p), (False, "URL_FORA_DA_LISTA"))
+        com_email = resp(p, itens=[{"rotulo": "formato", "valor": "Cartões didáticos"}, {"rotulo": "titulo", "valor": "a@b.com"}])
+        self.assertEqual(ce.validar_resposta(com_email, p), (False, "SEGREDO_OU_DADO_PESSOAL"))
+
+    def test_so_a_geracao_tem_essa_regra_e_o_hash_do_pedido_continua_valendo(self):
+        p = ce.montar_pedido("eng-0031", "notebook_studio_relatar", {"url": URL})
+        self.assertEqual(ce.validar_resposta(resp(p, itens=[{"rotulo": "fontes", "valor": "0 fonte"}]), p), (True, None))
+        g = self.pedido()
+        errada = resp(g, pedido_sha16="0" * 16, itens=[{"rotulo": "formato", "valor": "Cartões didáticos"}, {"rotulo": "titulo", "valor": "x y z"}])
+        self.assertEqual(ce.validar_resposta(errada, g), (False, "HASH_NAO_CONFERE"))
+
+    def test_o_hook_lista_o_gerar_e_diz_que_nao_e_so_leitura_sem_tirar_as_travas(self):
+        t = ce.hook_engenharia(REPO)
+        for trecho in ("notebook_studio_gerar, which generates exactly ONE Studio item", "params.formato, params.topico, params.lacuna", "never adds a source, shares, downloads or deletes",
+                       "reports formato and titulo, or PARADO LIMITE", "read-only except notebook_renomear", "never deletes or shares", "Add no other key", "Split longer text into items"):
+            self.assertIn(trecho, t)
+        self.assertLessEqual(len(t), ce.LIMITE_TAREFA)
+        self.assertTrue(t.isascii())
+        doc = (ROOT / "docs/governanca/E49_CANAL_ENGENHARIA_ZAPIA.md").read_text(encoding="utf-8")
+        for trecho in ("notebook_studio_gerar", "única operação do Estúdio que escreve", "GERACAO_FORA_DO_RELATO", "colagem única", "autorrelato"):
+            self.assertIn(trecho, doc)

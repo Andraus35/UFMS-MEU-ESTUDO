@@ -1,10 +1,10 @@
-"""Mutantes dos gates do fluxo estudo/revisão (B9B, E118): cada mutante precisa ser MORTO por tests/test_fluxo_revisao.py. Exige o alvo commitado; restaura sempre o original."""
+"""Mutantes dos gates do fluxo estudo/revisão (B9B, E118) e das emendas do B9C (envelope RECOMENDACAO_REVISAO no delivery_gate; operação notebook_studio_gerar no canal):
+cada mutante precisa ser MORTO pelo teste do seu alvo. Exige cada alvo commitado; restaura sempre o original."""
 import subprocess
 import sys
 
-ALVO = "scripts/fluxo_revisao.py"
-TESTE = "tests.test_fluxo_revisao"
-MUT = [
+GRUPOS = [
+    ("scripts/fluxo_revisao.py", "tests.test_fluxo_revisao", [
     ('_data(due) <= hoje', '_data(due) < hoje'),
     ('    if vencidos:\n', '    if False:\n'),
     ('    if atual["pending_cadernos"]:\n', '    if True:\n'),
@@ -26,24 +26,55 @@ MUT = [
     ('if rotulo.startswith("formato"):', 'if rotulo.startswith(""):'),
     ('if not isinstance(itens, list) or len(itens) > 50:', 'if not isinstance(itens, list):'),
     ('len(fatos) > limites["fatos_max"]', 'False'),
+    ]),
+    ("scripts/delivery_gate.py", "tests.test_delivery_gate", [
+        ('fluxo["fase_calculada"].get("fase") != est["fase"]', 'False'),
+        ('if est["link"] != fluxo_revisao.LINK_DA_FASE[est["fase"]]:', 'if False:'),
+        ('        if "formato" in est:\n', '        if False:\n'),
+        ('elif est.get("formato") not in formatos or not set(formatos) <= set(lim["formatos_vistos"]):', 'elif False:'),
+        ('if est["topico"] not in validos:', 'if False:'),
+        ('    if not fatos_ok:\n', '    if False:\n'),
+        ('    elif not est["fatos"] and not est["hipotese"]:', '    elif False:'),
+        ('or _QUESTAO.search(est["interpretacao"]) or _DISPONIB.search(est["interpretacao"]):', ':'),
+        ('if fluxo_revisao._texto_livre(est["interpretacao"], lim["interpretacao_max"]) or', 'if False or'),
+        ('set(est) in (CAMPOS_REVISAO, CAMPOS_REVISAO | {"formato"})', 'True'),
+        ('    if not (lim and isinstance(fluxo, dict)', '    if False and not (lim and isinstance(fluxo, dict)'),
+        ('    elif tipo == "RECOMENDACAO_REVISAO":', '    elif False:'),
+        ('"RECOMENDACAO_REVISAO": "ORIENTACAO", ', ''),
+        ('est["fase"] in fluxo_revisao.FASES and isinstance(est["hipotese"], bool)', 'True'),
+    ]),
+    ("scripts/canal_engenharia.py", "tests.test_canal_engenharia", [
+        ('if formato.strip() != pedido["params"]["formato"]:', 'if False:'),
+        ('if sorted(rotulos) != ["formato", "titulo"]:', 'if False:'),
+        ('    if not titulo.strip():', '    if False:'),
+        ('if pedido["operacao"] == "notebook_studio_gerar" and resposta["estado"] == "RESPONDIDO":', 'if False:'),
+        ('else re.compile(r"(?!)")', 'else re.compile(r".*")'),
+        ('"formato": _formatos_do_estudio(),', '"formato": TITULO,'),
+        ('"topico": _topicos(),', '"topico": TITULO,'),
+        ('"lacuna": _lacunas()}', '"lacuna": TITULO}'),
+        ('        return _lista_fechada([])\n\n\ndef _topicos', '        return re.compile(r".*")\n\n\ndef _topicos'),
+    ]),
 ]
-if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:
-    sys.exit("BLOQUEADO: o alvo tem alteração não commitada; commite antes de mutar")
-orig = open(ALVO, encoding="utf-8").read()
-vivos = []
-base = subprocess.run([sys.executable, "-m", "unittest", TESTE], capture_output=True, text=True, timeout=120)
-if base.returncode != 0:
-    sys.exit("BLOQUEADO: os testes não passam SEM mutação\n" + base.stderr[-400:])
-try:
-    for a, b in MUT:
-        assert orig.count(a) == 1, a
-        open(ALVO, "w", encoding="utf-8").write(orig.replace(a, b, 1))
-        r = subprocess.run([sys.executable, "-m", "unittest", TESTE], capture_output=True, text=True, timeout=120)
-        if r.returncode == 0:
-            vivos.append(a)
-finally:
-    open(ALVO, "w", encoding="utf-8").write(orig)
-print(f"{len(MUT)} mutantes, {len(MUT) - len(vivos)} mortos, {len(vivos)} vivos")
+total, vivos = 0, []
+for alvo, _, _ in GRUPOS:
+    if subprocess.run(["git", "diff", "--quiet", "--", alvo]).returncode != 0:
+        sys.exit(f"BLOQUEADO: {alvo} tem alteração não commitada; commite antes de mutar")
+for alvo, teste, muts in GRUPOS:
+    base = subprocess.run([sys.executable, "-m", "unittest", teste], capture_output=True, text=True, timeout=300)
+    if base.returncode != 0:
+        sys.exit(f"BLOQUEADO: os testes de {alvo} não passam SEM mutação\n" + base.stderr[-400:])
+    orig = open(alvo, encoding="utf-8").read()
+    try:
+        for a, b in muts:
+            assert orig.count(a) == 1, (alvo, a)
+            open(alvo, "w", encoding="utf-8").write(orig.replace(a, b, 1))
+            r = subprocess.run([sys.executable, "-m", "unittest", teste], capture_output=True, text=True, timeout=300)
+            total += 1
+            if r.returncode == 0:
+                vivos.append(f"{alvo}: {a}")
+    finally:
+        open(alvo, "w", encoding="utf-8").write(orig)
+print(f"{total} mutantes, {total - len(vivos)} mortos, {len(vivos)} vivos")
 for v in vivos:
     print("VIVO:", v)
 sys.exit(1 if vivos else 0)
