@@ -59,6 +59,25 @@ GRUPOS = [
         ('"lacuna": _lacunas()}', '"lacuna": TITULO}'),
         ('        return _lista_fechada([])\n\n\ndef _topicos', '        return re.compile(r".*")\n\n\ndef _topicos'),
     ]),
+    ("scripts/canal_hook.py", "tests.test_canal_hook", [
+        ('return pedido == refeito and ', 'return True and '),
+        ('    if hook_id is None:\n', '    if False:\n'),
+        ('if len(texto) > LIMITE_HOOK or (nome == "eng" and not texto.isascii()):', 'if False:'),
+        ('    if resposta["estado"] == "PARADO":\n        return True, None', '    if False:\n        return True, None'),
+        ('        if it["rotulo"] in relatado:', '        if False:'),
+        ('    if set(relatado) != set(esperado):', '    if False:'),
+        ('        if relatado[k] != v:', '        if False:'),
+        ('"TEXTO_DIVERGENTE" if k in ("caracteres", "inicio", "fim") else "CONTROLE_FALHOU"', '"TEXTO_DIVERGENTE"'),
+        ('        if frase not in t:', '        if False:'),
+        ('    if not validar_pedido(pedido, config, repo):\n        return False, "PEDIDO_INVALIDO"', '    if False:\n        return False, "PEDIDO_INVALIDO"'),
+        ('    if len(set(i for i in ids.values() if i)) != len([i for i in ids.values() if i]):', '    if False:'),
+    ]),
+    ("scripts/hook_via.py", "tests.test_canal_hook", [
+        ('if arq_texto.read_text(encoding="utf-8") != texto:', 'if False:'),
+        ('    if (base / "PARAR").exists():', '    if False:'),
+        ('if ops.esperar_resposta(id_) is None:', 'if False:'),
+        ('    if n > 8999:', '    if False:'),
+    ]),
 ]
 total, vivos = 0, []
 for alvo, _, _ in GRUPOS:
