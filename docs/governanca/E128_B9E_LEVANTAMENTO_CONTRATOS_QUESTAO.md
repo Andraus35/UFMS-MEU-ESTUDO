@@ -15,6 +15,6 @@
 
 **Achado herdado:** `fluxo_revisao.renderizar_mensagem` não aplica o marcador `enunciado:`.
 
-**Riscos a pesar por ele (não decididos):** termos de uso do TEC e direitos das provas; o repositório é público (questão nunca pode ir a ele); o Notebook pode gerar áudio e vídeo sobre texto de questão sem verificação por código; "reformulado" não é verificável por código (S10 Emenda C1).
+**Riscos a pesar por ele (não decididos):** condições do TEC para o uso do texto e direitos das provas; o repositório é público (questão nunca pode ir a ele); o Notebook pode gerar áudio e vídeo sobre texto de questão sem verificação por código; "reformulado" não é verificável por código (S10 Emenda C1).
 
-**Próximo passo:** pedir a aprovação expressa do arquivo 1 (`PRODUCT.md`), depois os demais, um por vez.
+**Andamento (05/12/2026):** arquivo 1 (`PRODUCT.md`) **aprovado por ele e emendado** (nova D-33; linha 49 e PR-005 ajustadas); o comportamento vigente segue vetado nos arquivos 2 a 8 até cada um ser aprovado e mudado. **Próximo:** pedir a aprovação expressa do arquivo 2 (S10), depois os demais, um por vez.

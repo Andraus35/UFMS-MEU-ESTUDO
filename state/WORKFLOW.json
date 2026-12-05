@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B9E-POLITICA-QUESTAO (frente B9E, DEC-FLX-7): micro tarefas uma por vez, cada arquivo de contrato so com aprovacao expressa dele no momento; primeiro o filtro de codigo e o renderizar_mensagem (enunciado:), sem tocar AGENTS.md, PRODUCT.md, agents/ nem .claude/ sem aprovacao",
+    "scope": "Lote QUESTAO-B9E (bloco B9E-POLITICA-QUESTAO, DEC-FLX-7): micro tarefas uma por vez; cada arquivo de contrato so com autorizacao expressa dele no momento (PRODUCT.md autorizado em 05/12/2026); sem tocar AGENTS.md; agents/ e .claude/ so com autorizacao expressa propria",
     "branch": "ccr-d4d7c432-uuwyac",
     "pr_number": 263,
     "base": "main",
@@ -113,7 +113,7 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #262 integrado em main no merge commit 014d2c9ba169c662a212e11510b5af4141f6ba93. Frente única ativa: RM-09 (Lote B9E-POLITICA-QUESTAO (frente B9E, DEC-FLX-7): micro tarefas uma por vez, cada arquivo de contrato so com aprovacao expressa dele no momento; primeiro o filtro de codigo e o renderizar_mensagem (enunciado:), sem tocar AGENTS.md, PRODUCT.md, agents/ nem .claude/ sem aprovacao), branch ccr-d4d7c432-uuwyac, PR #263. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #262 integrado em main no merge commit 014d2c9ba169c662a212e11510b5af4141f6ba93. Frente única ativa: RM-09 (Lote QUESTAO-B9E (bloco B9E-POLITICA-QUESTAO, DEC-FLX-7): micro tarefas uma por vez; cada arquivo de contrato so com autorizacao expressa dele no momento (PRODUCT.md autorizado em 05/12/2026); sem tocar AGENTS.md; agents/ e .claude/ so com autorizacao expressa propria), branch ccr-d4d7c432-uuwyac, PR #263. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
