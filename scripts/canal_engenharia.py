@@ -307,6 +307,12 @@ def conferir(entrada: Path, id_: str) -> dict:
         except ModuleNotFoundError:
             from scripts import canal_pergunta as _pergunta
         ok, cod = _pergunta.validar_resposta(resposta, pedido)
+    elif pedido.get("operacao") == "hook_atualizar":  # via HOOK (E131, aprovada por ele em 05/12/2026): a camada 2 confere que o relato bate com o texto esperado, gerado por código
+        try:
+            import canal_hook as _hook
+        except ModuleNotFoundError:
+            from scripts import canal_hook as _hook
+        ok, cod = _hook.validar_resposta(resposta, pedido)
     else:
         ok, cod = validar_resposta(resposta, pedido)
     r = {"id": id_, "veredito": "ACEITA" if ok else "RECUSADA", "codigo": cod, "pedido_sha256": sha_pedido(pedido)}

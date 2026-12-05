@@ -61,7 +61,7 @@ class R2PedeColagemTest(Base):
 
     def test_conversa_comum_e_mencao_ao_canal_passam(self):
         for ok in ("Abri a issue ASK eng-0018 e aguardo a resposta da Zapia no repositório.", "A Zapia respondeu pelo canal; conferi por código.", "", "Colei o arquivo no entrada.",
-                   "Cole a frase no terminal do Termux.", "O hook cola o texto no caderno da Zapia"):
+                   "O hook cola o texto no caderno da Zapia"):
             code, out = self.roda({"transcript_path": self.transcript(ok)})
             self.assertEqual((code, out), (0, ""), ok)
 
@@ -104,6 +104,63 @@ class R1ConferirTest(Base):
     def test_pedido_aguardando_nao_bloqueia(self):
         self.pedido_e_resposta(resposta=False)
         self.assertEqual(self.roda({"transcript_path": self.transcript("aguardo a Zapia")}), (0, ""))
+
+    def pedido_hook(self, id_="eng-0051", resposta=False):
+        import canal_hook
+        cfg = self.tmp / "hooks.json"
+        cfg.write_text(json.dumps({"hooks": {"eng": {"id": "9f622bbf"}, "n1x": {"id": "6894e510"}, "ordem": {"id": None}}}), encoding="utf-8")
+        p = canal_hook.montar_pedido(id_, "eng", "teste", cfg)
+        (self.e / ce.BASE / "pedidos" / f"{id_}.json").write_text(json.dumps(p), encoding="utf-8")
+        if resposta:
+            (self.e / ce.BASE / "respostas" / f"{id_}.json").write_text("{}", encoding="utf-8")
+        return p
+
+    def test_r3_pedido_de_hook_sem_resposta_bloqueia_e_os_outros_aguardando_nao(self):
+        self.pedido_e_resposta("eng-0050", resposta=False)  # notebook_listar aguardando: não bloqueia (comportamento anterior)
+        code, out = self.roda({"transcript_path": self.transcript("ok")})
+        self.assertEqual(out, "")
+        self.pedido_hook("eng-0051")
+        code, out = self.roda({"transcript_path": self.transcript("ok")})
+        d = json.loads(out)
+        self.assertEqual(d["decision"], "block")
+        self.assertIn("Via HOOK", d["reason"])
+        self.assertIn("eng-0051", d["reason"])
+        self.assertNotIn("eng-0050", d["reason"])
+
+    def test_r3_some_quando_ha_resposta_e_nao_forma_laco(self):
+        self.pedido_hook("eng-0051", resposta=True)  # respondido sem registro cai na R1, não na R3
+        code, out = self.roda({"transcript_path": self.transcript("ok")})
+        self.assertIn("SEM conferência", json.loads(out)["reason"])
+        self.pedido_hook("eng-0052")
+        code, out = self.roda({"transcript_path": self.transcript("ok"), "stop_hook_active": True})
+        self.assertEqual(out, "")
+
+    def test_r3_com_pedido_ilegivel_falha_aberta(self):
+        (self.e / ce.BASE / "pedidos" / "eng-0053.json").write_text("{nao e json", encoding="utf-8")
+        code, out = self.roda({"transcript_path": self.transcript("ok")})
+        self.assertEqual(out, "")
+
+    def test_r4_pedir_terminal_sem_a_linha_bloqueia_e_com_a_linha_passa(self):
+        for ruim in ("Rode no Termux: cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh status", "Execute isto no terminal do celular.", "No Termux, rode o script abaixo.", "bash scripts/termux_limpar_branches.sh --apagar"):
+            code, out = self.roda({"last_assistant_message": ruim})
+            d = json.loads(out)
+            self.assertEqual(d["decision"], "block", ruim)
+            self.assertIn("TERMINAL_NECESSARIO", d["reason"])
+        ok = "TERMINAL_NECESSARIO: preciso do seu token do gh para apagar refs fora do proxy\nRode no Termux: bash scripts/termux_limpar_branches.sh --apagar"
+        self.assertEqual(self.roda({"last_assistant_message": ok})[1], "")
+        for curto in ("TERMINAL_NECESSARIO: curto\nRode no Termux: x", "TERMINAL_NECESSARIO:\nRode no Termux: x"):
+            self.assertEqual(json.loads(self.roda({"last_assistant_message": curto})[1])["decision"], "block", curto)
+        self.assertEqual(json.loads(self.roda({"last_assistant_message": "Cole a frase no terminal do Termux."})[1])["decision"], "block")  # antes só a R2 olhava; agora é a R4
+        for livre in ("Conferi pelo canal; nada a rodar.", "O Termux do celular não aparece como computador conectado.", "Fiz tudo pelo repositório."):
+            self.assertEqual(self.roda({"last_assistant_message": livre})[1], "", livre)
+
+    def test_r4_e_pura_e_agents_md_registra_a_excecao(self):
+        self.assertTrue(h.pede_terminal("Rode no Termux: x"))
+        self.assertFalse(h.pede_terminal("TERMINAL_NECESSARIO: depende do token dele\nRode no Termux: x"))
+        self.assertFalse(h.pede_terminal(None))
+        agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+        for trecho in ("Terminal do proprietário é exceção", "TERMINAL_NECESSARIO: <motivo>", "regra R4", "não depende** do acesso do agente", "prova o formato da mensagem, não que a razão seja verdadeira"):
+            self.assertIn(trecho, agents, trecho)
 
     def test_r1_vem_antes_de_r2(self):
         self.pedido_e_resposta()
