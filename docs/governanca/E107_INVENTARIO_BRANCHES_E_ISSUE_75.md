@@ -108,3 +108,20 @@
 ## Limites
 - Contagens lidas em 05/12/2026; novas branches mudam o total. A conferência de conteúdo das `diverged` (equivalência de blobs com a `main`) **não** foi feita neste lote.
 - Apagar branch remota por esta API é ação irreversível e o proxy da sessão pode recusar escrita em refs; só com a lista aprovada por ele.
+
+## Adendo de 05/12/2026: conferência por conteúdo e plano de limpeza
+
+Pedido dele: explicar as branches e executar a melhor prática. Conferi por conteúdo (clone completo; para cada branch divergente, os arquivos que ela alterou contra o ponto de partida foram comparados com a `main`) e cruzei com os PRs (API).
+
+| Grupo | Quantas | Achado | Destino |
+|---|---|---|---|
+| PR mesclado e nenhum arquivo ausente na `main` (arquivos evoluíram depois, o normal) | 59 | trabalho já na `main`; a divergência é só histórico de squash ou merge | tag de arquivo e apagar |
+| `ccr-e2-emenda-s5-s4` (PR #117 mesclado) | 1 | 2 arquivos ausentes (um registro de leitura do TEC de 18/11/2026 e o teste dele), **removidos de propósito** no PR #149 (PLAT-LIB, decisão dele de tirar essas menções) | tag de arquivo e apagar; **não ressuscitar** |
+| `ccr-eb485ab2-i6bdf9` | 1 | contida na `main` | tag de arquivo e apagar |
+| `ccr-9699853e-b5gizp` (PR #94, **fechado sem merge**) | 1 | **único trabalho que nunca entrou na `main`**: base de conhecimento das plataformas (RAG), 5 arquivos ausentes | **manter**; só tag de arquivo; decisão dele |
+| `claude/ufms-meu-estudo-rm09-o778z5` (sem PR; merge de 02/12/2026) | 1 | arquivos presentes na `main` | manter por ora |
+| `archive/pre-saneamento-20261105/*` | 44 | cópia de segurança de propósito; 8 delas têm arquivos de propostas que **não** estão na `main` (saneamento de 05/11/2026) | manter |
+
+**Lista a apagar:** `docs/governanca/E107_LISTA_BRANCHES_A_APAGAR.txt` (61). **Script:** `scripts/termux_limpar_branches.sh` (simulação por padrão; `--apagar` cria antes a tag `arquivo/branches/<nome>` no mesmo commit e só então apaga; se a tag falhar, mantém a branch). **Roda com o token dele** (o proxy da sessão do agente recusa escrita em refs). Com a tag, **nada se perde** e a lista de branches fica limpa; as tags não poluem a lista de branches.
+
+**Limites:** a comparação é por arquivo (blob) e não prova equivalência semântica linha a linha; o PR #94 e as `archive/` com arquivos ausentes ficam preservados de propósito.

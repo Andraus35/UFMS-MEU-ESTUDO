@@ -8,7 +8,7 @@
 - **G6.3** (textos e contagens desatualizados acusados por teste de coerência, com contraprova): **PASS.** AUD-03 (E105) e `tests/test_textos_corrigidos_aud03.py`: SIM-04 e SIM-05 marcados como superados, E100 com a decisão do horário, RM-06 x E71 explicado, runner com 34 testes.
 
 ## AUD-04 (inventário, E107)
-Inventário feito: 108 branches além da `main`; **1** contida na `main` sem finalidade de arquivo (`ccr-eb485ab2-i6bdf9`), 29 `archive/pre-saneamento-*` contidas (cópia de segurança), 77 divergentes não conferidas por conteúdo. **A issue 75 foi fechada** a pedido dele (05/12/2026), com comentário. **A branch `ccr-eb485ab2-i6bdf9` NÃO foi apagada:** o proxy da sessão recusa a escrita em refs (HTTP 403); ele autorizou apagar só essa e o ato fica com ele (comando em `memory/PENDENCIAS_ABERTAS.md`).
+Inventário feito: 108 branches além da `main`; **1** contida na `main` sem finalidade de arquivo (`ccr-eb485ab2-i6bdf9`), 29 `archive/pre-saneamento-*` contidas (cópia de segurança), 77 divergentes não conferidas por conteúdo. **A issue 75 foi fechada** a pedido dele (05/12/2026), com comentário. **A branch `ccr-eb485ab2-i6bdf9` NÃO foi apagada:** o proxy da sessão recusa a escrita em refs (HTTP 403); ele autorizou apagar só essa e o ato fica com ele (script `scripts/termux_limpar_branches.sh`, E107 adendo).
 
 ## O que esta validação NÃO prova
 - Não prova leitura seletiva do START nem redução do START de engenharia além dos tetos (187 KB para cerca de 109 KB nos três documentos).
