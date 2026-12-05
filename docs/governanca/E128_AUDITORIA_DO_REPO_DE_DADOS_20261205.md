@@ -22,3 +22,17 @@
 
 ## Limites
 Auditoria de leitura de um clone raso; não prova que o token tenha escopo mínimo, nem que a Zapia só escreva por comando assinado; a ausência de proteção de branch é limite do plano, não defeito corrigível por esta sessão.
+
+## Adendo (05/12/2026, depois de "faça você mesmo tudo que precisa"): o que eu rodei e o que continua sendo ato ou decisão dele
+Com o acesso de leitura rodei, **só em leitura**, as verificações que o projeto já tem (`scripts/private_persistence_guard.py`) sobre os dados reais e li as configurações do repositório pela API:
+| Controle da S7-R3 e S7-R11 | Resultado em 05/12/2026 | Quem fecha |
+|---|---|---|
+| **P1** repositório privado | **OK** (`private: true`) | feito |
+| **P2** destino fixo = o repositório privado configurado (`check_destination`; também `promotion_runner.DADOS_REPO`) | **OK** | feito |
+| **P3** consentimento versionado, não revogado, no escopo (`check_consent`) | **OK** (v3 e v4, sem revogação) | feito |
+| **Forks desabilitados** (exigido pela S7-R11) | **FALHA: `allow_forking: true`** (`forks_count: 0`) | **ato dele** (comando abaixo); eu confirmo depois |
+| **Token** fine-grained só deste repositório, sem outras permissões | **não verificável por mim** (nunca o vejo) | **ato dele** (`verifica_token`, `CONFERE`) |
+| **Prova real com evento sintético, conferida por ele (W5)** | evento sintético de 18/11/2026 existe no repositório; **a conferência dele consta como relato da época** | já feito (relato); sem repetir |
+| P4 a P9 e OPEN-01, OPEN-02 | **não verificados nesta auditoria** (dependem da Zapia, do token e de simulação de revogação) | ele e a Zapia; eu só conferiria o que a Zapia gravar |
+| **Habilitar a escrita** (`personal_results_writes_enabled`) | **continua `false`** e `scripts/ci_gate_contract.py` **exige a flag falsa na CI**: ligá-la quebra a CI de propósito | **decisão dele, separada** (S7-R11); eu só **proponho** o PR de habilitação depois que as pré-condições estiverem provadas |
+**Ato dele para fechar os forks (Termux):** `cd ~/UFMS-MEU-ESTUDO && gh api -X PATCH repos/Andraus35/ufms-meu-estudo-dados -F allow_forking=false --jq '{allow_forking,private}'` (esperado: `allow_forking: false`, `private: true`). Eu **não** alterei nenhuma configuração do repositório dele (fora do que a sessão deve fazer). **Por que não fiz sozinho o resto:** habilitar escrita de dados pessoais, mesclar PR e aplicar emenda de contrato são decisões que a regra do projeto reserva a ele, uma de cada vez (AGENTS.md).
