@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B9C-FLUXO-STUDIO-CANAL FLX-C: aplicar, uma emenda por vez e cada uma com aprovação expressa dele no momento, a S10 (revisão só pelo Estúdio), as operações do Estúdio no canal (relatar, depois gerar) e o tipo RECOMENDACAO_REVISAO da S14-R5; teste real e mensagem com link no app só depois do hook só-app; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B9C-FLUXO-STUDIO-CANAL FLX-C (parte 2): emenda 3 (notebook_studio_gerar e tipo RECOMENDACAO_REVISAO), aprovada por ele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 258,
+    "pr_number": 259,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #257 integrado em main no merge commit a7c6f589e9a3ffa08826cbca071626f8cd41c703. Frente única ativa: RM-09 (Lote B9C-FLUXO-STUDIO-CANAL FLX-C: aplicar, uma emenda por vez e cada uma com aprovação expressa dele no momento, a S10 (revisão só pelo Estúdio), as operações do Estúdio no canal (relatar, depois gerar) e o tipo RECOMENDACAO_REVISAO da S14-R5; teste real e mensagem com link no app só depois do hook só-app; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #258. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #258 integrado em main no merge commit 1df97e9df068a379f32c44424b6c94ea2b467b3d. Frente única ativa: RM-09 (Lote B9C-FLUXO-STUDIO-CANAL FLX-C (parte 2): emenda 3 (notebook_studio_gerar e tipo RECOMENDACAO_REVISAO), aprovada por ele; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #259. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 257,
-    "merge_commit_sha": "a7c6f589e9a3ffa08826cbca071626f8cd41c703"
+    "pr_number": 258,
+    "merge_commit_sha": "1df97e9df068a379f32c44424b6c94ea2b467b3d"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
