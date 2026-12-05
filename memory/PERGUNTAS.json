@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-05T07:37:33Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #259) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "259",
-        "estado": "encerrado_recibo_pendente",
-        "proximo": "AUD-02"
-      },
-      "respostas": [
-        "Plano B: Aplicar",
-        "Guard fallback_written: Investigar (leitura)",
-        "Hook de perguntas: Auditar o hook",
-        "Hook ENG: Usar canal de Engenharia com a zapia"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T08:14:06Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #260) em 'encerrado_recibo_pendente'; próximo item da fila: AUD-02 — [ALTA ALTA] Tetos e arquivamento de PENDENCIAS_ABERTAS, ROADMAP e HANDOFF; reduzir o START de engenharia (SIM-05); numeros propostos por mim e aprovados por ele antes de gravar.",
       "chave": {
@@ -154,6 +138,20 @@
         "PR #94 (ccr-9699853e-b5gizp): manter e registrar como arquivo",
         "archive/pre-saneamento: manter por ora",
         "Merge #266: mesclar apos a CI do novo head 042aa63f"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-05T18:36:14Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #267) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "267",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "B1 primeiro item: PTE-07 causa das paradas",
+        "Atos dele no B1: roteiro com comandos prontos agora"
       ]
     }
   ]
