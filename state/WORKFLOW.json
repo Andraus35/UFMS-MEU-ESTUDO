@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote B1-PONTE-NOTIFICACAO (bloco B1-PONTE): notificacao N1X e mensagem diaria; micro tarefas uma por vez; mensagem ao app so pelo canal ja existente; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
+    "scope": "Lote B1-PONTE-AMOSTRA (bloco B1-PONTE): PTE-07 mais rodadas reais do chamador, uma por vez com intervalo de 300 s, contabilidade por codigo e por posicao; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 267,
+    "pr_number": 268,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #266 integrado em main no merge commit 5b76b02409455b034208456749767a71f8e3d0b6. Frente única ativa: RM-09 (Lote B1-PONTE-NOTIFICACAO (bloco B1-PONTE): notificacao N1X e mensagem diaria; micro tarefas uma por vez; mensagem ao app so pelo canal ja existente; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #267. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #267 integrado em main no merge commit 9bfcea32bcaf737f091e7fb6cd113bec78b950e3. Frente única ativa: RM-09 (Lote B1-PONTE-AMOSTRA (bloco B1-PONTE): PTE-07 mais rodadas reais do chamador, uma por vez com intervalo de 300 s, contabilidade por codigo e por posicao; sem tocar agents/, AGENTS.md, PRODUCT.md nem .claude/), branch ccr-d4d7c432-uuwyac, PR #268. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 266,
-    "merge_commit_sha": "5b76b02409455b034208456749767a71f8e3d0b6"
+    "pr_number": 267,
+    "merge_commit_sha": "9bfcea32bcaf737f091e7fb6cd113bec78b950e3"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},

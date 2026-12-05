@@ -18,3 +18,6 @@
 ## PTE-07: execução real de 05/12/2026 (autorrelato da Zapia, confiança B)
 - Rodada `n1t` (comando `contraprova`, `eng-9015`): **CONFERIDA**, veredito `PRONTO_PARA_O_TUTOR`, resposta em cerca de 2 minutos; registros no `entrada` (`N1X n1t`). Contabilidade após esta: **n = 14**; por prompt (falhas/n): contraprova 0/5, fonte 3/5, questão 2/4; por rodada isolada: sim 4/8, não 1/6; a posição e o prompt **já não aparecem confundidos** (`posicao_e_prompt_confundidos: false`), então a hipótese de ativação fria **é testável**, mas **ainda não provada nem refutada** (n pequeno). O G4 segue **não liberado**.
 - **Notificação desta rodada: não observada por mim.** Se você a viu no app, me diga e eu somo ao n da notificação (hoje n=1 só-app).
+
+## PTE-07: segunda execução real de 05/12/2026 (lote #268; autorrelato, confiança B)
+- Rodada `n1u` (comando `questao`, tentativa 2, `eng-9016`): **CONFERIDA**, `PRONTO_PARA_O_TUTOR`, resposta em cerca de 2,5 minutos. Contabilidade em seguida: **n = 15**; questão passa a **2/5** falhas (antes 2/4). A notificação da `n1t` foi vista por ele **só no app** (n=2 só-app). Ainda **não** prova nem refuta a ativação fria; o G4 segue não liberado.
