@@ -18,11 +18,23 @@ def req(n):
 
 
 class SpecS10Tests(unittest.TestCase):
-    def test_requisitos_r1_a_r13_cada_um_com_criterio(self):
+    def test_requisitos_r1_a_r14_cada_um_com_criterio(self):
         linhas = [l for l in REQUISITOS.splitlines() if re.match(r"\| S10-R\d+ \|", l)]
-        self.assertEqual([re.match(r"\| (S10-R\d+) ", l).group(1) for l in linhas], [f"S10-R{i}" for i in range(1, 14)])
+        self.assertEqual([re.match(r"\| (S10-R\d+) ", l).group(1) for l in linhas], [f"S10-R{i}" for i in range(1, 15)])
         for l in linhas:
             self.assertGreaterEqual(len([c for c in l.split("|") if c.strip()]), 3, l[:30])
+
+    def test_r14_questao_de_banca_vale_so_no_notebook_e_o_codigo_ainda_veta(self):
+        r = req(14)
+        for trecho in ("enunciado e alternativas literais", "prova de banca identificada", "só no notebook privado",
+                       "comentário do professor, mapas, comentários de alunos e vídeos do tec", "nunca vai ao repositório público",
+                       "não muda o código", "continuam recusando", "o comportamento vigente é o vetado", "não são verificáveis por código"):
+            self.assertIn(trecho, r, trecho)
+        # contraprova: o código vigente ainda recusa enunciado literal (a emenda não o liberou)
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        import agent_commands
+        self.assertTrue(agent_commands.texto_de_questao("Enunciado: Assinale a alternativa correta sobre o ato administrativo. (A) discricionário (B) vinculado (C) nulo (D) anulável"))
 
     def test_pesquisa_com_links_confianca_e_lacunas_honestas(self):
         self.assertGreaterEqual(len(re.findall(r"https?://", PESQUISA)), 5)
