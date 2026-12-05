@@ -4,8 +4,8 @@
 ## Checkpoint vigente
 
 - Repositório: Andraus35/UFMS-MEU-ESTUDO.
-- Último merge comprovado: PR #264; SHA ee5336300fe36993e25e4bad8f0a0cfecca0b6d1
-- Frente ativa: **RM-09 / PR #265**; branch `ccr-d4d7c432-uuwyac`; base main; fase review.
+- Último merge comprovado: PR #265; SHA b6b71e6241bf8c37619729dbcfbcc364c6a64a25
+- Frente ativa: **RM-09 / PR #266**; branch `ccr-d4d7c432-uuwyac`; base main; fase review.
 - Fonte operacional única: `state/WORKFLOW.json`.
 - **Próxima tarefa: RM-08**; a entrega formal RM-08 continua bloqueada até os gates precedentes serem avaliados.
 - CURRENT permanece E0, zero eventos/resultados; PROGRESS intocado.
@@ -128,6 +128,10 @@ Mapa do que impede cada frente pedagógica e do que é autônomo: `docs/pedagogi
 **Auditoria RM-01 (05/11/2026; atualizada em 07/11/2026):** workflow agendado e contrato read-only verificados. Em 05/11 nenhum run `event=schedule` existia; em 07/11 foram observados dois (`42279755785` e `42397876811`, ambos `success`, `no_change_observed_on_single_page`), o que verifica o **agendamento**. SHA dos bytes remotos FAPEC/UFMS permanece ausente, equivalência `unverified`, cobertura de uma página e `ALERTA-DOC-01` aberto. Ver `docs/governanca/RM01_AUDITORIA_FONTES_MONITORAMENTO_20261105.md`. RM-01 continua `implementado_nao_homologado` até evidência documental remota verificável.
 
 **Dependências:** RM-00 e RM-01 podem avançar em paralelo; RM-02 → RM-03 → RM-04 → RM-05, com RM-06 testando cada incremento; RM-07 requer avaliação independente própria; RM-08/09 e RM-10 dependem de gates técnicos, segurança e autorização.
+
+**Nota de contagens (05/12/2026, AUD-03):** os 102 IDs são os critérios GP-0 a GP-5 (`docs/pedagogia/RASTREABILIDADE_GATES_v1.8.md`); os cenários ponta a ponta do E71 são 27: 0 PASS, 24 PARTIAL, 3 sem teste; são contagens diferentes, não divergência; corrigido em 05/12/2026.
+
+**SIM-04 e SIM-05, texto superado (05/12/2026, AUD-03):** as linhas da fila SIM são histórico de 05/11/2026 e não mudaram. **Superado (05/12/2026, AUD-03)** em SIM-04: a regra vigente é uma tarefa, uma branch, um PR draft (`scripts/single_flow_gate.py`) e a frente única em `state/WORKFLOW.json`. **Superado (05/12/2026, AUD-03)** em SIM-05: o START de estudo lê 4 arquivos e o de engenharia 6 (AGENTS, ROADMAP, PRODUCT, HANDOFF, CURRENT e WORKFLOW), com tetos de tamanho em `tests/test_tetos_documentos.py` (E104).
 
 ## Critérios de promoção
 

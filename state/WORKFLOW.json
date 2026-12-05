@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote FORKS-S7-R11 (frente privacidade do repo de dados, decisao dele de 05/12/2026 opcao b): emendar a S7-R11 com a excecao exata (conta pessoal, sem colaboradores, forks nao configuraveis); micro tarefas uma por vez; S7 so com autorizacao expressa dele no momento; sem tocar AGENTS.md; agents/ e .claude/ so com autorizacao expressa propria",
+    "scope": "Lote B6-HIGIENE (bloco B6-HIGIENE-BOOTSTRAP): AUD-03 corrige textos e contagens velhos e trava por teste; AUD-04 so inventario das branches remotas e da issue 75, apagar so as seguras com a lista confirmada por ele; micro tarefas uma por vez; sem tocar AGENTS.md, PRODUCT.md, agents/ nem .claude/ sem autorizacao expressa propria",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 265,
+    "pr_number": 266,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #264 integrado em main no merge commit ee5336300fe36993e25e4bad8f0a0cfecca0b6d1. Frente única ativa: RM-09 (Lote FORKS-S7-R11 (frente privacidade do repo de dados, decisao dele de 05/12/2026 opcao b): emendar a S7-R11 com a excecao exata (conta pessoal, sem colaboradores, forks nao configuraveis); micro tarefas uma por vez; S7 so com autorizacao expressa dele no momento; sem tocar AGENTS.md; agents/ e .claude/ so com autorizacao expressa propria), branch ccr-d4d7c432-uuwyac, PR #265. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #265 integrado em main no merge commit b6b71e6241bf8c37619729dbcfbcc364c6a64a25. Frente única ativa: RM-09 (Lote B6-HIGIENE (bloco B6-HIGIENE-BOOTSTRAP): AUD-03 corrige textos e contagens velhos e trava por teste; AUD-04 so inventario das branches remotas e da issue 75, apagar so as seguras com a lista confirmada por ele; micro tarefas uma por vez; sem tocar AGENTS.md, PRODUCT.md, agents/ nem .claude/ sem autorizacao expressa propria), branch ccr-d4d7c432-uuwyac, PR #266. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 264,
-    "merge_commit_sha": "ee5336300fe36993e25e4bad8f0a0cfecca0b6d1"
+    "pr_number": 265,
+    "merge_commit_sha": "b6b71e6241bf8c37619729dbcfbcc364c6a64a25"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},

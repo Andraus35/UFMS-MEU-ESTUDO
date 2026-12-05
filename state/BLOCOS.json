@@ -563,7 +563,7 @@
         "importancia": "ALTA",
         "depende_de_blocos": [],
         "justificativa": "o WORKFLOW esta a cerca de 900 bytes do limite do START: o proximo item novo quebra o teste e a abertura de qualquer lote; PENDENCIAS (39 KB), ROADMAP (57 KB) e HANDOFF (51 KB) crescem sem teto",
-        "acao_agora": "AUD-02 entregue em 05/12/2026 (E104: tetos e arquivamento); livre: AUD-03 e o proximo item da fila"
+        "acao_agora": "AUD-02 (E104) e AUD-03 (E105) entregues em 05/12/2026; livre: AUD-04 e o proximo item da fila"
       },
       "planejados": [],
       "ordem": 9
