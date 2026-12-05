@@ -12,9 +12,9 @@
 - **Não determinístico (limites):** a resposta é **autorrelato da Zapia (B)**: a conferência prova que o relato bate, não a configuração interna; só a execução seguinte do hook prova o efeito. Quem escreve no `entrada` pode trocar o arquivo de texto entre o envio e a leitura dela (hash é integridade, não autenticidade; o código reconfere depois). Eu não consigo **obrigar** o Claude a usar a via em qualquer cliente: neste projeto isso é feito pelo hook `Stop` do canal (`.claude/hooks/canal_obrigatorio.py`), que **ainda não foi estendido** (`.claude/` exige autorização expressa dele).
 - **Risco novo e aceito por ele:** o conteúdo do repositório passa a poder reescrever hooks com credenciais; por isso a lista é fechada, o texto sai só do código, não há criação nem remoção e o hook `HOOK` não se atualiza.
 
-## O que falta (cada item com aprovação expressa dele)
-1. **`scripts/canal_engenharia.py`:** `conferir` ainda não despacha `hook_atualizar` para `canal_hook.conferir_hook` (hoje `--conferir` rodaria só a camada 1); mudança pequena em arquivo da lista fechada.
-2. **`agents/ZAPIA.md`:** regra nova (a Zapia só atualiza hook por esta via, lista fechada, nunca cria, apaga nem altera o `HOOK`).
-3. **`docs/governanca/E49_CANAL_ENGENHARIA_ZAPIA.md`:** registrar a via.
-4. **`.claude/hooks/canal_obrigatorio.py`:** exigir resposta conferida para pedido `HOOK` pendente (a parte que torna o uso obrigatório neste projeto).
-5. **Colagem única dele** para criar o hook `HOOK` (3 partes) e, depois, a do `ORDEM`; só então a primeira atualização real (por exemplo o texto do N1X) e uma rodada de verificação do efeito.
+## Aprovações dele e aplicação (05/12/2026)
+Aprovados por ele, um por um, e **aplicados neste lote com teste e contraprova**: (1) `scripts/canal_engenharia.py`: só o ramo em `conferir` que despacha `hook_atualizar` para `canal_hook` (a lista `OPERACOES` **não** cresce); (2) `agents/ZAPIA.md`: regra 11; (3) `docs/governanca/E49_CANAL_ENGENHARIA_ZAPIA.md`: adendo, sem tocar o texto do hook ENG; (4) `.claude/hooks/canal_obrigatorio.py`: regra **R3** (pedido `hook_atualizar` sem resposta bloqueia o fim do turno; os demais pedidos aguardando continuam sem bloquear; falha aberta com pedido ilegível; sem laço com `stop_hook_active`). `.claude/settings.json` e os textos dos hooks N1X e ENG **não** foram alterados.
+
+## O que falta
+1. **Colagem única dele** para criar o hook `HOOK` (3 partes): `cd ~/UFMS-MEU-ESTUDO && bash scripts/termux_atos_b1.sh hook-via-criar`; depois a do `ORDEM` (`hook-recorrente`), cujo id entra em `config/hooks_zapia.json`.
+2. **Primeira atualização real** (por exemplo reaplicar o texto do N1X com `python scripts/hook_via.py --entrada <clone> --hook n1x --efetivar`) e **uma rodada de verificação do efeito**; até lá a via está **construída e testada com Zapia simulada, não provada com a Zapia real**.

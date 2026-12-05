@@ -105,6 +105,41 @@ class R1ConferirTest(Base):
         self.pedido_e_resposta(resposta=False)
         self.assertEqual(self.roda({"transcript_path": self.transcript("aguardo a Zapia")}), (0, ""))
 
+    def pedido_hook(self, id_="eng-0051", resposta=False):
+        import canal_hook
+        cfg = self.tmp / "hooks.json"
+        cfg.write_text(json.dumps({"hooks": {"eng": {"id": "9f622bbf"}, "n1x": {"id": "6894e510"}, "ordem": {"id": None}}}), encoding="utf-8")
+        p = canal_hook.montar_pedido(id_, "eng", "teste", cfg)
+        (self.e / ce.BASE / "pedidos" / f"{id_}.json").write_text(json.dumps(p), encoding="utf-8")
+        if resposta:
+            (self.e / ce.BASE / "respostas" / f"{id_}.json").write_text("{}", encoding="utf-8")
+        return p
+
+    def test_r3_pedido_de_hook_sem_resposta_bloqueia_e_os_outros_aguardando_nao(self):
+        self.pedido_e_resposta("eng-0050", resposta=False)  # notebook_listar aguardando: não bloqueia (comportamento anterior)
+        code, out = self.roda({"transcript_path": self.transcript("ok")})
+        self.assertEqual(out, "")
+        self.pedido_hook("eng-0051")
+        code, out = self.roda({"transcript_path": self.transcript("ok")})
+        d = json.loads(out)
+        self.assertEqual(d["decision"], "block")
+        self.assertIn("Via HOOK", d["reason"])
+        self.assertIn("eng-0051", d["reason"])
+        self.assertNotIn("eng-0050", d["reason"])
+
+    def test_r3_some_quando_ha_resposta_e_nao_forma_laco(self):
+        self.pedido_hook("eng-0051", resposta=True)  # respondido sem registro cai na R1, não na R3
+        code, out = self.roda({"transcript_path": self.transcript("ok")})
+        self.assertIn("SEM conferência", json.loads(out)["reason"])
+        self.pedido_hook("eng-0052")
+        code, out = self.roda({"transcript_path": self.transcript("ok"), "stop_hook_active": True})
+        self.assertEqual(out, "")
+
+    def test_r3_com_pedido_ilegivel_falha_aberta(self):
+        (self.e / ce.BASE / "pedidos" / "eng-0053.json").write_text("{nao e json", encoding="utf-8")
+        code, out = self.roda({"transcript_path": self.transcript("ok")})
+        self.assertEqual(out, "")
+
     def test_r1_vem_antes_de_r2(self):
         self.pedido_e_resposta()
         _, out = self.roda({"transcript_path": self.transcript("Cole na Zapia isto.")})

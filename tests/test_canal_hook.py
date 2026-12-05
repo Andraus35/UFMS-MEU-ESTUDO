@@ -177,11 +177,42 @@ class RespostaTests(Base):
         reg = h.conferir_hook(entrada, "eng-0027", self.cfg)
         self.assertEqual((reg["veredito"], reg["estado_da_resposta"], reg["codigo_parada"]), ("ACEITA", "PARADO", "NAO_ATUALIZA"))
 
+    def test_conferir_do_canal_despacha_para_a_camada_2(self):
+        entrada = Path(self.tmp.name) / "entrada2"
+        for sub in ("pedidos", "respostas"):
+            (entrada / ce.BASE / sub).mkdir(parents=True)
+        (entrada / ce.BASE / "pedidos" / "eng-0027.json").write_text(json.dumps(self.p), encoding="utf-8")
+        import unittest.mock as um
+        with um.patch.object(h, "CONFIG", self.cfg), um.patch.object(h.validar_resposta, "__defaults__", (self.cfg, h.REPO_ENTRADA)):
+            for modo, esperado in (("ok", "ACEITA"), ("caracteres", "RECUSADA")):
+                r = self.resposta_perfeita(self.p) if modo == "ok" else self.resposta_perfeita(self.p, caracteres="1")
+                (entrada / ce.BASE / "respostas" / "eng-0027.json").write_text(json.dumps(r), encoding="utf-8")
+                reg = ce.conferir(entrada, "eng-0027")
+                self.assertEqual(reg["veredito"], esperado, modo)
+                if modo != "ok":
+                    self.assertEqual(reg["codigo"], "TEXTO_DIVERGENTE")  # só a camada 2 pega isto: a camada 1 aceitaria
+
     def test_pedido_invalido_nao_valida_resposta(self):
         q = copy.deepcopy(self.p)
         q["params"]["hook_id"] = "deadbeef"
         q["pedido_sha256"] = ce.sha_pedido(q)
         self.assertEqual(h.validar_resposta(self.resposta_perfeita(self.p), q, self.cfg), (False, "PEDIDO_INVALIDO"))
+
+
+class ContratosTests(unittest.TestCase):
+    def test_zapia_md_e_e49_registram_a_via_com_os_limites(self):
+        z = (ROOT / "agents" / "ZAPIA.md").read_text(encoding="utf-8").split("\n11. ", 1)[1].split("\n\n## ", 1)[0]
+        for trecho in ("hook_atualizar", "lista fechada (ENG, N1X e ORDEM)", "**Nunca** cria hook", "**nunca** apaga", "**nunca** altera o hook HOOK", "NAO_ATUALIZA", "autorrelato (B)"):
+            self.assertIn(trecho, z, trecho)
+        e49 = (ROOT / "docs/governanca/E49_CANAL_ENGENHARIA_ZAPIA.md").read_text(encoding="utf-8").split("## Adendo de 05/12/2026: via HOOK (E131)", 1)[1]
+        for trecho in ("fora** da lista", "config/hooks_zapia.json", "nunca** cria, apaga nem altera o próprio HOOK", "Risco aceito por ele", "autorrelato", "R3"):
+            self.assertIn(trecho.replace("**", ""), e49.replace("**", ""), trecho)
+        self.assertNotIn("hook_atualizar", ce.OPERACOES)  # a via tem módulo e hook próprios: a lista fechada do ENG não cresce
+
+    def test_hooks_n1x_e_eng_continuam_proibindo_alterar_hook(self):
+        import canal_n1x
+        self.assertIn("Do not create, change or delete any hook", canal_n1x.hook_n1x(ce.REPO_ENTRADA))
+        self.assertIn("never delete", ce.hook_engenharia(ce.REPO_ENTRADA))
 
 
 class FalsasOps(Operacoes):
