@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote HOOK-VIA-REAL (mesma frente do canal de engenharia, 2a etapa): registrar o id do hook ORDEM (172c37ae, criado por ele na Zapia), provar a via HOOK com a Zapia real (primeira atualizacao real, ex. N1X, e verificacao do efeito pelo canal) e registrar o auditor externo indicado por ele (ChatGPT, PEND-05); micro tarefas uma por vez; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
+    "scope": "Lote HOOK-CATALOGO (mesma frente do canal de engenharia, 3a etapa): catalogo fechado de operacoes da Zapia na main do repositorio publico (config/zapia_catalogo), hook fino que le o procedimento do catalogo e os parametros do pedido; validador por codigo e CI; prova com a Zapia real num hook de teste; micro tarefas uma por vez; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 273,
+    "pr_number": 274,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #272 integrado em main no merge commit 1719d07430a1015a77da8b4d83bf20a8a92f006f. Frente única ativa: RM-09 (Lote HOOK-VIA-REAL (mesma frente do canal de engenharia, 2a etapa): registrar o id do hook ORDEM (172c37ae, criado por ele na Zapia), provar a via HOOK com a Zapia real (primeira atualizacao real, ex. N1X, e verificacao do efeito pelo canal) e registrar o auditor externo indicado por ele (ChatGPT, PEND-05); micro tarefas uma por vez; nenhum arquivo de contrato sem aprovacao expressa), branch ccr-d4d7c432-uuwyac, PR #273. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #273 integrado em main no merge commit e382ef39421f9cb8e97f9b92b9ffc6515d185f9e. Frente única ativa: RM-09 (Lote HOOK-GATILHO (mesma frente do canal de engenharia, 3a etapa): descobrir se algum gatilho da Zapia (rotina, lembrete ou outro) tem a ferramenta de atualizar hook, ja que o hook de Gmail nao tem (E131); recriar o hook ORDEM na conta souza.merchan e registrar o id; micro tarefas uma por vez; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele), branch ccr-d4d7c432-uuwyac, PR #274. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 272,
-    "merge_commit_sha": "1719d07430a1015a77da8b4d83bf20a8a92f006f"
+    "pr_number": 273,
+    "merge_commit_sha": "e382ef39421f9cb8e97f9b92b9ffc6515d185f9e"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
