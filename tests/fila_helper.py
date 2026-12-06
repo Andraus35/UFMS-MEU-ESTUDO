@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-PROXIMO_ESPERADO = None  # (05/12/2026, lote B6-HIGIENE: AUD-04 entregue (E107); nenhum item livre, o que resta espera ato dele) antes: "AUD-04" (AUD-03 entregue, E105)
-PENDENTES_ESPERADOS = ["PJ", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-12", "PEND-01", "PEND-05", "PEND-07", "PEND-08", "PEND-09"]
+PROXIMO_ESPERADO = "PIL-07"  # (06/12/2026, lote PILOTO-ORDEM: PIL-00 entregue; o treino adversarial do Coach e o unico livre, sem ato dele) antes: None  # (05/12/2026, lote B6-HIGIENE: AUD-04 entregue (E107); nenhum item livre, o que resta espera ato dele) antes: "AUD-04" (AUD-03 entregue, E105)
+PENDENTES_ESPERADOS = ["PJ", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PIL-02", "PIL-03", "PIL-04", "PIL-05", "PIL-06", "PIL-07", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-12", "PEND-01", "PEND-05", "PEND-07", "PEND-08", "PEND-09"]
 BLOQUEADOS_ESPERADOS = ["PJ", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-12", "PEND-01", "PEND-05", "PEND-08", "PEND-09"]
 
 
