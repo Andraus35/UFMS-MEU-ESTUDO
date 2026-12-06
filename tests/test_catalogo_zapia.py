@@ -77,7 +77,8 @@ class ProcedimentoTests(unittest.TestCase):
         self.assertIn("nome de operacao fora do padrao", cz.problemas("Bad_Name", proc(BOM, "Bad_Name"), {}))  # o padrao do nome vale por si, alem da lista do canal
         velho = proc(BOM)
         self.assertTrue(cz.problemas(OP, velho.replace("Report", "Say")))  # corpo mudou, etiqueta velha
-        self.assertTrue(cz.problemas(OP, proc(BOM).replace("\n", "\r\n")))
+        self.assertIn("caractere de controle", cz.problemas(OP, proc(BOM.replace("read the list", "read\r the list"))))
+        self.assertIn("caractere de controle", cz.problemas(OP, proc(BOM.replace("read the list", "read\x00 the list"))))
 
     def test_parametro_obrigatorio_do_contrato_precisa_ser_usado(self):
         ok = proc("Operation.\n1. Open params.url and read it.\n", "notebook_relatar_tela")
