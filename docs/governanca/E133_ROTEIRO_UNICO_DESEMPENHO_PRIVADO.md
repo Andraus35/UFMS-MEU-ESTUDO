@@ -20,13 +20,13 @@ Até a etapa B, nenhum resultado individual contínuo é gravado; o plano usa o 
 | 5 | Aprovar a janela | ele, no chat ou no PR | `Aprovo a janela do piloto: PR #<n>, head <sha completo>.` (o atalho "Mesclar" não vale) | a frase literal |
 | 6 | PR de janela: liga só `storage.private_flow_promotion_enabled`, limite de 24 h | sessão abre, ele mescla | `Aprovo o merge do PR #<n>, head <sha completo>.` | CI verde no head |
 | 7 | Reinstalar o fluxo no SHA da janela | ele | `bash scripts/termux/ufms.sh atualizar` e `bash scripts/termux/prepara_entrada.sh` (etapa 4, frase `ATUALIZAR`) | pré-voo `--modo pos_janela` verde |
-| 8 | Ciclo: entregar o resultado do passo 3 pela entrada manual; o fluxo promove UM evento | ele e a Zapia | roteiro do piloto (`scripts/termux/piloto.sh`, item RT, a criar na etapa A) | evento lido de volta no privado (id, SHA, hash); sem leitura de volta fica PENDENTE |
+| 8 | Ciclo: gravar `~/piloto/dados.json` (fora do repositório; formato no cabeçalho de `scripts/piloto_entrada.py`) e rodar o piloto dentro da janela | ele | `cd ~/UFMS-MEU-ESTUDO && bash scripts/termux/piloto.sh ~/piloto/dados.json` (digita `PILOTO`, cola o token `zapia token` em campo oculto; entrega a recomendação, espera o fluxo, entrega o resultado, confere por leitura de volta sem mostrar números) | evento lido de volta no privado (tipo, escritor, hash); sem leitura de volta fica PENDENTE; relato dele não é prova independente |
 | 9 | Fechar a janela | sessão abre o PR, ele mescla | dentro de 24 h ou ao ler o evento | PR de fechamento + reinstalar o fluxo + pré-voo `--modo repouso` verde |
 | 10 | Relatório do ciclo | sessão | `python scripts/piloto_relatorio.py` | oito etapas, cada uma PROVADA, RELATADA ou NÃO PROVADA |
 | 11 | Etapa B: PR de habilitação da `personal_results_writes_enabled` | sessão propõe, ele decide | S7-R11 e `ci_gate_contract.py` | decisão separada e expressa dele |
 
-## Prompt para a Zapia no passo 8
-Não se cola na Zapia (E80). O pedido segue pelo canal de engenharia, como o `eng-0035`, mas a entrega do resultado depende de operação própria do piloto, que o RT cria. Até lá, a Zapia **não** recebe resultado.
+## O passo 8 não usa prompt para a Zapia
+O `zapia token` faz o papel da Zapia, como na C5 (`prova_c5_promocao.sh`): entrega 2 entradas reais na fila, o fluxo valida e promove. Nenhuma colagem na Zapia (E80). O envelope fica `entregue_por: zapia`, mas a autoria real é dele: o relato dele não é prova independente (S6-R7: a origem Tutor não é provada).
 
 ## Limites e riscos
 - Prazo: a prova é em 17/01/2027. A etapa A pode caber; a etapa B talvez não. Por isso a grade 7/15/30 continua valendo.
