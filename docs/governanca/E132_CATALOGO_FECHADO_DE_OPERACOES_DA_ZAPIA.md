@@ -21,7 +21,7 @@
 
 ## Micro tarefas do lote (uma por vez, mesmo PR)
 1. Esta especificação (feito neste commit).
-2. `scripts/catalogo_zapia.py`: leitor, validador e gerador do hook fino; testes e contraprovas; mutantes. Sem tocar contrato.
+2. `scripts/catalogo_zapia.py`: leitor, validador e gerador do hook fino; testes e contraprovas; mutantes. Sem tocar contrato. **FEITO (06/12/2026):** `--check` (CI via `tests/test_catalogo_zapia.py`), `--hook` (texto fino de ~3.700 caracteres, ASCII, lista fixa `notebook_listar`), `--selar`; etiqueta na 1a linha do procedimento (`CATALOGO <operacao> <16 hex do resto>`) que a Zapia copia do arquivo que leu (o eco `conferir_eco` compara com o commit de `main`); 24 testes e 34 mutantes mortos (`scripts/mutar_catalogo_zapia.py`, manual). Procedimento `config/zapia_catalogo/notebook_listar.txt` ja existe, **sem nome de conta no arquivo publico** (a conta Google entra no texto do hook, por `ce.CONTA_GOOGLE_NOTEBOOK`). Termos proibidos valem ate em negacao (falha fechada): o procedimento so diz o que fazer. **Limite:** o eco e autorrelato (B); a lista fixa so cresce por colagem dele; `tem_teste` confere que o nome aparece entre aspas em `tests/test_catalogo_zapia.py` (prova fraca de existencia de teste).
 3. Migrar **uma** operação de baixo risco (`notebook_listar`) para o catálogo e provar com a Zapia real **num hook de teste novo**, criado por ele (colagem de criação), sem tocar o ENG nem o N1X.
 4. Só se a prova passar: pedir a ele a aprovação **por arquivo** (`agents/ZAPIA.md`, textos ENG e N1X, `canal_engenharia.py`) para migrar as demais; cada migração uma colagem.
 
