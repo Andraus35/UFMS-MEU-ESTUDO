@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-05T20:29:24Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #270) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "270",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Merge #269: Mesclar o PR #269 no head 0c4f5f87",
-        "Atos dele: rodou simulacao, limpeza (apagadas) e PP-01",
-        "Amostra G4: ativar o hook recorrente (colagem unica dele)",
-        "Proxima tarefa: mensagem diaria simulada"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T20:53:52Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #270) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -151,6 +135,19 @@
         "Merge #273: Mesclar agora (Recomendado)",
         "Proxima frente: Atualizar hook por outro gatilho",
         "DEC-FLX: Resolver depois do merge (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-06T04:31:58Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #274) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "274",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Catalogo fechado de operacoes: Aprovado, abrir o lote (HOOK-CATALOGO)"
       ]
     }
   ]

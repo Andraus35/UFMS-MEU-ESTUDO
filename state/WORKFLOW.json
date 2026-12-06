@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote HOOK-GATILHO (mesma frente do canal de engenharia, 3a etapa): descobrir se algum gatilho da Zapia (rotina, lembrete ou outro) tem a ferramenta de atualizar hook, ja que o hook de Gmail nao tem (E131); recriar o hook ORDEM na conta souza.merchan e registrar o id; micro tarefas uma por vez; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
+    "scope": "Lote HOOK-CATALOGO (mesma frente do canal de engenharia, 3a etapa): catalogo fechado de operacoes da Zapia na main do repositorio publico (config/zapia_catalogo), hook fino que le o procedimento do catalogo e os parametros do pedido; validador por codigo e CI; prova com a Zapia real num hook de teste; micro tarefas uma por vez; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
     "branch": "ccr-d4d7c432-uuwyac",
     "pr_number": 274,
     "base": "main",
