@@ -56,7 +56,7 @@ MUTANTES = [
     ('Label: {rotulo} .', 'Label: x .'),
     ('t = base[:i] + passo3 + base[j:]', 't = base'),
     ('t = t.replace("the label line copied in step 3", "the Label text of step 3 copied letter for letter")', 't = t'),
-    ('("Step 3: do ONLY this fixed procedure" if fixo else', '("CATALOGO_AUSENTE" if fixo else'),
+    ('= "Step 3: do ONLY this fixed procedure" if fixo else', '= "CATALOGO_AUSENTE" if fixo else'),
     ('texto = hook_fixo(fixo, repo, marcador) if fixo else', 'texto = hook_fixo(fixo, repo, marcador) if False else'),
 ]
 if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:
