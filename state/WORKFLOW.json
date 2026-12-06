@@ -3,7 +3,7 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote HOOK-VIA-REAL (mesma frente do canal de engenharia, 2a etapa): registrar o id do hook ORDEM (172c37ae, criado por ele na Zapia), provar a via HOOK com a Zapia real (primeira atualizacao real, ex. N1X, e verificacao do efeito pelo canal) e registrar o auditor externo indicado por ele (ChatGPT, PEND-05); micro tarefas uma por vez; nenhum arquivo de contrato sem aprovacao expressa",
+    "scope": "Lote HOOK-VIA-REAL (mesma frente do canal de engenharia, 2a etapa): registrar o id do hook ORDEM (172c37ae, criado por ele na Zapia), provar a via HOOK com a Zapia real (primeira atualizacao real, ex. N1X, e verificacao do efeito pelo canal) e registrar o auditor externo indicado por ele (ChatGPT, PEND-05); micro tarefas uma por vez; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
     "branch": "ccr-d4d7c432-uuwyac",
     "pr_number": 273,
     "base": "main",

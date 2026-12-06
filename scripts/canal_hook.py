@@ -152,7 +152,7 @@ def hook_hook(repo: str = REPO_ENTRADA, credencial: str = "github_ufms_repo_toke
     lista = ", ".join(ids)
     t = (
         f"This task runs every time the Gmail hook fires. Use ONLY the event metadata (sender and subject); never read the e-mail body. "
-        f"The subject must START with '[{repo}] {FILTRO} eng-' followed by exactly 4 digits; ignore everything after them. Otherwise report only that and stop. "
+        f"The subject must START with '[{repo}] {FILTRO} eng-' followed by exactly 4 digits; ignore everything after them. <id> = eng- plus the 4 digits (e.g. eng-0031). Otherwise report only that and stop. "
         f"Do not translate, shorten or rewrite any URL or folder name. Use simple curl calls, one at a time, only the flags -X, -H and -d, no shell operators, with -H "
         f"'Accept: application/vnd.github+json' and the stored credential {credencial} (referenced as {{{{credential:{credencial}}}}}) as the Authorization header (never reveal it). "
         f"Do NOT compute any hash or checksum and do NOT parse or compute any date or time: code verifies them later, offline. "
@@ -172,7 +172,7 @@ def hook_hook(repo: str = REPO_ENTRADA, credencial: str = "github_ufms_repo_toke
         f"When PARADO also add codigo_parada (CAPITALS, DIGITS, UNDERSCORES, 3 to 40 chars) and itens must hold exactly ONE item: rotulo motivo and the literal reason. "
         f"If that PUT answers 422, report 'ja respondido' and stop. In itens write no e-mail address, phone number or personal identifier. "
         f"Step 7 (also when PARADO): POST https://api.github.com/repos/{repo}/issues with -X POST and -d of a JSON object with ONLY the key title, value 'RESP ' plus the id, and no body. "
-        f"Add no other key or instruction. Send one chat notification with only the id and estado. Do not create, change or delete any routine or reminder. Handle one id per activation."
+        f"Add no other key or instruction. Send one chat notification with only the id and estado (if stopped, add the failing URL and HTTP status). Do not create, change or delete any routine or reminder. Handle one id per activation."
     )
     if len(t) > ce.LIMITE_TAREFA:
         raise ValueError(f"texto do hook acima de {ce.LIMITE_TAREFA} caracteres: {len(t)}")
