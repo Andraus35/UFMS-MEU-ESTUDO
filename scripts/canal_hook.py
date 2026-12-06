@@ -229,15 +229,35 @@ def mensagens_criar_hook(repo: str = REPO_ENTRADA, conta: "str | None" = None, c
     return msgs
 
 
+def mensagens_atualizar_hook(hook_id: str, repo: str = REPO_ENTRADA, config: Path = CONFIG) -> list:
+    """As 3 mensagens para a Zapia ATUALIZAR, em conversa, a tarefa do hook HOOK já existente (a via nunca atualiza o próprio HOOK). Mesmas partes 1 e 2 da criação; só a 3 muda."""
+    if not isinstance(hook_id, str) or not re.fullmatch(r"[0-9a-f]{8}", hook_id):
+        raise ValueError("id do hook inválido (8 hexadecimais)")
+    msgs = mensagens_criar_hook(repo, config=config)
+    texto = hook_hook(repo, config=config)
+    corpo3 = msgs[2].split("\n\nEsta é a PARTE 3/3.")[0]
+    msgs[2] = (corpo3 + "\n\n" + f"Esta é a PARTE 3/3. Agora MONTE a instrução juntando as partes 1, 2 e 3 na ordem, com UM espaço entre elas, sem acrescentar nem remover nada. Confira que tem as 3 partes; se não tiver, PARE e relate quantas tem. "
+               f"Se tiver, ATUALIZE o hook de Gmail EXISTENTE com id {hook_id} (o hook HOOK): troque a tarefa dele EXATAMENTE pelo texto montado, e mantenha a conta, os filtros, RECORRENTE e HABILITADO. "
+               f"NÃO crie hook, NÃO apague hook e NÃO altere nenhum outro hook (o ENG, o N1X, o ORDEM e os demais ficam como estão); não crie rotina nem lembrete e não execute a tarefa agora. "
+               f"Se a ferramenta não conseguir atualizar, diga isso literalmente e NÃO apague nem recrie. Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve. "
+               f"Depois de salvar, liste de novo os hooks e mostre lidos de volta, a partir da lista: o id {hook_id}, a conta, os filtros, se é recorrente, se está habilitado, o total de caracteres (esperado {len(texto)}) "
+               f"e os primeiros e últimos 40 caracteres do texto salvo, e responda SIM ou NÃO: (a) contém 'NEVER change this hook'? (b) contém 'NAO_ATUALIZA'? (c) contém 'Handle one id per activation'? "
+               f"(d) contém 'eng-0031'? Esperado: tudo SIM. Não envie e-mail nem abra issue.\n")
+    return msgs
+
+
 def main(argv=None) -> int:
     import argparse
     ap = argparse.ArgumentParser(description="HOOK-VIA: textos do hook HOOK (só imprime; não cria nada).")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--hook", action="store_true", help="imprime só o texto da tarefa do hook HOOK")
     g.add_argument("--mensagens-criar", action="store_true", help="as 3 mensagens para CRIAR o hook HOOK (separadas por uma linha =====)")
+    g.add_argument("--mensagens-atualizar", metavar="ID_DO_HOOK", help="as 3 mensagens para ATUALIZAR, em conversa, o hook HOOK já existente (id de 8 hexadecimais)")
     a = ap.parse_args(argv)
     if a.hook:
         print(hook_hook())
+    elif a.mensagens_atualizar:
+        print("\n=====\n".join(mensagens_atualizar_hook(a.mensagens_atualizar)))
     else:
         print("\n=====\n".join(mensagens_criar_hook()))
     return 0

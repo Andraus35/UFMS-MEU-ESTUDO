@@ -299,5 +299,31 @@ class CicloTests(Base):
             hook_via.proximo_id(self.entrada)
 
 
+class AtualizarOHookHookTests(Base):
+    """06/12/2026: a Zapia atualiza, EM CONVERSA, a tarefa do hook HOOK (a via nunca o atualiza); o texto define <id> por extenso (o hook leu `0031` em vez de `eng-0031`)."""
+
+    def test_texto_define_o_id_por_extenso_e_cabe(self):
+        t = h.hook_hook(config=self.cfg)
+        self.assertIn("<id> = eng- plus the 4 digits (e.g. eng-0031)", t)
+        self.assertIn("failing URL and HTTP status", t)
+        self.assertLessEqual(len(t), ce.LIMITE_TAREFA)
+
+    def test_atualizar_so_muda_a_parte_3_e_nao_manda_criar(self):
+        cri = h.mensagens_criar_hook(config=self.cfg)
+        atu = h.mensagens_atualizar_hook("f741328c", config=self.cfg)
+        self.assertEqual(len(atu), 3)
+        self.assertEqual(atu[0], cri[0])
+        self.assertEqual(atu[1], cri[1])
+        self.assertIn("f741328c", atu[2])
+        self.assertIn("ATUALIZE o hook de Gmail EXISTENTE", atu[2])
+        self.assertNotIn("CRIE UM hook", atu[2])
+        self.assertIn("NÃO crie hook, NÃO apague hook", atu[2])
+
+    def test_id_do_hook_invalido_e_recusado(self):
+        for ruim in ("", "F741328C", "f74132", "f741328c1", "../etc/x", None):
+            with self.assertRaises(ValueError, msg=repr(ruim)):
+                h.mensagens_atualizar_hook(ruim, config=self.cfg)
+
+
 if __name__ == "__main__":
     unittest.main()
