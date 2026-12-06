@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote TEC-LISTAR (frente: P11, leitura do TEC pela Zapia so leitura): operacao tec_listar_cadernos no catalogo fechado (config/zapia_catalogo), hook de teste TEC com tarefa fixa, prova com a Zapia real; micro tarefas uma por vez no mesmo PR; sem desempenho pessoal no repositorio; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
+    "scope": "Lote PILOTO-ROTEIRO (frente: gravar desempenho em armazenamento privado): E133 roteiro unico das etapas A (piloto) e B (flag de gravacao); micro tarefas uma por vez no mesmo PR; sem ligar flag nem abrir janela; sem dado pessoal no repositorio; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 276,
+    "pr_number": 277,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #275 integrado em main no merge commit a6d744dbea89be68744499c5c1aa232d2f63f29a. Frente única ativa: RM-09 (Lote TEC-LISTAR (frente: P11, leitura do TEC pela Zapia so leitura): operacao tec_listar_cadernos no catalogo fechado (config/zapia_catalogo), hook de teste TEC com tarefa fixa, prova com a Zapia real; micro tarefas uma por vez no mesmo PR; sem desempenho pessoal no repositorio; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele), branch ccr-d4d7c432-uuwyac, PR #276. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #276 integrado em main no merge commit deb8933e46be134aa14965a1d513e3ed4ad359bb. Frente única ativa: RM-09 (Lote PILOTO-ROTEIRO (frente: gravar desempenho em armazenamento privado): E133 roteiro unico das etapas A (piloto) e B (flag de gravacao); micro tarefas uma por vez no mesmo PR; sem ligar flag nem abrir janela; sem dado pessoal no repositorio; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele), branch ccr-d4d7c432-uuwyac, PR #277. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 275,
-    "merge_commit_sha": "a6d744dbea89be68744499c5c1aa232d2f63f29a"
+    "pr_number": 276,
+    "merge_commit_sha": "deb8933e46be134aa14965a1d513e3ed4ad359bb"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
