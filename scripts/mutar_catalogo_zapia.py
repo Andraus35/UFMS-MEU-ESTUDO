@@ -36,7 +36,7 @@ MUTANTES = [
     ('def corpo_da(texto: str) -> str:\n    return texto.split("\\n", 1)[1] if "\\n" in texto else ""', 'def corpo_da(texto: str) -> str:\n    return texto'),
     ('hashlib.sha256(corpo_da(texto).encode(\'utf-8\')).hexdigest()[:16]', 'hashlib.sha256(corpo_da(texto).encode(\'utf-8\')).hexdigest()[:15]'),
     ('r"\\b(delete\\w*|', 'r"\\b(deleteX\\w*|'),
-    ('|send\\w*|', '|sendX\\w*|'),
+    ('r"send\\w*|', 'r"sendX\\w*|'),
     ('|body|corpo|', '|bodyX|corpo|'),
     ('|passwords?|', '|passwordsX?|'),
     ('|hooks?|routines?|reminders?|', '|hooksX?|routines?|reminders?|'),
