@@ -24,7 +24,7 @@ MUTANTES = [
     ('    return t.is_file() and f\'"{nome}"\' in t.read_text(encoding="utf-8")', '    return True'),
     ('    if nome not in LISTA_FIXA:\n        raise ValueError("operacao fora da lista fixa")', '    if False:\n        raise ValueError("operacao fora da lista fixa")'),
     ('    if not m or m.group(1) != nome:\n        raise ValueError("arquivo sem etiqueta valida")', '    if not m:\n        raise ValueError("arquivo sem etiqueta valida")'),
-    ('    return eco.strip() in (esperado, f"CATALOGO {nome} {esperado}")', '    return True'),
+    ('    return eco in (esperado, f"CATALOGO {nome} {esperado}")', '    return True'),
     ('    if not isinstance(eco, str):\n        return False', '    if False:\n        return False'),
     ('    if not re.fullmatch(r"[A-Z0-9]{3,6}", marcador) or not lista or any(not NOME.fullmatch(n) for n in lista) or not REF.fullmatch(ref):', '    if False:'),
     ('    )\n    if len(t) > LIMITE_HOOK or not t.isascii():', '    )\n    if False:'),
