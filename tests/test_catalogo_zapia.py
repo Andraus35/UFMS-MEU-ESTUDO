@@ -73,7 +73,8 @@ class ProcedimentoTests(unittest.TestCase):
         self.assertTrue(cz.problemas("notebook_apagar", proc(BOM, "notebook_apagar")))  # fora de OPERACOES
         self.assertTrue(cz.problemas("Notebook", proc(BOM, "Notebook")))
         self.assertTrue(cz.problemas(OP, BOM))  # sem etiqueta
-        self.assertTrue(cz.problemas(OP, proc(BOM).replace(OP, "tec_listar_cadernos", 1)))  # etiqueta de outra operacao
+        self.assertIn("1a linha nao e a etiqueta da operacao", cz.problemas(OP, proc(BOM).replace(OP, "tec_listar_cadernos", 1)))  # etiqueta de outra operacao
+        self.assertIn("nome de operacao fora do padrao", cz.problemas("Bad_Name", proc(BOM, "Bad_Name"), {}))  # o padrao do nome vale por si, alem da lista do canal
         velho = proc(BOM)
         self.assertTrue(cz.problemas(OP, velho.replace("Report", "Say")))  # corpo mudou, etiqueta velha
         self.assertTrue(cz.problemas(OP, proc(BOM).replace("\n", "\r\n")))
@@ -142,6 +143,11 @@ class SeloEEcoTests(Base):
         with self.assertRaises(ValueError):
             cz.etiqueta_do_arquivo("tec_listar_cadernos", self.raiz)
 
+    def test_etiqueta_de_outra_operacao_no_arquivo_falha(self):
+        self.grava(proc(BOM).replace(OP, "tec_listar_cadernos", 1))
+        with self.assertRaises(ValueError):
+            cz.etiqueta_do_arquivo(OP, self.raiz)
+
     def test_arquivo_sem_etiqueta_falha(self):
         self.grava(BOM)
         with self.assertRaises(ValueError):
@@ -160,6 +166,8 @@ class HookFinoTests(unittest.TestCase):
         self.assertIn("https://raw.githubusercontent.com/Andraus35/UFMS-MEU-ESTUDO/main/config/zapia_catalogo/<operacao>.txt", t)
         self.assertIn("rotulo 'catalogo'", t)
         self.assertIn("OPERACAO_RECUSADA", t)
+        self.assertIn("Step 0: GET", t)
+        self.assertIn("origem is exactly orquestrador", t)
         self.assertIn("CATALOGO_AUSENTE", t)
         self.assertIn("CONTA_ERRADA", t)
 
