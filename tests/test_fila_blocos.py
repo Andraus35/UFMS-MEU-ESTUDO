@@ -86,9 +86,9 @@ class BlocosTest(unittest.TestCase):
         self.assertEqual(d["blocos"][4]["livres"], [])  # os 4 itens do bloco 4 estão entregues (E90, E74, E77, E76)
         self.assertEqual(fila_helper.id_do_proximo(fila), fila_helper.PROXIMO_ESPERADO)
 
-    def test_item_esperando_dependencia_nao_e_livre(self):  # RT depende do PJ, CM do RT: não são "livres" só por não terem bloqueio declarado
+    def test_item_esperando_dependencia_nao_e_livre(self):  # RT (entregue em 06/12/2026) saiu da lista; PP-08 e PP-09 esperam dependência: não são "livres" só por não terem bloqueio declarado
         b2 = next(b for b in next_task.compute(ROOT)["blocos"]["blocos"] if b["id"] == "B2-CICLO-REAL")
-        for esperando in ("RT", "CM"):
+        for esperando in ("PP-08", "PP-09"):
             self.assertIn(esperando, b2["esperando_dependencia"])
             self.assertNotIn(esperando, b2["livres"])
 
