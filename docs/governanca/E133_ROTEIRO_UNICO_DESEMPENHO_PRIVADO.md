@@ -1,0 +1,34 @@
+# E133 — Roteiro único para gravar desempenho em armazenamento privado (decisão dele de 06/12/2026)
+
+**Registro de engenharia, não contrato.** Junta, na ordem, os roteiros que já existem (`ROTEIRO_P9_RENOVAR_TOKENS_20261121.md`, `ROTEIRO_PJ_JANELA_PILOTO_20261121.md`, `E5_CONSENTIMENTO_V4_PROPOSTA_20261118.md`, `E128_AUDITORIA_DO_REPO_DE_DADOS_20261205.md`, S7 e S11). **Nada aqui liga flag, abre janela ou grava resultado.** Nenhum token, nome ou e-mail dele vai a este arquivo.
+
+## Duas etapas, não uma
+- **Etapa A, piloto (S11):** UM caderno real, UM evento, janela de até 24 h, só a flag do fluxo (`private_flow_promotion_enabled`); a `personal_results_writes_enabled` **fica `false`** (D-24). Prova que o ciclo funciona uma vez.
+- **Etapa B, gravação contínua:** PR próprio que liga `personal_results_writes_enabled` (S7-R11), com aprovação expressa e a CI ajustada de propósito. **Só depois** da etapa A verde e de P1 a P9 provados.
+Até a etapa B, nenhum resultado individual contínuo é gravado; o plano usa o que ele disser na conversa.
+
+## Já feito (E128, 05/12/2026; leitura)
+`ufms-meu-estudo-dados` é privado (P1), destino fixo (P2), consentimento v4 no escopo e sem revogação (P3), plano de 59 dias gravado, um evento sintético de 18/11. **Zero resultado individual.**
+
+## Passos (quem, onde, prova)
+| # | Passo | Quem | Como | Prova |
+|---|---|---|---|---|
+| 1 | Fechar forks do repo de dados | ele (`TERMINAL_NECESSARIO`: configuração de repositório privado fora do alcance da sessão) | `cd ~/UFMS-MEU-ESTUDO && gh api -X PATCH repos/Andraus35/ufms-meu-estudo-dados -F allow_forking=false --jq '{allow_forking,private}'` | saída `allow_forking: false`, `private: true`; a sessão confirma por leitura |
+| 2 | P9: dois tokens novos, 30 dias | ele | seguir `ROTEIRO_P9_RENOVAR_TOKENS_20261121.md` (passos 1 a 6); valor só em campo oculto ou formulário seguro | `verifica_token.sh` com `CONFERE`; frase `P9 feita: zapia_dados expira em <data> e zapia token expira em <data>.` |
+| 3 | Escolher UM caderno real e resolvê-lo no TEC, anotando total, acertos, erros, não respondidas, data e resultado por tópico | ele | no site do TEC | só relato; o resultado não vai ao chat público nem ao repositório público |
+| 4 | Pré-voo de abertura verde | ele coleta leituras, a sessão confere | `bash scripts/termux/coleta_preflight.sh` e `python scripts/piloto_preflight.py --modo abertura --leituras <arquivo.json>` | VERDE (código 0); vermelho para tudo |
+| 5 | Aprovar a janela | ele, no chat ou no PR | `Aprovo a janela do piloto: PR #<n>, head <sha completo>.` (o atalho "Mesclar" não vale) | a frase literal |
+| 6 | PR de janela: liga só `storage.private_flow_promotion_enabled`, limite de 24 h | sessão abre, ele mescla | `Aprovo o merge do PR #<n>, head <sha completo>.` | CI verde no head |
+| 7 | Reinstalar o fluxo no SHA da janela | ele | `bash scripts/termux/ufms.sh atualizar` e `bash scripts/termux/prepara_entrada.sh` (etapa 4, frase `ATUALIZAR`) | pré-voo `--modo pos_janela` verde |
+| 8 | Ciclo: entregar o resultado do passo 3 pela entrada manual; o fluxo promove UM evento | ele e a Zapia | roteiro do piloto (`scripts/termux/piloto.sh`, item RT, a criar na etapa A) | evento lido de volta no privado (id, SHA, hash); sem leitura de volta fica PENDENTE |
+| 9 | Fechar a janela | sessão abre o PR, ele mescla | dentro de 24 h ou ao ler o evento | PR de fechamento + reinstalar o fluxo + pré-voo `--modo repouso` verde |
+| 10 | Relatório do ciclo | sessão | `python scripts/piloto_relatorio.py` | oito etapas, cada uma PROVADA, RELATADA ou NÃO PROVADA |
+| 11 | Etapa B: PR de habilitação da `personal_results_writes_enabled` | sessão propõe, ele decide | S7-R11 e `ci_gate_contract.py` | decisão separada e expressa dele |
+
+## Prompt para a Zapia no passo 8
+Não se cola na Zapia (E80). O pedido segue pelo canal de engenharia, como o `eng-0035`, mas a entrega do resultado depende de operação própria do piloto, que o RT cria. Até lá, a Zapia **não** recebe resultado.
+
+## Limites e riscos
+- Prazo: a prova é em 17/01/2027. A etapa A pode caber; a etapa B talvez não. Por isso a grade 7/15/30 continua valendo.
+- Relato dele não é prova independente. A sessão não lê o repositório privado de dados nem os segredos.
+- Em vermelho (dado pessoal em repositório público, flag pública `true`, token exposto, janela acima de 24 h): fechar a janela do mesmo jeito, revogar o token e, se preciso, apagar o repositório privado (S7-R8).
