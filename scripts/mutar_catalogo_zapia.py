@@ -43,7 +43,7 @@ MUTANTES = [
     ('|hooks?|routines?|reminders?|', '|hooksX?|routines?|reminders?|'),
     ('NOVO e RECORRENTE (não de uso único)', 'NOVO'),
     ('Não altere nenhum outro hook (o ENG, o N1X, o HOOK', 'Pode alterar (o ENG, o N1X, o HOOK'),
-    ('não crie rotina nem lembrete e não execute', 'e não execute'),
+    ('estão), não crie rotina nem lembrete e não execute', 'estão), e não execute'),
     ('Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve.', ''),
     ('+ "\\n") if k == 3 else', '+ "\\n") if k == 4 else'),
     (' or not REF.fullmatch(ref):\n        raise', ':\n        raise'),
