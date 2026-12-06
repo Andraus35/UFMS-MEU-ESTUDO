@@ -265,7 +265,7 @@ class HookFixoTests(Base):
             cz.hook_fixo(OP, raiz=self.raiz)
 
     def test_hook_fixo_com_procedimento_grande_demais_falha_fechada(self):
-        self.grava(proc("Operation notebook_listar.\n" + "Read the screen. " * 90))
+        self.grava(proc("Operation notebook_listar.\n" + "Read the screen. " * 70))
         with self.assertRaises(ValueError):
             cz.hook_fixo(OP, raiz=self.raiz)
 
