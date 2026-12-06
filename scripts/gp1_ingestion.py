@@ -2,7 +2,7 @@
 
 This module does not persist events, authenticate platforms or authorize personal writes.
 """
-from datetime import datetime
+from datetime import datetime, timezone
 
 from evidence_projection import INDEPENDENCE, FAMILIARITY, DIVERSITY, CONFIDENCE, SOURCE_KIND
 
@@ -108,6 +108,24 @@ def normalize_external_report(report, answered_convention=None):
             "total": total,
         },
     }
+
+
+_ORDEM_TIPO = {"caderno_recomendado": 0, "attempt_recorded": 1, "attempt_corrected": 2}
+
+
+def ordem_cronologica(eventos):
+    """Ordem DETERMINÍSTICA para validar e reconstruir (S7-R7): DEPENDÊNCIA primeiro (recomendação, tentativa, correção, demais), depois data de registro
+    (`recorded_at`, senão `timestamp`) em UTC, depois `event_id`. O histórico lista por CAMINHO (data + hash), e na MESMA data uma tentativa pode vir antes da sua recomendação: validar nessa ordem reprovava
+    eventos válidos. Evento sem data legível vai ao fim, em ordem de `event_id`, e a validação o recusa como antes."""
+    def chave(e):
+        bruto = e.get("recorded_at") or e.get("timestamp") if isinstance(e, dict) else None
+        try:
+            quando = _date(bruto, "data").astimezone(timezone.utc).isoformat()
+        except (ValueError, TypeError):
+            quando = "9999"
+        tipo = e.get("type") if isinstance(e, dict) else None
+        return (_ORDEM_TIPO.get(tipo, 3), quando, str(e.get("event_id")) if isinstance(e, dict) else "")
+    return sorted(eventos, key=chave)
 
 
 def validate_attempt_events(events, topics, allow_private=False):

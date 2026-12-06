@@ -32,3 +32,9 @@ O `zapia token` faz o papel da Zapia, como na C5 (`prova_c5_promocao.sh`): entre
 - Prazo: a prova é em 17/01/2027. A etapa A pode caber; a etapa B talvez não. Por isso a grade 7/15/30 continua valendo.
 - Relato dele não é prova independente. A sessão não lê o repositório privado de dados nem os segredos.
 - Em vermelho (dado pessoal em repositório público, flag pública `true`, token exposto, janela acima de 24 h): fechar a janela do mesmo jeito, revogar o token e, se preciso, apagar o repositório privado (S7-R8).
+
+## Validação de ponta a ponta, offline e sintética (06/12/2026, lote PILOTO-ORDEM)
+`tests/test_e2e_desempenho_privado.py` liga as peças: números manuais -> `piloto_entrada.py` -> portão de promoção (repositório privado FALSO) -> `gerar_projecao` -> `check_projection` e `conferir_idade`, que é o que o Tutor e o Coach leem.
+**Falha real achada e corrigida:** o histórico é listado por CAMINHO (data + hash). Quando a tentativa vinha antes da recomendação no mesmo dia, o portão negava (`ESQUEMA_INVALIDO`) todo evento seguinte e a projeção falhava (`eventos reais inválidos`), apesar de os eventos serem válidos. Correção: `gp1_ingestion.ordem_cronologica` (dependência primeiro, depois data UTC, depois `event_id`), usada pelo portão e pelo gerador. Sem ela, o piloto real teria 50% de chance de falhar na leitura.
+**Prova:** 7 testes de ponta a ponta e 7 de ordem, 6 mutantes mortos; promoção idempotente na repetição; flag desligada não grava; consentimento revogado, sem o app Claude ou v3 bloqueia a leitura; evento marcado como teste não entra; projeção sem números nem ids; projeção velha recusada para prazo e só avisa para orientação.
+**NÃO prova:** o GitHub real, o fluxo real, a Zapia real nem uma sessão do Tutor ou do Coach lendo a projeção. Hoje nenhuma sessão tem acesso à projeção (S6-R9: a leitura é a C6, PR próprio com aprovação dele). Isso só se valida no piloto e na C6.

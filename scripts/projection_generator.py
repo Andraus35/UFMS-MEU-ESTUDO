@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 
 import core
 from evidence_projection import derive_evidence_level
+import gp1_ingestion
 from private_persistence_guard import PersistenceBlocked
 from session_read_guard import authorize_session_read, check_consent_v4, descartar_sinteticos
 
@@ -38,7 +39,7 @@ def _eventos(registros):
         if not isinstance(evento, dict):
             raise PersistenceBlocked("PROJ: registro real sem evento")
         eventos.append(evento)
-    return eventos
+    return gp1_ingestion.ordem_cronologica(eventos)  # mesma ordem do portão (S7-R7): data de registro, recomendação antes da tentativa
 
 
 def _data_utc(valor):

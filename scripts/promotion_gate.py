@@ -135,7 +135,7 @@ def check_schema(evento, existing_events, topics):
         raise Recusa("DENIED", "ID_AUSENTE", "esquema")
     contexto = [e for e in existing_events if isinstance(e, dict) and e.get("event_id") != event_id]
     try:
-        gp1_ingestion.validate_attempt_events(contexto + [evento], topics, allow_private=True)
+        gp1_ingestion.validate_attempt_events(gp1_ingestion.ordem_cronologica(contexto + [evento]), topics, allow_private=True)  # o histórico vem por caminho, não por data
     except (ValueError, KeyError, TypeError):
         raise Recusa("DENIED", "ESQUEMA_INVALIDO", "esquema") from None
     if derive_event_id(evento) != event_id:
