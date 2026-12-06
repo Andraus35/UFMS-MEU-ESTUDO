@@ -2,53 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-05T20:53:52Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #270) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "270",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "PR #270: adaptar o gerador do hook ao formato de colagem permitido antes do merge",
-        "Hook recorrente: ativar, ele cria as ordens uma por vez",
-        "n1e N1_NAO_PROVADO: registrar e deixar o G4 pela amostra nova",
-        "Mensagem diaria: simular pelo canal N1X e conferir por codigo"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-05T21:04:24Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #271) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "271",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Merge #270: Mesclar o PR #270 no head b85cc12d",
-        "Gatilho do hook recorrente: assunto proprio ORDEM",
-        "PP-06: eu preparo o material e um script de rotulagem",
-        "Atos antigos: P11 autorizo a leitura, P13 revisar DEC-FLX restantes, PEND-05 indicar auditor externo"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-05T21:42:00Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #271) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "271",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Via de alterar hook: desenho estreito aprovado (hook HOOK proprio; atualiza so ENG, N1X e ORDEM; sem criar nem apagar)",
-        "Arquivos de contrato da via: aprovar por arquivo no momento",
-        "Ordem: mesclar o #271 antes e abrir o lote do canal"
-      ]
-    },
-    {
       "registrado_em": "2026-12-05T21:49:48Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #272) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -148,6 +101,45 @@
       },
       "respostas": [
         "Catalogo fechado de operacoes: Aprovado, abrir o lote (HOOK-CATALOGO)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-06T18:50:31Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #275) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "275",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Entrega #275: segunda micro tarefa no mesmo PR"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-06T18:50:31Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #275) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "275",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "RM-08: manter bloqueado e seguir pela fila"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-06T18:50:31Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #275) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "275",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Cargo do plano: 523 (so argumento, nao gravar)"
       ]
     }
   ]
