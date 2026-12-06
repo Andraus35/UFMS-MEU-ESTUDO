@@ -45,6 +45,9 @@ MUTANTES = [
     ('não crie rotina nem lembrete e não execute', 'e não execute'),
     ('Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve.', ''),
     ('+ "\\n") if k == 3 else', '+ "\\n") if k == 4 else'),
+    (' or not REF.fullmatch(ref):', ':'),
+    ('REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$")', 'REF = re.compile(r".*")'),
+    ('REF_PADRAO = "main"', 'REF_PADRAO = "dev"'),
 ]
 if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:
     sys.exit(f"BLOQUEADO: {ALVO} tem alteracao nao commitada; commite antes de mutar")

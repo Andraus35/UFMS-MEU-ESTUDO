@@ -198,6 +198,17 @@ class HookFinoTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             cz.hook_fino(lista=tuple(g.replace("op_", "op_x").replace("0", "") for g in grande))
 
+    def test_ref_padrao_e_main_e_ref_de_teste_entra_na_url(self):
+        self.assertIn("/Andraus35/UFMS-MEU-ESTUDO/main/config/zapia_catalogo/", cz.hook_fino())
+        t = cz.hook_fino(marcador="CAT", ref="ccr-d4d7c432-uuwyac")
+        self.assertIn("/UFMS-MEU-ESTUDO/ccr-d4d7c432-uuwyac/config/zapia_catalogo/<operacao>.txt", t)
+        self.assertIn("/UFMS-MEU-ESTUDO/ccr-d4d7c432-uuwyac/", cz.mensagens_criar("CAT", ref="ccr-d4d7c432-uuwyac")[2].split("<<<FIM")[0] + cz.mensagens_criar("CAT", ref="ccr-d4d7c432-uuwyac")[0] + cz.mensagens_criar("CAT", ref="ccr-d4d7c432-uuwyac")[1])
+
+    def test_ref_invalida_e_recusada(self):
+        for ruim in ("", "../main", "a b", "main?x=1", "-x", "a/b", "x" * 80):
+            with self.assertRaises(ValueError, msg=ruim):
+                cz.hook_fino(ref=ruim)
+
     def test_marcador_entra_no_assunto(self):
         self.assertIn("] CAT eng-' then", cz.hook_fino(marcador="CAT"))
 
