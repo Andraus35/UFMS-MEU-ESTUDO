@@ -134,7 +134,8 @@ def conferir_eco(nome: str, eco, raiz: Path = ROOT) -> bool:
     if not isinstance(eco, str):
         return False
     esperado = etiqueta_do_arquivo(nome, raiz)
-    return eco.strip() in (esperado, f"CATALOGO {nome} {esperado}")
+    eco = eco.strip().rstrip(" .")  # o texto do hook escreve "Label: <linha> ." e a Zapia copiou o " ." (eng-0034); o que vale e a etiqueta
+    return eco in (esperado, f"CATALOGO {nome} {esperado}")
 
 
 def hook_fino(repo: str = ce.REPO_ENTRADA, marcador: str = "ENG", lista=LISTA_FIXA, credencial: str = "github_ufms_repo_token", ref: str = REF_PADRAO) -> str:

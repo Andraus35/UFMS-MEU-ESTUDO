@@ -133,6 +133,14 @@ class SeloEEcoTests(Base):
         for ruim in ("0" * 16, hexa[:-1] + ("0" if hexa[-1] != "0" else "1"), hexa[:15], "", None, 5, f"CATALOGO tec_listar_cadernos {hexa}"):
             self.assertFalse(cz.conferir_eco(OP, ruim, self.raiz), ruim)
 
+    def test_eco_com_sufixo_de_pontuacao_da_zapia_confere_mas_hex_errado_nao(self):  # eng-0034: "CATALOGO ... <hex> ."
+        self.grava(proc(BOM))
+        hexa = cz.etiqueta_do_arquivo(OP, self.raiz)
+        self.assertTrue(cz.conferir_eco(OP, f"CATALOGO {OP} {hexa} .", self.raiz))
+        self.assertTrue(cz.conferir_eco(OP, f"CATALOGO {OP} {hexa}.", self.raiz))
+        self.assertFalse(cz.conferir_eco(OP, f"CATALOGO {OP} {'0' * 16} .", self.raiz))
+        self.assertFalse(cz.conferir_eco(OP, f"CATALOGO {OP} {hexa} x", self.raiz))
+
     def test_eco_muda_quando_o_procedimento_muda(self):
         self.grava(proc(BOM))
         antes = cz.etiqueta_do_arquivo(OP, self.raiz)

@@ -63,6 +63,8 @@ MUTANTES = [
     ('    if atualizar is not None:', '    if False:'),
     ('NÃO crie hook, NÃO apague hook e NÃO altere nenhum outro hook', 'Pode criar hook'),
     ('ATUALIZE o hook de Gmail EXISTENTE com id {atualizar}', 'CRIE UM hook com id {atualizar}'),
+    ('eco = eco.strip().rstrip(" .")', 'eco = eco.strip()'),
+    ('    return eco in (esperado, f"CATALOGO {nome} {esperado}")', '    return eco.endswith(esperado[:8])'),
 ]
 if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:
     sys.exit(f"BLOQUEADO: {ALVO} tem alteracao nao commitada; commite antes de mutar")
