@@ -168,6 +168,30 @@ def hook_fino(repo: str = ce.REPO_ENTRADA, marcador: str = "ENG", lista=LISTA_FI
     return t
 
 
+def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | None" = None) -> list:
+    """As 3 mensagens para CRIAR, em conversa, um hook de Gmail NOVO com o texto fino (micro tarefa 3: hook de TESTE; a unica colagem permitida e a de criacao). Nao atualiza nenhum outro hook."""
+    import canal_hook
+    import canal_pergunta as cp
+    conta = conta or canal_hook._conta_padrao()
+    texto = hook_fino(repo, marcador)
+    partes = cp.dividir_em_3(texto)
+    cab = {
+        1: "Vou te enviar uma instrução em 3 mensagens (PARTE 1/3, 2/3 e 3/3). Nas partes 1 e 2: apenas GUARDE o texto entre os marcadores, sem editar, sem resumir e SEM executar nada. Responda só 'PARTE 1/3 recebida'.",
+        2: "PARTE 2/3: apenas GUARDE o texto entre os marcadores, sem editar e SEM alterar nada. Responda só 'PARTE 2/3 recebida'.",
+        3: (f"Esta é a PARTE 3/3. Agora MONTE a instrução juntando as partes 1, 2 e 3 na ordem, com UM espaço entre elas, sem acrescentar nem remover nada. Confira que tem as 3 partes; se não tiver, PARE e relate quantas tem. "
+            f"Se tiver, CRIE UM hook de Gmail NOVO e RECORRENTE (não de uso único) na conta {conta}, com senders = notifications@github.com e subject_contains = \"[{repo}] {marcador}\", e como tarefa EXATAMENTE o texto montado. "
+            f"Não altere nenhum outro hook (o ENG, o N1X, o HOOK, o ORDEM e os demais ficam como estão), não crie rotina nem lembrete e não execute a tarefa agora. Se a ferramenta só criar de uso único, diga isso literalmente e NÃO crie. "
+            f"Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve. Depois de salvar, mostre lidos de volta: o ID, a conta, os filtros, se é recorrente, se está habilitado, o total de caracteres "
+            f"(esperado {len(texto)}) e os primeiros e últimos 40 caracteres do texto salvo, e responda SIM ou NÃO: (a) contém 'CATALOGO_AUSENTE'? (b) contém 'OPERACAO_RECUSADA'? (c) contém 'Handle one id per activation'? "
+            f"Esperado: tudo SIM. Não envie e-mail nem abra issue."),
+    }
+    msgs = []
+    for k in (1, 2, 3):
+        corpo = f"<<<INÍCIO PARTE {k}/3>>>\n{partes[k - 1]}\n<<<FIM PARTE {k}/3>>>\n"
+        msgs.append((corpo + "\n" + cab[k] + "\n") if k == 3 else (cab[k] + "\n\n" + corpo))
+    return msgs
+
+
 def selar(nome: str, raiz: Path = ROOT) -> str:
     """Reescreve a 1a linha do arquivo com a etiqueta correta (ato do autor do PR; o `--check` recusa etiqueta velha)."""
     arq = Path(raiz) / PASTA / f"{nome}.txt"
@@ -182,6 +206,7 @@ def main(argv=None) -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--check", action="store_true", help="valida o catalogo inteiro (CI)")
     g.add_argument("--hook", action="store_true", help="imprime o texto do hook fino")
+    g.add_argument("--mensagens-criar", action="store_true", help="as 3 mensagens para CRIAR o hook de teste (separadas por uma linha =====)")
     g.add_argument("--selar", metavar="OPERACAO", help="reescreve a etiqueta (1a linha) do procedimento")
     ap.add_argument("--marcador", default="ENG")
     a = ap.parse_args(argv)
@@ -193,6 +218,9 @@ def main(argv=None) -> int:
         return 1 if erros else 0
     if a.hook:
         print(hook_fino(marcador=a.marcador))
+        return 0
+    if a.mensagens_criar:
+        print("\n=====\n".join(mensagens_criar(a.marcador)))
         return 0
     print(selar(a.selar))
     return 0

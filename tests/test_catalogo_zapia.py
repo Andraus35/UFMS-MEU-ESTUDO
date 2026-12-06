@@ -201,5 +201,27 @@ class HookFinoTests(unittest.TestCase):
         self.assertIn("] CAT eng-' then", cz.hook_fino(marcador="CAT"))
 
 
+class MensagensTests(unittest.TestCase):
+    def test_tres_mensagens_remontam_o_hook_fino_exato(self):
+        m = cz.mensagens_criar("CAT")
+        self.assertEqual(len(m), 3)
+        texto = cz.hook_fino(marcador="CAT")
+        partes = [x.split(f"<<<INÍCIO PARTE {k}/3>>>\n")[1].split(f"\n<<<FIM PARTE {k}/3>>>")[0] for k, x in enumerate(m, 1)]
+        self.assertEqual(" ".join(partes), texto)
+        self.assertIn(f"esperado {len(texto)}", m[2])
+        self.assertIn(f'subject_contains = "[{ce.REPO_ENTRADA}] CAT"', m[2])
+        for x in m:
+            self.assertLess(len(x), 3000)
+
+    def test_mensagem_final_proibe_mexer_nos_outros_hooks_e_exige_recorrente(self):
+        m3 = cz.mensagens_criar("CAT")[2]
+        for frase in ("NOVO e RECORRENTE", "Não altere nenhum outro hook", "não crie rotina nem lembrete", "NÃO salve", "CATALOGO_AUSENTE"):
+            self.assertIn(frase, m3)
+
+    def test_marcador_invalido_nao_gera_mensagens(self):
+        with self.assertRaises(ValueError):
+            cz.mensagens_criar("cat")
+
+
 if __name__ == "__main__":
     unittest.main()
