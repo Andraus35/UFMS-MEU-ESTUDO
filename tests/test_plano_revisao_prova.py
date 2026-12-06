@@ -76,6 +76,15 @@ class Plano(unittest.TestCase):
         self.assertEqual(a.stdout, b.stdout)
         self.assertEqual(json.loads(a.stdout)["resumo"]["dias"], 42)
 
+    def test_texto_uma_linha_por_dia_com_titulos(self):
+        d = p.plano("523", INI)
+        t = p.texto(d, p.titulos()).splitlines()
+        self.assertEqual(len(t), len(d))
+        self.assertIn("NOVO: GER-PORT (Língua Portuguesa)", t[0])
+        self.assertIn("PROVA", t[-1])
+        self.assertNotIn("NOVO", t[-1])
+        self.assertIn("REVISAR: GER-PORT D+7", t[7])
+
     def test_sem_dado_pessoal_nem_quantidade_inventada(self):
         saida = json.dumps(p.plano("523", INI))
         for proibido in ("questoes", "questões", "nota", "acerto"):

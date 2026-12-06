@@ -71,14 +71,41 @@ def resumo(dias: list[dict], ids: list[str]) -> dict:
             "revisoes": sum(len(l["revisoes"]) for l in dias)}
 
 
+def titulos(csv_path: Path | None = None) -> dict:
+    with (csv_path or ROOT / "config" / "topics.csv").open(encoding="utf-8", newline="") as fh:
+        return {r["topic_id"]: r["titulo"] for r in csv.DictReader(fh)}
+
+
+def texto(dias: list[dict], tit: dict) -> str:
+    """Uma linha por dia, legível; só ids e títulos do edital, sem quantidade de questões."""
+    nome = lambda t: "%s (%s)" % (t, tit.get(t, "?"))
+    saida = []
+    for l in dias:
+        partes = []
+        if l["novo"]:
+            partes.append("NOVO: " + nome(l["novo"]))
+        if l["revisoes"]:
+            partes.append("REVISAR: " + "; ".join("%s D+%d" % (r["topico"], r["intervalo_dias"]) for r in l["revisoes"]))
+        if l["fase"] == "PROVA":
+            partes.append("PROVA")
+        elif not partes:
+            partes.append("livre (simulado ou reforço, a critério do Tutor)")
+        saida.append("%s [%s] %s" % (l["data"], l["fase"], " | ".join(partes)))
+    return "\n".join(saida)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cargo", required=True, choices=("523", "324"))
     ap.add_argument("--inicio", required=True, type=date.fromisoformat)
     ap.add_argument("--prova", default=PROVA_PADRAO, type=date.fromisoformat)
+    ap.add_argument("--texto", action="store_true", help="saída legível em vez de JSON")
     a = ap.parse_args(argv)
     ids = topicos(a.cargo)
     dias = plano(a.cargo, a.inicio, a.prova, ids)
+    if a.texto:
+        print(texto(dias, titulos()))
+        return 0
     print(json.dumps({"resumo": resumo(dias, ids), "dias": dias}, ensure_ascii=False, indent=1))
     return 0
 
