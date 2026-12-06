@@ -25,6 +25,9 @@ Até a etapa B, nenhum resultado individual contínuo é gravado; o plano usa o 
 | 10 | Relatório do ciclo | sessão | `python scripts/piloto_relatorio.py` | oito etapas, cada uma PROVADA, RELATADA ou NÃO PROVADA |
 | 11 | Etapa B: PR de habilitação da `personal_results_writes_enabled` | sessão propõe, ele decide | S7-R11 e `ci_gate_contract.py` | decisão separada e expressa dele |
 
+## Decisão dele (06/12/2026): sem dados sintéticos
+O piloto usa só dados reais dele: o caderno do passo 3, uma rodada N1X sobre o assunto desse caderno e uma notificação real do Coach. Estudar começa já, em paralelo ao fechamento da ponte (E135).
+
 ## Ponte efetiva no passo 8 (06/12/2026)
 Antes de rodar o `piloto.sh`, prepare `~/piloto/ponte.json` (fora do repositório) com os elos `gemini` (prefixo da rodada N1X), `tec` (pedido `tec_*` aceito) e `ida` (recibo de volta em `comandos/entregas`). O passo 5 do script confere cada elo com `scripts/piloto_ponte.py`. Como o roteiro entrega o resultado com o `zapia token` no lugar da Zapia, o elo VOLTA fica GAP (`ZAPIA_NAO_ENTREGOU_O_RESULTADO`) e o piloto termina com código 2: é a lacuna aparecendo, e a correção é a `PIL-04`. `PILOTO_AUTORIA=zapia_chat` só deve ser usado se a Zapia de fato recebeu o resultado em conversa e o gravou na fila.
 

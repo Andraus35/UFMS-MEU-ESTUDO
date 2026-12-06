@@ -5,6 +5,11 @@
 ## Regra da ponte (pedido dele, 06/12/2026)
 O piloto só conclui "ciclo conferido" se a Zapia intermediar estudante, agentes e plataformas em cada elo. O `piloto.sh` roda o gate da ponte no passo 5 e termina com código 2 (e sem a frase de ciclo conferido) quando qualquer elo é GAP, quando falta o manifesto ou o clone do `entrada`, ou quando a volta foi entregue pelo `zapia token` (`dono_com_token_da_zapia`). Isso é o piloto revelando a lacuna, não uma falha do piloto: a tarefa corretiva é a `PIL-04`.
 
+## Decisões dele de 06/12/2026 (pergunta automatizada)
+1. **Sem dados sintéticos no piloto:** ele estuda e fornece o **resultado efetivo**. Não haverá mensagem sintética do Coach (IDA), rodada de Notebook de teste (GEMINI) nem resultado fictício (VOLTA). Os testes do repositório continuam sintéticos; o piloto não.
+2. **Consequência para a ponte:** IDA só vale com uma notificação REAL do Coach sobre o estudo real dele; GEMINI só vale com uma rodada N1X sobre o assunto do caderno real dele (a `n1u` de 05/12 fica como evidência histórica, não do ciclo); VOLTA só vale com o resultado real entregue pela Zapia.
+3. **Ordem:** estudar já e fechar a ponte em paralelo: VOLTA, depois IDA, depois `PIL-07`. A mecânica da volta pela Zapia (como ela recebe o resultado e o grava na fila) **ficou em aberto**: a opção recomendada (hook fixo por pedido, com eco do hash) ainda não foi aprovada por ele.
+
 ## Regras do piloto
 1. **Um caderno real, um evento de recomendação e um de resultado**, janela de até 24 h, só a flag do fluxo. `personal_results_writes_enabled` fica `false`.
 2. **Cada etapa registra três coisas:** o que foi *observado* (comando, código de saída, hash), o que *provou* e o que *continua desconhecido*. Relato dele vale como **RELATADA**, nunca como prova independente.

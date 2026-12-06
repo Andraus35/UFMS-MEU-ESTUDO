@@ -11,32 +11,6 @@
         "proximo": null
       },
       "respostas": [
-        "Entrega #275: segunda micro tarefa no mesmo PR"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-06T18:50:31Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #275) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "275",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "RM-08: manter bloqueado e seguir pela fila"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-06T18:50:31Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #275) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "275",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
         "Cargo do plano: 523 (so argumento, nao gravar)"
       ]
     },
@@ -129,6 +103,32 @@
       },
       "respostas": [
         "Passo 1 (forks): PATCH deu 422 em conta pessoal (ele rodou em 06/12); vale a excecao da E129; passo dispensado"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-06T23:34:06Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #278) em 'em_andamento'; próximo item da fila: PIL-07 — Treino adversarial do Coach (S17-R8), sintetico.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "278",
+        "estado": "em_andamento",
+        "proximo": "PIL-07"
+      },
+      "respostas": [
+        "Piloto sem dados sinteticos: ele estuda e fornece o resultado efetivo (respondeu isso as perguntas de VOLTA, IDA e GEMINI; a mecanica da volta na Zapia ficou em aberto)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-06T23:34:06Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #278) em 'em_andamento'; próximo item da fila: PIL-07 — Treino adversarial do Coach (S17-R8), sintetico.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "278",
+        "estado": "em_andamento",
+        "proximo": "PIL-07"
+      },
+      "respostas": [
+        "Prazo: estudar ja e fechar a ponte em paralelo (VOLTA, IDA, depois PIL-07)"
       ]
     }
   ]
