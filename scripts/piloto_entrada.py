@@ -28,7 +28,6 @@ import gp1_ingestion as gp1  # noqa: E402
 import promotion_gate as pg  # noqa: E402
 from core import topic_rows  # noqa: E402
 
-CONVENCOES = tuple(sorted(gp1.ANSWERED_CONVENTIONS))
 CHAVES_RECOMENDACAO = {"agora", "caderno_id", "topic_ids"}
 CHAVES_RESULTADO = CHAVES_RECOMENDACAO | {"convencao", "respondidas", "nao_respondidas", "acertos", "erros", "resultado_por_topico", "tentativa_em"}
 
@@ -42,8 +41,6 @@ def _carimbo(agora: str) -> str:
         quando = pg.datetime.fromisoformat(agora)
     except (TypeError, ValueError):
         raise DadosInvalidos("agora inválido (use ISO 8601 com fuso)") from None
-    if quando.utcoffset() is None:
-        raise DadosInvalidos("agora sem fuso")
     return quando.strftime("%Y%m%dT%H%M%S")
 
 
@@ -62,8 +59,6 @@ def _entrada(evento: dict, rotulo: str) -> bytes:
 
 def _valida(bruto: bytes, contexto: list):
     verificada = pg.parse_entry(bruto)
-    if verificada.get(pg.SYNTHETIC_KEY):
-        raise DadosInvalidos("a entrada do piloto não leva a marca de sintético")
     pg.check_filter(verificada)
     return pg.check_schema(verificada["evento"], contexto, topic_rows(ROOT))
 
@@ -82,8 +77,6 @@ def recomendacao(dados: dict) -> tuple:
 def resultado(dados: dict) -> tuple:
     _confere_chaves(dados, CHAVES_RESULTADO, CHAVES_RESULTADO)
     carimbo = _carimbo(dados["agora"])
-    if dados["convencao"] not in CONVENCOES:
-        raise DadosInvalidos("convenção de contagem ausente ou inválida")
     rec_evento = {"type": "caderno_recomendado", "timestamp": dados["agora"], "caderno_id": dados["caderno_id"],
                   "recommendation_id": "PILOTO-" + carimbo, "topic_ids": list(dados["topic_ids"])}
     rec_evento["event_id"] = pg.derive_event_id(rec_evento)

@@ -55,6 +55,12 @@ class Entradas(unittest.TestCase):
             with self.assertRaises(pe.DadosInvalidos):
                 pe.resultado(ruim)
 
+    def test_caderno_em_branco_na_recomendacao(self):
+        with self.assertRaises(pe.DadosInvalidos):
+            pe.recomendacao(com(caderno_id="  "))
+        with self.assertRaises(pe.DadosInvalidos):
+            pe.recomendacao(com(caderno_id=7))
+
     def test_contraprova_de_dado_pessoal_no_texto(self):
         with self.assertRaises((pe.DadosInvalidos, pg.Recusa)):
             pe.recomendacao(com(caderno_id="fulano@example.com"))
