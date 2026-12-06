@@ -48,6 +48,15 @@ MUTANTES = [
     (' or not REF.fullmatch(ref):\n        raise', ':\n        raise'),
     ('REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$")', 'REF = re.compile(r".*")'),
     ('REF_PADRAO = "main"', 'REF_PADRAO = "dev"'),
+    ('    if operacao not in LISTA_FIXA or not arq.is_file():', '    if False:'),
+    ('    if problemas(operacao, proc):\n        raise ValueError("procedimento recusado', '    if False:\n        raise ValueError("procedimento recusado'),
+    ("{' '.join(corpo.split())} ", "{' '.join(corpo.split()[:3])} "),
+    ('    i, j = base.index("Step 3: GET "), base.index("Step 4: ")', '    i, j = base.index("Step 3: GET "), base.index("Step 5")'),
+    ('Label: {rotulo} .', 'Label: x .'),
+    ('t = base[:i] + passo3 + base[j:]', 't = base'),
+    ('t = t.replace("the label line copied in step 3", "the Label text of step 3 copied letter for letter")', 't = t'),
+    ('("Step 3: do ONLY this fixed procedure" if fixo else', '("CATALOGO_AUSENTE" if fixo else'),
+    ('texto = hook_fixo(fixo, repo, marcador) if fixo else', 'texto = hook_fixo(fixo, repo, marcador) if False else'),
 ]
 if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:
     sys.exit(f"BLOQUEADO: {ALVO} tem alteracao nao commitada; commite antes de mutar")

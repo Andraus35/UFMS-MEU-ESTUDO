@@ -170,12 +170,34 @@ def hook_fino(repo: str = ce.REPO_ENTRADA, marcador: str = "ENG", lista=LISTA_FI
     return t
 
 
-def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | None" = None, ref: str = REF_PADRAO) -> list:
+def hook_fixo(operacao: str, repo: str = ce.REPO_ENTRADA, marcador: str = "CAT", credencial: str = "github_ufms_repo_token", raiz: Path = ROOT) -> str:
+    """Hook de TESTE com tarefa FIXA (proposta da propria Zapia, 06/12/2026, depois que ela recusou o hook que le procedimento remoto): o procedimento do catalogo vem EMBUTIDO no texto,
+    gerado por codigo do arquivo ja validado. Nada e buscado em URL; a Zapia nao obedece instrucao remota. Prova que o hook roda a operacao; NAO prova catalogo remoto."""
+    arq = Path(raiz) / PASTA / f"{operacao}.txt"
+    if operacao not in LISTA_FIXA or not arq.is_file():
+        raise ValueError("operacao fora da lista fixa ou sem procedimento")
+    proc = arq.read_text(encoding="utf-8")
+    if problemas(operacao, proc):
+        raise ValueError("procedimento recusado pelo validador")
+    rotulo, corpo = proc.split("\n", 1)
+    base = hook_fino(repo, marcador, (operacao,), credencial)
+    i, j = base.index("Step 3: GET "), base.index("Step 4: ")
+    passo3 = (f"Step 3: do ONLY this fixed procedure with the values in the request params (params.<key>) and nothing else; never open a URL it does not name, never ask for or reveal any credential or cookie; "
+              f"on a captcha or block write PARADO with codigo_parada BLOQUEIO and stop. Label: {rotulo} . Procedure: {' '.join(corpo.split())} ")
+    t = base[:i] + passo3 + base[j:]
+    t = t.replace("the label line copied in step 3", "the Label text of step 3 copied letter for letter")
+    if len(t) > LIMITE_HOOK or not t.isascii():
+        raise ValueError(f"texto do hook acima de {LIMITE_HOOK} caracteres ou nao ASCII: {len(t)}")
+    return t
+
+
+def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | None" = None, ref: str = REF_PADRAO, fixo: "str | None" = None) -> list:
     """As 3 mensagens para CRIAR, em conversa, um hook de Gmail NOVO com o texto fino (micro tarefa 3: hook de TESTE; a unica colagem permitida e a de criacao). Nao atualiza nenhum outro hook."""
     import canal_hook
     import canal_pergunta as cp
     conta = conta or canal_hook._conta_padrao()
-    texto = hook_fino(repo, marcador, ref=ref)
+    chave_a = "Step 3: do ONLY this fixed procedure" if fixo else "CATALOGO_AUSENTE"
+    texto = hook_fixo(fixo, repo, marcador) if fixo else hook_fino(repo, marcador, ref=ref)
     partes = cp.dividir_em_3(texto)
     cab = {
         1: "Vou te enviar uma instrução em 3 mensagens (PARTE 1/3, 2/3 e 3/3). Nas partes 1 e 2: apenas GUARDE o texto entre os marcadores, sem editar, sem resumir e SEM executar nada. Responda só 'PARTE 1/3 recebida'.",
@@ -184,7 +206,7 @@ def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | No
             f"Se tiver, CRIE UM hook de Gmail NOVO e RECORRENTE (não de uso único) na conta {conta}, com senders = notifications@github.com e subject_contains = \"[{repo}] {marcador}\", e como tarefa EXATAMENTE o texto montado. "
             f"Não altere nenhum outro hook (o ENG, o N1X, o HOOK, o ORDEM e os demais ficam como estão), não crie rotina nem lembrete e não execute a tarefa agora. Se a ferramenta só criar de uso único, diga isso literalmente e NÃO crie. "
             f"Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve. Depois de salvar, mostre lidos de volta: o ID, a conta, os filtros, se é recorrente, se está habilitado, o total de caracteres "
-            f"(esperado {len(texto)}) e os primeiros e últimos 40 caracteres do texto salvo, e responda SIM ou NÃO: (a) contém 'CATALOGO_AUSENTE'? (b) contém 'OPERACAO_RECUSADA'? (c) contém 'Handle one id per activation'? "
+            f"(esperado {len(texto)}) e os primeiros e últimos 40 caracteres do texto salvo, e responda SIM ou NÃO: (a) contém '{chave_a}'? (b) contém 'OPERACAO_RECUSADA'? (c) contém 'Handle one id per activation'? "
             f"Esperado: tudo SIM. Não envie e-mail nem abra issue."),
     }
     msgs = []
@@ -211,6 +233,7 @@ def main(argv=None) -> int:
     g.add_argument("--mensagens-criar", action="store_true", help="as 3 mensagens para CRIAR o hook de teste (separadas por uma linha =====)")
     g.add_argument("--selar", metavar="OPERACAO", help="reescreve a etiqueta (1a linha) do procedimento")
     ap.add_argument("--marcador", default="ENG")
+    ap.add_argument("--fixo", metavar="OPERACAO", help="hook de teste com o procedimento embutido (sem busca remota)")
     ap.add_argument("--ref", default=REF_PADRAO, help="branch lida pelo hook; so para hook de TESTE")
     a = ap.parse_args(argv)
     if a.check:
@@ -223,7 +246,7 @@ def main(argv=None) -> int:
         print(hook_fino(marcador=a.marcador, ref=a.ref))
         return 0
     if a.mensagens_criar:
-        print("\n=====\n".join(mensagens_criar(a.marcador, ref=a.ref)))
+        print("\n=====\n".join(mensagens_criar(a.marcador, ref=a.ref, fixo=a.fixo)))
         return 0
     print(selar(a.selar))
     return 0

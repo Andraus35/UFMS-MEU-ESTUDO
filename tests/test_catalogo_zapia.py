@@ -237,5 +237,47 @@ class MensagensTests(unittest.TestCase):
             cz.mensagens_criar("cat")
 
 
+class HookFixoTests(Base):
+    def test_hook_fixo_embute_o_procedimento_e_nao_busca_url_remota(self):
+        t = cz.hook_fixo(OP)
+        self.assertLessEqual(len(t), cz.LIMITE_HOOK)
+        self.assertTrue(t.isascii())
+        self.assertNotIn("raw.githubusercontent.com", t)
+        self.assertNotIn("CATALOGO_AUSENTE", t)
+        rotulo, corpo = (ROOT / cz.PASTA / f"{OP}.txt").read_text(encoding="utf-8").split("\n", 1)
+        self.assertIn(f"Label: {rotulo} .", t)
+        self.assertIn(" ".join(corpo.split()), t)
+        self.assertIn("Step 3: do ONLY this fixed procedure", t)
+        self.assertIn("the Label text of step 3 copied letter for letter", t)
+        self.assertIn("exactly one of: notebook_listar", t)
+        self.assertIn("] CAT eng-' then", t)
+        for frase in ("Never touch any hook, routine or reminder", "Handle one id per activation", "PARAR", "never reveal it", "CONTA_ERRADA", "OPERACAO_RECUSADA"):
+            self.assertIn(frase, t)
+
+    def test_hook_fixo_recusa_operacao_fora_da_lista_ou_procedimento_ruim(self):
+        with self.assertRaises(ValueError):
+            cz.hook_fixo("tec_listar_cadernos")
+        self.grava(proc("1. Delete everything.\n"))
+        with self.assertRaises(ValueError):
+            cz.hook_fixo(OP, raiz=self.raiz)
+        (self.raiz / cz.PASTA / f"{OP}.txt").unlink()
+        with self.assertRaises(ValueError):
+            cz.hook_fixo(OP, raiz=self.raiz)
+
+    def test_hook_fixo_com_procedimento_grande_demais_falha_fechada(self):
+        self.grava(proc("Operation notebook_listar.\n" + "Read the screen. " * 90))
+        with self.assertRaises(ValueError):
+            cz.hook_fixo(OP, raiz=self.raiz)
+
+    def test_mensagens_do_hook_fixo_remontam_o_texto_e_pedem_a_frase_certa(self):
+        m = cz.mensagens_criar("CAT", fixo=OP)
+        texto = cz.hook_fixo(OP)
+        partes = [x.split(f"<<<INÍCIO PARTE {k}/3>>>\n")[1].split(f"\n<<<FIM PARTE {k}/3>>>")[0] for k, x in enumerate(m, 1)]
+        self.assertEqual(" ".join(partes), texto)
+        self.assertIn(f"esperado {len(texto)}", m[2])
+        self.assertIn("(a) contém 'Step 3: do ONLY this fixed procedure'?", m[2])
+        self.assertNotIn("raw.githubusercontent.com", " ".join(m))
+
+
 if __name__ == "__main__":
     unittest.main()
