@@ -145,7 +145,7 @@ def hook_fino(repo: str = ce.REPO_ENTRADA, marcador: str = "ENG", lista=LISTA_FI
     b = f"https://api.github.com/repos/{repo}/contents/{ce.BASE}"
     t = (
         f"Use ONLY the event metadata (sender, subject); never read the e-mail body. "
-        f"The subject must START with '[{repo}] {marcador} eng-' then exactly 4 digits; ignore everything after them (GitHub adds ' (Issue #12)'). If not, report only the words assunto fora do padrao and stop. "
+        f"The subject must START with '[{repo}] {marcador} eng-' then exactly 4 digits; ignore everything after them. <id> = eng- plus the 4 digits (e.g. eng-0033), never the digits alone. If not, report only the words assunto fora do padrao and stop. "
         f"Never alter any URL or folder name. Use simple one-at-a-time curl calls with only the flags -X, -H and -d, no shell operators, "
         f"with -H 'Accept: application/vnd.github+json' and the stored credential {credencial} (referenced as {{{{credential:{credencial}}}}}) as the Authorization header for api.github.com only (never reveal it). Do NOT compute any hash or date. "
         f"Step 0: GET {b}/PARAR ; if that file exists, write nothing, report 'parada ativa' and stop. "
@@ -182,7 +182,7 @@ def hook_fixo(operacao: str, repo: str = ce.REPO_ENTRADA, marcador: str = "CAT",
     rotulo, corpo = proc.split("\n", 1)
     base = hook_fino(repo, marcador, (operacao,), credencial)
     i, j = base.index("Step 3: GET "), base.index("Step 4: ")
-    passo3 = (f"Step 3: do ONLY this fixed procedure with the values in the request params (params.<key>) and nothing else; never open a URL it does not name, never ask for or reveal any credential or cookie; "
+    passo3 = (f"Step 3: do ONLY this fixed procedure with the values in the request params (params.<key>), nothing else; never open a URL it does not name or reveal any credential or cookie; "
               f"on a captcha or block write PARADO with codigo_parada BLOQUEIO and stop. Label: {rotulo} . Procedure: {' '.join(corpo.split())} ")
     t = base[:i] + passo3 + base[j:]
     t = t.replace("the label line copied in step 3", "the Label text of step 3 copied letter for letter")
@@ -191,7 +191,7 @@ def hook_fixo(operacao: str, repo: str = ce.REPO_ENTRADA, marcador: str = "CAT",
     return t
 
 
-def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | None" = None, ref: str = REF_PADRAO, fixo: "str | None" = None) -> list:
+def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | None" = None, ref: str = REF_PADRAO, fixo: "str | None" = None, atualizar: "str | None" = None) -> list:
     """As 3 mensagens para CRIAR, em conversa, um hook de Gmail NOVO com o texto fino (micro tarefa 3: hook de TESTE; a unica colagem permitida e a de criacao). Nao atualiza nenhum outro hook."""
     import canal_hook
     import canal_pergunta as cp
@@ -213,6 +213,16 @@ def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | No
     for k in (1, 2, 3):
         corpo = f"<<<INÍCIO PARTE {k}/3>>>\n{partes[k - 1]}\n<<<FIM PARTE {k}/3>>>\n"
         msgs.append((corpo + "\n" + cab[k] + "\n") if k == 3 else (cab[k] + "\n\n" + corpo))
+    if atualizar is not None:  # ATUALIZAR o hook de teste ja criado (so ele, so em conversa): troca so a ordem final da parte 3
+        if not re.fullmatch(r"[0-9a-f]{8}", atualizar):
+            raise ValueError("id do hook invalido (8 hexadecimais)")
+        corpo3 = msgs[2].split("\n\nEsta é a PARTE 3/3.")[0]
+        msgs[2] = (corpo3 + "\n\n" + f"Esta é a PARTE 3/3. Agora MONTE a instrução juntando as partes 1, 2 e 3 na ordem, com UM espaço entre elas, sem acrescentar nem remover nada. Confira que tem as 3 partes; se não tiver, PARE e relate quantas tem. "
+                   f"Se tiver, ATUALIZE o hook de Gmail EXISTENTE com id {atualizar} (o hook de teste {marcador}): troque a tarefa dele EXATAMENTE pelo texto montado e mantenha a conta, os filtros, RECORRENTE e HABILITADO. "
+                   f"NÃO crie hook, NÃO apague hook e NÃO altere nenhum outro hook (o ENG, o N1X, o HOOK, o ORDEM e os demais ficam como estão); não crie rotina nem lembrete e não execute a tarefa agora. "
+                   f"Se a ferramenta não conseguir atualizar, diga isso literalmente e NÃO apague nem recrie. Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve. "
+                   f"Depois de salvar, liste de novo os hooks e mostre lidos de volta: o id {atualizar}, a conta, os filtros, se é recorrente, se está habilitado, o total de caracteres (esperado {len(texto)}) "
+                   f"e os primeiros e últimos 40 caracteres do texto salvo, e responda SIM ou NÃO: (a) contém '{chave_a}'? (b) contém 'eng-0033'? (c) contém 'Handle one id per activation'? Esperado: tudo SIM. Não envie e-mail nem abra issue.\n")
     return msgs
 
 
@@ -234,6 +244,7 @@ def main(argv=None) -> int:
     g.add_argument("--selar", metavar="OPERACAO", help="reescreve a etiqueta (1a linha) do procedimento")
     ap.add_argument("--marcador", default="ENG")
     ap.add_argument("--fixo", metavar="OPERACAO", help="hook de teste com o procedimento embutido (sem busca remota)")
+    ap.add_argument("--atualizar", metavar="ID_DO_HOOK", help="em vez de criar, atualiza o hook de teste ja existente (8 hex)")
     ap.add_argument("--ref", default=REF_PADRAO, help="branch lida pelo hook; so para hook de TESTE")
     a = ap.parse_args(argv)
     if a.check:
@@ -246,7 +257,7 @@ def main(argv=None) -> int:
         print(hook_fino(marcador=a.marcador, ref=a.ref))
         return 0
     if a.mensagens_criar:
-        print("\n=====\n".join(mensagens_criar(a.marcador, ref=a.ref, fixo=a.fixo)))
+        print("\n=====\n".join(mensagens_criar(a.marcador, ref=a.ref, fixo=a.fixo, atualizar=a.atualizar)))
         return 0
     print(selar(a.selar))
     return 0

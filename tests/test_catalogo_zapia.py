@@ -279,5 +279,28 @@ class HookFixoTests(Base):
         self.assertNotIn("raw.githubusercontent.com", " ".join(m))
 
 
+class IdPorExtensoEAtualizacaoTests(unittest.TestCase):
+    def test_hooks_dizem_que_o_id_e_eng_mais_4_digitos(self):  # eng-0033: o hook usou 0033 e deu 404
+        for t in (cz.hook_fino(), cz.hook_fixo(OP)):
+            self.assertIn("<id> = eng- plus the 4 digits (e.g. eng-0033), never the digits alone", t)
+
+    def test_atualizar_troca_so_a_ordem_final(self):
+        c = cz.mensagens_criar("CAT", fixo=OP)
+        a = cz.mensagens_criar("CAT", fixo=OP, atualizar="cab218af")
+        self.assertEqual(c[0], a[0])
+        self.assertEqual(c[1], a[1])
+        m3 = a[2]
+        self.assertIn("ATUALIZE o hook de Gmail EXISTENTE com id cab218af", m3)
+        self.assertIn("NÃO crie hook, NÃO apague hook e NÃO altere nenhum outro hook", m3)
+        self.assertNotIn("CRIE UM hook", m3)
+        self.assertIn(f"esperado {len(cz.hook_fixo(OP))}", m3)
+        self.assertIn("(b) contém 'eng-0033'?", m3)
+
+    def test_atualizar_com_id_invalido_e_recusado(self):
+        for ruim in ("", "CAB218AF", "cab218a", "cab218afx", "cab218a;"):
+            with self.assertRaises(ValueError, msg=ruim):
+                cz.mensagens_criar("CAT", fixo=OP, atualizar=ruim)
+
+
 if __name__ == "__main__":
     unittest.main()
