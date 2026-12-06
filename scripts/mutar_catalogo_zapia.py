@@ -44,7 +44,7 @@ MUTANTES = [
     ('Não altere nenhum outro hook (o ENG, o N1X, o HOOK', 'Pode alterar (o ENG, o N1X, o HOOK'),
     ('não crie rotina nem lembrete e não execute', 'e não execute'),
     ('Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve.', ''),
-    ('"\\n".join(partes)' if False else 'msgs.append((corpo + "\n" + cab[k] + "\n") if k == 3 else (cab[k] + "\n\n" + corpo))', 'msgs.append(cab[k] + "\n\n" + corpo)'),
+    ('msgs.append((corpo + "\n" + cab[k] + "\n") if k == 3 else (cab[k] + "\n\n" + corpo))', 'msgs.append(cab[k] + "\n\n" + corpo)'),
 ]
 if subprocess.run(["git", "diff", "--quiet", "--", ALVO]).returncode != 0:
     sys.exit(f"BLOQUEADO: {ALVO} tem alteracao nao commitada; commite antes de mutar")
