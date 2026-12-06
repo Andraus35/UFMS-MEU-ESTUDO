@@ -46,7 +46,7 @@ class RetomadaProximaSessaoTests(unittest.TestCase):
                 self.assertRegex(item["deliverable"], r"^(?:scripts/[a-z0-9_]+\.py|\.claude/settings\.json|\.github/CODEOWNERS|scripts/termux/[a-z0-9_]+\.sh|docs/governanca/E[0-9]+_[A-Z0-9_]+\.md|docs/governanca/PROMPT_[A-Z0-9_]+\.md|\.claude/hooks/[a-z0-9_]+\.py)$")
             self.assertTrue(set(item["depends_on"]) <= ids, item["id"])
             self.assertIn(f"| {item['roadmap_task']} |", roadmap, item["id"])
-        for novo in ("PJ", "RT", "CM"):  # ainda por fazer; a E3 (proposta de texto, 21/11/2026), a S11, o PF, o PREL, o GE, o HOOK3, o RS, o AE, o AM e o RG (19 a 21/11/2026), S10, L1, E1 e N2 já têm a entrega
+        for novo in ("PJ", "CM"):  # ainda por fazer; a E3 (proposta de texto, 21/11/2026), a S11, o PF, o PREL, o GE, o HOOK3, o RS, o AE, o AM e o RG (19 a 21/11/2026), S10, L1, E1 e N2 já têm a entrega
             item = next(i for i in WORKFLOW["work_queue"] if i["id"] == novo)
             self.assertFalse((ROOT / item["deliverable"]).exists(), novo)  # ainda por escrever
 

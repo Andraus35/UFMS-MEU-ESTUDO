@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 PROXIMO_ESPERADO = None  # (05/12/2026, lote B6-HIGIENE: AUD-04 entregue (E107); nenhum item livre, o que resta espera ato dele) antes: "AUD-04" (AUD-03 entregue, E105)
-PENDENTES_ESPERADOS = ["PJ", "RT", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-12", "PEND-01", "PEND-05", "PEND-07", "PEND-08", "PEND-09"]
-BLOQUEADOS_ESPERADOS = ["PJ", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-12", "PEND-01", "PEND-05", "PEND-08", "PEND-09"]
+PENDENTES_ESPERADOS = ["PJ", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-08", "PP-09", "PP-12", "PEND-01", "PEND-05", "PEND-07", "PEND-08", "PEND-09"]
+BLOQUEADOS_ESPERADOS = ["PJ", "CM", "ZAPIA-LIGAR", "S22-PROVA-MIN", "PONTE-PROVA", "PP-01", "PP-05", "PP-06", "PP-07", "PP-12", "PEND-01", "PEND-05", "PEND-08", "PEND-09"]
 
 
 def fila_real() -> dict:
