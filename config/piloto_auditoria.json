@@ -372,6 +372,40 @@
    "limite": "amostras preliminares nao versionadas; sem exportacao real de desempenho",
    "etapa": "F4",
    "tarefa": "PIL-06"
+  },
+  {
+   "id": "PIPE-05",
+   "componente": "pipeline",
+   "plano": "S5-R7 e S20 P5: a Zapia devolve o resultado do estudante a fila `entrada` (estudante -> Zapia -> agentes)",
+   "estado": "DOCUMENTADO",
+   "codigo": [],
+   "documentos": [
+    "docs/especificacoes/S20_AUTOMACAO_PONTA_A_PONTA_ZAPIA.md",
+    "docs/especificacoes/S5_ZAPIA.md"
+   ],
+   "testes": [],
+   "prova_real": null,
+   "limite": "nao existe rotina nem hook da Zapia que receba o resultado em conversa e o grave na fila; o piloto.sh usa o zapia token no lugar dela",
+   "etapa": "F4",
+   "tarefa": "PIL-04"
+  },
+  {
+   "id": "ZAP-04",
+   "componente": "zapia",
+   "plano": "Ponte efetiva: a Zapia no caminho de cada elo (Gemini, TEC, ida e volta), conferida por codigo",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/piloto_ponte.py",
+    "scripts/termux/piloto.sh"
+   ],
+   "testes": [
+    "tests/test_piloto_ponte.py",
+    "tests/test_termux_piloto.py"
+   ],
+   "prova_real": null,
+   "limite": "o gate confere artefatos que so existem se a Zapia executou (eco, hash, recibo); contra o entrada real: GEMINI e TEC passam com ressalva de autorrelato, IDA e GAP (nao ha comandos/entregas) e VOLTA e GAP por desenho",
+   "etapa": "F9",
+   "tarefa": "PIL-02"
   }
  ]
 }

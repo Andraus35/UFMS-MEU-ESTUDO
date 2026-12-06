@@ -9,11 +9,13 @@
 4. **Provado no real, com limite:** portão até o privado (só evento sintético, PIPE-01), canal e hooks (autorrelato B, ZAP-01), prompt ao Notebook (n=15, GEM-01), Estúdio (G9C.3 não verificado, GEM-02), lista de cadernos do TEC (autorrelato B, TEC-01). **Nada está PROVADO_REAL por leitura de volta independente.**
 5. **Falha real achada na validação de ponta a ponta:** a ordem do histórico por caminho reprovava eventos válidos (corrigida, lote PILOTO-ORDEM).
 
+6. **Zapia no fluxo (pedido dele, 06/12/2026):** o `piloto.sh` entrega o resultado com o `zapia token` no lugar da Zapia, então a Zapia NÃO intermedia a volta (PIPE-05, documentado e sem código). O gate `scripts/piloto_ponte.py` (ZAP-04) torna isso verificável: contra o `entrada` real, GEMINI e TEC passam com ressalva de autorrelato, IDA é GAP (não existe `comandos/entregas`) e VOLTA é GAP por desenho.
+
 ## Tabela (gerada)
 <!-- AUDITORIA:INICIO -->
 # Auditoria planejado x ligado (gerada por `scripts/auditoria_piloto.py --md`)
 
-Contagem: DOCUMENTADO 5, CODIGO_OFFLINE 10, PROVADO_REAL_PARCIAL 5, PROVADO_REAL 0; total 20.
+Contagem: DOCUMENTADO 6, CODIGO_OFFLINE 11, PROVADO_REAL_PARCIAL 5, PROVADO_REAL 0; total 22.
 
 | Item | Componente | Plano | Estado | Etapa do piloto | Tarefa | Limite |
 |---|---|---|---|---|---|---|
@@ -37,6 +39,8 @@ Contagem: DOCUMENTADO 5, CODIGO_OFFLINE 10, PROVADO_REAL_PARCIAL 5, PROVADO_REAL
 | TEC-01 | tecconcursos | S9 lista de cadernos do TEC pela Zapia, so leitura | **PROVADO_REAL_PARCIAL** | F4 | PIL-02 | eng-0035: 49 cadernos, autorrelato B; nao conferido contra a tela |
 | TEC-02 | tecconcursos | S9 e D-14 leitura do DESEMPENHO real (acertos por assunto) | **DOCUMENTADO** | F4 | PIL-06 | o canal recusa desempenho (DESEMPENHO_DO_ALUNO) e resultado individual nao pode ir ao repositorio sem a etapa B |
 | TEC-03 | tecconcursos | S9-R6 conversor da exportacao do TEC e S16 top 10 por materia | **CODIGO_OFFLINE** | F4 | PIL-06 | amostras preliminares nao versionadas; sem exportacao real de desempenho |
+| PIPE-05 | pipeline | S5-R7 e S20 P5: a Zapia devolve o resultado do estudante a fila `entrada` (estudante -> Zapia -> agentes) | **DOCUMENTADO** | F4 | PIL-04 | nao existe rotina nem hook da Zapia que receba o resultado em conversa e o grave na fila; o piloto.sh usa o zapia token no lugar dela |
+| ZAP-04 | zapia | Ponte efetiva: a Zapia no caminho de cada elo (Gemini, TEC, ida e volta), conferida por codigo | **CODIGO_OFFLINE** | F9 | PIL-02 | o gate confere artefatos que so existem se a Zapia executou (eco, hash, recibo); contra o entrada real: GEMINI e TEC passam com ressalva de autorrelato, IDA e GAP (nao ha comandos/entregas) e VOLTA e GAP por desenho |
 <!-- AUDITORIA:FIM -->
 
 ## Limites

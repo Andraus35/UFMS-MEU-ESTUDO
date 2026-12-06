@@ -2,6 +2,9 @@
 
 **Registro de engenharia, não contrato.** Base: `E133` (roteiro), `E134` (auditoria), `S11` (ciclo), `scripts/termux/piloto.sh`, `scripts/piloto_preflight.py`, `scripts/piloto_relatorio.py`. Meta dele: o piloto revela o que só está documentado e o que já funciona, e cada lacuna vira tarefa, sem perder insumo. Tarefa de execução: `PIL-02` (fila).
 
+## Regra da ponte (pedido dele, 06/12/2026)
+O piloto só conclui "ciclo conferido" se a Zapia intermediar estudante, agentes e plataformas em cada elo. O `piloto.sh` roda o gate da ponte no passo 5 e termina com código 2 (e sem a frase de ciclo conferido) quando qualquer elo é GAP, quando falta o manifesto ou o clone do `entrada`, ou quando a volta foi entregue pelo `zapia token` (`dono_com_token_da_zapia`). Isso é o piloto revelando a lacuna, não uma falha do piloto: a tarefa corretiva é a `PIL-04`.
+
 ## Regras do piloto
 1. **Um caderno real, um evento de recomendação e um de resultado**, janela de até 24 h, só a flag do fluxo. `personal_results_writes_enabled` fica `false`.
 2. **Cada etapa registra três coisas:** o que foi *observado* (comando, código de saída, hash), o que *provou* e o que *continua desconhecido*. Relato dele vale como **RELATADA**, nunca como prova independente.
@@ -22,6 +25,7 @@
 | F7 Reavaliar | gerador de projeção | PIPE-03 | projeção gerada sobre os 2 eventos reais passa em `check_projection`; **nenhuma sessão a lê** (GAP até a C6) | `PIL-04` |
 | F8 Revisar | Tutor pede ao Notebook pela Zapia | GEM-01, GEM-02, COA-03, COA-04 | prompt validado por código, resposta com fonte conferida; **treino adversarial não existe** (GAP) | `PIL-07` |
 | F9 Acompanhar | Coach e Zapia | ZAP-02, ZAP-03, COA-01, COA-02 | observar se alguma mensagem do Coach chegou ao app e se o disparo foi automático; **esperado hoje: GAP** | `PIL-04` e `PIL-05` |
+| Ponte efetiva | `piloto.sh` (passo 5) e a sessão | ZAP-04, PIPE-05, GEMINI e TEC | `python scripts/piloto_ponte.py --entrada ~/ufms-meu-estudo-entrada --manifesto ~/piloto/ponte.json` com os 4 elos sem GAP: GEMINI (registro N1X `PRONTO_PARA_O_TUTOR` e resposta da Zapia com o mesmo hash), TEC (resposta aceita pelo canal e eco do catalogo), IDA (recibo de volta com o hash da promoção) e VOLTA (`PILOTO_AUTORIA=zapia_chat`) | **esperado hoje: PONTE_FALHA** (IDA sem `comandos/entregas`; VOLTA pelo roteiro do Termux, sem a Zapia no caminho); `PIL-04` e `PIL-02` |
 | Fechamento | ele e a sessão | PIPE-04 | janela fechada, fluxo reinstalado, pré-voo de repouso verde, `piloto_relatorio.py` | tarefa corretiva imediata |
 | Pós-piloto | sessão | todos | `E136_RESULTADO_DO_PILOTO.md` com cada item `PASS`, `PARCIAL` ou `GAP` e a tarefa de cada GAP | `PIL-02` não fecha sem isso |
 

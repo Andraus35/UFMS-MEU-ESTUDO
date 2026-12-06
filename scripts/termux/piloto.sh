@@ -111,7 +111,25 @@ entregar "$REC_NOME" "$TMP/rec.json" "$REC_EV"
 echo "== 4. Resultado =="
 entregar "$RES_NOME" "$TMP/res.json" "$RES_EV"
 unset TOKEN
+echo "== 5. Ponte efetiva: a Zapia no caminho de cada elo (scripts/piloto_ponte.py) =="
+# Sem esta conferencia o piloto NUNCA conclui "ciclo conferido". O manifesto (gemini, tec, ida) e SEU e fica fora do repositorio; a evidencia da VOLTA e montada aqui:
+# 2 eventos promovidos e lidos de volta (acima). A autoria vale `dono_com_token_da_zapia` (este roteiro usa o zapia token no lugar dela) e isso reprova o elo VOLTA:
+# so `PILOTO_AUTORIA=zapia_chat` (a Zapia entregou o resultado do estudante pela conversa dela) o aprova, e e uma declaracao sua que o relatorio registra como RELATADA.
+CLONE="${PILOTO_ENTRADA_CLONE:-$HOME/ufms-meu-estudo-entrada}"; MANIF="${PILOTO_PONTE_MANIFESTO:-$HOME/piloto/ponte.json}"
+if [ ! -d "$CLONE/comandos" ] || [ ! -f "$MANIF" ]; then
+  div "ponte NAO conferida: falta o clone da entrada ($CLONE) ou o manifesto da ponte ($MANIF)"
+else
+  python - "$MANIF" "$TMP/ponte.json" "${PILOTO_AUTORIA:-dono_com_token_da_zapia}" <<'PY' || div "manifesto da ponte ilegivel"
+import json, sys
+m = json.load(open(sys.argv[1], encoding="utf-8"))
+m["volta"] = {"eventos_promovidos": 2, "readback": True, "autoria": sys.argv[3]}
+json.dump(m, open(sys.argv[2], "w", encoding="utf-8"))
+PY
+  if [ -f "$TMP/ponte.json" ]; then
+    python "$ROOT/scripts/piloto_ponte.py" --entrada "$CLONE" --manifesto "$TMP/ponte.json" || div "a ponte efetiva NAO foi provada (veja os elos acima)"
+  fi
+fi
 echo "== Resumo =="
 echo "Os dois eventos permanecem em $DADOS (histórico só de acréscimo). FECHE A JANELA agora: PR de fechamento, depois ATUALIZAR o fluxo (roteiro PJ, passos 9 e 10)."
-if [ "$DIV" -eq 0 ]; then echo "RESULTADO: ciclo do piloto conferido por leitura de volta (relato seu não é prova independente)."; exit 0; fi
+if [ "$DIV" -eq 0 ]; then echo "RESULTADO: ciclo do piloto conferido por leitura de volta e ponte efetiva (relato seu não é prova independente)."; exit 0; fi
 echo "RESULTADO: $DIV divergência(s); feche a janela e não use o fluxo para novos resultados." >&2; exit 2
