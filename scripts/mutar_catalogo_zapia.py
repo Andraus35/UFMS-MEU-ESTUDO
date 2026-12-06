@@ -26,7 +26,7 @@ MUTANTES = [
     ('    if not m or m.group(1) != nome:\n        raise ValueError("arquivo sem etiqueta valida")', '    if not m:\n        raise ValueError("arquivo sem etiqueta valida")'),
     ('    return eco.strip() in (esperado, f"CATALOGO {nome} {esperado}")', '    return True'),
     ('    if not isinstance(eco, str):\n        return False', '    if False:\n        return False'),
-    ('    if not re.fullmatch(r"[A-Z0-9]{3,6}", marcador) or not lista or any(not NOME.fullmatch(n) for n in lista):', '    if False:'),
+    ('    if not re.fullmatch(r"[A-Z0-9]{3,6}", marcador) or not lista or any(not NOME.fullmatch(n) for n in lista) or not REF.fullmatch(ref):', '    if False:'),
     ('    if len(t) > LIMITE_HOOK or not t.isascii():', '    if False:'),
     ('LISTA_FIXA = ("notebook_listar",)', 'LISTA_FIXA = ("notebook_listar", "tec_listar_cadernos")'),
     ('        f"Step 0: GET {b}/PARAR', '        f"Step 0x: GET {b}/PARAR'),
@@ -45,7 +45,7 @@ MUTANTES = [
     ('não crie rotina nem lembrete e não execute', 'e não execute'),
     ('Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve.', ''),
     ('+ "\\n") if k == 3 else', '+ "\\n") if k == 4 else'),
-    (' or not REF.fullmatch(ref):', ':'),
+    (' or not REF.fullmatch(ref):\n        raise', ':\n        raise'),
     ('REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$")', 'REF = re.compile(r".*")'),
     ('REF_PADRAO = "main"', 'REF_PADRAO = "dev"'),
 ]
