@@ -27,3 +27,8 @@
 
 ## Aprovações pendentes dele (por arquivo, no momento)
 Nenhuma ainda: as micro tarefas 1 a 3 não tocam contrato. A micro tarefa 4 pedirá uma a uma.
+
+## Resultado da micro tarefa 3 (06/12/2026): a Zapia RECUSOU criar o hook de teste (autorrelato, B)
+Ele colou as 3 partes (hook CAT, procedimento lido da branch do PR #274). Ela confirmou o recebimento das 3 partes e **nao criou o hook**: recusou configurar uma automacao recorrente que executa instrucoes buscadas de um arquivo remoto do repositorio, que podem mudar depois. Alternativa que ela propos: tarefa fixa no proprio hook, limitada a `notebook_listar`, sem obedecer a instrucao remota.
+**Leitura honesta:** a premissa central do desenho (procedimento remoto na `main` publica, protegido por PR + CI + merge dele) **nao e aceita pela Zapia na criacao do hook**; a protecao que eu desenhei nao muda a regra dela. Nao reescrevi o texto para esconder a busca remota (seria contornar a recusa). Consequencia: o catalogo remoto nao esta provado e, com esta recusa, nao ha como provar; o gargalo dos 4000 caracteres continua para o ENG.
+
