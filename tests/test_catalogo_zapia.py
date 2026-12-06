@@ -209,6 +209,8 @@ class MensagensTests(unittest.TestCase):
         partes = [x.split(f"<<<INÍCIO PARTE {k}/3>>>\n")[1].split(f"\n<<<FIM PARTE {k}/3>>>")[0] for k, x in enumerate(m, 1)]
         self.assertEqual(" ".join(partes), texto)
         self.assertIn(f"esperado {len(texto)}", m[2])
+        self.assertTrue(m[0].startswith("Vou te enviar") and m[1].startswith("PARTE 2/3"))
+        self.assertTrue(m[2].startswith("<<<INÍCIO PARTE 3/3>>>"))  # na 3a o texto vem antes da ordem de criar
         self.assertIn(f'subject_contains = "[{ce.REPO_ENTRADA}] CAT"', m[2])
         for x in m:
             self.assertLess(len(x), 3000)
