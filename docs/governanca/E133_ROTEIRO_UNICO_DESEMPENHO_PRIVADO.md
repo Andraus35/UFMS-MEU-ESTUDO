@@ -8,12 +8,12 @@
 Até a etapa B, nenhum resultado individual contínuo é gravado; o plano usa o que ele disser na conversa.
 
 ## Já feito (E128, 05/12/2026; leitura)
-`ufms-meu-estudo-dados` é privado (P1), destino fixo (P2), consentimento v4 no escopo e sem revogação (P3), plano de 59 dias gravado, um evento sintético de 18/11. **Zero resultado individual.**
+`ufms-meu-estudo-dados` é privado (P1), forks pela exceção da E129, destino fixo (P2), consentimento v4 no escopo e sem revogação (P3), plano de 59 dias gravado, um evento sintético de 18/11. **Zero resultado individual.**
 
 ## Passos (quem, onde, prova)
 | # | Passo | Quem | Como | Prova |
 |---|---|---|---|---|
-| 1 | Fechar forks do repo de dados | ele (`TERMINAL_NECESSARIO`: configuração de repositório privado fora do alcance da sessão) | `cd ~/UFMS-MEU-ESTUDO && gh api -X PATCH repos/Andraus35/ufms-meu-estudo-dados -F allow_forking=false --jq '{allow_forking,private}'` | saída `allow_forking: false`, `private: true`; a sessão confirma por leitura |
+| 1 | ~~Fechar forks~~ **dispensado** (E129, 05/12/2026): o GitHub devolve HTTP 422 em repositório pessoal (confirmado de novo por ele em 06/12/2026). Vale a exceção: privado, sem colaboradores nem convites além dele e do app Claude, sem forks | ele só confirma se algo mudou | nada a executar | `piloto_preflight` lê `forks_count`, `colaboradores` e `convites`; com colaborador, convite ou fork a exceção cai |
 | 2 | P9: dois tokens novos, 30 dias | ele | seguir `ROTEIRO_P9_RENOVAR_TOKENS_20261121.md` (passos 1 a 6); valor só em campo oculto ou formulário seguro | `verifica_token.sh` com `CONFERE`; frase `P9 feita: zapia_dados expira em <data> e zapia token expira em <data>.` |
 | 3 | Escolher UM caderno real e resolvê-lo no TEC, anotando total, acertos, erros, não respondidas, data e resultado por tópico | ele | no site do TEC | só relato; o resultado não vai ao chat público nem ao repositório público |
 | 4 | Pré-voo de abertura verde | ele coleta leituras, a sessão confere | `bash scripts/termux/coleta_preflight.sh` e `python scripts/piloto_preflight.py --modo abertura --leituras <arquivo.json>` | VERDE (código 0); vermelho para tudo |
