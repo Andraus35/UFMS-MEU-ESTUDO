@@ -97,7 +97,7 @@ class CatalogoTests(Base):
         self.grava(proc(BOM, "tec_listar_cadernos"), "tec_listar_cadernos")
         self.assertTrue(cz.conferir(self.raiz, (OP,)))
         (self.raiz / cz.PASTA / "tec_listar_cadernos.txt").unlink()
-        self.assertTrue(cz.conferir(self.raiz, (OP, "tec_listar_cadernos")))
+        self.assertTrue(cz.conferir(self.raiz, (OP, "tec_estrutura_caderno")))
 
     def test_operacao_sem_teste_e_recusada(self):
         (self.raiz / "tests" / "test_catalogo_zapia.py").write_text("# nada\n", encoding="utf-8")
@@ -150,7 +150,7 @@ class SeloEEcoTests(Base):
 
     def test_etiqueta_de_operacao_fora_da_lista_fixa_falha(self):
         with self.assertRaises(ValueError):
-            cz.etiqueta_do_arquivo("tec_listar_cadernos", self.raiz)
+            cz.etiqueta_do_arquivo("tec_estrutura_caderno", self.raiz)
 
     def test_etiqueta_de_outra_operacao_no_arquivo_falha(self):
         self.grava(proc(BOM).replace(OP, "tec_listar_cadernos", 1))
@@ -161,6 +161,40 @@ class SeloEEcoTests(Base):
         self.grava(BOM)
         with self.assertRaises(ValueError):
             cz.etiqueta_do_arquivo(OP, self.raiz)
+
+
+class TecListarCadernosTests(unittest.TestCase):
+    """Operacao do TEC (P11, 06/12/2026): so leitura, sem dado de desempenho no relato."""
+    OP2 = "tec_listar_cadernos"
+
+    def texto(self):
+        return (ROOT / cz.PASTA / (self.OP2 + ".txt")).read_text(encoding="utf-8")
+
+    def test_arquivo_real_aceito_e_na_lista(self):
+        self.assertIn(self.OP2, cz.LISTA_FIXA)
+        self.assertEqual(cz.problemas(self.OP2, self.texto()), [])
+
+    def test_so_o_dominio_do_tec(self):
+        for u in cz.URL.findall(self.texto()):
+            self.assertTrue(u.startswith("https://www.tecconcursos.com.br/"), u)
+
+    def test_proibe_relatar_desempenho_pessoal(self):
+        t = self.texto()
+        self.assertIn("Do NOT report hits, errors, percentages, scores or dates", t)
+        self.assertIn("Never open a notebook, answer a question or change anything", t)
+
+    def test_contraprova_texto_com_acao_de_escrita_ou_outro_dominio(self):
+        for ruim in ("\n4. Delete the notebook.", "\n4. Open https://example.com/x.", "\n4. Send the list to fulano@example.com."):
+            t = self.texto() + ruim
+            t = cz.etiqueta_de(self.OP2, t) + "\n" + cz.corpo_da(t)
+            self.assertTrue(cz.problemas(self.OP2, t), ruim)
+
+    def test_hook_fixo_do_tec_gerado_e_cabe(self):
+        t = cz.hook_fixo(self.OP2, marcador="TEC")
+        self.assertIn("TEC eng-", t)
+        self.assertIn("tecconcursos.com.br", t)
+        self.assertIn("exactly one of: tec_listar_cadernos", t)
+        self.assertLessEqual(len(t), cz.LIMITE_HOOK)
 
 
 class HookFinoTests(unittest.TestCase):
@@ -264,7 +298,7 @@ class HookFixoTests(Base):
 
     def test_hook_fixo_recusa_operacao_fora_da_lista_ou_procedimento_ruim(self):
         with self.assertRaises(ValueError):
-            cz.hook_fixo("tec_listar_cadernos")
+            cz.hook_fixo("tec_estrutura_caderno")
         self.grava(proc("1. Delete everything.\n"))
         with self.assertRaises(ValueError):
             cz.hook_fixo(OP, raiz=self.raiz)
