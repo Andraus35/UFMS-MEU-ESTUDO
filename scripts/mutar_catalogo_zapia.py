@@ -44,7 +44,7 @@ MUTANTES = [
     ('NOVO e RECORRENTE (não de uso único)', 'NOVO'),
     ('Não altere nenhum outro hook (o ENG, o N1X, o HOOK', 'Pode alterar (o ENG, o N1X, o HOOK'),
     ('estão), não crie rotina nem lembrete e não execute', 'estão), e não execute'),
-    ('Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve.', ''),
+    ('f"Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve. Depois de salvar, mostre', 'f"Depois de salvar, mostre'),
     ('+ "\\n") if k == 3 else', '+ "\\n") if k == 4 else'),
     (' or not REF.fullmatch(ref):\n        raise', ':\n        raise'),
     ('REF = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$")', 'REF = re.compile(r".*")'),
