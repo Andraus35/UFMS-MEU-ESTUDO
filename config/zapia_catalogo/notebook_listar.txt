@@ -1,0 +1,5 @@
+CATALOGO notebook_listar ca83005037789092
+Operation notebook_listar (read only, no params).
+1. In your signed-in browser open https://notebook.google.com/ (the Google account was already selected by the fixed steps; if it is not, write PARADO with codigo_parada CONTA_ERRADA and stop).
+2. Read the list of notebooks on the home screen. Never open a notebook, rename, create or change anything.
+3. Report one item per notebook after the catalogo item: rotulo 'caderno N' (N from 1), valor = the literal title shown, then ' | ' and the number of sources if the screen shows it. At most 49 items.
