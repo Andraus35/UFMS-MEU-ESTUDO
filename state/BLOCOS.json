@@ -680,7 +680,14 @@
         "S22-PROVA-MIN",
         "PP-07",
         "PP-08",
-        "PP-09"
+        "PP-09",
+        "PIL-00",
+        "PIL-02",
+        "PIL-03",
+        "PIL-04",
+        "PIL-05",
+        "PIL-06",
+        "PIL-07"
       ],
       "gate": [
         "G2.1: janela do piloto (PJ) aprovada por ele citando PR e head e depois fechada; o atalho Mesclar nao vale",

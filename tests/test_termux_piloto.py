@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
+import test_piloto_ponte as tponte  # noqa: E402
 import test_termux_prova_c5_promocao as base  # noqa: E402  (reaproveita o `gh` e o `curl` falsos, com a contagem ajustada às duas entregas)
 
 SCRIPT = ROOT / "scripts/termux/piloto.sh"
@@ -37,6 +38,10 @@ class Base(unittest.TestCase):
                        "envelope": {"origem": "tutor", "entregue_por": "zapia", "escritor": "fluxo", "hash_corpo": "a" * 64, "validador_sha": "b" * 40},
                        "fila_consumida": True, "recibo": True, "curl_code": 201, "commit": base.COMMIT, "run_sha": base.COMMIT,
                        "tem_run": True, "run_status": "completed", "run_conc": "success", "log_flag_desligada": False}
+        self.clone = self.tmp / "entrada"
+        tponte.arvore(self.clone)  # arvore sintetica do `entrada` com os elos GEMINI, TEC e IDA
+        self.manifesto = self.tmp / "ponte.json"
+        self.manifesto.write_text(json.dumps({k: v for k, v in tponte.MANIFESTO.items() if k != "volta"}), encoding="utf-8")
         self.dados = self.tmp / "dados.json"
         self.dados.write_text(json.dumps(DADOS), encoding="utf-8")
         self.salvar()
@@ -44,8 +49,9 @@ class Base(unittest.TestCase):
     def salvar(self):
         (self.fake / "state.json").write_text(json.dumps(self.estado))
 
-    def rodar(self, entradas, dados=None):
-        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "FAKE_DIR": str(self.fake), "PILOTO_TENTATIVAS": "2", "PILOTO_INTERVALO": "0"}
+    def rodar(self, entradas, dados=None, extra=None):
+        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "FAKE_DIR": str(self.fake), "PILOTO_TENTATIVAS": "2", "PILOTO_INTERVALO": "0",
+               "PILOTO_ENTRADA_CLONE": str(self.clone), "PILOTO_PONTE_MANIFESTO": str(self.manifesto), "PILOTO_AUTORIA": "zapia_chat", **(extra or {})}
         return subprocess.run(["bash", str(SCRIPT), str(dados or self.dados)], input="".join(l + "\n" for l in entradas), capture_output=True, text=True, env=env, timeout=90)
 
     def log(self, nome):
@@ -57,7 +63,8 @@ class CaminhoFelizTest(Base):
     def test_duas_entregas_conferidas_sem_mostrar_numeros_e_token_so_por_stdin(self):
         r = self.rodar(["PILOTO", TOKEN])
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        self.assertIn("ciclo do piloto conferido", r.stdout)
+        self.assertIn("ciclo do piloto conferido por leitura de volta e ponte efetiva", r.stdout)
+        self.assertIn("VEREDITO: PONTE_EFETIVA_COM_RESSALVAS", r.stdout)
         self.assertEqual(r.stdout.count("dados ganhou exatamente 1 evento"), 2)
         self.assertEqual(r.stdout.count("a entrada saiu da fila"), 2)
         self.assertEqual(self.log("puts_n"), "2")
@@ -70,6 +77,36 @@ class CaminhoFelizTest(Base):
             for numero in ('"acertos"', '"erros"', "attempted"):
                 self.assertNotIn(numero, texto)
         self.assertEqual(self.log("curl_stdin.log").count(TOKEN), 2)
+
+
+class PonteEfetivaTest(Base):
+    def test_roteiro_do_termux_sem_a_zapia_na_volta_reprova_o_piloto(self):
+        r = self.rodar(["PILOTO", TOKEN], extra={"PILOTO_AUTORIA": "dono_com_token_da_zapia"})
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("ZAPIA_NAO_ENTREGOU_O_RESULTADO", r.stdout)
+        self.assertIn("VEREDITO: PONTE_FALHA", r.stdout)
+        self.assertNotIn("ponte efetiva (", r.stdout)
+        self.assertNotIn("ciclo do piloto conferido", r.stdout)
+
+    def test_sem_manifesto_ou_sem_clone_a_ponte_nao_e_conferida(self):
+        for extra in ({"PILOTO_PONTE_MANIFESTO": str(self.tmp / "nao_existe.json")}, {"PILOTO_ENTRADA_CLONE": str(self.tmp / "sem_clone")}):
+            self.setUp()
+            r = self.rodar(["PILOTO", TOKEN], extra=extra)
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertIn("ponte NAO conferida", r.stdout)
+
+    def test_elo_gemini_adulterado_reprova(self):
+        (self.clone / "comandos" / "respostas" / "n1w-questao.json").write_bytes(b"adulterada")
+        r = self.rodar(["PILOTO", TOKEN])
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("GEMINI  GAP", r.stdout)
+        self.assertIn("a ponte efetiva NAO foi provada", r.stdout)
+
+    def test_manifesto_ilegivel_reprova_sem_derrubar_o_script(self):
+        self.manifesto.write_text("{nao json", encoding="utf-8")
+        r = self.rodar(["PILOTO", TOKEN])
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("manifesto da ponte ilegivel", r.stdout)
 
 
 class PreCondicoesTest(Base):

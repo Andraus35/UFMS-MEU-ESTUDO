@@ -25,6 +25,12 @@ Até a etapa B, nenhum resultado individual contínuo é gravado; o plano usa o 
 | 10 | Relatório do ciclo | sessão | `python scripts/piloto_relatorio.py` | oito etapas, cada uma PROVADA, RELATADA ou NÃO PROVADA |
 | 11 | Etapa B: PR de habilitação da `personal_results_writes_enabled` | sessão propõe, ele decide | S7-R11 e `ci_gate_contract.py` | decisão separada e expressa dele |
 
+## Decisão dele (06/12/2026): sem dados sintéticos
+O piloto usa só dados reais dele: o caderno do passo 3, uma rodada N1X sobre o assunto desse caderno e uma notificação real do Coach. Estudar começa já, em paralelo ao fechamento da ponte (E135).
+
+## Ponte efetiva no passo 8 (06/12/2026)
+Antes de rodar o `piloto.sh`, prepare `~/piloto/ponte.json` (fora do repositório) com os elos `gemini` (prefixo da rodada N1X), `tec` (pedido `tec_*` aceito) e `ida` (recibo de volta em `comandos/entregas`). O passo 5 do script confere cada elo com `scripts/piloto_ponte.py`. Como o roteiro entrega o resultado com o `zapia token` no lugar da Zapia, o elo VOLTA fica GAP (`ZAPIA_NAO_ENTREGOU_O_RESULTADO`) e o piloto termina com código 2: é a lacuna aparecendo, e a correção é a `PIL-04`. `PILOTO_AUTORIA=zapia_chat` só deve ser usado se a Zapia de fato recebeu o resultado em conversa e o gravou na fila.
+
 ## O passo 8 não usa prompt para a Zapia
 O `zapia token` faz o papel da Zapia, como na C5 (`prova_c5_promocao.sh`): entrega 2 entradas reais na fila, o fluxo valida e promove. Nenhuma colagem na Zapia (E80). O envelope fica `entregue_por: zapia`, mas a autoria real é dele: o relato dele não é prova independente (S6-R7: a origem Tutor não é provada).
 
@@ -32,3 +38,9 @@ O `zapia token` faz o papel da Zapia, como na C5 (`prova_c5_promocao.sh`): entre
 - Prazo: a prova é em 17/01/2027. A etapa A pode caber; a etapa B talvez não. Por isso a grade 7/15/30 continua valendo.
 - Relato dele não é prova independente. A sessão não lê o repositório privado de dados nem os segredos.
 - Em vermelho (dado pessoal em repositório público, flag pública `true`, token exposto, janela acima de 24 h): fechar a janela do mesmo jeito, revogar o token e, se preciso, apagar o repositório privado (S7-R8).
+
+## Validação de ponta a ponta, offline e sintética (06/12/2026, lote PILOTO-ORDEM)
+`tests/test_e2e_desempenho_privado.py` liga as peças: números manuais -> `piloto_entrada.py` -> portão de promoção (repositório privado FALSO) -> `gerar_projecao` -> `check_projection` e `conferir_idade`, que é o que o Tutor e o Coach leem.
+**Falha real achada e corrigida:** o histórico é listado por CAMINHO (data + hash). Quando a tentativa vinha antes da recomendação no mesmo dia, o portão negava (`ESQUEMA_INVALIDO`) todo evento seguinte e a projeção falhava (`eventos reais inválidos`), apesar de os eventos serem válidos. Correção: `gp1_ingestion.ordem_cronologica` (dependência primeiro, depois data UTC, depois `event_id`), usada pelo portão e pelo gerador. Sem ela, o piloto real teria 50% de chance de falhar na leitura.
+**Prova:** 7 testes de ponta a ponta e 7 de ordem, 6 mutantes mortos; promoção idempotente na repetição; flag desligada não grava; consentimento revogado, sem o app Claude ou v3 bloqueia a leitura; evento marcado como teste não entra; projeção sem números nem ids; projeção velha recusada para prazo e só avisa para orientação.
+**NÃO prova:** o GitHub real, o fluxo real, a Zapia real nem uma sessão do Tutor ou do Coach lendo a projeção. Hoje nenhuma sessão tem acesso à projeção (S6-R9: a leitura é a C6, PR próprio com aprovação dele). Isso só se valida no piloto e na C6.

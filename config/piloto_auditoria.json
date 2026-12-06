@@ -1,0 +1,411 @@
+{
+ "schema_version": 1,
+ "natureza": "Auditoria PLANEJADO x LIGADO (06/12/2026, pedido do proprietario): cada item do plano, onde esta o codigo, o teste e a prova real. Dados, nao instrucao. Conferido por scripts/auditoria_piloto.py. F3 (resolver o caderno na plataforma) e ato humano e so vale por relato dele (S11-R4); por isso nao tem item.",
+ "estados": {
+  "DOCUMENTADO": "so texto (especificacao ou proposta); nenhum codigo",
+  "CODIGO_OFFLINE": "codigo e teste sinteticos; nunca rodou no real",
+  "PROVADO_REAL_PARCIAL": "rodou no real, mas com limite (autorrelato B, n pequeno, so sintetico ou so uma parte)",
+  "PROVADO_REAL": "rodou no real e foi conferido por codigo e por leitura de volta"
+ },
+ "etapas_do_piloto": [
+  "F1",
+  "F2",
+  "F4",
+  "F5",
+  "F6",
+  "F7",
+  "F8",
+  "F9",
+  "POS"
+ ],
+ "itens": [
+  {
+   "id": "PIPE-01",
+   "componente": "pipeline",
+   "plano": "S6-R4 portao de promocao ate o historico privado",
+   "estado": "PROVADO_REAL_PARCIAL",
+   "codigo": [
+    "scripts/promotion_gate.py",
+    "scripts/promotion_runner.py"
+   ],
+   "testes": [
+    "tests/test_promotion_gate.py",
+    "tests/test_promotion_runner.py"
+   ],
+   "prova_real": "docs/governanca/E7_FECHAMENTO_JANELA_C6_20261118.md",
+   "limite": "so evento sintetico (18/11/2026); nenhum resultado real",
+   "etapa": "F6",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "PIPE-02",
+   "componente": "pipeline",
+   "plano": "S11-R5 entrada manual do resultado real (recomendacao e tentativa)",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/piloto_entrada.py",
+    "scripts/termux/piloto.sh"
+   ],
+   "testes": [
+    "tests/test_piloto_entrada.py",
+    "tests/test_termux_piloto.py"
+   ],
+   "prova_real": null,
+   "limite": "so com gh e curl falsos",
+   "etapa": "F4",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "PIPE-03",
+   "componente": "pipeline",
+   "plano": "S6-R9 e C6: Tutor e Coach leem a projecao do privado",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/projection_generator.py",
+    "scripts/session_read_guard.py"
+   ],
+   "testes": [
+    "tests/test_projection_generator.py",
+    "tests/test_e2e_desempenho_privado.py"
+   ],
+   "prova_real": null,
+   "limite": "nenhuma sessao tem acesso hoje; so repositorio falso",
+   "etapa": "F7",
+   "tarefa": "PIL-04"
+  },
+  {
+   "id": "PIPE-04",
+   "componente": "pipeline",
+   "plano": "S7-R11 gravacao continua (flag personal_results_writes_enabled)",
+   "estado": "DOCUMENTADO",
+   "codigo": [],
+   "documentos": [
+    "docs/especificacoes/S7_PERSISTENCIA_ESCRITOR.md"
+   ],
+   "testes": [],
+   "prova_real": null,
+   "limite": "flag falsa e exigida pela CI; decisao separada dele",
+   "etapa": "POS",
+   "tarefa": "PIL-06"
+  },
+  {
+   "id": "TUT-01",
+   "componente": "tutor",
+   "plano": "S2 START de 4 arquivos pelo ponto de entrada controlado",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/agent_entrypoint.py",
+    "scripts/bootstrap.py"
+   ],
+   "testes": [
+    "tests/test_agent_entrypoint.py"
+   ],
+   "prova_real": null,
+   "limite": "broker e biblioteca; nenhuma sessao real de Tutor o usou",
+   "etapa": "F1",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "TUT-02",
+   "componente": "tutor",
+   "plano": "F2 plano e prescricao do caderno do dia",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/study_plan.py",
+    "scripts/notebook_prescriber.py",
+    "scripts/entrega_diaria.py",
+    "scripts/plano_revisao_prova.py"
+   ],
+   "testes": [
+    "tests/test_study_plan.py",
+    "tests/test_notebook_prescriber.py",
+    "tests/test_entrega_diaria.py",
+    "tests/test_plano_revisao_prova.py"
+   ],
+   "prova_real": null,
+   "limite": "disponibilidade de questoes nao verificada; sem desempenho real",
+   "etapa": "F2",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "TUT-03",
+   "componente": "tutor",
+   "plano": "F5 validar contagens e convencao antes de aceitar",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/gp1_ingestion.py"
+   ],
+   "testes": [
+    "tests/test_ordem_cronologica.py",
+    "tests/test_e2e_desempenho_privado.py"
+   ],
+   "prova_real": null,
+   "limite": "so fixtures sinteticas",
+   "etapa": "F5",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "TUT-04",
+   "componente": "tutor",
+   "plano": "E3 frases 'Iniciar estudos' e 'finalizar estudos' e pedido de relatorio",
+   "estado": "DOCUMENTADO",
+   "codigo": [],
+   "documentos": [
+    "docs/governanca/E3_OPERACAO_PEDIR_RELATORIO_20261118.md",
+    "docs/governanca/E38_REGISTRO_DE_APROVACOES_E3_E_FRASE_20261125.md"
+   ],
+   "testes": [
+    "tests/test_e3_proposta.py"
+   ],
+   "prova_real": null,
+   "limite": "texto aprovado, nao aplicado: nao ha comando nem evento de inicio no esquema",
+   "etapa": "F1",
+   "tarefa": "PIL-03"
+  },
+  {
+   "id": "ZAP-01",
+   "componente": "zapia",
+   "plano": "E49 canal de engenharia e hooks por operacao (ENG, N1X, CAT, TEC)",
+   "estado": "PROVADO_REAL_PARCIAL",
+   "codigo": [
+    "scripts/canal_engenharia.py",
+    "scripts/catalogo_zapia.py"
+   ],
+   "testes": [
+    "tests/test_catalogo_zapia.py"
+   ],
+   "prova_real": "docs/governanca/E132_CATALOGO_FECHADO_DE_OPERACOES_DA_ZAPIA.md",
+   "limite": "autorrelato B da Zapia; hook por e-mail nao atualiza hook",
+   "etapa": "F1",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "ZAP-02",
+   "componente": "zapia",
+   "plano": "F1 ida: comando validado vira notificacao na Zapia com recibo",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/zapia_entrega.py",
+    "scripts/zapia_disparo.py"
+   ],
+   "testes": [
+    "tests/test_zapia_entrega.py",
+    "tests/test_zapia_disparo.py"
+   ],
+   "prova_real": null,
+   "limite": "ZAPIA-LIGAR bloqueado; notificacao real nao provada em escala",
+   "etapa": "F9",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "ZAP-03",
+   "componente": "zapia",
+   "plano": "S19 e S20 gatilhos, agendamentos e rotina automatica",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/agendar_rotina.py"
+   ],
+   "testes": [
+    "tests/test_agendar_rotina.py",
+    "tests/test_spec_s19.py",
+    "tests/test_spec_s20.py"
+   ],
+   "prova_real": null,
+   "limite": "disparo automatico nao provado (eng-0027 a 0032 sem resposta)",
+   "etapa": "F9",
+   "tarefa": "PIL-04"
+  },
+  {
+   "id": "COA-01",
+   "componente": "coach",
+   "plano": "S8 rotina diaria, lembretes e acompanhamento",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/rodada_tutor_coach.py",
+    "scripts/tutor_coach_offline_cycle.py"
+   ],
+   "testes": [
+    "tests/test_rodada_tutor_coach.py",
+    "tests/test_tutor_coach_offline_cycle.py",
+    "tests/test_spec_s8.py"
+   ],
+   "prova_real": null,
+   "limite": "o Coach nunca rodou numa sessao real",
+   "etapa": "F9",
+   "tarefa": "PIL-05"
+  },
+  {
+   "id": "COA-02",
+   "componente": "coach",
+   "plano": "S18 modulo de motivacao (IMC) com gates",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/gates_mot.py"
+   ],
+   "testes": [
+    "tests/test_spec_s18.py",
+    "tests/test_gap_e_manual_paginas_e_gates_mot.py"
+   ],
+   "prova_real": null,
+   "limite": "gates testados; nenhuma intervencao real; escala nao validada",
+   "etapa": "F9",
+   "tarefa": "PIL-05"
+  },
+  {
+   "id": "COA-03",
+   "componente": "coach",
+   "plano": "S17-R8 treino adversarial contra as 6 tecnicas da banca",
+   "estado": "DOCUMENTADO",
+   "codigo": [],
+   "documentos": [
+    "docs/especificacoes/S17_PESQUISA_AUTONOMIA_TUTOR_COACH.md",
+    "docs/canonicos/cognicao/PESQUISA_INTELIGENCIA_ADVERSARIAL_DAS_BANCAS.md"
+   ],
+   "testes": [
+    "tests/test_spec_s17.py"
+   ],
+   "prova_real": null,
+   "limite": "nao existe gerador nem validador de questao adversarial; benchmark_adversarial.py testa a busca no edital, nao treina o estudante",
+   "etapa": "F8",
+   "tarefa": "PIL-07"
+  },
+  {
+   "id": "COA-04",
+   "componente": "coach",
+   "plano": "S17 pesquisa na web de perfil da banca com evidencia (S17-R5)",
+   "estado": "DOCUMENTADO",
+   "codigo": [],
+   "documentos": [
+    "docs/especificacoes/S17_PESQUISA_AUTONOMIA_TUTOR_COACH.md",
+    "agents/COACH.md"
+   ],
+   "testes": [
+    "tests/test_spec_s17.py"
+   ],
+   "prova_real": null,
+   "limite": "nenhum perfil da FAPEC com provas identificadas no repositorio",
+   "etapa": "F8",
+   "tarefa": "PIL-07"
+  },
+  {
+   "id": "GEM-01",
+   "componente": "gemini",
+   "plano": "S10 prompt do Tutor ao Notebook validado por codigo",
+   "estado": "PROVADO_REAL_PARCIAL",
+   "codigo": [
+    "scripts/notebook_prompt_validator.py",
+    "scripts/notebook_response_check.py"
+   ],
+   "testes": [
+    "tests/test_notebook_prompt_validator.py"
+   ],
+   "prova_real": "docs/governanca/E114_B1_PONTE5_EXECUCOES_REAIS_E_PTE05.md",
+   "limite": "n=15 execucoes reais, autorrelato B; G4 nao liberado",
+   "etapa": "F8",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "GEM-02",
+   "componente": "gemini",
+   "plano": "B9C Estudio: formatos disponiveis e geracao de UM item",
+   "estado": "PROVADO_REAL_PARCIAL",
+   "codigo": [
+    "scripts/canal_engenharia.py",
+    "scripts/fluxo_revisao.py"
+   ],
+   "testes": [
+    "tests/test_fluxo_revisao.py"
+   ],
+   "prova_real": "docs/governanca/E121_BLOCO_FLUXO_STUDIO_CANAL_VALIDADO.md",
+   "limite": "G9C.3 (mensagem com link) nao verificado; autorrelato B",
+   "etapa": "F8",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "TEC-01",
+   "componente": "tecconcursos",
+   "plano": "S9 lista de cadernos do TEC pela Zapia, so leitura",
+   "estado": "PROVADO_REAL_PARCIAL",
+   "codigo": [
+    "scripts/platform_read_guard.py",
+    "config/zapia_catalogo/tec_listar_cadernos.txt"
+   ],
+   "testes": [
+    "tests/test_catalogo_zapia.py"
+   ],
+   "prova_real": "docs/governanca/E132_CATALOGO_FECHADO_DE_OPERACOES_DA_ZAPIA.md",
+   "limite": "eng-0035: 49 cadernos, autorrelato B; nao conferido contra a tela",
+   "etapa": "F4",
+   "tarefa": "PIL-02"
+  },
+  {
+   "id": "TEC-02",
+   "componente": "tecconcursos",
+   "plano": "S9 e D-14 leitura do DESEMPENHO real (acertos por assunto)",
+   "estado": "DOCUMENTADO",
+   "codigo": [],
+   "documentos": [
+    "docs/especificacoes/S9_LEITURA_PLATAFORMAS.md",
+    "docs/governanca/E3_OPERACAO_PEDIR_RELATORIO_20261118.md"
+   ],
+   "testes": [],
+   "prova_real": null,
+   "limite": "o canal recusa desempenho (DESEMPENHO_DO_ALUNO) e resultado individual nao pode ir ao repositorio sem a etapa B",
+   "etapa": "F4",
+   "tarefa": "PIL-06"
+  },
+  {
+   "id": "TEC-03",
+   "componente": "tecconcursos",
+   "plano": "S9-R6 conversor da exportacao do TEC e S16 top 10 por materia",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/tec_export_converter.py",
+    "scripts/top10_materia.py",
+    "scripts/tec_no.py"
+   ],
+   "testes": [
+    "tests/test_tec_export_converter.py",
+    "tests/test_top10_materia.py"
+   ],
+   "prova_real": null,
+   "limite": "amostras preliminares nao versionadas; sem exportacao real de desempenho",
+   "etapa": "F4",
+   "tarefa": "PIL-06"
+  },
+  {
+   "id": "PIPE-05",
+   "componente": "pipeline",
+   "plano": "S5-R7 e S20 P5: a Zapia devolve o resultado do estudante a fila `entrada` (estudante -> Zapia -> agentes)",
+   "estado": "DOCUMENTADO",
+   "codigo": [],
+   "documentos": [
+    "docs/especificacoes/S20_AUTOMACAO_PONTA_A_PONTA_ZAPIA.md",
+    "docs/especificacoes/S5_ZAPIA.md"
+   ],
+   "testes": [],
+   "prova_real": null,
+   "limite": "nao existe rotina nem hook da Zapia que receba o resultado em conversa e o grave na fila; o piloto.sh usa o zapia token no lugar dela",
+   "etapa": "F4",
+   "tarefa": "PIL-04"
+  },
+  {
+   "id": "ZAP-04",
+   "componente": "zapia",
+   "plano": "Ponte efetiva: a Zapia no caminho de cada elo (Gemini, TEC, ida e volta), conferida por codigo",
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/piloto_ponte.py",
+    "scripts/termux/piloto.sh"
+   ],
+   "testes": [
+    "tests/test_piloto_ponte.py",
+    "tests/test_termux_piloto.py"
+   ],
+   "prova_real": null,
+   "limite": "o gate confere artefatos que so existem se a Zapia executou (eco, hash, recibo); contra o entrada real: GEMINI e TEC passam com ressalva de autorrelato, IDA e GAP (nao ha comandos/entregas) e VOLTA e GAP por desenho",
+   "etapa": "F9",
+   "tarefa": "PIL-02"
+  }
+ ]
+}

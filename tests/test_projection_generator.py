@@ -177,7 +177,7 @@ class ContraprovasTests(unittest.TestCase):
                 usados |= {a.name.split(".")[0] for a in no.names}
             elif isinstance(no, ast.ImportFrom):
                 usados.add((no.module or "").split(".")[0])
-        self.assertEqual(usados, {"copy", "datetime", "core", "evidence_projection", "private_persistence_guard", "session_read_guard"})
+        self.assertEqual(usados, {"copy", "datetime", "core", "evidence_projection", "gp1_ingestion", "private_persistence_guard", "session_read_guard"})
         chamadas = {n.func.id for n in ast.walk(arvore) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)}
         self.assertFalse(chamadas & {"open", "exec", "eval", "__import__"})
 
