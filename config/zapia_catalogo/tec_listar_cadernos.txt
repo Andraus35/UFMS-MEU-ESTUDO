@@ -1,0 +1,5 @@
+CATALOGO tec_listar_cadernos c3de17604582153e
+Operation tec_listar_cadernos (read only, no params).
+1. Open https://www.tecconcursos.com.br/ in your signed-in browser (if the login page shows, write PARADO with codigo_parada SEM_SESSAO and stop).
+2. Open the Cadernos list and only read it. Never open a notebook, answer a question or change anything.
+3. One item per notebook after the catalogo item: rotulo 'caderno N' (N from 1), valor = the literal title, then ' | ' and the number of questions if shown. Do NOT report hits, errors, percentages, scores or dates. At most 49 items.

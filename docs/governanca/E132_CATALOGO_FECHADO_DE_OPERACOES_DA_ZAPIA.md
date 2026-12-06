@@ -48,3 +48,7 @@ Decisao dele (pergunta automatizada): "Redesenhar com a Zapia"; conferencia por 
 3. *Operacoes pequenas dentro do ENG por troca de texto*: o ENG ja usa 3.927 de 4.000 caracteres; so cabe encurtando o texto existente (contrato do ENG, aprovacao por arquivo).
 **Recomendacao do engenheiro:** variante 2 como proxima frente (outro lote, depois do merge do #274), uma operacao por vez; a variante 1 so se ele quiser testar a recusa com um hook de teste novo.
 
+
+## Prova do P11 (06/12/2026, PR #276): `eng-0035` ACEITA no hook fixo TEC
+Ele autorizou o P11 e colou a criacao do hook `TEC` (id `a3748942`, recorrente, 3.939 caracteres, frases (a), (b) e (c) SIM; autorrelato, B). Operacao `tec_listar_cadernos` (so leitura; relato sem acertos, percentuais, notas ou datas). `eng-0035` (campainha `TEC eng-0035`, issue 120): o hook disparou sozinho e a Zapia gravou `respostas/eng-0035.json` (`RESPONDIDO`, `catalogo` + 49 cadernos, formato `titulo | n questoes`); `canal_engenharia --conferir` = **ACEITA**; eco CONFERE (`c3de17604582153e`); registro em `registro/eng-0035.json` (`entrada`).
+**PROVA:** o hook por operacao funciona de novo (2o marcador) e a Zapia le a lista de cadernos do TEC com a sessao dele. **NAO prova:** que a lista bate com a tela (autorrelato B; ele pode conferir); leitura de DESEMPENHO (acertos por assunto), que exige operacao nova em `canal_engenharia.py` (contrato, aprovacao por arquivo). Nenhum dado de desempenho foi ao repositorio.
