@@ -2,21 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T11:26:14Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #280) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "280",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Merge #280: Mesclar o PR #280 no head a45ccbc",
-        "Roadmap: Preparar as mensagens do hook de entrega (IDA)",
-        "Fila: gravo dados.json e rodo piloto.sh na janela"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T11:33:38Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #281) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -150,6 +135,21 @@
         "Normas UFMS no Notebook: adicionar ao N1X a possibilidade de transportar PDF",
         "Entrega da v2.1: perguntou se implantar a Zapia para mensagens e barato ou caro, rapido ou demorado",
         "Guia de bancas semelhantes a FAPEC: criar nesta semana e informar o nome"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T16:58:34Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #286) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "286",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Finalizar: mesclar o 286 como registro e deixar N1X-PDF para a proxima sessao",
+        "Preservar plano e prompts: salvar o texto do plano e dos prompts em docs (aprovacao expressa)",
+        "Proxima sessao: N1X-PDF e depois enviar os prompts das normas"
       ]
     }
   ]
