@@ -192,7 +192,7 @@ def hook_fixo(operacao: str, repo: str = ce.REPO_ENTRADA, marcador: str = "CAT",
     return t
 
 
-def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | None" = None, ref: str = REF_PADRAO, fixo: "str | None" = None, atualizar: "str | None" = None, texto: "str | None" = None, chave: "str | None" = None) -> list:
+def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | None" = None, ref: str = REF_PADRAO, fixo: "str | None" = None, atualizar: "str | None" = None, texto: "str | None" = None, chave: "str | None" = None, uso_unico: bool = False) -> list:
     """As 3 mensagens para CRIAR, em conversa, um hook de Gmail NOVO com o texto fino (micro tarefa 3: hook de TESTE; a unica colagem permitida e a de criacao). Nao atualiza nenhum outro hook."""
     import canal_hook
     import canal_pergunta as cp
@@ -215,6 +215,14 @@ def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | No
     for k in (1, 2, 3):
         corpo = f"<<<INÍCIO PARTE {k}/3>>>\n{partes[k - 1]}\n<<<FIM PARTE {k}/3>>>\n"
         msgs.append((corpo + "\n" + cab[k] + "\n") if k == 3 else (cab[k] + "\n\n" + corpo))
+    if uso_unico:  # hook de entrega (IDA): o proprio texto manda se desabilitar depois da unica execucao
+        m3 = msgs[2]
+        for a_, b_ in (("NOVO e RECORRENTE (não de uso único)", "NOVO de USO ÚNICO (de um disparo)"), ("Se a ferramenta só criar de uso único, diga isso literalmente e NÃO crie. ", ""),
+                       ("se é recorrente, se está habilitado", "se é de uso único, se está habilitado"),
+                       ("(b) contém 'OPERACAO_RECUSADA'? (c) contém 'Handle one id per activation'?", "(b) contém 'never more than two sends per day'? (c) contém 'disable or delete this hook'?")):
+            assert a_ in m3
+            m3 = m3.replace(a_, b_)
+        msgs[2] = m3
     if atualizar is not None:  # ATUALIZAR o hook de teste ja criado (so ele, so em conversa): troca so a ordem final da parte 3
         if not re.fullmatch(r"[0-9a-f]{8}", atualizar):
             raise ValueError("id do hook invalido (8 hexadecimais)")
