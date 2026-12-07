@@ -2,34 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-06T23:34:06Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #278) em 'em_andamento'; próximo item da fila: PIL-07 — Treino adversarial do Coach (S17-R8), sintetico.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "278",
-        "estado": "em_andamento",
-        "proximo": "PIL-07"
-      },
-      "respostas": [
-        "Prazo: estudar ja e fechar a ponte em paralelo (VOLTA, IDA, depois PIL-07)"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-07T02:08:46Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #279) em 'em_andamento'; próximo item da fila: PIL-07 — Treino adversarial do Coach (S17-R8), sintetico.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "279",
-        "estado": "em_andamento",
-        "proximo": "PIL-07"
-      },
-      "respostas": [
-        "Pendencias #279: Colar o hook ENTR e depois mesclar",
-        "Roadmap: Manter RM-08 bloqueado e fechar o piloto antes",
-        "Fila: PIL-07 em novo PR depois do merge do #279"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T03:48:04Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #279) em 'em_andamento'; próximo item da fila: PIL-07 — Treino adversarial do Coach (S17-R8), sintetico.",
       "chave": {
@@ -145,6 +117,38 @@
         "Rodar study_plan.py e comparar com o calendario do Tutor: sim",
         "Material de LG7 e normas do 324: o Tutor pesquisa na web as normas oficiais e monta os prompts ao Notebook",
         "Plano ao estudante: entregar a v2 agora e atualizar depois"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T16:16:05Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #285) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "285",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Merge do #284 no head 5ce38fe: conferir CI e mesclar (pedido expresso)",
+        "Prompts das normas ao Gemini: usar a Zapia pela via ja planejada na engenharia; o conteudo da norma e acessado pelo Tutor",
+        "Entrega da v2.1 ao estudante: texto pronto aqui, saudacao sem nome",
+        "Alteracoes da Res. 430: o Tutor baixa e le antes do prompt"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T16:27:08Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #285) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "285",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Ler prova_n1 e zapia_n1_prep para saber se o N1X aceita os prompts novos: sim",
+        "PDFs das normas: pela via de fontes do N1X se existir",
+        "Texto da v2.1: usar primeiro dia e datas absolutas",
+        "Fechar o lote 285: registrar so o estado e mesclar"
       ]
     }
   ]
