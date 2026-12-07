@@ -76,6 +76,12 @@ CODIGO_PARADA = re.compile(r"^[A-Z0-9_]{3,40}$")
 URL_LIVRE = re.compile(r"https?://[^\s\"']+")
 HOSTS_OK = ("notebook.google.com/", "www.tecconcursos.com.br/", "tecconcursos.com.br/")
 PROIBIDO_TEC = re.compile(r"\b(acert\w*|errou|gabarito\w*|desempenho|notas?|percentual|minha resposta|resultados?)\b", re.I)  # palavra inteira: "Anotações" não é "nota"
+# Lote TEC-FILTRO (07/12/2026, aprovado por ele por arquivo): nos itens `folha N` de `tec_estrutura_caderno` com a forma rígida `Matéria > Assunto ... | <inteiro>`, "Desempenho",
+# "Nota(s)" e "Resultado(s)" são NOMES DE ASSUNTO (ex.: "Indicadores de Desempenho", "OKR/Resultados"), não desempenho do aluno (falso positivo da eng-0042). Só nesses itens o filtro
+# deixa de barrar essas 3 palavras; o resto do filtro vale (acert*, errou, gabarito*, percentual, minha resposta, meu/minha, qualquer %), e nos demais itens (titulo, filtros, dificuldade) tudo continua barrado.
+PROIBIDO_TEC_FOLHA = re.compile(r"\b(acert\w*|errou|gabarito\w*|percentual|minha resposta|meus?|minhas?)\b|%", re.I)
+ROTULO_FOLHA = re.compile(r"^folha [0-9]{1,3}$", re.I)
+VALOR_FOLHA = re.compile(r"^[^|%]+ > [^|%]+ \| [0-9]{1,5}$")
 TELEFONE_BR = re.compile(r"(?<!\d)\(?\d{2}\)?[ .]?9?\d{4}[- ]\d{4}(?!\d)")  # o filtro geral não pega telefone com hífen; o hook proíbe telefone
 UUID = re.compile(r"(?<![0-9A-Za-z])[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(?![0-9A-Za-z])")  # id de caderno do Notebook
 
@@ -151,8 +157,10 @@ def validar_resposta(resposta, pedido: dict) -> tuple:
         for u in URL_LIVRE.findall(it["valor"]):
             if not u.split("://", 1)[1].startswith(HOSTS_OK):
                 return False, "URL_FORA_DA_LISTA"
-        if pedido["operacao"].startswith("tec_") and PROIBIDO_TEC.search(it["rotulo"] + " " + it["valor"]):
-            return False, "DESEMPENHO_DO_ALUNO"
+        if pedido["operacao"].startswith("tec_"):
+            folha = pedido["operacao"] == "tec_estrutura_caderno" and ROTULO_FOLHA.fullmatch(it["rotulo"].strip()) and VALOR_FOLHA.fullmatch(it["valor"].strip())
+            if (PROIBIDO_TEC_FOLHA if folha else PROIBIDO_TEC).search(it["rotulo"] + " " + it["valor"]):
+                return False, "DESEMPENHO_DO_ALUNO"
     if pedido["operacao"] == "notebook_studio_gerar" and resposta["estado"] == "RESPONDIDO":
         return _gerou_um_item(itens, pedido)
     return True, None
