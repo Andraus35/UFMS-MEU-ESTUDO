@@ -112,7 +112,10 @@ class HookTest(unittest.TestCase):
     def test_urls_literais_e_resp_sem_corpo(self):
         for pasta in ("recibos", "validados", "respostas"):
             self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/{pasta}/<name>", self.t)
-        self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/fontes/n1.txt", self.t)
+        self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/fontes/<p>.txt (<p>: <name> up to its hyphen)", self.t)  # N1X-PDF: uma fonte por prefixo
+        self.assertNotIn("fontes/n1.txt", self.t)
+        self.assertIn("fonte_nome <p>.txt,", self.t)
+        self.assertNotIn("Constitui", self.t)  # o nome fixo da CF saiu do hook
         self.assertIn(f"POST https://api.github.com/repos/{REPO}/issues", self.t)
         self.assertIn("'RESP ' plus <id>, and no body", self.t)  # C6: abre RESP eng-9NNN, o título que a rotina de despertar reconhece
         self.assertNotIn("without .json, and no body", self.t)
@@ -132,7 +135,7 @@ class HookTest(unittest.TestCase):
         self.assertLessEqual(len(self.t), c.LIMITE)
 
     def test_ascii_fora_do_nome_da_fonte(self):
-        self.assertEqual(set(c for c in self.t if ord(c) > 127), set("çã"))
+        self.assertEqual(set(c for c in self.t if ord(c) > 127), set())  # N1X-PDF: sem o nome fixo da fonte, o hook é só ASCII
 
     def test_determinismo(self):
         self.assertEqual(c.hook_n1x(), self.t)
@@ -146,7 +149,8 @@ class DerivacaoFalhaAltoTest(unittest.TestCase):
             return c.hook_n1x(root=Path(d))
 
     def test_trechos_trocados_no_modelo_recusam(self):
-        for antigo in ("This task runs once, when the Gmail hook fires.", "Commands to run, in this order, as name=hash_corpo: {COMANDOS}. For each one: Step 0 (idempotency)",
+        for antigo in ("and, once, GET https://api.github.com/repos/{REPO}/contents/comandos/fontes/{FONTE_ARQUIVO}.", "fonte_nome {FONTE_NOME},",
+                       "This task runs once, when the Gmail hook fires.", "Commands to run, in this order, as name=hash_corpo: {COMANDOS}. For each one: Step 0 (idempotency)",
                        "Execute only once.", "entrada_id <name>, hash_corpo,", "report 'ja respondido' for that name and go on."):
             with self.assertRaises(ValueError, msg=antigo):
                 self.deriva(lambda t, a=antigo: t.replace(a, "XX"))
@@ -271,6 +275,20 @@ class ConferirRodadaTest(EntradaFalsa):
         self.assertEqual(a, b)
         self.assertNotIn("SEGREDO-DO-NOTEBOOK-0001", a)
         self.assertNotIn("texto_literal", a)
+
+    def test_fonte_por_prefixo_vale_mais_que_o_arquivo_fixo(self):  # N1X-PDF
+        (self.e / "comandos/fontes/n1f.txt").write_text("outra fonte, texto extraido", encoding="utf-8")
+        r = c.conferir_rodada(self.e, "n1f")
+        self.assertEqual(r["fonte_sha256"], c._sha("outra fonte, texto extraido".encode("utf-8")))
+        self.assertNotEqual(r["fonte_sha256"], c._sha((self.e / "comandos/fontes" / prep.FONTE_ARQUIVO).read_bytes()))
+
+    def test_sem_fonte_do_prefixo_recua_para_o_arquivo_fixo_das_rodadas_antigas(self):
+        r = c.conferir_rodada(self.e, "n1f")
+        self.assertEqual(r["fonte_sha256"], c._sha((self.e / "comandos/fontes" / prep.FONTE_ARQUIVO).read_bytes()))
+
+    def test_fonte_do_prefixo_que_e_link_simbolico_nao_e_seguida(self):
+        (self.e / "comandos/fontes/n1f.txt").symlink_to(self.e / "comandos/fontes" / prep.FONTE_ARQUIVO)
+        self.assertEqual(c.conferir_rodada(self.e, "n1f")["fonte_sha256"], c._sha((self.e / "comandos/fontes" / prep.FONTE_ARQUIVO).read_bytes()))  # recua, nao segue
 
     def test_sem_meta_meta_ilegivel_sem_fonte_e_prefixo_ruim(self):
         (self.e / c.N1X_DIR / "n1f/meta.json").write_text("nao e json", encoding="utf-8")

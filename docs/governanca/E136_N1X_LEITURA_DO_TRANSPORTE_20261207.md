@@ -35,3 +35,13 @@ Não é o comando que chega por canal: chega **uma campainha**. O orquestrador a
 - **C, sem mudança de contrato:** uma norma por rodada, sobrescrevendo `n1.txt`, aceitando `fonte_nome` fixo errado. Não recomendo: a conferência de `fonte_nome` falharia ou perderia sentido.
 
 Recomendação: **A**, com sonda de B em paralelo no canal ENG só se ele quiser PDF.
+
+## 5. Decisão dele e aplicação (07/12/2026, micro tarefa 2)
+
+Aprovados por ele, por arquivo: alternativa **A (texto extraído)**; `scripts/canal_n1x.py`; modelo `HOOK_NOTEBOOK` em `config/rotina_instrucoes.json` e `comandos/engenharia/hooks/n1x.txt` do `entrada`.
+
+- **Aplicado em `scripts/canal_n1x.py`:** o hook deriva a fonte de `comandos/fontes/<p>.txt`, com `<p>` = nome do comando até o hífen (`n1w-fonte` lê `n1w.txt`), e o `fonte_nome` da resposta passa a ser `<p>.txt` (sem GET extra). Sai o nome fixo da CF e o hook fica só em ASCII; 3922 caracteres (limite 3950). `conferir_rodada` lê `<prefixo>.txt` e recua para `n1.txt` nas rodadas n1 a n1v. Link simbólico não é seguido.
+- **Não foi preciso alterar `config/rotina_instrucoes.json`:** a troca é feita na derivação do N1X, então o modelo (e o sha256 fixado) ficam como estão e o hook de uso único continua igual. A aprovação para este arquivo não foi usada.
+- **`comandos/engenharia/hooks/n1x.txt` do `entrada` não foi alterado ainda:** ele espelha o hook **implantado**, e a Zapia não atualiza hook existente a partir da execução de outro hook (E131, `eng-0032`). A atualização do hook `6894e510` é a colagem em conversa gerada por código (`python scripts/canal_n1x.py --mensagens-atualizar 6894e510`, 3 mensagens); só depois da leitura de volta da Zapia o `n1x.txt` do `entrada` é regravado. Até lá o hook implantado continua lendo `n1.txt` e `fonte_nome` da CF.
+- **Convenção da fonte nova (a respeitar no preparo da tarefa 3):** o orquestrador grava `comandos/fontes/<p>.txt` (texto extraído, UTF-8), o `meta.json` da rodada leva `fonte_nome` igual a `<p>.txt`, e o SHA-256 do PDF original e do texto extraído vão no registro da rodada. Texto grande pode exigir divisão em prefixos separados (limite do "Texto copiado" não medido).
+- **Testes:** `tests/test_canal_n1x.py` (56): sem `n1.txt`/CF no hook, só ASCII, falha alto se a troca não achar o trecho, fonte por prefixo vence o arquivo fixo, recuo para `n1.txt`, link simbólico.
