@@ -192,13 +192,14 @@ def hook_fixo(operacao: str, repo: str = ce.REPO_ENTRADA, marcador: str = "CAT",
     return t
 
 
-def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | None" = None, ref: str = REF_PADRAO, fixo: "str | None" = None, atualizar: "str | None" = None) -> list:
+def mensagens_criar(marcador: str, repo: str = ce.REPO_ENTRADA, conta: "str | None" = None, ref: str = REF_PADRAO, fixo: "str | None" = None, atualizar: "str | None" = None, texto: "str | None" = None, chave: "str | None" = None) -> list:
     """As 3 mensagens para CRIAR, em conversa, um hook de Gmail NOVO com o texto fino (micro tarefa 3: hook de TESTE; a unica colagem permitida e a de criacao). Nao atualiza nenhum outro hook."""
     import canal_hook
     import canal_pergunta as cp
     conta = conta or canal_hook._conta_padrao()
-    chave_a = "Step 3: do ONLY this fixed procedure" if fixo else "CATALOGO_AUSENTE"
-    texto = hook_fixo(fixo, repo, marcador) if fixo else hook_fino(repo, marcador, ref=ref)
+    chave_a = chave or ("Step 3: do ONLY this fixed procedure" if fixo else "CATALOGO_AUSENTE")
+    if texto is None:  # texto pronto (ex.: hook ENTR); senao o fino ou o fixo do catalogo
+        texto = hook_fixo(fixo, repo, marcador) if fixo else hook_fino(repo, marcador, ref=ref)
     partes = cp.dividir_em_3(texto)
     cab = {
         1: "Vou te enviar uma instrução em 3 mensagens (PARTE 1/3, 2/3 e 3/3). Nas partes 1 e 2: apenas GUARDE o texto entre os marcadores, sem editar, sem resumir e SEM executar nada. Responda só 'PARTE 1/3 recebida'.",

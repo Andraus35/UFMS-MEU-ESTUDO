@@ -51,7 +51,7 @@
     "tests/test_termux_piloto.py"
    ],
    "prova_real": null,
-   "limite": "so com gh e curl falsos",
+   "limite": "so com gh falso (sem curl: a entrega agora passa pelo canal ENTR)",
    "etapa": "F4",
    "tarefa": "PIL-02"
   },
@@ -377,15 +377,23 @@
    "id": "PIPE-05",
    "componente": "pipeline",
    "plano": "S5-R7 e S20 P5: a Zapia devolve o resultado do estudante a fila `entrada` (estudante -> Zapia -> agentes)",
-   "estado": "DOCUMENTADO",
-   "codigo": [],
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/canal_entrega.py",
+    "scripts/piloto_ponte.py",
+    "scripts/termux/piloto.sh"
+   ],
    "documentos": [
     "docs/especificacoes/S20_AUTOMACAO_PONTA_A_PONTA_ZAPIA.md",
     "docs/especificacoes/S5_ZAPIA.md"
    ],
-   "testes": [],
+   "testes": [
+    "tests/test_canal_entrega.py",
+    "tests/test_piloto_ponte.py",
+    "tests/test_termux_piloto.py"
+   ],
    "prova_real": null,
-   "limite": "nao existe rotina nem hook da Zapia que receba o resultado em conversa e o grave na fila; o piloto.sh usa o zapia token no lugar dela",
+   "limite": "canal ENTR (o dono grava a entrada e o pedido, a Zapia copia para a fila e responde com eco) so em codigo e testes com a Zapia simulada; o hook ENTR ainda nao foi criado por ele, nenhuma entrega real passou e a copia ser da Zapia segue autorrelato B",
    "etapa": "F4",
    "tarefa": "PIL-04"
   },

@@ -15,12 +15,12 @@
 <!-- AUDITORIA:INICIO -->
 # Auditoria planejado x ligado (gerada por `scripts/auditoria_piloto.py --md`)
 
-Contagem: DOCUMENTADO 6, CODIGO_OFFLINE 11, PROVADO_REAL_PARCIAL 5, PROVADO_REAL 0; total 22.
+Contagem: DOCUMENTADO 5, CODIGO_OFFLINE 12, PROVADO_REAL_PARCIAL 5, PROVADO_REAL 0; total 22.
 
 | Item | Componente | Plano | Estado | Etapa do piloto | Tarefa | Limite |
 |---|---|---|---|---|---|---|
 | PIPE-01 | pipeline | S6-R4 portao de promocao ate o historico privado | **PROVADO_REAL_PARCIAL** | F6 | PIL-02 | so evento sintetico (18/11/2026); nenhum resultado real |
-| PIPE-02 | pipeline | S11-R5 entrada manual do resultado real (recomendacao e tentativa) | **CODIGO_OFFLINE** | F4 | PIL-02 | so com gh e curl falsos |
+| PIPE-02 | pipeline | S11-R5 entrada manual do resultado real (recomendacao e tentativa) | **CODIGO_OFFLINE** | F4 | PIL-02 | so com gh falso (sem curl: a entrega agora passa pelo canal ENTR) |
 | PIPE-03 | pipeline | S6-R9 e C6: Tutor e Coach leem a projecao do privado | **CODIGO_OFFLINE** | F7 | PIL-04 | nenhuma sessao tem acesso hoje; so repositorio falso |
 | PIPE-04 | pipeline | S7-R11 gravacao continua (flag personal_results_writes_enabled) | **DOCUMENTADO** | POS | PIL-06 | flag falsa e exigida pela CI; decisao separada dele |
 | TUT-01 | tutor | S2 START de 4 arquivos pelo ponto de entrada controlado | **CODIGO_OFFLINE** | F1 | PIL-02 | broker e biblioteca; nenhuma sessao real de Tutor o usou |
@@ -39,7 +39,7 @@ Contagem: DOCUMENTADO 6, CODIGO_OFFLINE 11, PROVADO_REAL_PARCIAL 5, PROVADO_REAL
 | TEC-01 | tecconcursos | S9 lista de cadernos do TEC pela Zapia, so leitura | **PROVADO_REAL_PARCIAL** | F4 | PIL-02 | eng-0035: 49 cadernos, autorrelato B; nao conferido contra a tela |
 | TEC-02 | tecconcursos | S9 e D-14 leitura do DESEMPENHO real (acertos por assunto) | **DOCUMENTADO** | F4 | PIL-06 | o canal recusa desempenho (DESEMPENHO_DO_ALUNO) e resultado individual nao pode ir ao repositorio sem a etapa B |
 | TEC-03 | tecconcursos | S9-R6 conversor da exportacao do TEC e S16 top 10 por materia | **CODIGO_OFFLINE** | F4 | PIL-06 | amostras preliminares nao versionadas; sem exportacao real de desempenho |
-| PIPE-05 | pipeline | S5-R7 e S20 P5: a Zapia devolve o resultado do estudante a fila `entrada` (estudante -> Zapia -> agentes) | **DOCUMENTADO** | F4 | PIL-04 | nao existe rotina nem hook da Zapia que receba o resultado em conversa e o grave na fila; o piloto.sh usa o zapia token no lugar dela |
+| PIPE-05 | pipeline | S5-R7 e S20 P5: a Zapia devolve o resultado do estudante a fila `entrada` (estudante -> Zapia -> agentes) | **CODIGO_OFFLINE** | F4 | PIL-04 | canal ENTR (o dono grava a entrada e o pedido, a Zapia copia para a fila e responde com eco) so em codigo e testes com a Zapia simulada; o hook ENTR ainda nao foi criado por ele, nenhuma entrega real passou e a copia ser da Zapia segue autorrelato B |
 | ZAP-04 | zapia | Ponte efetiva: a Zapia no caminho de cada elo (Gemini, TEC, ida e volta), conferida por codigo | **CODIGO_OFFLINE** | F9 | PIL-02 | o gate confere artefatos que so existem se a Zapia executou (eco, hash, recibo); contra o entrada real: GEMINI e TEC passam com ressalva de autorrelato, IDA e GAP (nao ha comandos/entregas) e VOLTA e GAP por desenho |
 <!-- AUDITORIA:FIM -->
 
