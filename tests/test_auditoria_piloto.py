@@ -44,8 +44,9 @@ class Gate(unittest.TestCase):
         self.assertFalse([i["id"] for i in DADOS["itens"] if i["estado"] == "PROVADO_REAL"])  # a auditoria nao infla o estado
 
     def test_contraprova_estado_incoerente(self):
-        self.assertTrue(conferir(com("COA-03", codigo=["scripts/gates_mot.py"])))  # DOCUMENTADO com codigo
-        self.assertTrue(conferir(com("COA-03", documentos=[])))  # DOCUMENTADO sem documento
+        self.assertTrue(conferir(com("COA-04", codigo=["scripts/gates_mot.py"])))  # DOCUMENTADO com codigo
+        self.assertTrue(conferir(com("COA-03", estado="DOCUMENTADO")))  # tem codigo: nao pode voltar a DOCUMENTADO
+        self.assertTrue(conferir(com("COA-03", testes=[])))  # CODIGO_OFFLINE sem teste
         self.assertTrue(conferir(com("PIPE-02", prova_real="docs/governanca/E7_FECHAMENTO_JANELA_C6_20261118.md")))  # CODIGO_OFFLINE com prova real
         self.assertTrue(conferir(com("PIPE-02", testes=[])))  # CODIGO_OFFLINE sem teste
         self.assertTrue(conferir(com("TEC-01", prova_real=None)))  # PROVADO sem prova

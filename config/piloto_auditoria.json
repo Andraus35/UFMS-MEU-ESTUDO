@@ -255,17 +255,20 @@
    "id": "COA-03",
    "componente": "coach",
    "plano": "S17-R8 treino adversarial contra as 6 tecnicas da banca",
-   "estado": "DOCUMENTADO",
-   "codigo": [],
+   "estado": "CODIGO_OFFLINE",
+   "codigo": [
+    "scripts/treino_adversarial.py"
+   ],
    "documentos": [
     "docs/especificacoes/S17_PESQUISA_AUTONOMIA_TUTOR_COACH.md",
     "docs/canonicos/cognicao/PESQUISA_INTELIGENCIA_ADVERSARIAL_DAS_BANCAS.md"
    ],
    "testes": [
-    "tests/test_spec_s17.py"
+    "tests/test_spec_s17.py",
+    "tests/test_treino_adversarial.py"
    ],
    "prova_real": null,
-   "limite": "nao existe gerador nem validador de questao adversarial; benchmark_adversarial.py testa a busca no edital, nao treina o estudante",
+   "limite": "gerador e validador offline de itens sinteticos (gabarito por construcao, fonte de teste); nao reproduz o estilo de banca real, nao esta ligado ao Coach em sessao e nao prova ganho de desempenho",
    "etapa": "F8",
    "tarefa": "PIL-07"
   },
