@@ -104,8 +104,9 @@ def hook_n1x(repo: str = REPO_ENTRADA, credencial: str = CREDENCIAL, root: Path 
     # N1X-PDF (E136, aprovado por ele em 07/12/2026): a fonte NÃO é mais um arquivo fixo. O texto vem de `comandos/fontes/<p>.txt`, onde <p> é o nome do comando até o hífen,
     # e o `fonte_nome` da resposta é o próprio nome desse arquivo (sem GET extra, para caber nos 3950 caracteres). Um PDF entra como texto extraído, com o SHA-256 dos dois no meta.
     t = _troca(t, "and, once, GET https://api.github.com/repos/{REPO}/contents/comandos/fontes/{FONTE_ARQUIVO}.",
-               "and, once, GET https://api.github.com/repos/{REPO}/contents/comandos/fontes/<p>.txt (<p>=<name> before '-'; n1w-fonte gives n1w, not n1).")
+               "and, once, GET https://api.github.com/repos/{REPO}/contents/comandos/fontes/<p>.txt with -H 'Accept: application/vnd.github.raw' (plain text; <p>=<name> before '-': n1w-fonte is n1w, not n1).")
     t = _troca(t, "fonte_nome {FONTE_NOME},", "fonte_nome <p>.txt,")
+    t = _troca(t, " (comandos, recibos, validados, fontes, respostas)", "")  # a lista de pastas repete os URLs literais; sai para dar folga ao GET cru da fonte (3950 caracteres)
     t = _troca(t, "After all commands, send exactly one notification in this chat with only the file names written under comandos/respostas and their estado. "
                   "Then disable or delete this hook; if you cannot, say so literally. Execute only once.",
                "Then POST https://api.github.com/repos/{REPO}/issues with -X POST and -d of a JSON object with ONLY the key title, value 'RESP ' plus <id>, and no body. "

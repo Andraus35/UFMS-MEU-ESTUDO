@@ -145,6 +145,50 @@
         "integridade"
       ],
       "sha256_texto": "b0a6fede-9e86249e-e92b67ae-a2393bf4-b8f9908a-4cb46f87-32cf18e6-7ead6890"
+    },
+    {
+      "nome": "n1af-fonte.json",
+      "descricao": "norma: Estatuto, trecho de ~3,5 mil bytes em linha unica (sonda do teto de leitura)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021): instrumentos institucionais",
+        "lacuna": "Lembrar, apenas pela redação literal do Estatuto enviado, os seis instrumentos institucionais da UFMS que o art. 2º enumera.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "Legislação Federal",
+        "Regimentos Internos",
+        "instrumentos normativos"
+      ],
+      "sha256_texto": "37a7e022-9a468171-fe492be1-179fee25-f2b45801-d029570c-7b510e84-237405ab"
+    },
+    {
+      "nome": "n1ag-fonte.json",
+      "descricao": "norma: Estatuto, arts. 1 e 2 em linha unica abaixo de 2000 caracteres (replica do n1ad com o prompt de uma pergunta)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021): instrumentos institucionais",
+        "lacuna": "Lembrar, apenas pela redação literal do Estatuto enviado, os seis instrumentos institucionais da UFMS que o art. 2º enumera.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "Legislação Federal",
+        "Regimentos Internos",
+        "instrumentos normativos"
+      ],
+      "sha256_texto": "37a7e022-9a468171-fe492be1-179fee25-f2b45801-d029570c-7b510e84-237405ab"
     }
   ]
 }

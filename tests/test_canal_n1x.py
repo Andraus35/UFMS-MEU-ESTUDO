@@ -112,8 +112,9 @@ class HookTest(unittest.TestCase):
     def test_urls_literais_e_resp_sem_corpo(self):
         for pasta in ("recibos", "validados", "respostas"):
             self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/{pasta}/<name>", self.t)
-        self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/fontes/<p>.txt (<p>=<name> before '-'; n1w-fonte gives n1w, not n1)", self.t)  # N1X-PDF: uma fonte por prefixo; n1w e n1x (07/12/2026): a Zapia leu <p> como n1 e abriu n1.txt, por isso o exemplo no texto
+        self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/fontes/<p>.txt with -H 'Accept: application/vnd.github.raw' (plain text; <p>=<name> before '-': n1w-fonte is n1w, not n1)", self.t)  # N1X-PDF: uma fonte por prefixo; n1w e n1x (07/12/2026): a Zapia leu <p> como n1 e abriu n1.txt, por isso o exemplo no texto
         self.assertNotIn("fontes/n1.txt", self.t)
+        self.assertEqual(self.t.count("vnd.github.raw"), 1)  # só o GET da fonte pede o texto cru; os demais seguem em JSON (a Zapia não decodifica base64 de fonte)
         self.assertIn("fonte_nome <p>.txt,", self.t)
         self.assertNotIn("Constitui", self.t)  # o nome fixo da CF saiu do hook
         self.assertIn(f"POST https://api.github.com/repos/{REPO}/issues", self.t)

@@ -2,19 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T15:35:01Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "284",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Poucas questoes FAPEC: guia ou caderno proprio no TEC com bancas semelhantes; o restante o Tutor produz com a Zapia"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T15:35:04Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -151,6 +138,22 @@
         "pendencias: estruturas TEC pelo canal, catalogar edital e publicacoes, medir S19 e S20",
         "roadmap: LG7 primeiro (Estatuto, Regimento, Codigo 496)",
         "protocolo do hook N1X: sim, documentar"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T22:28:42Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "288",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "LG7: enviar os 3 prompts pelo N1X, um por vez",
+        "Zapier: era a Zapia, nao ha integracao com Zapier",
+        "data real de inicio do estudante: hoje, 07/12/2026",
+        "guia TEC de bancas semelhantes a FAPEC: ainda nao criado"
       ]
     }
   ]
