@@ -1,5 +1,6 @@
-CATALOGO tec_listar_cadernos c3de17604582153e
+CATALOGO tec_listar_cadernos fa100a5a2dd4b890
 Operation tec_listar_cadernos (read only, no params).
-1. Open https://www.tecconcursos.com.br/ in your signed-in browser (if the login page shows, write PARADO with codigo_parada SEM_SESSAO and stop).
-2. Open the Cadernos list and only read it. Never open a notebook, answer a question or change anything.
-3. One item per notebook after the catalogo item: rotulo 'caderno N' (N from 1), valor = the literal title, then ' | ' and the number of questions if shown. Do NOT report hits, errors, percentages, scores or dates. At most 49 items.
+1. Open https://www.tecconcursos.com.br/ signed in (login page: PARADO SEM_SESSAO).
+2. Open Cadernos, scroll to the end until nothing more loads. Only read.
+3. Per notebook one item after catalogo: rotulo 'caderno N', valor 'title | question count | id ' plus the digits in its link ('?' if none). UFMS and FAPEC first. No scores or dates. Max 48.
+4. LAST item: rotulo 'dificuldade', valor 'nenhuma' or the problem | 'recomendacao ' plus a fix.

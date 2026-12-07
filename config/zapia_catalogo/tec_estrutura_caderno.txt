@@ -1,0 +1,5 @@
+CATALOGO tec_estrutura_caderno d4be4aeb9bb32211
+Operation tec_estrutura_caderno (read only, params.caderno_id).
+1. Open https://www.tecconcursos.com.br/ signed in (login page: PARADO SEM_SESSAO), then the notebook whose link holds params.caderno_id (none: PARADO CADERNO_NAO_ENCONTRADO plus motivo).
+2. Only read. Items after catalogo: 'titulo' = title | total; 'filtros' = screen filters (banca, ano, cargo, orgao); 'folha N' = Matter > Subject > Sub | count, largest first, max 45.
+3. LAST item 'dificuldade' = 'nenhuma' or the problem | 'recomendacao ' plus a fix.
