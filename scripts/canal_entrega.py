@@ -154,11 +154,16 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--hook", action="store_true", help="imprime o texto do hook ENTR")
+    g.add_argument("--mensagens-criar", action="store_true", help="imprime as 3 mensagens para CRIAR o hook ENTR em conversa")
     g.add_argument("--conferir", metavar="ID")
     ap.add_argument("--entrada")
     a = ap.parse_args(argv)
     if a.hook:
         print(hook_entrega())
+        return 0
+    if a.mensagens_criar:
+        import catalogo_zapia as cz
+        print("\n=====\n".join(cz.mensagens_criar(FILTRO, texto=hook_entrega(), chave="Step 5: PUT")))
         return 0
     if not a.entrada:
         print("RECUSADO: informe --entrada", file=sys.stderr)

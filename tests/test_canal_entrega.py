@@ -102,6 +102,21 @@ class Hook(unittest.TestCase):
             self.assertNotIn(c.FILTRO, outro)
             self.assertNotIn(outro, c.FILTRO)
 
+    def test_mensagens_de_criar_trazem_o_texto_exato_o_filtro_e_so_criam_hook_novo(self):
+        import catalogo_zapia as cz
+        t = c.hook_entrega()
+        m = cz.mensagens_criar(c.FILTRO, conta="x@example.com", texto=t, chave="Step 5: PUT")
+        self.assertEqual(len(m), 3)
+        juntas = "".join(m)
+        self.assertIn(f"[{ce.REPO_ENTRADA}] {c.FILTRO}", m[2])
+        self.assertIn(f"(esperado {len(t)})", m[2])
+        self.assertIn("Step 5: PUT", m[2])
+        self.assertIn("Não altere nenhum outro hook", m[2])
+        self.assertNotIn("ATUALIZE", juntas)
+        # o texto montado das 3 partes e o do hook, sem perda
+        import canal_pergunta as cp
+        self.assertEqual(" ".join(cp.dividir_em_3(t)), t)
+
 
 if __name__ == "__main__":
     unittest.main()
