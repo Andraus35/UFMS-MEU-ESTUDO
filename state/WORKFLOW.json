@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote NOTEBOOK-NORMAS (frente ponte Zapia e Gemini Notebook): preparar, pela via N1X ja planejada, os comandos enviar_prompt_notebook das normas UFMS (LG7 e 324) com conteudo extraido pelo Tutor; sem alterar contrato do canal; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
+    "scope": "Lote N1X-PDF (frente ponte Zapia e Gemini Notebook): estudar e propor o transporte de fonte em PDF pelo N1X para as normas UFMS; qualquer alteracao de arquivo de contrato (canal_n1x.py, hook) so com aprovacao expressa dele por arquivo; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
     "branch": "ccr-08ee6339-v62gjv",
-    "pr_number": 285,
+    "pr_number": 286,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #284 integrado em main no merge commit efb15f1f376840f09d54f302ded1c64942621fda. Frente única ativa: RM-09 (Lote NOTEBOOK-NORMAS), branch ccr-08ee6339-v62gjv, PR #285. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #285 integrado em main no merge commit f0aa54b8aaeea6dc7bb4d3b3b9fb6e78ed2301b2. Frente única ativa: RM-09 (Lote N1X-PDF), branch ccr-08ee6339-v62gjv, PR #286. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 284,
-    "merge_commit_sha": "efb15f1f376840f09d54f302ded1c64942621fda"
+    "pr_number": 285,
+    "merge_commit_sha": "f0aa54b8aaeea6dc7bb4d3b3b9fb6e78ed2301b2"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
