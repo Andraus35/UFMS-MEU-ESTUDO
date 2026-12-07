@@ -34,6 +34,12 @@ def limpar_texto(bruto: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(linhas)).strip() + "\n"
 
 
+def linha_unica(texto: str) -> str:
+    """Uma só linha, espaço simples entre as palavras. A fonte que o Notebook aceitou em 22 rodadas (251 caracteres) era uma linha só; as com quebras de linha pararam na
+    colagem (n1ab, n1ac). Só espaços mudam; nenhuma palavra da norma."""
+    return re.sub(r"\s+", " ", texto).strip() + "\n"
+
+
 def carregar(caminho=PROPOSTAS) -> list:
     """Itens do Tutor. Falha fechada: autoria diferente de `subagent_tutor`, prompt recusado pelo validador, hash do texto que não confere ou nome fora do padrão."""
     try:
@@ -100,6 +106,7 @@ def main(argv=None) -> int:
     ap.add_argument("--nome", required=True, help="nome do comando, ex.: n1w-fonte.json")
     ap.add_argument("--texto", required=True, help="texto extraído da norma (UTF-8)")
     ap.add_argument("--pdf", help="PDF original (só para registrar o SHA-256)")
+    ap.add_argument("--linha-unica", action="store_true", help="colapsa a fonte em uma só linha (sem quebras)")
     ap.add_argument("--primeiro-id", type=int, required=True, help="primeiro id eng-9NNN livre da rodada")
     ap.add_argument("--saida", required=True)
     ap.add_argument("--propostas", default=str(PROPOSTAS))
@@ -109,6 +116,7 @@ def main(argv=None) -> int:
         if item is None:
             raise ValueError("nome sem proposta do Tutor")
         texto = limpar_texto(Path(a.texto).read_text(encoding="utf-8"))
+        texto = linha_unica(texto) if a.linha_unica else texto
         pdf = Path(a.pdf).read_bytes() if a.pdf else None
         kit = montar(item, texto, pdf, datetime.now(timezone.utc), a.primeiro_id)
         print(json.dumps({"saida": str(Path(a.saida) / kit["prefixo"]), "arquivos": gravar(kit, Path(a.saida)), "ids": kit["ids"], "fontes": kit["fontes"]}, ensure_ascii=False))

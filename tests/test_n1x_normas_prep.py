@@ -26,6 +26,16 @@ class LimpezaTest(unittest.TestCase):
         self.assertIn("10/12/2026", t)
 
 
+class LinhaUnicaTest(unittest.TestCase):
+    def test_colapsa_quebras_e_espacos_sem_mexer_nas_palavras(self):
+        self.assertEqual(n.linha_unica("Art. 1º A  UFMS\n\n  é autônoma.\n"), "Art. 1º A UFMS é autônoma.\n")
+
+    def test_palavras_iguais_antes_e_depois(self):
+        base = "Art. 1º A UFMS\n\nCAPÍTULO II\nDA AUTONOMIA\n"
+        self.assertEqual(n.linha_unica(base).split(), base.split())
+        self.assertEqual(n.linha_unica(base).count("\n"), 1)
+
+
 class PropostasTest(unittest.TestCase):
     def setUp(self):
         self.d = Path(tempfile.mkdtemp())
@@ -38,7 +48,7 @@ class PropostasTest(unittest.TestCase):
         return p
 
     def test_as_tres_propostas_reais_passam(self):
-        self.assertEqual([i["nome"] for i in n.carregar()], ["n1w-fonte.json", "n1y-fonte.json", "n1z-fonte.json", "n1x-fonte.json"])
+        self.assertEqual([i["nome"] for i in n.carregar()], ["n1w-fonte.json", "n1y-fonte.json", "n1z-fonte.json", "n1x-fonte.json", "n1aa-fonte.json", "n1ab-fonte.json", "n1ac-fonte.json", "n1ad-fonte.json"])
 
     def test_recusas(self):
         casos = {

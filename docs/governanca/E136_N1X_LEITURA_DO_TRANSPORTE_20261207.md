@@ -56,3 +56,27 @@ Por colagem em conversa, autorizada por ele como exceção (a via por hook não 
 - **Hipótese (não provada):** o hook novo está ativo (a leitura de volta bateu), mas a Zapia leu `<p>` como `n1` (o início do nome) e abriu `comandos/fontes/n1.txt`, a nota antiga da CF, o que explica `fonte_nome n1.txt` e o caderno só com a nota. A outra explicação (texto antigo ainda em execução) não casa com o `fonte_nome`: o texto antigo exigia o nome da CF. Só uma terceira execução separa as duas.
 - **Correção:** o texto passou a dar exemplo (`<p>=<name> before '-'; n1w-fonte gives n1w, not n1`), 3944 caracteres; o limite agora é conferido **depois** das guardas, para não mascarar guarda perdida. Isto exige nova colagem de atualização (mensagens em `scratchpad`, geradas por `canal_n1x.py --mensagens-atualizar 6894e510`); o `n1x.txt` do `entrada` só é regravado depois da leitura de volta.
 - **Não enviados:** `n1y` (Regimento) e `n1z` (Código 496), para não repetir a falha. Os kits estão preparados.
+
+## 8. Hook corrigido e provado em parte; a colagem da fonte no Notebook ainda falha (07/12/2026)
+
+Hook com o exemplo de `<p>` atualizado por colagem em conversa (leitura de volta: 3944 caracteres, pontas e SIM/NÃO como esperado) e `n1x.txt` do `entrada` regravado (readback igual). Quatro execuções reais depois:
+
+| Rodada | Fonte (caracteres) | Resultado |
+|---|---|---|
+| n1w, n1x (antes da correção) | 38573 | `RESPONDIDO` com `fonte_nome n1.txt` e caderno só com a nota da CF: `<p>` lido como `n1` |
+| n1aa (`eng-9030`, #168) | 38573 | `PARADO FONTE_CONTEUDO_INDISPONIVEL`; `fonte_nome n1aa.txt`: **o `<p>` agora está certo** |
+| n1ab (`eng-9033`, #170) | 5172 | `PARADO SOURCE_TEXT_UNAVAILABLE` |
+| n1ac (`eng-9036`, #172) | 1911 | `PARADO INSERTAR_BLOQUEADO` (chegou ao passo do "Inserir" e o botão não aceitou) |
+
+- **Provado:** o hook novo está ativo e resolve `fonte_nome` e o nome do arquivo da fonte por prefixo. As três paradas são códigos que o texto do hook **não define** (a Zapia os nomeou); nenhum trecho de norma chegou ao Notebook.
+- **Não provado, causa desconhecida:** quanto vale tamanho (a fonte de 251 caracteres funcionou em 22 rodadas; 1911 já falhou, mas por motivo diferente do de 5172) e quanto vale a instabilidade da interface. Não tenho como ler o que a Zapia viu; só o relato dela. Quatro rodadas não bastam para separar as hipóteses.
+- **Não repito rodadas às cegas.** Alternativas ainda não testadas (cada uma exige decisão dele, e algumas, mudança de contrato): fonte por **Drive** (o Notebook oferece "Drive"; o arquivo teria de estar acessível à conta do Notebook), fonte por **"Sites"** (URL do Boletim; não sei se o Notebook aceita PDF por URL), ou **fonte em partes mínimas** (trechos de até cerca de 250 caracteres, o único tamanho provado).
+- **Limite:** `n1y` (Regimento) e `n1z` (Código 496) seguem preparados e **não enviados**.
+
+## 9. Causa encontrada: quebras de linha na fonte (07/12/2026)
+
+- **Diagnóstico direto não existe:** o ASK `eng-0061` (explicar a parada da `n1ac`) voltou `sem registro` nos três itens (a Zapia não guarda memória das execuções) e a listagem `eng-0062` mostrou o caderno mais recente como "Notebook sem título, 0 fonte". Ambos `ACEITA` por código, registrados em `registro/`.
+- **Hipótese testada:** a única fonte que o Notebook aceitou em 22 rodadas (251 caracteres) era **uma linha só**; as que pararam têm quebras de linha. `n1ad` (`eng-9039`, issue #178) repete o texto da `n1ac` (1992 caracteres, Título I, Cap. I do Estatuto) **em linha única** (`n1x_normas_prep.py --linha-unica`; só espaços mudam, nenhuma palavra).
+- **Resultado:** `RESPONDIDO`, `fonte_nome n1ad.txt`, 11419 caracteres de resposta e uma citação que reproduz o início da fonte. Conferi à mão o quadro contra o texto-fonte (Art. 1º e §§ 1º a 4º, Art. 2º, incisos I a VI): **fiel**. O mesmo texto com quebras de linha (`n1ac`) parou em `INSERTAR_BLOQUEADO`. **Causa do transporte: quebras de linha (hipótese confirmada nesta amostra, n = 1 por braço, sem repetição).**
+- **Efeito do tamanho (n1aa, n1ab):** não testado em linha única; as paradas daqueles dois podem ser as mesmas quebras. Próxima sonda: Título I inteiro (5 mil) e depois a norma inteira, em linha única.
+- **O que ainda recusa por código (`N1_NAO_PROVADO`):** o conferidor foi desenhado para respostas curtas de uma pergunta: `MAX_TEXTO 6000` e `MAX_CITACAO 400` (aqui 11419 e 781), `G1_NUM_PERGUNTAS`, `G1_LONGO_DEMAIS`, `G2_GABARITO_DECLARADO`, `G1_OFERTA_DE_WEB`. Os prompts da LG7 pedem quadro, 10 perguntas e gabarito, então **colidem com esses gates**. Não alterei `notebook_response_check.py` nem `notebook_gates.py` (contrato, sem aprovação). Escolha dele: (a) reformular os prompts da LG7 para uma pergunta de recuperação por rodada, como o formato já provado; ou (b) aprovar limites e gates próprios para quadro de norma.

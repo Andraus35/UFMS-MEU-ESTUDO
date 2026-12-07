@@ -52,6 +52,58 @@
         "formato_saida": "Quadro em texto simples seguido das perguntas numeradas e do gabarito comentado, sem resumo corrido."
       },
       "sha256_texto": "38382dca-2f9f0a5f-54638978-f7fca995-5e5fd6dc-26719fd1-2c3029a0-4ef40f81"
+    },
+    {
+      "nome": "n1aa-fonte.json",
+      "descricao": "norma: Estatuto da UFMS (Res. 93-Coun/2021) (3a tentativa, hook com exemplo de <p>)",
+      "autoria": "subagent_tutor",
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021): natureza, autonomia, órgãos e regime didático",
+        "lacuna": "Dominar o Tít. I (natureza jurídica, autonomia, finalidades e objetivos), o Tít. III (Conselho Universitário, Diretor, de Graduação, de Pesquisa e Pós, de Extensão, Assembleia, Reitoria) e o Tít. IV (ensino, coordenação de curso, pesquisa e extensão).",
+        "metodo": "Use só o Estatuto anexado. Monte quadro órgão, composição, competência e artigo. Formule dez perguntas de recuperação ativa com gabarito e cinco pegadinhas de extrapolação (troca de órgão, prazo ou quantificador).",
+        "exigencia_fonte": "Cite o trecho literal com o número do artigo; diga não consta nas fontes quando faltar; não use conhecimento externo.",
+        "formato_saida": "Quadro em texto simples seguido das perguntas numeradas e do gabarito comentado, sem resumo corrido."
+      },
+      "sha256_texto": "38382dca-2f9f0a5f-54638978-f7fca995-5e5fd6dc-26719fd1-2c3029a0-4ef40f81"
+    },
+    {
+      "nome": "n1ab-fonte.json",
+      "descricao": "norma: Estatuto da UFMS, Titulo I apenas (sonda de tamanho da fonte)",
+      "autoria": "subagent_tutor",
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021), Título I: natureza, autonomia, finalidades e objetivos",
+        "lacuna": "Dominar o Tít. I do Estatuto: natureza jurídica e região de abrangência (Cap. I), autonomia (Cap. II), finalidades e objetivos (Cap. III).",
+        "metodo": "Use só o Estatuto anexado. Monte quadro capítulo, tema e artigo. Formule dez perguntas de recuperação ativa com gabarito e cinco pegadinhas de extrapolação (troca de órgão, prazo ou quantificador).",
+        "exigencia_fonte": "Cite o trecho literal com o número do artigo; diga não consta nas fontes quando faltar; não use conhecimento externo.",
+        "formato_saida": "Quadro em texto simples seguido das perguntas numeradas e do gabarito comentado, sem resumo corrido."
+      },
+      "sha256_texto": "87a15131-2c35691f-1aefd123-1759bd1c-c99b6413-2d5befab-4272d16a-d0fe77a2"
+    },
+    {
+      "nome": "n1ac-fonte.json",
+      "descricao": "norma: Estatuto da UFMS, Titulo I Capitulo I (sonda de tamanho da fonte)",
+      "autoria": "subagent_tutor",
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021), Tít. I, Cap. I: natureza jurídica e abrangência",
+        "lacuna": "Dominar o Cap. I do Tít. I do Estatuto: natureza jurídica da UFMS e região de abrangência.",
+        "metodo": "Use só o Estatuto anexado. Monte quadro capítulo, tema e artigo. Formule dez perguntas de recuperação ativa com gabarito e cinco pegadinhas de extrapolação (troca de órgão, prazo ou quantificador).",
+        "exigencia_fonte": "Cite o trecho literal com o número do artigo; diga não consta nas fontes quando faltar; não use conhecimento externo.",
+        "formato_saida": "Quadro em texto simples seguido das perguntas numeradas e do gabarito comentado, sem resumo corrido."
+      },
+      "sha256_texto": "dbe330ee-1d2b7044-6273698d-40b0ac03-b6f24a47-89c8cc59-935c7ec7-acff5b22"
+    },
+    {
+      "nome": "n1ad-fonte.json",
+      "descricao": "norma: Estatuto da UFMS, Tit. I Cap. I, fonte em linha unica (sonda de quebras de linha)",
+      "autoria": "subagent_tutor",
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021), Tít. I, Cap. I: natureza jurídica e abrangência",
+        "lacuna": "Dominar o Cap. I do Tít. I do Estatuto: natureza jurídica da UFMS e região de abrangência.",
+        "metodo": "Use só o Estatuto anexado. Monte quadro capítulo, tema e artigo. Formule dez perguntas de recuperação ativa com gabarito e cinco pegadinhas de extrapolação (troca de órgão, prazo ou quantificador).",
+        "exigencia_fonte": "Cite o trecho literal com o número do artigo; diga não consta nas fontes quando faltar; não use conhecimento externo.",
+        "formato_saida": "Quadro em texto simples seguido das perguntas numeradas e do gabarito comentado, sem resumo corrido."
+      },
+      "sha256_texto": "dbe330ee-1d2b7044-6273698d-40b0ac03-b6f24a47-89c8cc59-935c7ec7-acff5b22"
     }
   ]
 }
