@@ -193,6 +193,58 @@ class DocRodadaEng0005Test(unittest.TestCase):
             self.assertIn(trecho, doc)
 
 
+class FiltroTecNomeDeAssuntoTest(unittest.TestCase):
+    """Lote TEC-FILTRO (07/12/2026): Desempenho/Notas/Resultados como NOME DE ASSUNTO nos itens `folha` de `tec_estrutura_caderno` (eng-0042); o resto do filtro vale."""
+
+    def pedido(self, op="tec_estrutura_caderno"):
+        params = {"caderno_id": "108839643"} if op == "tec_estrutura_caderno" else {}
+        return ce.montar_pedido("eng-0041", op, params, "teste")
+
+    def resp(self, p, itens):
+        return ce.validar_resposta({"id": p["id"], "pedido_sha16": p["pedido_sha256"][:16], "estado": "RESPONDIDO", "itens": itens}, p)
+
+    def folha(self, valor, rotulo="folha 1"):
+        return [{"rotulo": "catalogo", "valor": "CATALOGO tec_estrutura_caderno d4be4aeb9bb32211"}, {"rotulo": rotulo, "valor": valor}]
+
+    def test_nome_de_assunto_com_as_tres_palavras_passa_na_folha_de_forma_rigida(self):
+        p = self.pedido()
+        for ok in ("Administracao Geral e Publica > Processo de Planejamento > Indicadores de Desempenho | 45",
+                   "Administracao Geral e Publica > Processo de Planejamento > Objetivos-Chaves para Resultados (OKR) | 5",
+                   "Contabilidade Publica > Notas Explicativas | 3", "Administração > Avaliação de Desempenho | 12"):
+            self.assertEqual(self.resp(p, self.folha(ok)), (True, None), ok)
+
+    def test_as_mesmas_palavras_nos_outros_itens_continuam_recusadas(self):
+        p = self.pedido()
+        for rotulo in ("titulo", "filtros", "dificuldade", "relato 1", "caderno 1"):
+            for v in ("Indicadores de Desempenho | 45", "Notas de aula", "Resultados do filtro"):
+                self.assertEqual(self.resp(p, self.folha(v, rotulo)), (False, "DESEMPENHO_DO_ALUNO"), (rotulo, v))
+
+    def test_folha_fora_da_forma_rigida_continua_recusada(self):
+        p = self.pedido()
+        for ruim in ("Indicadores de Desempenho | 45",  # sem " > "
+                     "Administracao > Desempenho | 45%",  # percentual
+                     "Administracao > Desempenho | 45 questoes",  # contagem nao e so inteiro
+                     "Administracao > Desempenho | 12345678",  # numero grande demais
+                     "Administracao > Desempenho | 4 | 5", "Administracao > Desempenho"):
+            self.assertEqual(self.resp(p, self.folha(ruim)), (False, "DESEMPENHO_DO_ALUNO"), ruim)
+        self.assertEqual(self.resp(p, self.folha("Administracao > Desempenho | 4", "folha x")), (False, "DESEMPENHO_DO_ALUNO"))
+
+    def test_o_resto_do_filtro_vale_dentro_da_folha(self):
+        p = self.pedido()
+        for ruim in ("Administracao > Acertos por assunto | 5", "Administracao > Gabarito oficial | 5", "Administracao > Percentual | 5", "Administracao > Errou | 5",
+                     "Administracao > Minha resposta | 5", "Administracao > Meu Desempenho | 5", "Administracao > Minhas Notas | 5", "Administracao > Desempenho 80% | 5"):
+            self.assertEqual(self.resp(p, self.folha(ruim)), (False, "DESEMPENHO_DO_ALUNO"), ruim)
+
+    def test_outra_operacao_tec_nao_ganha_a_excecao(self):
+        p = self.pedido("tec_listar_cadernos")
+        self.assertEqual(self.resp(p, self.folha("Administracao > Indicadores de Desempenho | 45")), (False, "DESEMPENHO_DO_ALUNO"))
+
+    def test_o_caso_real_da_eng_0042_passa_e_o_filtro_geral_nao_mudou(self):
+        self.assertIn("desempenho", ce.PROIBIDO_TEC.pattern)
+        self.assertIn("resultados", ce.PROIBIDO_TEC.pattern)
+        self.assertNotIn("desempenho", ce.PROIBIDO_TEC_FOLHA.pattern)
+
+
 class MotivoDaParadaTest(unittest.TestCase):
     def test_parada_sem_motivo_e_recusada_e_com_motivo_e_filtrada(self):
         p = ce.montar_pedido("eng-0006", "tec_listar_cadernos")
