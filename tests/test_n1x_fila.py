@@ -40,6 +40,13 @@ class CandidatosTest(unittest.TestCase):
         dup = f.candidatos(NORMA + " Art. 3º A Universidade adotará regime administrativo descentralizado, coordenado pela Administração Central, localizada na capital do Estado.")
         self.assertEqual(len(dup), len(self.c))
 
+    def test_artigo_10_em_diante_sem_ordinal_recebe_o_rotulo_certo(self):
+        t = ("ANEXO Art. 9º A Universidade possui estrutura administrativa própria e autonomia para organizar seus serviços internos. "
+             "Art. 10. A Universidade manterá sistema de bibliotecas integrado para apoio ao ensino, à pesquisa e à extensão. "
+             "§ 1º A coordenação do sistema ficará a cargo de unidade própria da Administração Central da Universidade.")
+        # "Art. 10. A ..." tem 3 fins de frase pela contagem do conferidor (Art., 10. e o ponto final): o caput sem ordinal NUNCA passa na citação, então fica fora; o parágrafo leva o rótulo certo
+        self.assertEqual([c["rotulo"] for c in f.candidatos(t)], ["Art. 9º", "Art. 10, § 1º"])
+
     def test_texto_curto_demais_ou_longo_demais_fica_fora(self):
         self.assertEqual(f.candidatos("Art. 1º Curto demais. Art. 2º " + "x " * 300 + "."), [])
 

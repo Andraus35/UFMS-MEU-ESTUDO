@@ -26,8 +26,10 @@ MAX_CHARS = 380  # sob o MAX_CITACAO (400) do conferidor
 MIN_CHARS = 90
 MODELO = {"arquivo": "config/propostas_tutor_pte12.json", "nome": "n1-fonte.json"}
 PRIMEIRO_ID_MINIMO = 9100
-_ROTULO = re.compile(r"^(Art\. \d+º(?:-[A-Z])?|§ \d+º(?:-[A-Z])?)\b")
-_FIM = re.compile(r" (?:Art\. \d+º|§ \d+º|Parágrafo único|CAPÍTULO|TÍTULO|Seção|SEÇÃO|ANEXO)\b")
+_ART = r"Art\. \d+(?:º|\.)?(?:-[A-Z])?"  # do art. 10 em diante a norma escreve "Art. 10." sem o ordinal
+_PAR = r"§ \d+º?(?:-[A-Z])?"
+_ROTULO = re.compile(rf"^({_ART}|{_PAR})(?=[ .])")
+_FIM = re.compile(rf" (?:{_ART}|{_PAR}|Parágrafo único|CAPÍTULO|TÍTULO|Seção|SEÇÃO|ANEXO)(?=[ .])")
 _PREFIXO = re.compile(r"^n1[a-z0-9]{2,3}$")
 
 
@@ -43,20 +45,20 @@ def candidatos(texto: str, max_chars: int = MAX_CHARS) -> list:
     if anexo >= 0:
         texto = texto[anexo:]
     saida, artigo = [], None
-    for m in re.finditer(r"(?:(?<= )|^)(?:Art\. \d+º(?:-[A-Z])?|§ \d+º(?:-[A-Z])?) ", texto):
+    for m in re.finditer(rf"(?:(?<= )|^)(?:{_ART}|{_PAR})[ .] ?", texto):
         resto = texto[m.start():]
         rot = _ROTULO.match(resto)
         if not rot:
             continue
         if rot.group(1).startswith("Art."):
-            artigo = rot.group(1)
+            artigo = rot.group(1).rstrip(".")
         fim = _FIM.search(resto, 6)
         t = (resto[:fim.start()] if fim else resto[:max_chars + 1]).strip()
         if not MIN_CHARS <= len(t) <= max_chars or "evogad" in t or ";" in t or ":" in t:
             continue
         if len(nrc._FRASE.findall(t + " ")) > 2 or not t.endswith("."):
             continue
-        rotulo = rot.group(1) if rot.group(1).startswith("Art.") or not artigo else f"{artigo}, {rot.group(1)}"
+        rotulo = rot.group(1).rstrip(".") if rot.group(1).startswith("Art.") or not artigo else f"{artigo}, {rot.group(1)}"
         if any(x["texto"] == t for x in saida):
             continue  # o mesmo texto citado de novo (referências a um artigo) não vira dois dispositivos
         saida.append({"rotulo": rotulo, "texto": t, "caracteres": len(t)})
