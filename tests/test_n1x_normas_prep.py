@@ -38,7 +38,7 @@ class PropostasTest(unittest.TestCase):
         return p
 
     def test_as_tres_propostas_reais_passam(self):
-        self.assertEqual([i["nome"] for i in n.carregar()], ["n1w-fonte.json", "n1y-fonte.json", "n1z-fonte.json"])
+        self.assertEqual([i["nome"] for i in n.carregar()], ["n1w-fonte.json", "n1y-fonte.json", "n1z-fonte.json", "n1x-fonte.json"])
 
     def test_recusas(self):
         casos = {

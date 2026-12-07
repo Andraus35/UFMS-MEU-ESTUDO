@@ -104,7 +104,7 @@ def hook_n1x(repo: str = REPO_ENTRADA, credencial: str = CREDENCIAL, root: Path 
     # N1X-PDF (E136, aprovado por ele em 07/12/2026): a fonte NÃO é mais um arquivo fixo. O texto vem de `comandos/fontes/<p>.txt`, onde <p> é o nome do comando até o hífen,
     # e o `fonte_nome` da resposta é o próprio nome desse arquivo (sem GET extra, para caber nos 3950 caracteres). Um PDF entra como texto extraído, com o SHA-256 dos dois no meta.
     t = _troca(t, "and, once, GET https://api.github.com/repos/{REPO}/contents/comandos/fontes/{FONTE_ARQUIVO}.",
-               "and, once, GET https://api.github.com/repos/{REPO}/contents/comandos/fontes/<p>.txt (<p>: <name> up to its hyphen).")
+               "and, once, GET https://api.github.com/repos/{REPO}/contents/comandos/fontes/<p>.txt (<p>=<name> before '-'; n1w-fonte gives n1w, not n1).")
     t = _troca(t, "fonte_nome {FONTE_NOME},", "fonte_nome <p>.txt,")
     t = _troca(t, "After all commands, send exactly one notification in this chat with only the file names written under comandos/respostas and their estado. "
                   "Then disable or delete this hook; if you cannot, say so literally. Execute only once.",
@@ -113,11 +113,11 @@ def hook_n1x(repo: str = REPO_ENTRADA, credencial: str = CREDENCIAL, root: Path 
     texto = re.sub(r"\{([A-Z_0-9]+)\}", lambda m: {"REPO": repo, "CREDENCIAL": credencial}.get(m.group(1), m.group(0)), t)
     if re.search(r"\{[A-Z_0-9]+\}", texto):
         raise ValueError("marcador sem preencher no modelo")
-    if len(texto) > LIMITE:
-        raise ValueError(f"texto do hook N1X acima de {LIMITE} caracteres: {len(texto)}")
     faltam = [g for g in GUARDAS if g not in texto] + agendar_rotina.criterio_da_fonte_v7(texto) + agendar_rotina.criterio_da_contraprova_v7(texto)
     if faltam:
         raise ValueError("o hook N1X perdeu guarda herdada do modelo v7: " + "; ".join(faltam))
+    if len(texto) > LIMITE:
+        raise ValueError(f"texto do hook N1X acima de {LIMITE} caracteres: {len(texto)}")
     return texto
 
 

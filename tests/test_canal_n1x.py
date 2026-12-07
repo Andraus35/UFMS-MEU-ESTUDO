@@ -112,7 +112,7 @@ class HookTest(unittest.TestCase):
     def test_urls_literais_e_resp_sem_corpo(self):
         for pasta in ("recibos", "validados", "respostas"):
             self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/{pasta}/<name>", self.t)
-        self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/fontes/<p>.txt (<p>: <name> up to its hyphen)", self.t)  # N1X-PDF: uma fonte por prefixo
+        self.assertIn(f"https://api.github.com/repos/{REPO}/contents/comandos/fontes/<p>.txt (<p>=<name> before '-'; n1w-fonte gives n1w, not n1)", self.t)  # N1X-PDF: uma fonte por prefixo; n1w e n1x (07/12/2026): a Zapia leu <p> como n1 e abriu n1.txt, por isso o exemplo no texto
         self.assertNotIn("fontes/n1.txt", self.t)
         self.assertIn("fonte_nome <p>.txt,", self.t)
         self.assertNotIn("Constitui", self.t)  # o nome fixo da CF saiu do hook
