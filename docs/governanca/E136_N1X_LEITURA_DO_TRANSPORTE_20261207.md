@@ -24,7 +24,7 @@ Não é o comando que chega por canal: chega **uma campainha**. O orquestrador a
 | 3 | O hook cola a fonte por **"Texto copiado"**. "Enviar arquivos" existe no Notebook (E47), mas o hook não o usa. | PDF exigiria upload de arquivo pela sessão da Zapia. **Não há prova** de que ela consiga. |
 | 4 | O `curl` do hook só aceita `-X`, `-H`, `-d` e sem operadores de shell. | Não há como gravar um binário em disco para depois enviá-lo; PDF por este caminho é, pelo texto atual, inexequível sem outra capacidade. |
 | 5 | O conferidor lê a fonte com `fonte_bytes.decode("utf-8")` (`conferir_rodada`) e confere citações contra esse texto. | Um PDF quebraria a conferência; precisa de um **texto extraído de referência** ao lado, com SHA-256 dos dois. |
-| 6 | Nomes aceitos: `n1` + até 3 caracteres, papéis `fonte`, `contraprova`, `questao`; `prompt` do Tutor limitado por campo (tópico 120, lacuna 400, método 400, exigência 300, formato 300). | A normas em lote precisam de prefixos próprios e de prompts curtos. |
+| 6 | Nomes aceitos: `n1` + até 3 caracteres, papéis `fonte`, `contraprova`, `questao`; `prompt` do Tutor limitado por campo (tópico 120, lacuna 400, método 400, exigência 300, formato 300). | As normas em lote precisam de prefixos próprios e de prompts curtos. |
 | 7 | Tamanho máximo de texto aceito por "Texto copiado" no Notebook e limite de fontes por caderno: **não medidos**. | Estatuto, Regimento e Código 496 podem exigir divisão em partes. |
 | 8 | A norma só é conferida contra a fonte entregue. O validador confere a **forma** do prompt, não os artigos citados. | O Tutor precisa conferir os artigos antes do envio (tarefa 3). |
 
