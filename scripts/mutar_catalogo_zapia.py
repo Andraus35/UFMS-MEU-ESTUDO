@@ -41,7 +41,7 @@ MUTANTES = [
     ('|body|corpo|', '|bodyX|corpo|'),
     ('|passwords?|', '|passwordsX?|'),
     ('|hooks?|routines?|reminders?|', '|hooksX?|routines?|reminders?|'),
-    ('NOVO e RECORRENTE (não de uso único)', 'NOVO'),
+    ('NOVO e RECORRENTE (não de uso único) na conta', 'NOVO na conta'),
     ('Não altere nenhum outro hook (o ENG, o N1X, o HOOK', 'Pode alterar (o ENG, o N1X, o HOOK'),
     ('estão), não crie rotina nem lembrete e não execute', 'estão), e não execute'),
     ('f"Se o texto passar de 4000 caracteres na sua ferramenta, diga o tamanho e NÃO salve. Depois de salvar, mostre', 'f"Depois de salvar, mostre'),
