@@ -15,7 +15,6 @@ MUTANTES = [
     ('r"\\b(acert\\w*|errou|gabarito\\w*|percentual|minha resposta|meus?|minhas?)\\b"', 'r"\\b(acert\\w*|errou|percentual|minha resposta|meus?|minhas?)\\b"'),
     ('r"\\b(acert\\w*|errou|gabarito\\w*|percentual|minha resposta|meus?|minhas?)\\b"', 'r"\\b(acert\\w*|errou|gabarito\\w*|minha resposta|meus?|minhas?)\\b"'),
     ('r"\\b(acert\\w*|errou|gabarito\\w*|percentual|minha resposta|meus?|minhas?)\\b"', 'r"\\b(acert\\w*|errou|gabarito\\w*|percentual|minha resposta)\\b|%"'),
-    ('r"\\b(acert\\w*|errou|gabarito\\w*|percentual|minha resposta|meus?|minhas?)\\b"', 'r"\\b(acert\\w*|errou|gabarito\\w*|percentual|minha resposta|meus?|minhas?)\\b"'),
     ('r"^[^|%]+ > [^|%]+ \\| [0-9]{1,5}$"', 'r"^[^|]+ > [^|]+ \\| [0-9]{1,5}$"'),
     ('r"^[^|%]+ > [^|%]+ \\| [0-9]{1,5}$"', 'r"^[^|%]+ > [^|%]+ \\| [0-9]+$"'),
     ('r"^[^|%]+ > [^|%]+ \\| [0-9]{1,5}$"', 'r"^[^|%]+ > [^|%]+ \\| .+$"'),
