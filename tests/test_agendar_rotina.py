@@ -370,5 +370,40 @@ class RunnerTeste(unittest.TestCase):
         self.assertEqual((antes["itens"][0]["status"], antes["itens"][0]["codigo"]), ("DENIED", "ALVO_NAO_PROMOVIDO"))
 
 
+class MensagensCriarHookEntregaTest(unittest.TestCase):
+    """IDA-HOOK: mensagens para CRIAR (a unica colagem permitida) o hook de entrega, de USO UNICO, com o hash do comando real. So texto; nada e criado aqui."""
+    HASH = "a" * 64
+
+    def msgs(self, h=None):
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            codigo = ar.main(["--mensagens-criar-entrega", "--hash", self.HASH if h is None else h])
+        return codigo, out.getvalue()
+
+    def test_tres_partes_uso_unico_filtro_sinal_tamanho_e_checagens_do_texto(self):
+        codigo, saida = self.msgs()
+        self.assertEqual(codigo, 0)
+        self.assertEqual(saida.count("<<<INÍCIO PARTE"), 3)
+        texto = ar.renderizar_hook_entrega(repo="Andraus35/ufms-meu-estudo-entrada", credencial="github_ufms_repo_token", hash_alvo=self.HASH)
+        self.assertIn(f"(esperado {len(texto)})", saida)
+        self.assertIn('subject_contains = "[Andraus35/ufms-meu-estudo-entrada] SINAL"', saida)
+        self.assertIn("USO ÚNICO", saida)
+        self.assertNotIn("RECORRENTE", saida)
+        self.assertNotIn("OPERACAO_RECUSADA", saida)  # as checagens sao do texto de entrega, nao do hook ENTR
+        for chave in ("Hook execution only once", "never more than two sends per day", "disable or delete this hook"):
+            self.assertIn(chave, texto)
+            self.assertIn(chave, saida)
+        self.assertIn(self.HASH, saida)
+        self.assertIn("Não altere nenhum outro hook", saida)
+
+    def test_recusa_hash_invalido_sem_gerar_mensagem(self):
+        for h in ("zz", "a" * 63, "A" * 64, ""):
+            codigo, saida = self.msgs(h)
+            self.assertEqual(codigo, 2, h)
+            self.assertNotIn("INÍCIO PARTE", saida)
+
+
 if __name__ == "__main__":
     unittest.main()

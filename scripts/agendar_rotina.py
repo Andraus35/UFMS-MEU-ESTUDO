@@ -278,6 +278,7 @@ def main(argv=None) -> int:
     p.add_argument("--origem", choices=("tutor", "coach"))
     p.add_argument("--poller", action="store_true", help="imprime a instrução do poller de teste (ZAPIA-F3); exige --agendado e --ref")
     p.add_argument("--hook-entrega", action="store_true", help="imprime a instrução do hook de Gmail de entrega (E31); exige --hash")
+    p.add_argument("--mensagens-criar-entrega", action="store_true", help="imprime as 3 mensagens para CRIAR o hook de entrega (IDA) em conversa; exige --hash; a unica colagem permitida e a de criar hook")
     p.add_argument("--hook-notebook", action="store_true", help="imprime a instrução do hook de Gmail que executa no Notebook (E41); exige --comando NOME=HASH (até 5), --fonte-arquivo e --fonte-nome")
     p.add_argument("--comando", action="append", default=[], help="NOME=HASH_CORPO (hook do Notebook)")
     p.add_argument("--fonte-arquivo")
@@ -292,6 +293,15 @@ def main(argv=None) -> int:
         try:
             print(renderizar_hook_notebook(repo=a.repo, credencial=a.credencial, comandos=[tuple(c.split("=", 1)) for c in a.comando if "=" in c], fonte_arquivo=a.fonte_arquivo or "",
                                            fonte_nome=a.fonte_nome or ""))
+        except ValueError as erro:
+            print("FALHA: " + str(erro))
+            return 2
+        return 0
+    if a.mensagens_criar_entrega:
+        try:
+            import catalogo_zapia as cz
+            texto = renderizar_hook_entrega(repo=a.repo, credencial=a.credencial, hash_alvo=(a.hash or [""])[0])
+            print("\n=====\n".join(cz.mensagens_criar("SINAL", repo=a.repo, texto=texto, chave="Hook execution only once", uso_unico=True)))
         except ValueError as erro:
             print("FALHA: " + str(erro))
             return 2
