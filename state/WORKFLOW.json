@@ -113,7 +113,7 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #282 integrado em main no merge commit 2b02eb8e6c82e562bc794c45216365d40f00967c. Frente única ativa: RM-09 (Lote TEC-FILTRO (frente canal TEC da Zapia): filtro de desempenho do canal deixa de recusar nomes de assunto (Desempenho, Notas, Resultados) nos itens folha de tec_estrutura_caderno, mantendo o bloqueio de desempenho do aluno; aprovacao expressa dele por arquivo para scripts/canal_engenharia.py; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele), branch ccr-08ee6339-v62gjv, PR #283. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #282 integrado em main no merge commit 2b02eb8e6c82e562bc794c45216365d40f00967c. Frente única ativa: RM-09 (Lote TEC-FILTRO), branch ccr-08ee6339-v62gjv, PR #283. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
