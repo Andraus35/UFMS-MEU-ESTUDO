@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T16:08:37Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "284",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Antecipar bloco de Lei 8.112 (LG1) para a primeira semana: sim",
-        "Rodar study_plan.py e comparar com o calendario do Tutor: sim",
-        "Material de LG7 e normas do 324: o Tutor pesquisa na web as normas oficiais e monta os prompts ao Notebook",
-        "Plano ao estudante: entregar a v2 agora e atualizar depois"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T16:16:05Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #285) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -157,6 +141,19 @@
         "roadmap: fechar o lote N1X-PDF e pedir o merge do 288",
         "fila: revisar o bloqueio do RM-08",
         "fonte longa: aceitar rodada por dispositivo"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T23:33:11Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "288",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "fonte por dispositivo: seguir e implementar a fila (listar, rodar, repetir, medir)"
       ]
     }
   ]
