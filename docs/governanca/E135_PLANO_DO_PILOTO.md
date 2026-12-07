@@ -35,7 +35,7 @@ O piloto só conclui "ciclo conferido" se a Zapia intermediar estudante, agentes
 | Pós-piloto | sessão | todos | `E136_RESULTADO_DO_PILOTO.md` com cada item `PASS`, `PARCIAL` ou `GAP` e a tarefa de cada GAP | `PIL-02` não fecha sem isso |
 
 ## Ordem da fila (determinística, `state/WORKFLOW.json`)
-`PIL-00` (este lote) -> `PIL-07` (livre: treino adversarial sintético do Coach) -> `PIL-02` (piloto; depende de PJ, RT e dos atos dele) -> `PIL-03`, `PIL-04`, `PIL-06` (dependem do piloto) -> `PIL-05` (depende da leitura pelas sessões). Um lote por vez: `PIL-07` é de outra frente (Coach), então só começa depois do merge deste lote.
+`PIL-00` (este lote) -> `PIL-07` (entregue offline em 07/12/2026: `scripts/treino_adversarial.py`, gerador e validador sintéticos das 6 técnicas; falta ligar ao Coach em sessão real, que é a PIL-05) -> `PIL-02` (piloto; depende de PJ, RT e dos atos dele) -> `PIL-03`, `PIL-04`, `PIL-06` (dependem do piloto) -> `PIL-05` (depende da leitura pelas sessões). Um lote por vez: `PIL-07` é de outra frente (Coach), então só começa depois do merge deste lote.
 
 ## O que este plano NÃO faz
 Não liga flag, não abre janela, não grava resultado e não substitui a aprovação dele citando PR e head. Não prova eficácia pedagógica.

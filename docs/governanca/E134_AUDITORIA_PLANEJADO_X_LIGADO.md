@@ -15,7 +15,7 @@
 <!-- AUDITORIA:INICIO -->
 # Auditoria planejado x ligado (gerada por `scripts/auditoria_piloto.py --md`)
 
-Contagem: DOCUMENTADO 5, CODIGO_OFFLINE 12, PROVADO_REAL_PARCIAL 5, PROVADO_REAL 0; total 22.
+Contagem: DOCUMENTADO 4, CODIGO_OFFLINE 13, PROVADO_REAL_PARCIAL 5, PROVADO_REAL 0; total 22.
 
 | Item | Componente | Plano | Estado | Etapa do piloto | Tarefa | Limite |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Contagem: DOCUMENTADO 5, CODIGO_OFFLINE 12, PROVADO_REAL_PARCIAL 5, PROVADO_REAL
 | ZAP-03 | zapia | S19 e S20 gatilhos, agendamentos e rotina automatica | **CODIGO_OFFLINE** | F9 | PIL-04 | disparo automatico nao provado (eng-0027 a 0032 sem resposta) |
 | COA-01 | coach | S8 rotina diaria, lembretes e acompanhamento | **CODIGO_OFFLINE** | F9 | PIL-05 | o Coach nunca rodou numa sessao real |
 | COA-02 | coach | S18 modulo de motivacao (IMC) com gates | **CODIGO_OFFLINE** | F9 | PIL-05 | gates testados; nenhuma intervencao real; escala nao validada |
-| COA-03 | coach | S17-R8 treino adversarial contra as 6 tecnicas da banca | **DOCUMENTADO** | F8 | PIL-07 | nao existe gerador nem validador de questao adversarial; benchmark_adversarial.py testa a busca no edital, nao treina o estudante |
+| COA-03 | coach | S17-R8 treino adversarial contra as 6 tecnicas da banca | **CODIGO_OFFLINE** | F8 | PIL-07 | gerador e validador offline de itens sinteticos (gabarito por construcao, fonte de teste); nao reproduz o estilo de banca real, nao esta ligado ao Coach em sessao e nao prova ganho de desempenho |
 | COA-04 | coach | S17 pesquisa na web de perfil da banca com evidencia (S17-R5) | **DOCUMENTADO** | F8 | PIL-07 | nenhum perfil da FAPEC com provas identificadas no repositorio |
 | GEM-01 | gemini | S10 prompt do Tutor ao Notebook validado por codigo | **PROVADO_REAL_PARCIAL** | F8 | PIL-02 | n=15 execucoes reais, autorrelato B; G4 nao liberado |
 | GEM-02 | gemini | B9C Estudio: formatos disponiveis e geracao de UM item | **PROVADO_REAL_PARCIAL** | F8 | PIL-02 | G9C.3 (mensagem com link) nao verificado; autorrelato B |
