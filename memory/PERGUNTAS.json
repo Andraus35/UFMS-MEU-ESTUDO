@@ -2,19 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-06T20:30:07Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #276) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "276",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Correcao do engenheiro: a aprovacao do canal_engenharia.py nao libera gravar acertos por assunto no repositorio (AGENTS.md e D-14 bloqueiam resultado individual mesmo em repo privado); nenhuma alteracao feita; aguardando a decisao dele sobre o caminho"
-      ]
-    },
-    {
       "registrado_em": "2026-12-06T20:45:03Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #277) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -136,6 +123,25 @@
       "respostas": [
         "Pendencias apos #280: Caderno real + dados.json",
         "Lote IDA: Sim, lote IDA-HOOK em PR novo"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T15:03:50Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "284",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Merge do #283 no head c0f4846: Mesclar (pedido expresso)",
+        "Pedidos HOOK eng-0027/28/30/31/32 sem resposta: Descartar no estado do canal",
+        "Respostas de estrutura perdidas: Reenviar com ids novos, um por vez",
+        "Proxima frente da ponte Zapia/TEC: Cadernos FAPEC extras",
+        "Dados TEC: Entregar ao Tutor ja",
+        "Abrir lote: recibo do #283 + PERGUNTAS",
+        "Pedidos antigos eng-0033/0041/0043 a 0049: Descartar no canal"
       ]
     }
   ]
