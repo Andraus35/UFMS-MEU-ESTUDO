@@ -78,8 +78,8 @@ HOSTS_OK = ("notebook.google.com/", "www.tecconcursos.com.br/", "tecconcursos.co
 PROIBIDO_TEC = re.compile(r"\b(acert\w*|errou|gabarito\w*|desempenho|notas?|percentual|minha resposta|resultados?)\b", re.I)  # palavra inteira: "Anotações" não é "nota"
 # Lote TEC-FILTRO (07/12/2026, aprovado por ele por arquivo): nos itens `folha N` de `tec_estrutura_caderno` com a forma rígida `Matéria > Assunto ... | <inteiro>`, "Desempenho",
 # "Nota(s)" e "Resultado(s)" são NOMES DE ASSUNTO (ex.: "Indicadores de Desempenho", "OKR/Resultados"), não desempenho do aluno (falso positivo da eng-0042). Só nesses itens o filtro
-# deixa de barrar essas 3 palavras; o resto do filtro vale (acert*, errou, gabarito*, percentual, minha resposta, meu/minha, qualquer %), e nos demais itens (titulo, filtros, dificuldade) tudo continua barrado.
-PROIBIDO_TEC_FOLHA = re.compile(r"\b(acert\w*|errou|gabarito\w*|percentual|minha resposta|meus?|minhas?)\b|%", re.I)
+# deixa de barrar essas 3 palavras; o resto do filtro vale (acert*, errou, gabarito*, percentual, minha resposta, meu/minha), e nos demais itens (titulo, filtros, dificuldade) tudo continua barrado. Um valor com `%` nao tem a forma rigida e cai no filtro geral (como antes).
+PROIBIDO_TEC_FOLHA = re.compile(r"\b(acert\w*|errou|gabarito\w*|percentual|minha resposta|meus?|minhas?)\b", re.I)
 ROTULO_FOLHA = re.compile(r"^folha [0-9]{1,3}$", re.I)
 VALOR_FOLHA = re.compile(r"^[^|%]+ > [^|%]+ \| [0-9]{1,5}$")
 TELEFONE_BR = re.compile(r"(?<!\d)\(?\d{2}\)?[ .]?9?\d{4}[- ]\d{4}(?!\d)")  # o filtro geral não pega telefone com hífen; o hook proíbe telefone
