@@ -40,6 +40,21 @@ def linha_unica(texto: str) -> str:
     return re.sub(r"\s+", " ", texto).strip() + "\n"
 
 
+AUTORIA_DERIVADA = "orquestrador_sobre_modelo_do_tutor"
+CAMPOS_DO_MODELO = ("metodo", "exigencia_fonte", "formato_saida")
+
+
+def _conferir_modelo(item: dict) -> None:
+    """Falha fechada: o modelo do Tutor tem de existir, ter autoria `subagent_tutor` e os três campos iguais byte a byte aos do item."""
+    try:
+        m = item["modelo_do_tutor"]
+        modelo = next(x for x in json.loads((ROOT / m["arquivo"]).read_text(encoding="utf-8"))["itens"] if x["nome"] == m["nome"])
+        if modelo.get("autoria") != "subagent_tutor" or any(modelo["prompt"][c] != item["prompt"][c] for c in CAMPOS_DO_MODELO):
+            raise ValueError
+    except (KeyError, TypeError, StopIteration, OSError, ValueError):
+        raise ValueError("a proposta derivada não é idêntica ao modelo do Tutor") from None
+
+
 def carregar(caminho=PROPOSTAS) -> list:
     """Itens do Tutor. Falha fechada: autoria diferente de `subagent_tutor`, prompt recusado pelo validador, hash do texto que não confere ou nome fora do padrão."""
     try:
@@ -48,8 +63,10 @@ def carregar(caminho=PROPOSTAS) -> list:
         raise ValueError("propostas ausentes ou ilegíveis")
     vistos = set()
     for i in itens if isinstance(itens, list) else []:
-        if not isinstance(i, dict) or i.get("autoria") != "subagent_tutor":
+        if not isinstance(i, dict) or i.get("autoria") not in ("subagent_tutor", AUTORIA_DERIVADA):
             raise ValueError("proposta sem autoria do Tutor")
+        if i["autoria"] == AUTORIA_DERIVADA:  # texto do orquestrador: só tópico e lacuna são dele; método, exigência e formato têm de ser IDÊNTICOS ao modelo do Tutor (conferido aqui)
+            _conferir_modelo(i)
         if not re.fullmatch(r"n1[a-z0-9]{1,3}-fonte\.json", str(i.get("nome"))) or i["nome"] in vistos:
             raise ValueError("nome da proposta fora do padrão ou repetido")
         vistos.add(i["nome"])
@@ -85,7 +102,7 @@ def montar(item: dict, texto_fonte: str, pdf_bytes: bytes | None, agora, primeir
     fonte_bytes = texto_fonte.encode("utf-8")
     ids = canal_n1x.ids_da_rodada(prefixo, primeiro_id)
     return {"prefixo": prefixo, "nome": nome, "comando_bytes": bruto, "recibo_bytes": zapia_entrega._canonico(recibo), "fonte_bytes": fonte_bytes,
-            "meta": {"fonte_nome": prefixo + ".txt", "fonte_descricao": item.get("descricao"), "itens": {nome: {"hash_corpo": h, "contraprova": False, "ancora_gabarito": None, "termos_secretos": [], "letra_gabarito": None}}},
+            "meta": {"fonte_nome": prefixo + ".txt", "fonte_descricao": item.get("descricao"), "itens": {nome: {"hash_corpo": h, "contraprova": False, "ancora_gabarito": None, "termos_secretos": list(item.get("termos_secretos") or []), "letra_gabarito": None}}},
             "ids": {nome.removesuffix(".json"): ids[prefixo + "-fonte"]},
             "fontes": {"fonte_txt_sha256": hashlib.sha256(fonte_bytes).hexdigest(), "pdf_sha256": hashlib.sha256(pdf_bytes).hexdigest() if pdf_bytes else None}}
 

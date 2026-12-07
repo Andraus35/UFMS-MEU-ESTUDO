@@ -15,32 +15,6 @@
       "sha256_texto": "38382dca-2f9f0a5f-54638978-f7fca995-5e5fd6dc-26719fd1-2c3029a0-4ef40f81"
     },
     {
-      "nome": "n1y-fonte.json",
-      "descricao": "norma: Regimento Geral da UFMS (Res. 137-Coun/2021, republicada)",
-      "autoria": "subagent_tutor",
-      "prompt": {
-        "topico": "Regimento Geral da UFMS (Res. 137-Coun/2021, republicada): conselhos, reitoria, setorial e recursos",
-        "lacuna": "Dominar as competências dos Conselhos (Caps. I a V do Tít. II), da Reitoria, Pró-Reitorias e Agências, os colegiados e coordenações de curso (Tít. III) e os recursos (Tít. VII, Cap. II). Distinguir o que é do Regimento e o que é do Estatuto.",
-        "metodo": "Use só o documento anexado. Monte quadro órgão, competência e artigo. Formule dez perguntas de recuperação ativa com gabarito e cinco pegadinhas de extrapolação (troca de órgão, prazo ou quantificador).",
-        "exigencia_fonte": "Cite o trecho literal com o número do artigo; diga não consta nas fontes quando faltar; não use conhecimento externo.",
-        "formato_saida": "Quadro em texto simples seguido das perguntas numeradas e do gabarito comentado, sem resumo corrido."
-      },
-      "sha256_texto": "8d7d11b6-ef7da4d5-342cb8c4-ef937adc-ea440240-e7d847b9-271729c9-0438646c"
-    },
-    {
-      "nome": "n1z-fonte.json",
-      "descricao": "norma: Código de Conduta Ética dos Servidores (Res. 496-COUN/2026)",
-      "autoria": "subagent_tutor",
-      "prompt": {
-        "topico": "Código de Conduta Ética dos Servidores da UFMS (Res. 496-COUN/2026), não a Res. 426",
-        "lacuna": "Dominar condutas esperadas e vedadas por capítulo: relacionamento com o público, convívio, contratações, conflito de interesses (impedimento, suspeição, presentes, uso do nome da UFMS), sigilo, bens, redes sociais e autoria. A Res. 426 não é a fonte.",
-        "metodo": "Use só o documento anexado. Monte matriz conduta, capítulo e artigo. Formule dez perguntas de recuperação ativa com gabarito e cinco pegadinhas de extrapolação (troca de órgão, prazo ou quantificador).",
-        "exigencia_fonte": "Cite o trecho literal com o número do artigo; diga não consta nas fontes quando faltar; não use a Res. 426 nem conhecimento externo.",
-        "formato_saida": "Quadro em texto simples seguido das perguntas numeradas e do gabarito comentado, sem resumo corrido."
-      },
-      "sha256_texto": "bc285efc-a4dec258-94ad5be0-1e56caa7-f6e3d44f-f1f01119-7610e4ab-12bfc5e3"
-    },
-    {
       "nome": "n1x-fonte.json",
       "descricao": "norma: Estatuto da UFMS (Res. 93-Coun/2021) (repeticao da n1w: a Zapia usou n1.txt)",
       "autoria": "subagent_tutor",
@@ -104,6 +78,73 @@
         "formato_saida": "Quadro em texto simples seguido das perguntas numeradas e do gabarito comentado, sem resumo corrido."
       },
       "sha256_texto": "dbe330ee-1d2b7044-6273698d-40b0ac03-b6f24a47-89c8cc59-935c7ec7-acff5b22"
+    },
+    {
+      "nome": "n1ae-fonte.json",
+      "descricao": "norma: Estatuto da UFMS inteiro, uma pergunta (art. 2º)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021): instrumentos institucionais",
+        "lacuna": "Lembrar, apenas pela redação literal do Estatuto enviado, os seis instrumentos institucionais da UFMS que o art. 2º enumera.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "Legislação Federal",
+        "Regimentos Internos",
+        "instrumentos normativos"
+      ],
+      "sha256_texto": "37a7e022-9a468171-fe492be1-179fee25-f2b45801-d029570c-7b510e84-237405ab"
+    },
+    {
+      "nome": "n1y-fonte.json",
+      "descricao": "norma: Regimento Geral, uma pergunta (art. 2º, VIII e IX)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Regimento Geral da UFMS (Res. 137-Coun/2021): Conselho Universitário",
+        "lacuna": "Lembrar, apenas pela redação literal do Regimento enviado, os dois documentos de conduta que o art. 2º, incisos VIII e IX, manda o Conselho Universitário aprovar.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "Código de Ética",
+        "Regulamento Disciplinar"
+      ],
+      "sha256_texto": "7e868ee6-fad3278f-6be34154-2b4b1e72-6f196aaa-8178ed4f-8979cae4-88a85d51"
+    },
+    {
+      "nome": "n1z-fonte.json",
+      "descricao": "norma: Código 496, uma pergunta (art. 3º, II)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Código de Conduta Ética dos Servidores da UFMS (Res. 496-COUN/2026)",
+        "lacuna": "Lembrar, apenas pela redação literal do Código enviado, os seis princípios e valores do inciso II do art. 3º, além dos cinco do inciso I.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "lealdade institucional",
+        "responsabilidade funcional",
+        "profissionalismo",
+        "transparência",
+        "integridade"
+      ],
+      "sha256_texto": "b0a6fede-9e86249e-e92b67ae-a2393bf4-b8f9908a-4cb46f87-32cf18e6-7ead6890"
     }
   ]
 }
