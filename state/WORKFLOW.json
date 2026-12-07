@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote N1X-PDF (frente ponte Zapia e Gemini Notebook): registro de fim de sessao de 07/12 e, na proxima sessao, desenho do transporte de fonte em PDF pelo N1X; alteracao de arquivo de contrato (canal_n1x.py, hook) so com aprovacao expressa dele por arquivo; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
-    "branch": "ccr-08ee6339-v62gjv",
-    "pr_number": 287,
+    "scope": "Lote N1X-PDF (frente ponte Zapia e Gemini Notebook): micro tarefa 1, leitura de como o N1X valida e entrega enviar_prompt_notebook (registro E136); micro tarefa 2, desenho do transporte da fonte em PDF ou texto extraido pelo N1X; micro tarefa 3, envio dos prompts das normas UFMS (LG7 primeiro) e conferencia das respostas como dado nao confiavel; alteracao de arquivo de contrato (canal_n1x.py, hook) so com aprovacao expressa dele por arquivo; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
+    "branch": "ccr-d48f89b8-urjeyl",
+    "pr_number": 288,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #286 integrado em main no merge commit 3cf11d1fba95dd205c6d5f815cd524f898d7f43b. Frente única ativa: RM-09 (Lote N1X-PDF), branch ccr-08ee6339-v62gjv, PR #287. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #287 integrado em main no merge commit ccd2073ad24b2db4a94a16996022e25072f2ea3b. Frente única ativa: RM-09 (Lote N1X-PDF (frente ponte Zapia e Gemini Notebook): micro tarefa 1, leitura de como o N1X valida e entrega enviar_prompt_notebook (registro E136); micro tarefa 2, desenho do transporte da fonte em PDF ou texto extraido pelo N1X; micro tarefa 3, envio dos prompts das normas UFMS (LG7 primeiro) e conferencia das respostas como dado nao confiavel; alteracao de arquivo de contrato (canal_n1x.py, hook) so com aprovacao expressa dele por arquivo; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele), branch ccr-d48f89b8-urjeyl, PR #288. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 286,
-    "merge_commit_sha": "3cf11d1fba95dd205c6d5f815cd524f898d7f43b"
+    "pr_number": 287,
+    "merge_commit_sha": "ccd2073ad24b2db4a94a16996022e25072f2ea3b"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
