@@ -156,6 +156,9 @@ def main(argv=None) -> int:
     g.add_argument("--hook", action="store_true", help="imprime o texto do hook ENTR")
     g.add_argument("--mensagens-criar", action="store_true", help="imprime as 3 mensagens para CRIAR o hook ENTR em conversa")
     g.add_argument("--conferir", metavar="ID")
+    g.add_argument("--montar-pedido", metavar="ID", help="imprime o JSON do pedido do dono para --arquivo")
+    ap.add_argument("--arquivo")
+    ap.add_argument("--nome", help="nome final da entrega (o do arquivo, se omitido)")
     ap.add_argument("--entrada")
     a = ap.parse_args(argv)
     if a.hook:
@@ -164,6 +167,16 @@ def main(argv=None) -> int:
     if a.mensagens_criar:
         import catalogo_zapia as cz
         print("\n=====\n".join(cz.mensagens_criar(FILTRO, texto=hook_entrega(), chave="Step 5: PUT")))
+        return 0
+    if a.montar_pedido:
+        if not a.arquivo:
+            print("RECUSADO: informe --arquivo", file=sys.stderr)
+            return 1
+        try:
+            print(json.dumps(montar_pedido(a.montar_pedido, a.nome or Path(a.arquivo).name, Path(a.arquivo).read_bytes()), ensure_ascii=False, indent=1))
+        except (OSError, ValueError) as e:
+            print(f"RECUSADO: {e}", file=sys.stderr)
+            return 1
         return 0
     if not a.entrada:
         print("RECUSADO: informe --entrada", file=sys.stderr)

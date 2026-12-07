@@ -117,6 +117,20 @@ class Hook(unittest.TestCase):
         import canal_pergunta as cp
         self.assertEqual(" ".join(cp.dividir_em_3(t)), t)
 
+    def test_cli_montar_pedido_usa_o_nome_dado_e_recusa_nome_fora_do_formato(self):
+        import io
+        import contextlib
+        with tempfile.TemporaryDirectory() as t:
+            arq = Path(t) / "rec.json"
+            arq.write_bytes(CONTEUDO)
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(c.main(["--montar-pedido", "ent-0001", "--arquivo", str(arq), "--nome", NOME]), 0)
+            self.assertEqual(json.loads(out.getvalue()), c.montar_pedido("ent-0001", NOME, CONTEUDO))
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(c.main(["--montar-pedido", "ent-0001", "--arquivo", str(arq)]), 1)  # rec.json fora do formato fechado
+                self.assertEqual(c.main(["--montar-pedido", "ent-1", "--arquivo", str(arq), "--nome", NOME]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
