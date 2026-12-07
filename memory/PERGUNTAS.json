@@ -2,19 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-06T20:29:56Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #276) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "276",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Proxima frente: desempenho agregado do TEC"
-      ]
-    },
-    {
       "registrado_em": "2026-12-06T20:30:07Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #276) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -135,6 +122,20 @@
         "Merge #280: Mesclar o PR #280 no head a45ccbc",
         "Roadmap: Preparar as mensagens do hook de entrega (IDA)",
         "Fila: gravo dados.json e rodo piloto.sh na janela"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T11:33:38Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #281) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "281",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Pendencias apos #280: Caderno real + dados.json",
+        "Lote IDA: Sim, lote IDA-HOOK em PR novo"
       ]
     }
   ]
