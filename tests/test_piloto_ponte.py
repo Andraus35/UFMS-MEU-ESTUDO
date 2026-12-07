@@ -11,12 +11,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import canal_engenharia as ce  # noqa: E402
+import canal_entrega as cen  # noqa: E402
 import catalogo_zapia as cz  # noqa: E402
 import piloto_ponte as pp  # noqa: E402
 
 BASE = Path("comandos/engenharia")
 MANIFESTO = {"gemini": {"prefixo": "n1w"}, "tec": {"pedido": "eng-9101"}, "ida": {"entrega": "ida-1.json"},
-             "volta": {"eventos_promovidos": 2, "readback": True, "autoria": "zapia_chat"}}
+             "volta": {"eventos_promovidos": 2, "readback": True, "entregas": ["ent-0001"]}}
 
 
 def grava(caminho: Path, obj, bruto=None):
@@ -41,6 +42,13 @@ def arvore(raiz: Path):
     grava(raiz / "comandos" / "recibos" / "ida-1.json", {"hash_corpo": "a" * 64})
     grava(raiz / "comandos" / "entregas" / "ida-1.json", {"entrada_id": "ida-1.json", "hash_corpo": "a" * 64, "status": "ENTREGUE", "origem_declarada": "coach",
                                                           "entregue_em": "2026-12-10T12:00:00Z"})
+    # VOLTA: entrega ENTR (pedido do dono, arquivo em entregas/, resposta da Zapia com eco)
+    nome, conteudo = "piloto-resultado-20261210T100000.json", b'{"entrada_versao": 1}'
+    ped = cen.montar_pedido("ent-0001", nome, conteudo)
+    grava(raiz / BASE / "pedidos" / "ent-0001.json", ped)
+    grava(raiz / cen.PASTA_ENTREGAS / nome, None, conteudo)
+    grava(raiz / BASE / "respostas" / "ent-0001.json", {"id": "ent-0001", "pedido_sha16": ped["pedido_sha256"][:ce.ECO], "estado": "RESPONDIDO",
+          "itens": [{"rotulo": "entrega", "valor": f"{nome} {ped['params']['blob_sha']}"}]})
 
 
 class Base(unittest.TestCase):
@@ -81,15 +89,36 @@ class ContraprovasPorElo(Base):
         self.assertEqual(r["veredito"], "PONTE_FALHA", (elo, mut, r))
         self.assertEqual(r["elos"][elo]["estado"], "GAP", (elo, mut, r))
 
-    def test_volta_pelo_roteiro_do_termux_nao_tem_a_zapia_no_caminho(self):
-        self.falha("VOLTA", volta={"eventos_promovidos": 2, "readback": True, "autoria": "dono_com_token_da_zapia"})
-        self.assertIn("ZAPIA_NAO_ENTREGOU", self.avalia(volta={"eventos_promovidos": 2, "readback": True, "autoria": "dono_com_token_da_zapia"})["elos"]["VOLTA"]["motivo"])
+    def test_volta_sem_entrega_pelo_canal_entr_nao_tem_a_zapia_no_caminho(self):
+        for v in ({"eventos_promovidos": 2, "readback": True, "entregas": []}, {"eventos_promovidos": 2, "readback": True, "entregas": ["dono_com_token_da_zapia"]},
+                  {"eventos_promovidos": 2, "readback": True, "autoria": "zapia_chat"}):
+            self.falha("VOLTA", volta=v)
+        self.assertIn("ZAPIA_NAO_ENTREGOU", self.avalia(volta={"eventos_promovidos": 2, "readback": True, "entregas": []})["elos"]["VOLTA"]["motivo"])
 
     def test_volta_sem_readback_com_menos_de_dois_eventos_ou_formato_errado(self):
-        for v in ({"eventos_promovidos": 2, "readback": False, "autoria": "zapia_chat"}, {"eventos_promovidos": 1, "readback": True, "autoria": "zapia_chat"},
-                  {"eventos_promovidos": "2", "readback": True, "autoria": "zapia_chat"}, {"eventos_promovidos": True, "readback": True, "autoria": "zapia_chat"},
-                  {"eventos_promovidos": 2, "readback": True, "autoria": "outra"}, {"eventos_promovidos": 2, "readback": True}, None):
+        e = ["ent-0001"]
+        for v in ({"eventos_promovidos": 2, "readback": False, "entregas": e}, {"eventos_promovidos": 1, "readback": True, "entregas": e},
+                  {"eventos_promovidos": "2", "readback": True, "entregas": e}, {"eventos_promovidos": True, "readback": True, "entregas": e},
+                  {"eventos_promovidos": 2, "readback": True, "entregas": "ent-0001"}, {"eventos_promovidos": 2, "readback": True, "entregas": [e[0], e[0]]},
+                  {"eventos_promovidos": 2, "readback": True}, None):
             self.falha("VOLTA", volta=v)
+
+    def test_volta_entrega_nao_aceita_pelo_canal_entr(self):
+        resp = self.raiz / BASE / "respostas" / "ent-0001.json"
+        base = json.loads(resp.read_text())
+        muts = (lambda d: d.update(estado="PARADO", codigo_parada="BLOB_DIFERENTE", itens=[{"rotulo": "motivo", "valor": "x"}]), lambda d: d.update(pedido_sha16="0" * ce.ECO),
+                lambda d: d["itens"][0].update(valor="outro.json " + "0" * 40))
+        for mut in muts:
+            d = copy.deepcopy(base)
+            mut(d)
+            grava(resp, d)
+            self.falha("VOLTA")
+        grava(resp, base)
+        (self.raiz / cen.PASTA_ENTREGAS / "piloto-resultado-20261210T100000.json").write_bytes(b"adulterado")  # arquivo alterado depois do pedido
+        self.falha("VOLTA")
+        (self.raiz / cen.PASTA_ENTREGAS / "piloto-resultado-20261210T100000.json").unlink()
+        self.falha("VOLTA")
+        self.falha("VOLTA", volta={"eventos_promovidos": 2, "readback": True, "entregas": ["ent-0002"]})
 
     def test_gemini_registro_incompleto_ou_resposta_adulterada(self):
         reg = self.raiz / BASE / "n1x" / "n1w" / "registro.json"

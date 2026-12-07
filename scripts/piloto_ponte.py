@@ -7,12 +7,12 @@ O piloto so conta como "ciclo funciona" se cada elo abaixo tiver EVIDENCIA confe
   TEC     agente -> Zapia -> TEC Concursos (so leitura): pedido `tec_*` do orquestrador, resposta da Zapia ACEITA pelo canal (eco do pedido, formato, sem dado pessoal) e, se a
           operacao esta no catalogo fechado, eco da versao do procedimento;
   IDA     agente -> Zapia -> estudante: recibo de volta em `comandos/entregas/` conferido contra o recibo da promocao (mesmo hash, ENTREGUE, origem tutor ou coach);
-  VOLTA   estudante -> Zapia -> fila `entrada` -> portao -> privado: so vale PASS quando a autoria declarada e a propria Zapia (`zapia_chat`) E o readback do privado foi
-          conferido. Entrega pelo roteiro do Termux (`dono_com_token_da_zapia`) e GAP: o `zapia token` faz o papel dela e a Zapia NAO esta no caminho.
+  VOLTA   estudante -> Zapia -> fila `entrada` -> portao -> privado: so vale quando CADA entrega (`ent-NNNN`) foi ACEITA por `canal_entrega.conferir` (o dono grava a entrada e o
+          pedido; a Zapia copia para a fila e responde com eco) E o readback do privado foi conferido. Sem entregas pelo canal ENTR e GAP: o `zapia token` faz o papel dela.
 Veredito: PONTE_EFETIVA (todos PASS), PONTE_EFETIVA_COM_RESSALVAS (sem GAP, mas com autorrelato da Zapia ressalvado, confianca B) ou PONTE_FALHA (qualquer GAP). Nada disto afirma que o CODIGO da Zapia rodou:
 o que se confere e o artefato que so existe se ela executou (eco, hash, recibo), e o autorrelato dela segue confianca B.
 Uso: python scripts/piloto_ponte.py --entrada ~/ufms-meu-estudo-entrada --manifesto ~/piloto/ponte.json
-Manifesto: {"gemini":{"prefixo":"n1w"},"tec":{"pedido":"eng-0036"},"ida":{"entrega":"<nome>.json"},"volta":{"eventos_promovidos":2,"readback":true,"autoria":"zapia_chat"}}
+Manifesto: {"gemini":{"prefixo":"n1w"},"tec":{"pedido":"eng-0036"},"ida":{"entrega":"<nome>.json"},"volta":{"eventos_promovidos":2,"readback":true,"entregas":["ent-0001"]}}
 """
 import argparse
 import hashlib
@@ -23,13 +23,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import canal_engenharia as ce  # noqa: E402
+import canal_entrega as ce_entrega  # noqa: E402
 import catalogo_zapia as cz  # noqa: E402
 import zapia_entrega as ze  # noqa: E402
 
 ELOS = ("GEMINI", "TEC", "IDA", "VOLTA")
 PASS, RESSALVA, GAP = "PASS", "PASS_COM_RESSALVA", "GAP"
 BASE = Path("comandos") / "engenharia"
-AUTORIAS = ("zapia_chat", "dono_com_token_da_zapia")
 
 
 def _json(caminho: Path):
@@ -101,15 +101,19 @@ def elo_ida(raiz: Path, ev) -> dict:
 
 
 def elo_volta(raiz: Path, ev) -> dict:
-    if not isinstance(ev, dict) or set(ev) != {"eventos_promovidos", "readback", "autoria"}:
+    """A volta so e PASS_COM_RESSALVA quando CADA entrega foi conferida pelo canal ENTR (`canal_entrega.conferir` ACEITA: pedido do dono, copia da Zapia com o mesmo blob sha e eco)."""
+    if not isinstance(ev, dict) or set(ev) != {"eventos_promovidos", "readback", "entregas"}:
         return {"estado": GAP, "motivo": "evidencia da volta ausente ou fora do formato"}
     if type(ev["eventos_promovidos"]) is not int or ev["eventos_promovidos"] < 2 or ev["readback"] is not True:
         return {"estado": GAP, "motivo": "menos de 2 eventos promovidos ou sem readback do privado"}
-    if ev["autoria"] not in AUTORIAS:
-        return {"estado": GAP, "motivo": "autoria desconhecida"}
-    if ev["autoria"] != "zapia_chat":
-        return {"estado": GAP, "motivo": "ZAPIA_NAO_ENTREGOU_O_RESULTADO: o roteiro do Termux usa o zapia token no lugar dela; a Zapia nao esta no caminho da volta"}
-    return {"estado": RESSALVA, "motivo": "entrega declarada pela Zapia; o readback do privado e relato dele (a sessao nao le o privado)"}
+    entregas = ev["entregas"]
+    if not isinstance(entregas, list) or not entregas or len(set(entregas)) != len(entregas) or not all(isinstance(i, str) and ce_entrega.ID.fullmatch(i) for i in entregas):
+        return {"estado": GAP, "motivo": "ZAPIA_NAO_ENTREGOU_O_RESULTADO: sem entregas ent-NNNN pelo canal ENTR (o zapia token nao conta como a Zapia)"}
+    for i in entregas:
+        r = ce_entrega.conferir(raiz, i)
+        if r["veredito"] != "ACEITA":
+            return {"estado": GAP, "motivo": f"entrega {i} nao aceita pelo canal ENTR ({r['codigo']})"}
+    return {"estado": RESSALVA, "motivo": "entrega copiada pela Zapia e conferida pelo canal ENTR (blob sha e eco do pedido); a copia ser dela e autorrelato B e o readback do privado e relato dele"}
 
 
 FUNCOES = {"GEMINI": ("gemini", elo_gemini), "TEC": ("tec", elo_tec), "IDA": ("ida", elo_ida), "VOLTA": ("volta", elo_volta)}
