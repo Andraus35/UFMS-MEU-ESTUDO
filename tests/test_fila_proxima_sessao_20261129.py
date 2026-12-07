@@ -62,7 +62,7 @@ class OrdemDaProximaSessaoTest(unittest.TestCase):
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR"}), "HOOKS-SESSAO-VALIDAR")
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR"}), "CANAL-C5-C6")
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6"}), "PASSAGEM-AUDITORIA")  # pedido dele de 30/11: o hook de contexto vem antes do PP-14; PP-11 e PP-10 esperam os blocos
-        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA"}), "PIL-07")  # 06/12/2026: o treino adversarial do Coach e o unico PIL livre e vem antes dos PP-xx
+        self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA"}), "PP-14")  # 07/12/2026: PIL-07 entregue offline (scripts/treino_adversarial.py); segue o PP-14 (antes, 06/12: PIL-07)
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PIL-07"}), "PP-14")  # E90 entregue em 30/11: segue o PP-14 (bloco 4)
         self.assertEqual(proximo_com_entregas({"CANAL-H3-OBSERVAR", "HOOKS-SESSAO-VALIDAR", "CANAL-C5-C6", "PASSAGEM-AUDITORIA", "PIL-07", "PP-14"}), "PP-17")  # E74 entregue em 30/11: segue o PP-17 (toca .claude/)
 

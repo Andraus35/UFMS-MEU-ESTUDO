@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote HOOK-ENTR (ponte efetiva do piloto): canal ENTR da Zapia para a fila, piloto.sh sem o zapia token e VOLTA do gate pela Zapia; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
+    "scope": "Lote COACH-ADV (frente Coach, S17-R8): PIL-07 gerador e validador offline de itens adversariais sinteticos; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele",
     "branch": "ccr-d4d7c432-uuwyac",
-    "pr_number": 279,
+    "pr_number": 280,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #278 integrado em main no merge commit 3b900dc1c44acbb5e9fc11824d2d93adcd9df12e. Frente única ativa: RM-09 (Lote HOOK-ENTR (ponte efetiva do piloto): canal ENTR da Zapia para a fila, piloto.sh sem o zapia token e VOLTA do gate pela Zapia; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele), branch ccr-d4d7c432-uuwyac, PR #279. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #279 integrado em main no merge commit d4846a79fbc9b86b62b6b50b61d17bc4c7a324c8. Frente única ativa: RM-09 (Lote COACH-ADV (frente Coach, S17-R8): PIL-07 gerador e validador offline de itens adversariais sinteticos; uma micro tarefa por vez no mesmo PR; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria dele), branch ccr-d4d7c432-uuwyac, PR #280. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 278,
-    "merge_commit_sha": "3b900dc1c44acbb5e9fc11824d2d93adcd9df12e"
+    "pr_number": 279,
+    "merge_commit_sha": "d4846a79fbc9b86b62b6b50b61d17bc4c7a324c8"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
