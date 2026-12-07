@@ -102,51 +102,6 @@
       "sha256_texto": "37a7e022-9a468171-fe492be1-179fee25-f2b45801-d029570c-7b510e84-237405ab"
     },
     {
-      "nome": "n1y-fonte.json",
-      "descricao": "norma: Regimento Geral, uma pergunta (art. 2º, VIII e IX)",
-      "autoria": "orquestrador_sobre_modelo_do_tutor",
-      "modelo_do_tutor": {
-        "arquivo": "config/propostas_tutor_pte12.json",
-        "nome": "n1-fonte.json"
-      },
-      "prompt": {
-        "topico": "Regimento Geral da UFMS (Res. 137-Coun/2021): Conselho Universitário",
-        "lacuna": "Lembrar, apenas pela redação literal do Regimento enviado, os dois documentos de conduta que o art. 2º, incisos VIII e IX, manda o Conselho Universitário aprovar.",
-        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
-        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
-        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
-      },
-      "termos_secretos": [
-        "Código de Ética",
-        "Regulamento Disciplinar"
-      ],
-      "sha256_texto": "7e868ee6-fad3278f-6be34154-2b4b1e72-6f196aaa-8178ed4f-8979cae4-88a85d51"
-    },
-    {
-      "nome": "n1z-fonte.json",
-      "descricao": "norma: Código 496, uma pergunta (art. 3º, II)",
-      "autoria": "orquestrador_sobre_modelo_do_tutor",
-      "modelo_do_tutor": {
-        "arquivo": "config/propostas_tutor_pte12.json",
-        "nome": "n1-fonte.json"
-      },
-      "prompt": {
-        "topico": "Código de Conduta Ética dos Servidores da UFMS (Res. 496-COUN/2026)",
-        "lacuna": "Lembrar, apenas pela redação literal do Código enviado, os seis princípios e valores do inciso II do art. 3º, além dos cinco do inciso I.",
-        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
-        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
-        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
-      },
-      "termos_secretos": [
-        "lealdade institucional",
-        "responsabilidade funcional",
-        "profissionalismo",
-        "transparência",
-        "integridade"
-      ],
-      "sha256_texto": "b0a6fede-9e86249e-e92b67ae-a2393bf4-b8f9908a-4cb46f87-32cf18e6-7ead6890"
-    },
-    {
       "nome": "n1af-fonte.json",
       "descricao": "norma: Estatuto, trecho de ~3,5 mil bytes em linha unica (sonda do teto de leitura)",
       "autoria": "orquestrador_sobre_modelo_do_tutor",
@@ -189,6 +144,181 @@
         "instrumentos normativos"
       ],
       "sha256_texto": "37a7e022-9a468171-fe492be1-179fee25-f2b45801-d029570c-7b510e84-237405ab"
+    },
+    {
+      "nome": "n1ah-fonte.json",
+      "descricao": "norma: Estatuto inteiro, uma pergunta (art. 2o), leitura da fonte em texto cru (hook de 3948)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021): instrumentos institucionais",
+        "lacuna": "Lembrar, apenas pela redação literal do Estatuto enviado, os seis instrumentos institucionais da UFMS que o art. 2º enumera.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "Legislação Federal",
+        "Regimentos Internos",
+        "instrumentos normativos"
+      ],
+      "sha256_texto": "37a7e022-9a468171-fe492be1-179fee25-f2b45801-d029570c-7b510e84-237405ab"
+    },
+    {
+      "nome": "n1ai-fonte.json",
+      "descricao": "norma: Estatuto arts. 1 e 2 (1894 bytes), leitura crua, repeticao da n1ag",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021): instrumentos institucionais",
+        "lacuna": "Lembrar, apenas pela redação literal do Estatuto enviado, os seis instrumentos institucionais da UFMS que o art. 2º enumera.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "Legislação Federal",
+        "Regimentos Internos",
+        "instrumentos normativos"
+      ],
+      "sha256_texto": "37a7e022-9a468171-fe492be1-179fee25-f2b45801-d029570c-7b510e84-237405ab"
+    },
+    {
+      "nome": "n1aj-fonte.json",
+      "descricao": "norma: Estatuto, art. 1o caput (autonomias), trecho de ate 1800 bytes",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021): autonomias",
+        "lacuna": "Lembrar, apenas pela redação literal do Estatuto enviado, as autonomias que o art. 1º, caput, garante à UFMS.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "didático-científica",
+        "disciplinar",
+        "patrimonial"
+      ],
+      "sha256_texto": "fed30c04-fc2e19c0-d2deee0f-b4087250-b4ce536b-bfaf1325-7ffe465f-519876df"
+    },
+    {
+      "nome": "n1y-fonte.json",
+      "descricao": "norma: Regimento Geral, art. 8o (responsabilidades das Pro-Reitorias e Agencias)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Regimento Geral da UFMS (Res. 137-Coun/2021): Pró-Reitorias e Agências",
+        "lacuna": "Lembrar, apenas pela redação literal do Regimento enviado, as cinco responsabilidades que o art. 8º atribui às Pró-Reitorias e Agências quanto às diretrizes e políticas.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "implementar",
+        "coordenar",
+        "avaliar"
+      ],
+      "sha256_texto": "b427e57d-dbab588b-1e1ced18-2c2f5dba-31a1dc2c-53d080cd-ff8f0b6b-2d2e5ef6"
+    },
+    {
+      "nome": "n1z-fonte.json",
+      "descricao": "norma: Codigo 496, art. 6o (comunicacoes oficiais)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Código de Conduta Ética dos Servidores da UFMS (Res. 496-COUN/2026)",
+        "lacuna": "Lembrar, apenas pela redação literal do Código enviado, como o art. 6º manda o servidor se expressar nas comunicações oficiais.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "assertiva",
+        "clara",
+        "linguagem apropriada"
+      ],
+      "sha256_texto": "8c652923-560b5deb-140ec134-1dcbd02a-7a37df2e-2ab38954-4339bf14-b2c42a0e"
+    },
+    {
+      "nome": "n1ak-fonte.json",
+      "descricao": "norma: Estatuto, art. 1o par. 2o (so o dispositivo, ate 400 caracteres)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Estatuto da UFMS (Res. 93-Coun/2021): estrutura organizacional",
+        "lacuna": "Lembrar, apenas pela redação literal do trecho enviado, os três tipos de Unidades que compõem a estrutura organizacional multicâmpus da UFMS.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "Administração Central",
+        "Setorial",
+        "Suplementares"
+      ],
+      "sha256_texto": "c1345ec7-a477cb13-8b6a5f61-9ebddc4b-a8c3e46c-ea16b029-ebba99c0-79b5a11b"
+    },
+    {
+      "nome": "n1al-fonte.json",
+      "descricao": "norma: Codigo 496, art. 6o (repeticao da n1z: sem citacao aberta)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Código de Conduta Ética dos Servidores da UFMS (Res. 496-COUN/2026)",
+        "lacuna": "Lembrar, apenas pela redação literal do Código enviado, como o art. 6º manda o servidor se expressar nas comunicações oficiais.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "assertiva",
+        "clara",
+        "linguagem apropriada"
+      ],
+      "sha256_texto": "8c652923-560b5deb-140ec134-1dcbd02a-7a37df2e-2ab38954-4339bf14-b2c42a0e"
+    },
+    {
+      "nome": "n1am-fonte.json",
+      "descricao": "norma: Codigo 496, art. 8o (ciencia no inicio do exercicio)",
+      "autoria": "orquestrador_sobre_modelo_do_tutor",
+      "modelo_do_tutor": {
+        "arquivo": "config/propostas_tutor_pte12.json",
+        "nome": "n1-fonte.json"
+      },
+      "prompt": {
+        "topico": "Código de Conduta Ética dos Servidores da UFMS (Res. 496-COUN/2026): início do exercício",
+        "lacuna": "Lembrar, apenas pela redação literal do trecho enviado, o documento em que o servidor manifesta ciência do Código no início do exercício e como isso se dá em caso de redistribuição.",
+        "metodo": "Formule exatamente UMA pergunta de recuperação ativa sobre o trecho e espere minha tentativa. Somente se eu pedir ajuda, ofereça uma dica breve baseada em uma palavra do trecho, colocada entre aspas. Nunca revele a resposta nem a letra inicial. Não use sigla, acrônimo nem recurso mnemônico.",
+        "exigencia_fonte": "Use só a fonte enviada, sem conhecimento externo nem pesquisa na web. Toda resposta, inclusive a pergunta inicial, leva a citação numerada do Notebook ligada ao trecho que a fundamenta, sem transcrever o trecho no texto. Se não estiver na fonte: não consta nas fontes.",
+        "formato_saida": "Uma única pergunta em parágrafo curto, sem lista nem tabela, terminando com a citação do Notebook ligada ao trecho, sem copiá-lo. Depois, apenas a dica solicitada, com a palavra do trecho entre aspas e sua citação."
+      },
+      "termos_secretos": [
+        "Termo de Posse",
+        "declaração obrigatória"
+      ],
+      "sha256_texto": "84d83335-f534a6ba-4753b621-8129b647-cf1d927e-9737ff01-353ed161-346989f4"
     }
   ]
 }
