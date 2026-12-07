@@ -29,7 +29,7 @@ MUTANTES = [
     ('    if not re.fullmatch(r"[A-Z0-9]{3,6}", marcador) or not lista or any(not NOME.fullmatch(n) for n in lista) or not REF.fullmatch(ref):', '    if False:'),
     ('    )\n    if len(t) > LIMITE_HOOK or not t.isascii():', '    )\n    if False:'),
     ('copied letter for letter")\n    if len(t) > LIMITE_HOOK or not t.isascii():', 'copied letter for letter")\n    if False:'),
-    ('LISTA_FIXA = ("notebook_listar", "tec_listar_cadernos")', 'LISTA_FIXA = ("notebook_listar", "tec_listar_cadernos", "tec_estrutura_caderno")'),
+    ('LISTA_FIXA = ("notebook_listar", "tec_listar_cadernos", "tec_estrutura_caderno")', 'LISTA_FIXA = ("notebook_listar", "tec_listar_cadernos", "tec_estrutura_caderno", "notebook_renomear")'),
     ('        f"Step 0: GET {b}/PARAR', '        f"Step 0x: GET {b}/PARAR'),
     ('as the Authorization header for api.github.com only', 'as the Authorization header'),
     ('f"Proceed only if origem is exactly orquestrador and operacao is exactly one of: {\', \'.join(lista)}.', 'f"Proceed only if operacao is exactly one of: {\', \'.join(lista)}.'),
