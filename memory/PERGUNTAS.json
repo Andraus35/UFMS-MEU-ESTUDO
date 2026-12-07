@@ -11,19 +11,6 @@
         "proximo": "PIL-07"
       },
       "respostas": [
-        "Piloto sem dados sinteticos: ele estuda e fornece o resultado efetivo (respondeu isso as perguntas de VOLTA, IDA e GEMINI; a mecanica da volta na Zapia ficou em aberto)"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-06T23:34:06Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #278) em 'em_andamento'; próximo item da fila: PIL-07 — Treino adversarial do Coach (S17-R8), sintetico.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "278",
-        "estado": "em_andamento",
-        "proximo": "PIL-07"
-      },
-      "respostas": [
         "Prazo: estudar ja e fechar a ponte em paralelo (VOLTA, IDA, depois PIL-07)"
       ]
     },
@@ -142,6 +129,22 @@
       },
       "respostas": [
         "Estrutura do caderno 523 FAPEC de 137 questoes: enviar agora"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T16:08:37Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "284",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Antecipar bloco de Lei 8.112 (LG1) para a primeira semana: sim",
+        "Rodar study_plan.py e comparar com o calendario do Tutor: sim",
+        "Material de LG7 e normas do 324: o Tutor pesquisa na web as normas oficiais e monta os prompts ao Notebook",
+        "Plano ao estudante: entregar a v2 agora e atualizar depois"
       ]
     }
   ]
