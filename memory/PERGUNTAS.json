@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T22:17:08Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "288",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "LG7 e gates: (a) reformular os prompts, uma pergunta por rodada, sem tocar contrato",
-        "pendencias: estruturas TEC pelo canal, catalogar edital e publicacoes, medir S19 e S20",
-        "roadmap: LG7 primeiro (Estatuto, Regimento, Codigo 496)",
-        "protocolo do hook N1X: sim, documentar"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T22:28:42Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -152,6 +136,22 @@
         "Acesso do Tutor: Mesclar #290 ja (Recomendado)",
         "Proximo item: Ler o Indice dos guias (Recomendado); guias do 324: Analista em Educacao (UFMS)/2027 - Administracao e Informacao - Gestao Publica e Tecnico em Educacao (UFMS)/2027 - Processos Educacionais - Assuntos Estudantis",
         "Hooks: Ajustar orcamento do hook (Recomendado) e Instalar hooks no usuario; ajuste dispensado, o hook ja nao bloqueia por tempo esgotado",
+        "Novo PR: Abrir o PR do lote (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-08T06:47:09Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #292) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "292",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Merge #291: Mesclar ja (Recomendado)",
+        "Proximo item: Filtro FAPEC nos guias (Recomendado)",
+        "Decisoes: E137 metadados de banca; aprovado so a sonda de leitura (nenhum contrato muda)",
         "Novo PR: Abrir o PR do lote (Recomendado)"
       ]
     }
