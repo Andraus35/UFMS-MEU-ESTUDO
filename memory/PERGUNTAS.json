@@ -2,96 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T15:03:50Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "284",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Merge do #283 no head c0f4846: Mesclar (pedido expresso)",
-        "Pedidos HOOK eng-0027/28/30/31/32 sem resposta: Descartar no estado do canal",
-        "Respostas de estrutura perdidas: Reenviar com ids novos, um por vez",
-        "Proxima frente da ponte Zapia/TEC: Cadernos FAPEC extras",
-        "Dados TEC: Entregar ao Tutor ja",
-        "Abrir lote: recibo do #283 + PERGUNTAS",
-        "Pedidos antigos eng-0033/0041/0043 a 0049: Descartar no canal"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-07T15:35:01Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "284",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Fonte do top 10: cadernos FAPEC puros para ranking e guias UFMS 2027 do TEC para pratica"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-07T15:35:01Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "284",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Poucas questoes FAPEC: guia ou caderno proprio no TEC com bancas semelhantes; o restante o Tutor produz com a Zapia"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-07T15:35:04Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "284",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Estrutura do caderno 523 FAPEC de 137 questoes: enviar agora"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-07T16:08:37Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #284) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "284",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Antecipar bloco de Lei 8.112 (LG1) para a primeira semana: sim",
-        "Rodar study_plan.py e comparar com o calendario do Tutor: sim",
-        "Material de LG7 e normas do 324: o Tutor pesquisa na web as normas oficiais e monta os prompts ao Notebook",
-        "Plano ao estudante: entregar a v2 agora e atualizar depois"
-      ]
-    },
-    {
-      "registrado_em": "2026-12-07T16:16:05Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #285) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "285",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Merge do #284 no head 5ce38fe: conferir CI e mesclar (pedido expresso)",
-        "Prompts das normas ao Gemini: usar a Zapia pela via ja planejada na engenharia; o conteudo da norma e acessado pelo Tutor",
-        "Entrega da v2.1 ao estudante: texto pronto aqui, saudacao sem nome",
-        "Alteracoes da Res. 430: o Tutor baixa e le antes do prompt"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T16:27:08Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #285) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -152,6 +62,98 @@
         "Proximo lote: N1X-PDF",
         "Plano v2.1 oficial: apos o primeiro dia e a data real de inicio",
         "Fim de sessao: salvar toda a pesquisa do Tutor e a sessao no repositorio de forma deterministica"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T19:36:53Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "288",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "pendencias: colar o hook N1X novo agora, nesta sessao",
+        "roadmap: conferir artigos e enviar LG7 (micro tarefa 3)",
+        "fila: manter a micro tarefa 3 no mesmo PR 288"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T22:17:08Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "288",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "LG7 e gates: (a) reformular os prompts, uma pergunta por rodada, sem tocar contrato",
+        "pendencias: estruturas TEC pelo canal, catalogar edital e publicacoes, medir S19 e S20",
+        "roadmap: LG7 primeiro (Estatuto, Regimento, Codigo 496)",
+        "protocolo do hook N1X: sim, documentar"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T22:28:42Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "288",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "LG7: enviar os 3 prompts pelo N1X, um por vez",
+        "Zapier: era a Zapia, nao ha integracao com Zapier",
+        "data real de inicio do estudante: hoje, 07/12/2026",
+        "guia TEC de bancas semelhantes a FAPEC: ainda nao criado"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T23:02:48Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "288",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "pendencias: estruturas TEC, catalogar edital e publicacoes, mais dispositivos da LG7",
+        "roadmap: fechar o lote N1X-PDF e pedir o merge do 288",
+        "fila: revisar o bloqueio do RM-08",
+        "fonte longa: aceitar rodada por dispositivo"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-07T23:33:11Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "288",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "fonte por dispositivo: seguir e implementar a fila (listar, rodar, repetir, medir)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-08T00:56:43Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "288",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "dispositivos LG7: definir pontos de potencial cobranca e focar neles",
+        "merge 288: escolheu mesclar agora (ainda sem pedido expresso com head)",
+        "respostas do Notebook: Tutor revisa antes de usar",
+        "guia TEC de bancas semelhantes: ainda nao criado"
       ]
     }
   ]
