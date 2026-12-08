@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote TEC-FAPEC (frente canal TEC): estrutura do guia 108839643 e das folhas do 523 alem das 45 e questoes FAPEC de legislacao universitaria, so leitura pelo canal; revisao do Tutor do ranking LG7; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria",
+    "scope": "Lote TEC-RELEVANCIA (canal TEC): top 10 dos seis cadernos FAPEC puros com Indice, Relevancia (Com Materia) e Quantidade; so leitura, sem enunciado; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria",
     "branch": "ccr-d48f89b8-urjeyl",
-    "pr_number": 289,
+    "pr_number": 290,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #288 integrado em main no merge commit 41ec60feb5d66e59944923f20511b77f1b413e3c. Frente única ativa: RM-09 (Lote TEC-FAPEC (frente canal TEC): estrutura do guia 108839643 e das folhas do 523 alem das 45 e questoes FAPEC de legislacao universitaria, so leitura pelo canal; revisao do Tutor do ranking LG7; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria), branch ccr-d48f89b8-urjeyl, PR #289. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #289 integrado em main no merge commit 4b9a147a367645447a284d19c63f31c79b7d5830. Frente única ativa: RM-09 (Lote TEC-RELEVANCIA (canal TEC): top 10 dos seis cadernos FAPEC puros com Indice, Relevancia (Com Materia) e Quantidade; so leitura, sem enunciado; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria), branch ccr-d48f89b8-urjeyl, PR #290. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 288,
-    "merge_commit_sha": "41ec60feb5d66e59944923f20511b77f1b413e3c"
+    "pr_number": 289,
+    "merge_commit_sha": "4b9a147a367645447a284d19c63f31c79b7d5830"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
