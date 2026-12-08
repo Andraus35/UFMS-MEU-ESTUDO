@@ -2,21 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T19:36:53Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "288",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "pendencias: colar o hook N1X novo agora, nesta sessao",
-        "roadmap: conferir artigos e enviar LG7 (micro tarefa 3)",
-        "fila: manter a micro tarefa 3 no mesmo PR 288"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T22:17:08Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -152,6 +137,22 @@
       "respostas": [
         "Merge do #290: Aguardar o Tutor (Recomendado)",
         "Proximo item dentro do #290: Tutor ajusta o plano (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-08T06:12:35Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #291) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "291",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Acesso do Tutor: Mesclar #290 ja (Recomendado)",
+        "Proximo item: Ler o Indice dos guias (Recomendado); guias do 324: Analista em Educacao (UFMS)/2027 - Administracao e Informacao - Gestao Publica e Tecnico em Educacao (UFMS)/2027 - Processos Educacionais - Assuntos Estudantis",
+        "Hooks: Ajustar orcamento do hook (Recomendado) e Instalar hooks no usuario; ajuste dispensado, o hook ja nao bloqueia por tempo esgotado",
+        "Novo PR: Abrir o PR do lote (Recomendado)"
       ]
     }
   ]
