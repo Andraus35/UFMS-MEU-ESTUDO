@@ -52,3 +52,16 @@ Já conferidos no primeiro lote: Estatuto art. 1º § 3º e art. 3º; Regimento 
 ## Como rodar
 
 `python scripts/n1x_fila.py --rodar lista.json --texto <norma.txt> --entrada <clone do entrada> --efetivar --saida relatorio.json`, com `lista.json` = `[{"norma": "...", "rotulo": "Art. 32, § 1º"}]` tirada da tabela acima ou da lista do Tutor. Uma rodada por vez, até 2 tentativas.
+
+## Revisão do Tutor (08/12/2026; saída de modelo, não de banca)
+
+Pedida por ele. O Tutor (perfil `agents/TUTOR.md`) leu o ranking, as 9 rodadas conferidas e os PDFs oficiais; só leitura. **Todo critério de cobrança abaixo é inferência.** O orquestrador conferiu no texto oficial os 13 dispositivos citados: existem e dizem o que o Tutor afirma.
+
+**Ordem revisada do topo (5 por norma)**
+- **Estatuto:** Art. 32 § 1º (mandato de quatro anos, uma única recondução); Art. 66 § 4º (lista tríplice do Reitor, Conselho Universitário, MEC); Art. 66 § 5º (Vice-Reitor, Conselho Universitário, Reitor); Art. 32 § 3º (nomeação ad nutum, exceto Diretores da Administração Setorial); Art. 66 § 2º (vedação a candidatos no Colégio Eleitoral). Motivo: o contraste Reitor/MEC contra Vice/Reitor é distrator típico.
+- **Regimento:** Art. 70 § 4º (trinta minutos sem quórum); Art. 81 § 1º (trinta dias para tratar o veto); Art. 81 § 2º (dois terços, aprovação definitiva); Art. 18 § 2º (mandato de dois anos, uma recondução); Art. 12 § 3º. Rebaixados: Art. 86 §§ 1º e 2º (casuísticos).
+- **Código 496:** Art. 31 § 1º (presente que não pode ser recusado); Art. 31 § 2º (convites institucionais, a exceção); Art. 7º; Art. 45 § 1º (penalidade ética, censura; não aparecia no ranking); Art. 35 § 3º.
+
+**As 9 perguntas já conferidas:** aprovadas `n1ak` e `n1ao`; aprovada com ressalva `n1as` (vaga); **rejeitada `n1y`** (erros de grafia "Agêncios" e "attuação" e pergunta pouco discriminante); a ajustar `n1am`, `n1an`, `n1ap`, `n1aq` e `n1ar` (duas ou três partes e resíduo "[1]" na pergunta). Nenhuma traz conteúdo estranho à fonte.
+
+**Lacunas do ranking (do Tutor, e que o orquestrador confirma):** o teto de 380 caracteres e duas "frases" exclui justamente os artigos com incisos (por exemplo Art. 81 caput, Art. 66 § 3º, Código Art. 31 caput); a pontuação por palavra-chave não vê contraste entre dispositivos vizinhos; caputs com prazo ou quórum não são pontuados. Cobrir isso exige (1) um segundo formato para dispositivos com incisos, em que a pergunta pede um item da lista, (2) incluir caputs, (3) regra de contraste entre vizinhos e (4) calibração com amostra identificada de prova FAPEC (banca, ano e cargo), que **não existe no repositório**; é o objetivo da micro tarefa de dados FAPEC deste lote.
