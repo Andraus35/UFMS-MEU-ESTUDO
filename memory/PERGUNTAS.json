@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T17:39:26Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #287) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "287",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Merge do 286 no head c2a47c4: mesclar (pedido expresso)",
-        "Proximo lote: N1X-PDF",
-        "Plano v2.1 oficial: apos o primeiro dia e a data real de inicio",
-        "Fim de sessao: salvar toda a pesquisa do Tutor e a sessao no repositorio de forma deterministica"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T19:36:53Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -154,6 +138,20 @@
         "dados FAPEC: especificar a operacao (E137), sem contrato",
         "pendencias: folhas do 523 (eng-0066 aceita) e fila do Tutor (15 de 16)",
         "P13: DEC-FLX-1 a 6 ja respondidas; falta DEC-FLX-7 e hook so-app"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-08T05:39:23Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #290) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "290",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Merge do #290: Aguardar o Tutor (Recomendado)",
+        "Proximo item dentro do #290: Tutor ajusta o plano (Recomendado)"
       ]
     }
   ]
