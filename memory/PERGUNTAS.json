@@ -2,21 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T16:58:34Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #286) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "286",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Finalizar: mesclar o 286 como registro e deixar N1X-PDF para a proxima sessao",
-        "Preservar plano e prompts: salvar o texto do plano e dos prompts em docs (aprovacao expressa)",
-        "Proxima sessao: N1X-PDF e depois enviar os prompts das normas"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T17:39:26Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #287) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -154,6 +139,21 @@
         "pendencias: folhas do 523 alem das 45 e corrigir as 6 perguntas do Tutor",
         "roadmap: responder P13 agora",
         "fila: fechar o 289 apos as pendencias marcadas"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-08T03:11:23Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #289) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "289",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "dados FAPEC: especificar a operacao (E137), sem contrato",
+        "pendencias: folhas do 523 (eng-0066 aceita) e fila do Tutor (15 de 16)",
+        "P13: DEC-FLX-1 a 6 ja respondidas; falta DEC-FLX-7 e hook so-app"
       ]
     }
   ]
