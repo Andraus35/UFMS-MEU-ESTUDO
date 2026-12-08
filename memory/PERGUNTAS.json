@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T16:16:05Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #285) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "285",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Merge do #284 no head 5ce38fe: conferir CI e mesclar (pedido expresso)",
-        "Prompts das normas ao Gemini: usar a Zapia pela via ja planejada na engenharia; o conteudo da norma e acessado pelo Tutor",
-        "Entrega da v2.1 ao estudante: texto pronto aqui, saudacao sem nome",
-        "Alteracoes da Res. 430: o Tutor baixa e le antes do prompt"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T16:27:08Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #285) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -154,6 +138,22 @@
       },
       "respostas": [
         "fonte por dispositivo: seguir e implementar a fila (listar, rodar, repetir, medir)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-08T00:56:43Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "288",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "dispositivos LG7: definir pontos de potencial cobranca e focar neles",
+        "merge 288: escolheu mesclar agora (ainda sem pedido expresso com head)",
+        "respostas do Notebook: Tutor revisa antes de usar",
+        "guia TEC de bancas semelhantes: ainda nao criado"
       ]
     }
   ]
