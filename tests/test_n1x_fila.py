@@ -51,6 +51,23 @@ class CandidatosTest(unittest.TestCase):
         self.assertEqual(f.candidatos("Art. 1º Curto demais. Art. 2º " + "x " * 300 + "."), [])
 
 
+class RankingTest(unittest.TestCase):
+    def test_numero_e_mandato_pesam_mais_que_texto_neutro_e_a_ordem_e_deterministica(self):
+        a = {"rotulo": "Art. 1º", "texto": "A Universidade adota a sigla indicada neste Estatuto para todos os fins legais."}
+        b = {"rotulo": "Art. 2º", "texto": "O mandato do Reitor será de quatro anos, permitida uma única recondução para o mesmo cargo."}
+        r = f.pontuar([a, b])
+        self.assertEqual([x["rotulo"] for x in r], ["Art. 2º", "Art. 1º"])
+        self.assertGreater(r[0]["score"], r[1]["score"])
+        self.assertIn("numero_prazo_mandato", r[0]["criterios"])
+        self.assertEqual(f.pontuar([b, a]), r)
+        self.assertEqual(r[1]["criterios"], [])
+
+    def test_nao_altera_a_entrada(self):
+        a = {"rotulo": "Art. 1º", "texto": "É vedado ao servidor receber presente."}
+        f.pontuar([a])
+        self.assertNotIn("score", a)
+
+
 class PromptTest(unittest.TestCase):
     def test_item_deriva_do_modelo_do_tutor_e_passa_na_conferencia(self):
         it = f.item_do_dispositivo("n1an-fonte.json", "Estatuto da UFMS", "Art. 1º", MODELO)

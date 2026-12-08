@@ -65,6 +65,24 @@ def candidatos(texto: str, max_chars: int = MAX_CHARS) -> list:
     return saida
 
 
+# Heurística de PROVÁVEL cobrança em prova de legislação (INFERÊNCIA do orquestrador, não dado de banca): números, prazos e mandatos, vedações e deveres, composição e competência de órgãos,
+# exceções e permissões. Não há dado FAPEC para as normas da UFMS (eng-0055 traz só leis federais); o Tutor revisa e pode reordenar.
+CRITERIOS = (("numero_prazo_mandato", r"\b(?:\d+|um|dois|três|quatro|cinco|seis|dez|trinta|sessenta|noventa)\b[^.]{0,25}\b(?:anos?|dias?|meses|horas?|%|por cento)\b|dois terços|maioria|quórum|recondução|mandato", 4),
+             ("vedacao_obrigacao", r"\bvedad[oa]s?\b|\bé vedado\b|\bdeverá\b|\bdeve\b|\bobrigat", 2),
+             ("composicao_competencia_orgao", r"\b(?:compete|competência|composição|integr|presidid|Reitor|Vice-Reitor|Conselho|Pró-Reitor|Colegiado)", 3),
+             ("lista_ou_enumeracao", r"\b(?:,[^,]{3,40}){3,}\se\s", 1),
+             ("excecao_ou_permissao", r"\bsalvo\b|\bexceto\b|\bpoder[áa]\b|\bpermitid|\bfacultad", 2))
+
+
+def pontuar(cands: list) -> list:
+    """Cópia dos candidatos com `score` e `criterios`, do mais ao menos provável (empate: ordem do rótulo). Determinística."""
+    out = []
+    for c in cands:
+        crit = [(n, w) for n, rx, w in CRITERIOS if re.search(rx, c["texto"], re.I)]
+        out.append({**c, "score": sum(w for _, w in crit), "criterios": [n for n, _ in crit]})
+    return sorted(out, key=lambda c: (-c["score"], c["rotulo"]))
+
+
 def prompt_do_dispositivo(norma: str, rotulo: str, modelo_prompt: dict) -> dict:
     """Tópico e lacuna do orquestrador; método, exigência e formato idênticos ao modelo do Tutor. Falha fechada se o validador recusar."""
     pr = {"topico": f"{norma}: {rotulo}", "lacuna": f"Lembrar, apenas pela redação literal do trecho enviado, o que o {rotulo} dispõe.",
@@ -250,6 +268,7 @@ def main(argv=None) -> int:
     ap.add_argument("--listar", action="store_true", help="lista os dispositivos candidatos de um texto de norma (exige --texto)")
     ap.add_argument("--texto", help="texto extraído da norma (UTF-8)")
     ap.add_argument("--limite", type=int, default=40)
+    ap.add_argument("--ranquear", action="store_true", help="com --listar: ordena os candidatos pela heurística de provável cobrança (inferência)")
     ap.add_argument("--rodar", help="arquivo JSON com a lista [{norma, rotulo}] a rodar, tirada dos candidatos de --texto (exige --texto, --entrada e --efetivar)")
     ap.add_argument("--entrada", help="clone local do repositório entrada")
     ap.add_argument("--efetivar", action="store_true", help="sem isto, --rodar só imprime o que faria")
@@ -266,6 +285,7 @@ def main(argv=None) -> int:
     except OSError as exc:
         print("RECUSADO: " + str(exc), file=sys.stderr)
         return 2
+    cs = pontuar(cs) if a.ranquear else cs
     print(json.dumps({"candidatos": len(cs), "itens": cs[:a.limite]}, ensure_ascii=False, indent=1))
     return 0
 
