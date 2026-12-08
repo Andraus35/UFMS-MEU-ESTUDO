@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T16:27:08Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #285) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "285",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "Ler prova_n1 e zapia_n1_prep para saber se o N1X aceita os prompts novos: sim",
-        "PDFs das normas: pela via de fontes do N1X se existir",
-        "Texto da v2.1: usar primeiro dia e datas absolutas",
-        "Fechar o lote 285: registrar so o estado e mesclar"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T16:41:56Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #286) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -154,6 +138,22 @@
         "merge 288: escolheu mesclar agora (ainda sem pedido expresso com head)",
         "respostas do Notebook: Tutor revisa antes de usar",
         "guia TEC de bancas semelhantes: ainda nao criado"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-08T01:40:18Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #289) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "289",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "proximo lote: estruturas TEC e dados FAPEC",
+        "merge 288: mesclado no head 51cc017 a pedido dele",
+        "Tutor revisa o ranking e as rodadas agora: feito",
+        "pergunta dele: quais materias e assuntos criar no caderno: respondido em GUIA_TEC_BANCAS_SEMELHANTES"
       ]
     }
   ]
