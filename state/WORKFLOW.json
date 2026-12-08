@@ -4,7 +4,7 @@
   "active": {
     "task_id": "RM-09",
     "scope": "Lote TEC-RELEVANCIA (canal TEC): top 10 dos seis cadernos FAPEC puros com Indice, Relevancia (Com Materia) e Quantidade; so leitura, sem enunciado; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria",
-    "branch": "claude/tec-relevancia-179670638018496",
+    "branch": "ccr-d48f89b8-urjeyl",
     "pr_number": 290,
     "base": "main",
     "phase": "review"
@@ -113,7 +113,7 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #289 integrado em main no merge commit 4b9a147a367645447a284d19c63f31c79b7d5830. Frente única ativa: RM-09 (Lote TEC-RELEVANCIA (canal TEC): top 10 dos seis cadernos FAPEC puros com Indice, Relevancia (Com Materia) e Quantidade; so leitura, sem enunciado; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria), branch claude/tec-relevancia-179670638018496, PR #290. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #289 integrado em main no merge commit 4b9a147a367645447a284d19c63f31c79b7d5830. Frente única ativa: RM-09 (Lote TEC-RELEVANCIA (canal TEC): top 10 dos seis cadernos FAPEC puros com Indice, Relevancia (Com Materia) e Quantidade; so leitura, sem enunciado; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md e .claude/ so com autorizacao expressa propria), branch ccr-d48f89b8-urjeyl, PR #290. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
