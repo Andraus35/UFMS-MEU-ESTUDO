@@ -305,13 +305,19 @@ class LinhaDeComandoTests(unittest.TestCase):
                                capture_output=True, text=True, timeout=60, cwd=d, env={"PATH": "/usr/bin:/bin"})
         return p
 
+    @staticmethod
+    def _tokens_longos():
+        """A linha de comando usa o relógio real: a validade tem de ser relativa a agora, senão o teste vira AMBAR quando a data fixa se aproxima (quebrou em 12/12/2026)."""
+        expira = (datetime.now(timezone.utc) + timedelta(days=365)).isoformat()
+        return [{"nome": "zapia_dados", "expira_em": expira}, {"nome": "zapia token", "expira_em": expira}]
+
     def test_verde_vermelho_e_arquivo_ausente(self):
-        verde = self.cli(json.dumps(leituras()))
+        verde = self.cli(json.dumps(leituras(tokens=self._tokens_longos())))
         self.assertEqual(verde.returncode, 0, verde.stderr[-300:])
         self.assertEqual(json.loads(verde.stdout)["resultado"], "VERDE")
-        ruim = leituras(consentimento=None)
+        ruim = leituras(consentimento=None, tokens=self._tokens_longos())
         self.assertEqual(self.cli(json.dumps(ruim)).returncode, 1)
-        ambar = leituras(ci={"head_sha": MAIN, "conclusoes": ["failure"]})
+        ambar = leituras(ci={"head_sha": MAIN, "conclusoes": ["failure"]}, tokens=self._tokens_longos())
         self.assertEqual(self.cli(json.dumps(ambar)).returncode, 3)  # 2 é o código de uso incorreto do argparse
         self.assertEqual(subprocess.run([sys.executable, str(ROOT / "scripts/piloto_preflight.py"), "--modo", "abertura"], capture_output=True,
                                         text=True, timeout=60, env={"PATH": "/usr/bin:/bin"}).returncode, 2)

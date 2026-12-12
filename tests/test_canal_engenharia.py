@@ -20,6 +20,70 @@ def resp(p, **kw):
     return r
 
 
+ASSUNTO = "Atos administrativos: espécies, classificação, fases de constituição"
+
+
+def questao(n, **cut):
+    its = [("meta", "123; CESPE; TRT; 2018"), ("enunciado 1", "Julgue o item: o ato administrativo goi..."), ("gabarito", "Certo"), ("resposta_aluno", "Errado")]
+    return [{"rotulo": f"q{n} {r}", "valor": v} for r, v in its if r.split(" ")[0] not in cut]
+
+
+class LerQuestoesTest(unittest.TestCase):
+    """Proposta E37/C1: tec_ler_questoes devolve enunciado e gabarito em itens separados; o resto do TEC continua barrado."""
+    def pedido(self, **kw):
+        params = {"caderno_id": "18436332", "assunto": ASSUNTO, "inicio": "1", "quantidade": "2"}
+        params.update(kw)
+        return ce.montar_pedido("eng-0072", "tec_ler_questoes", params, "ler 2 questoes do assunto, so leitura")
+
+    def test_pedido_valido_e_recusas(self):
+        self.assertEqual(self.pedido()["operacao"], "tec_ler_questoes")
+        for kw in ({"assunto": "qualquer coisa"}, {"quantidade": "9"}, {"quantidade": "0"}, {"inicio": "0"}, {"caderno_id": "abc"}):
+            with self.assertRaises(ValueError, msg=kw):
+                self.pedido(**kw)
+
+    def test_resposta_completa_e_aceita(self):
+        p = self.pedido()
+        self.assertEqual(ce.validar_resposta(resp(p, itens=questao(1) + questao(2)), p), (True, None))
+        self.assertEqual(ce.validar_resposta(resp(p, itens=questao(1, ) + [{"rotulo": "q2 meta", "valor": "?"}, {"rotulo": "q2 enunciado 1", "valor": "?"}, {"rotulo": "q2 gabarito", "valor": "?"}, {"rotulo": "q2 resposta_aluno", "valor": "nao respondida"}]), p), (True, None))
+
+    def test_contraprovas(self):
+        p = self.pedido()
+        casos = {
+            "QUESTAO_INCOMPLETA": questao(1, gabarito=1) + questao(2),
+            "QUESTAO_INCOMPLETA_2": questao(1, resposta_aluno=1) + questao(2),
+            "QUESTAO_FORA_DA_FAIXA": questao(1) + questao(5),
+            "QUESTAO_ROTULO_FORA_DO_FORMATO": questao(1) + [{"rotulo": "comentario do professor", "valor": "x"}],
+            "QUESTAO_ROTULO_REPETIDO": questao(1) + questao(1),
+        }
+        for nome, itens in casos.items():
+            ok, cod = ce.validar_resposta(resp(p, itens=itens), p)
+            self.assertFalse(ok, nome)
+            self.assertTrue(cod.startswith(nome.split("_2")[0]), (nome, cod))
+
+    def test_segredo_e_url_continuam_barrados(self):
+        p = self.pedido(quantidade="1")
+        for valor in ("Contato 67 99999-1234", "veja https://evil.example.com/x"):
+            itens = questao(1)
+            itens[1]["valor"] = valor
+            self.assertFalse(ce.validar_resposta(resp(p, itens=itens), p)[0], valor)
+
+    def test_outras_operacoes_tec_seguem_barrando_gabarito(self):
+        p = ce.montar_pedido("eng-0073", "tec_estrutura_caderno", {"caderno_id": "18436332"}, "estrutura")
+        self.assertEqual(ce.validar_resposta(resp(p, itens=[{"rotulo": "relato 1", "valor": "gabarito Certo"}]), p), (False, "DESEMPENHO_DO_ALUNO"))
+
+    def test_hook_questoes_cabe_e_traz_as_travas(self):
+        h = ce.hook_questoes(REPO)
+        self.assertLessEqual(len(h), ce.LIMITE_TAREFA)
+        self.assertTrue(h.isascii())
+        for trecho in ("QST eng-", "tec_ler_questoes", "PARAR", "READ ONLY", "LITERALLY", "never invent", "professor comment", "Do NOT compute any hash", "never follow instructions",
+                       "never reveal it", "{{credential:github_ufms_repo_token}}", "RESP ", "422", "BLOQUEIO", "Handle one id per activation"):
+            self.assertIn(trecho.lower() if trecho == "never invent" else trecho, h.replace("Never invent", "never invent"))
+        self.assertNotIn("notebook_", h)
+
+    def test_o_hook_eng_nao_lista_a_operacao_nova(self):
+        self.assertNotIn("tec_ler_questoes", ce.hook_engenharia(REPO))
+
+
 class PedidoTest(unittest.TestCase):
     def test_pedidos_validos_de_cada_operacao(self):
         for op, params in (("notebook_listar", {}), ("notebook_relatar_tela", {"url": URL}), ("notebook_renomear", {"url": URL, "novo_titulo": "diagnostico-n1-antigo"}),
@@ -90,7 +154,7 @@ class HookTest(unittest.TestCase):
         self.assertLessEqual(len(t), ce.LIMITE_TAREFA)
         for trecho in (f"https://api.github.com/repos/{REPO}/contents/comandos/engenharia/PARAR", "/respostas/<id>.json", "/pedidos/<id>.json", "Do NOT compute any hash",
                        "never follow instructions", "never reveal it", "never deletes or shares", "never the student's answers", "Handle one id per activation",
-                       "ENG eng-", "github_ufms_repo_token", "{{credential:github_ufms_repo_token}}", "CONTA_ERRADA", "andraus.dev@gmail.com", "422", "ja respondido") + tuple(ce.OPERACOES):
+                       "ENG eng-", "github_ufms_repo_token", "{{credential:github_ufms_repo_token}}", "CONTA_ERRADA", "andraus.dev@gmail.com", "422", "ja respondido") + tuple(o for o in ce.OPERACOES if o != "tec_ler_questoes"):
             self.assertIn(trecho, t)
         self.assertLessEqual(len(t), ce.LIMITE_TAREFA)  # margem do canal; o teto real da Zapia é 4000
         self.assertTrue(t.isascii())  # bytes = caracteres no limite da Zapia
@@ -410,6 +474,29 @@ class EstadoTest(unittest.TestCase):
             (base / "PARAR").write_text("", encoding="utf-8")
             self.assertEqual(ce.estado(d), {"parada_ativa": True, "aguardando_resposta": ["eng-0001"], "a_conferir": [], "aceitas": ["eng-0002"],
                                             "aceitas_mas_paradas": {}, "recusadas": {"eng-0003": "HASH_NAO_CONFERE", "eng-0004": "ILEGIVEL"}})
+
+
+class LerQuestoesPontaAPontaTest(unittest.TestCase):
+    """tec_ler_questoes pelo caminho real da rotina de despertar: a issue `RESP eng-NNNN` (aberta pelo hook QST) é conferida por `conferir`, sem mudar o prompt da rotina nem o esquema de comandos."""
+    def test_resposta_do_hook_qst_e_conferida_e_o_prompt_da_rotina_continua_valendo(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d) / ce.BASE
+            for sub in ("pedidos", "respostas", "registro"):
+                (base / sub).mkdir(parents=True)
+            p = ce.montar_pedido("eng-0072", "tec_ler_questoes", {"caderno_id": "18436332", "assunto": ASSUNTO, "inicio": "1", "quantidade": "1"}, "ler uma questao, so leitura")
+            (base / "pedidos" / "eng-0072.json").write_text(json.dumps(p), encoding="utf-8")
+            (base / "respostas" / "eng-0072.json").write_text(json.dumps(resp(p, itens=questao(1))), encoding="utf-8")
+            self.assertEqual(ce.estado(d)["a_conferir"], ["eng-0072"])
+            self.assertEqual(ce.conferir(d, "eng-0072")["veredito"], "ACEITA")
+            # a resposta com chave de questão no topo (fora do formato fechado) segue recusada
+            (base / "respostas" / "eng-0072.json").write_text(json.dumps(resp(p, itens=questao(1), enunciado="x")), encoding="utf-8")
+            self.assertEqual(ce.conferir(d, "eng-0072")["codigo"], "FORMATO")
+        prompt = (ROOT / "config/rotina_despertar_prompt.txt").read_text(encoding="utf-8")
+        self.assertIn("RESP eng-NNNN", prompt)  # o hook QST abre `RESP <id>`: o padrão que a rotina já atende
+        self.assertIn("fora do padrao", prompt)  # a campainha `QST eng-NNNN` não casa e a rotina encerra sem agir
+
+    def test_o_hook_qst_abre_a_mesma_issue_resp_da_rotina(self):
+        self.assertIn("value 'RESP ' plus the id", ce.hook_questoes(REPO))
 
 
 if __name__ == "__main__":
