@@ -3,9 +3,9 @@
   "policy": "single_branch_single_pr_single_merge",
   "active": {
     "task_id": "RM-09",
-    "scope": "Lote TEC-CALENDARIO (canal TEC): plano v2.3 com calendario a partir de 08/12 e E140 (desempenho no repositorio privado), respostas e pendencias; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md, settings.json e .claude/ so com autorizacao expressa propria",
-    "branch": "claude/tec-calendario-e140-179676782415134",
-    "pr_number": 293,
+    "scope": "Lote TEC-LER-QUESTOES (canal TEC, RM-09): operacao tec_ler_questoes e texto do hook QST para ler questoes de caderno do proprietario pelo canal de engenharia (E37/C1, proposta); sem dado pessoal; agents/, AGENTS.md, PRODUCT.md, settings.json e .claude/ so com autorizacao expressa propria",
+    "branch": "claude/tec-ler-questoes",
+    "pr_number": 294,
     "base": "main",
     "phase": "review"
   },
@@ -113,12 +113,12 @@
       "archived_without_merge": true
     }
   ],
-  "notes": "PR #292 integrado em main no merge commit 8158cbe00243bc12dc31a853a20c660d89c751a2. Frente única ativa: RM-09 (Lote TEC-CALENDARIO (canal TEC): plano v2.3 com calendario a partir de 08/12 e E140 (desempenho no repositorio privado), respostas e pendencias; sem dado pessoal; agents/, AGENTS.md, PRODUCT.md, settings.json e .claude/ so com autorizacao expressa propria), branch claude/tec-calendario-e140-179676782415134, PR #293. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositório público; persistência pessoal desabilitada e sem credenciais no repositório.",
+  "notes": "PR #293 integrado em main no merge commit 9fea9f56a56abd4590bfc74c6703ee2e76704a07. Frente unica ativa: RM-09 (Lote TEC-LER-QUESTOES (canal TEC): operacao tec_ler_questoes e texto do hook QST, proposta E37/C1), branch claude/tec-ler-questoes, PR #294. CURRENT E0, zero eventos/resultados; PROGRESS intocado. Repositorio publico; persistencia pessoal desabilitada e sem credenciais no repositorio.",
   "post_merge_resolution": "confirm_merged_pr_then_await_next_task",
   "last_merged": {
     "task_id": "RM-09",
-    "pr_number": 292,
-    "merge_commit_sha": "8158cbe00243bc12dc31a853a20c660d89c751a2"
+    "pr_number": 293,
+    "merge_commit_sha": "9fea9f56a56abd4590bfc74c6703ee2e76704a07"
   },
   "work_queue": [
     {"id": "S1", "title": "Especificação do método de estudo e revisão … [arq-20261130c]", "roadmap_task": "RM-08", "deliverable": "docs/especificacoes/S1_METODO_ESTUDO_REVISAO.md", "depends_on": [], "blocking_inputs": [], "optional_inputs": ["tempo diário, dia de descanso … [arq-20261201]"]},
