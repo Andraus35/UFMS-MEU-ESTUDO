@@ -476,6 +476,29 @@ class EstadoTest(unittest.TestCase):
                                             "aceitas_mas_paradas": {}, "recusadas": {"eng-0003": "HASH_NAO_CONFERE", "eng-0004": "ILEGIVEL"}})
 
 
+class LerQuestoesPontaAPontaTest(unittest.TestCase):
+    """tec_ler_questoes pelo caminho real da rotina de despertar: a issue `RESP eng-NNNN` (aberta pelo hook QST) é conferida por `conferir`, sem mudar o prompt da rotina nem o esquema de comandos."""
+    def test_resposta_do_hook_qst_e_conferida_e_o_prompt_da_rotina_continua_valendo(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d) / ce.BASE
+            for sub in ("pedidos", "respostas", "registro"):
+                (base / sub).mkdir(parents=True)
+            p = ce.montar_pedido("eng-0072", "tec_ler_questoes", {"caderno_id": "18436332", "assunto": ASSUNTO, "inicio": "1", "quantidade": "1"}, "ler uma questao, so leitura")
+            (base / "pedidos" / "eng-0072.json").write_text(json.dumps(p), encoding="utf-8")
+            (base / "respostas" / "eng-0072.json").write_text(json.dumps(resp(p, itens=questao(1))), encoding="utf-8")
+            self.assertEqual(ce.estado(d)["a_conferir"], ["eng-0072"])
+            self.assertEqual(ce.conferir(d, "eng-0072")["veredito"], "ACEITA")
+            # a resposta com chave de questão no topo (fora do formato fechado) segue recusada
+            (base / "respostas" / "eng-0072.json").write_text(json.dumps(resp(p, itens=questao(1), enunciado="x")), encoding="utf-8")
+            self.assertEqual(ce.conferir(d, "eng-0072")["codigo"], "FORMATO")
+        prompt = (ROOT / "config/rotina_despertar_prompt.txt").read_text(encoding="utf-8")
+        self.assertIn("RESP eng-NNNN", prompt)  # o hook QST abre `RESP <id>`: o padrão que a rotina já atende
+        self.assertIn("fora do padrao", prompt)  # a campainha `QST eng-NNNN` não casa e a rotina encerra sem agir
+
+    def test_o_hook_qst_abre_a_mesma_issue_resp_da_rotina(self):
+        self.assertIn("value 'RESP ' plus the id", ce.hook_questoes(REPO))
+
+
 if __name__ == "__main__":
     unittest.main()
 
