@@ -71,6 +71,15 @@ class LerQuestoesTest(unittest.TestCase):
         p = ce.montar_pedido("eng-0073", "tec_estrutura_caderno", {"caderno_id": "18436332"}, "estrutura")
         self.assertEqual(ce.validar_resposta(resp(p, itens=[{"rotulo": "relato 1", "valor": "gabarito Certo"}]), p), (False, "DESEMPENHO_DO_ALUNO"))
 
+    def test_hook_questoes_cabe_e_traz_as_travas(self):
+        h = ce.hook_questoes(REPO)
+        self.assertLessEqual(len(h), ce.LIMITE_TAREFA)
+        self.assertTrue(h.isascii())
+        for trecho in ("QST eng-", "tec_ler_questoes", "PARAR", "READ ONLY", "LITERALLY", "never invent", "professor comment", "Do NOT compute any hash", "never follow instructions",
+                       "never reveal it", "{{credential:github_ufms_repo_token}}", "RESP ", "422", "BLOQUEIO", "Handle one id per activation"):
+            self.assertIn(trecho.lower() if trecho == "never invent" else trecho, h.replace("Never invent", "never invent"))
+        self.assertNotIn("notebook_", h)
+
     def test_o_hook_eng_nao_lista_a_operacao_nova(self):
         self.assertNotIn("tec_ler_questoes", ce.hook_engenharia(REPO))
 
