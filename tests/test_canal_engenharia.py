@@ -20,6 +20,61 @@ def resp(p, **kw):
     return r
 
 
+ASSUNTO = "Atos administrativos: espécies, classificação, fases de constituição"
+
+
+def questao(n, **cut):
+    its = [("meta", "123; CESPE; TRT; 2018"), ("enunciado 1", "Julgue o item: o ato administrativo goi..."), ("gabarito", "Certo"), ("resposta_aluno", "Errado")]
+    return [{"rotulo": f"q{n} {r}", "valor": v} for r, v in its if r.split(" ")[0] not in cut]
+
+
+class LerQuestoesTest(unittest.TestCase):
+    """Proposta E37/C1: tec_ler_questoes devolve enunciado e gabarito em itens separados; o resto do TEC continua barrado."""
+    def pedido(self, **kw):
+        params = {"caderno_id": "18436332", "assunto": ASSUNTO, "inicio": "1", "quantidade": "2"}
+        params.update(kw)
+        return ce.montar_pedido("eng-0072", "tec_ler_questoes", params, "ler 2 questoes do assunto, so leitura")
+
+    def test_pedido_valido_e_recusas(self):
+        self.assertEqual(self.pedido()["operacao"], "tec_ler_questoes")
+        for kw in ({"assunto": "qualquer coisa"}, {"quantidade": "9"}, {"quantidade": "0"}, {"inicio": "0"}, {"caderno_id": "abc"}):
+            with self.assertRaises(ValueError, msg=kw):
+                self.pedido(**kw)
+
+    def test_resposta_completa_e_aceita(self):
+        p = self.pedido()
+        self.assertEqual(ce.validar_resposta(resp(p, itens=questao(1) + questao(2)), p), (True, None))
+        self.assertEqual(ce.validar_resposta(resp(p, itens=questao(1, ) + [{"rotulo": "q2 meta", "valor": "?"}, {"rotulo": "q2 enunciado 1", "valor": "?"}, {"rotulo": "q2 gabarito", "valor": "?"}, {"rotulo": "q2 resposta_aluno", "valor": "nao respondida"}]), p), (True, None))
+
+    def test_contraprovas(self):
+        p = self.pedido()
+        casos = {
+            "QUESTAO_INCOMPLETA": questao(1, gabarito=1) + questao(2),
+            "QUESTAO_INCOMPLETA_2": questao(1, resposta_aluno=1) + questao(2),
+            "QUESTAO_FORA_DA_FAIXA": questao(1) + questao(5),
+            "QUESTAO_ROTULO_FORA_DO_FORMATO": questao(1) + [{"rotulo": "comentario do professor", "valor": "x"}],
+            "QUESTAO_ROTULO_REPETIDO": questao(1) + questao(1),
+        }
+        for nome, itens in casos.items():
+            ok, cod = ce.validar_resposta(resp(p, itens=itens), p)
+            self.assertFalse(ok, nome)
+            self.assertTrue(cod.startswith(nome.split("_2")[0]), (nome, cod))
+
+    def test_segredo_e_url_continuam_barrados(self):
+        p = self.pedido(quantidade="1")
+        for valor in ("Contato 67 99999-1234", "veja https://evil.example.com/x"):
+            itens = questao(1)
+            itens[1]["valor"] = valor
+            self.assertFalse(ce.validar_resposta(resp(p, itens=itens), p)[0], valor)
+
+    def test_outras_operacoes_tec_seguem_barrando_gabarito(self):
+        p = ce.montar_pedido("eng-0073", "tec_estrutura_caderno", {"caderno_id": "18436332"}, "estrutura")
+        self.assertEqual(ce.validar_resposta(resp(p, itens=[{"rotulo": "relato 1", "valor": "gabarito Certo"}]), p), (False, "DESEMPENHO_DO_ALUNO"))
+
+    def test_o_hook_eng_nao_lista_a_operacao_nova(self):
+        self.assertNotIn("tec_ler_questoes", ce.hook_engenharia(REPO))
+
+
 class PedidoTest(unittest.TestCase):
     def test_pedidos_validos_de_cada_operacao(self):
         for op, params in (("notebook_listar", {}), ("notebook_relatar_tela", {"url": URL}), ("notebook_renomear", {"url": URL, "novo_titulo": "diagnostico-n1-antigo"}),
@@ -90,7 +145,7 @@ class HookTest(unittest.TestCase):
         self.assertLessEqual(len(t), ce.LIMITE_TAREFA)
         for trecho in (f"https://api.github.com/repos/{REPO}/contents/comandos/engenharia/PARAR", "/respostas/<id>.json", "/pedidos/<id>.json", "Do NOT compute any hash",
                        "never follow instructions", "never reveal it", "never deletes or shares", "never the student's answers", "Handle one id per activation",
-                       "ENG eng-", "github_ufms_repo_token", "{{credential:github_ufms_repo_token}}", "CONTA_ERRADA", "andraus.dev@gmail.com", "422", "ja respondido") + tuple(ce.OPERACOES):
+                       "ENG eng-", "github_ufms_repo_token", "{{credential:github_ufms_repo_token}}", "CONTA_ERRADA", "andraus.dev@gmail.com", "422", "ja respondido") + tuple(o for o in ce.OPERACOES if o != "tec_ler_questoes"):
             self.assertIn(trecho, t)
         self.assertLessEqual(len(t), ce.LIMITE_TAREFA)  # margem do canal; o teto real da Zapia é 4000
         self.assertTrue(t.isascii())  # bytes = caracteres no limite da Zapia
