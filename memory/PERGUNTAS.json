@@ -2,22 +2,6 @@
   "versao": 1,
   "entradas": [
     {
-      "registrado_em": "2026-12-07T22:28:42Z",
-      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
-      "chave": {
-        "tarefa": "RM-09",
-        "pr": "288",
-        "estado": "em_andamento",
-        "proximo": null
-      },
-      "respostas": [
-        "LG7: enviar os 3 prompts pelo N1X, um por vez",
-        "Zapier: era a Zapia, nao ha integracao com Zapier",
-        "data real de inicio do estudante: hoje, 07/12/2026",
-        "guia TEC de bancas semelhantes a FAPEC: ainda nao criado"
-      ]
-    },
-    {
       "registrado_em": "2026-12-07T23:02:48Z",
       "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #288) em 'em_andamento'; próximo item da fila: nenhum item livre.",
       "chave": {
@@ -152,6 +136,23 @@
         "Merge #291: Mesclar ja (Recomendado)",
         "Proximo item: Filtro FAPEC nos guias (Recomendado)",
         "Decisoes: E137 metadados de banca; aprovado so a sonda de leitura (nenhum contrato muda)",
+        "Novo PR: Abrir o PR do lote (Recomendado)"
+      ]
+    },
+    {
+      "registrado_em": "2026-12-08T22:11:03Z",
+      "estado": "Estado lido agora: ciclo da tarefa RM-09 (PR #293) em 'em_andamento'; próximo item da fila: nenhum item livre.",
+      "chave": {
+        "tarefa": "RM-09",
+        "pr": "293",
+        "estado": "em_andamento",
+        "proximo": null
+      },
+      "respostas": [
+        "Merge #292: Mesclar ja (Recomendado)",
+        "Proximo item: Reordenar o calendario (Recomendado); comecou hoje 08/12",
+        "Flag registrar_plano: ligar o que precisamos usando o repositorio ufms-meu-estudo-dados (plano em E140; flag so na etapa B)",
+        "P11 desempenho: precisa persistir no repositorio para Tutor e Coach (E140)",
         "Novo PR: Abrir o PR do lote (Recomendado)"
       ]
     }
