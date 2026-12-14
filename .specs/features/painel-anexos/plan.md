@@ -31,10 +31,10 @@ Quando isto entrar: o estudante escolhe um arquivo (CSV, Excel ou PDF) no painel
 | `assets.upload` aceita PDF e CSV, até 32 MiB; **não** lista Excel (.xlsx) | doc | `describe_capabilities assets`, 14/12/2026 |
 | Só Editores e acima recebem `assets`; o dono é Editor | doc | mesma fonte |
 | Uma sessão de rotina lê documentos `db` do artefato (ArtifactData, só leitura) | sandbox | teste de sessão filha em 14/12/2026: lista da coleção `dias` funcionou |
-| Uma sessão de rotina **grava** em `db` | assumed | `blocks`: Q1 (teste de uma gravação em `ajustes`/`entregas` por sessão filha) |
-| Uma sessão de rotina **lê um asset** (PDF ou CSV grande) pelo id | assumed | `blocks`: Q2 |
-| Tamanho máximo de um documento `db` | assumed | `blocks`: Q3 (define o corte entre CSV em linha e CSV em asset; padrão 200 KB) |
-| A biblioteca de leitura de Excel carrega e roda dentro do artefato (sem bloqueio de rede da página) | assumed | `blocks`: Q4 (teste na primeira fatia que a usa) |
+| Uma sessão de rotina **grava** em `db` | sandbox | sessão filha em 14/12/2026: gravou, leu de volta e apagou `resumo/teste-gravacao` (versão 1) |
+| Uma sessão de rotina **lê um asset** pelo id | sandbox | sessão filha em 14/12/2026: ferramenta `Artifact` com ação `read` e o id do asset trouxe um CSV de 34 bytes. PDF não testado: a S3 repete o teste com um PDF real |
+| Tamanho máximo de um documento `db` | sandbox | sessão filha em 14/12/2026: 100 mil caracteres aceitos; 400 mil recusados com "limit is 262144" bytes. O corte do CSV em linha passa a 150 KB |
+| A biblioteca de leitura de Excel carrega e roda dentro do artefato (sem bloqueio de rede da página) | assumed | `blocks` da S2: Q4 (teste na primeira fatia que a usa) |
 | `db.collection(...).onSnapshot` entrega documentos novos escritos por outra sessão | sandbox | o painel já recebe `dias` e `ajustes` assim |
 
 ## Shape
@@ -117,8 +117,8 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 1. WHEN o estudante escolhe um `.csv` de até 10 MB na aba Arquivos, escolhe o dia (ou "geral") e o agente (Coach, Tutor ou os dois) e toca "Enviar" THEN o painel SHALL gravar `anexos/<id>` (só metadados: `nome`, `tipo:"csv"`, `dia`, `para`, `bytes`, `criadoEm`, `lidoPor:[]`) e o corpo em `corpos/<id>`, e SHALL mostrar o item na lista com nome, dia, agentes e o estado "Aguardando leitura"
 1b. WHILE a lista de anexos é carregada THEN o painel SHALL assinar só a coleção `anexos` (metadados) e SHALL buscar `corpos/<id>` apenas ao baixar
    - `notas.csv` de 3 KB para o Coach em 15/12 → item na lista; `notas.csv` sem agente escolhido → ver 4
-2. WHEN o CSV tem até 200 KB THEN o painel SHALL guardar o texto no campo `csv` de `corpos/<id>`
-   - 150 KB → em linha; 250 KB → vai para `assets` (ver 6)
+2. WHEN o CSV tem até 150 KB THEN o painel SHALL guardar o texto no campo `csv` de `corpos/<id>`
+   - 100 KB → em linha; 200 KB → vai para `assets` (ver 6); o limite do documento é 262 144 bytes
 3. IF o arquivo tem mais de 10 MB THEN o painel SHALL recusar com a mensagem "Arquivo acima de 10 MB" e SHALL NOT gravar nada
    - 10 485 760 bytes → aceito; 10 485 761 bytes → recusado
 3b. IF o CSV resultante da conversão (ou o próprio CSV) tem mais de 10 MB THEN o painel SHALL recusar com "Planilha grande demais: reduza as linhas" e SHALL NOT gravar; IF o Excel tem mais de 5 MB THEN o painel SHALL recusar antes de convertê-lo
@@ -126,7 +126,7 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 4. IF o estudante toca "Enviar" sem agente escolhido THEN o painel SHALL manter o arquivo selecionado e mostrar "Escolha para quem enviar"
 5. IF o tipo do arquivo não é CSV, Excel ou PDF THEN o painel SHALL recusar com "Tipo não aceito: use CSV, Excel ou PDF"
    - uma imagem PNG → recusado; `NOTAS.CSV` (maiúsculas) → aceito
-6. WHEN o CSV tem mais de 200 KB THEN o painel SHALL enviá-lo a `assets` e gravar `assetId` em `corpos/<id>`, sem o campo `csv`
+6. WHEN o CSV tem mais de 150 KB THEN o painel SHALL enviá-lo a `assets` e gravar `assetId` em `corpos/<id>`, sem o campo `csv`
 7. WHEN a rotina do Coach ou do Tutor roda THEN ela SHALL ler `anexos` com `removido` falso e `para` contendo o seu nome, do dia de hoje (fuso America/Campo_Grande), de ontem e "geral", e SHALL ignorar os demais
    - rotina às 05:41 em Campo_Grande com data UTC já no dia seguinte → usa a data de Campo Grande
 8. WHEN o painel abre a aba Arquivos sem nenhum anexo THEN o painel SHALL mostrar "Nenhum arquivo ainda" e o botão de escolher arquivo
@@ -173,14 +173,14 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
 | PDF entra no escopo | sim, em S3 | resposta do usuário | y |
-| Corte do CSV em linha | 200 KB | limite do documento `db` não verificado | n |
+| Corte do CSV em linha | 150 KB | limite de 262 144 bytes verificado em 14/12/2026 | y |
 | Uma só aba do Excel | primeira aba | evita escolher aba | n |
 | Só desempenho vai ao repositório `dados`; arquivos de anexo nunca vão a repositório | leio a resposta como: anexos ficam só no artefato; apenas dados de desempenho podem ir, no futuro, ao repositório privado `ufms-meu-estudo-dados`, pelo caminho governado do E140 (flag ainda falsa); esta feature não grava no GitHub | resposta ambígua do usuário | n |
 | Nada de nome ou conteúdo de arquivo na tela bloqueada | vale como regra do projeto | regra já existente; o usuário não a confirmou nem a negou | n |
 | Bloqueio de texto de questão do TEC | só aviso e ordem aos agentes | não dá para verificar o conteúdo; o usuário não confirmou | n |
 | Agente vê só o que é para ele | `para` filtra | resposta "ao dia e ao agente" | y |
 
-**Open questions:** Q1 gravação por sessão de rotina (blocks; sessão filha de teste em curso); Q2 leitura de asset por rotina (blocks S3; mesma sessão); Q3 tamanho do documento `db` (blocks; mesma sessão); Q4 biblioteca de Excel no artefato (blocks S2); Q5 levar desempenho ao repositório privado `dados` colide com a política E125 e com a flag falsa: decisão do usuário (blocks go-live); as linhas `n` de Assumptions, perguntadas na apresentação.
+**Open questions:** Q2 leitura de PDF por rotina (blocks S3; o CSV já foi provado); Q4 biblioteca de Excel no artefato (blocks S2); Q5 levar desempenho ao repositório privado `dados` colide com a política E125 e com a flag falsa: decisão do usuário (blocks go-live); as linhas `n` de Assumptions, perguntadas na apresentação.
 
 ## Answers
 
