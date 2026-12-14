@@ -214,7 +214,7 @@ O chat com o Coach e o Tutor vira uma tela do menu e abriga o envio de arquivos 
 | Nada de nome ou conteúdo de arquivo na tela bloqueada | vale como regra do projeto | confirmado pelo usuário | y |
 | Bloqueio de texto de questão do TEC | só aviso e ordem aos agentes | não dá para verificar o conteúdo; confirmado pelo usuário | y |
 | Agente vê só o que é para ele | `para` filtra | resposta "ao dia e ao agente" | y |
-| Dentro do painel o agente pode ser específico (inclusive números); só a notificação é qualitativa | sim | o painel é privado do dono; push aparece na tela bloqueada | n |
+| Dentro do painel o agente pode ser específico (inclusive números); só a notificação é qualitativa | sim | o painel é privado do dono; push aparece na tela bloqueada | y |
 
 **Open questions:** o plano revisado aguarda aprovação; a linha `n` sobre agentes específicos dentro do painel é perguntada na apresentação; Q2 leitura de PDF por rotina (blocks S3; o CSV já foi provado); Q4 biblioteca de Excel no artefato (blocks S2); Q5 go-live da gravação de desempenho no `dados`: o usuário pediu "Liberar já", mas a política E125/E140 exige os passos 1 a 3, a janela e a etapa B com a frase literal dele; nada foi ligado (blocks go-live); as linhas `n` de Assumptions, perguntadas na apresentação.
 
@@ -235,6 +235,8 @@ O chat com o Coach e o Tutor vira uma tela do menu e abriga o envio de arquivos 
 - Q lista de revisões: "Dentro da aba Hoje (Recomendado)" - criterion 33
 - Q tela Mensagens: "Uma conversa com seletor Coach / Tutor (Recomendado)" - criteria 28, 30
 - Q aba Arquivos: "Remover a aba e mover o envio para o chat (Recomendado)" - criteria 1, 27, 39
+
+- Q agentes específicos dentro do painel (perguntado na apresentação da revisão): "Aprovo o plano painel-anexos revisado, começar pela S1b" - Assumptions e critério 37 (só a notificação é qualitativa)
 
 ## Differences from the source
 
