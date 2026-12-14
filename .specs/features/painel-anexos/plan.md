@@ -19,7 +19,7 @@ Quando isto entrar: o estudante escolhe um arquivo (CSV, Excel ou PDF) no painel
 | Arquivo acima de 10 MB entrar no painel (resposta do usuário) | Função pura `validarArquivo` no painel recusa antes de ler o arquivo | 3 |
 | Excluir um anexo sem confirmar (resposta do usuário) | Excluir exige o segundo toque em "Confirmar exclusão"; sem ele o documento não muda | 9 |
 | Arquivo ou seu conteúdo ir para o repositório público (regra do projeto, a confirmar) | Arquivos só em `db` e `assets` do artefato; o painel não tem chamada ao GitHub; a cópia do repositório não traz anexo nenhum | 12 |
-| Resultado individual de desempenho ser gravado em qualquer repositório enquanto a flag `personal_results_writes_enabled` for falsa (política E125 e E140) | Esta feature não escreve em nenhum repositório; levar desempenho ao repositório `dados` é decisão separada (Q5) | 12 |
+| Resultado individual de desempenho ser gravado em qualquer repositório enquanto a flag `personal_results_writes_enabled` for falsa (política E125 e E140) | Esta feature não escreve em nenhum repositório; o export de desempenho só gera um arquivo para baixar (critério 24); a gravação no `dados` segue o E140 e só vale com a flag ligada (critério 25) | 12, 25 |
 | Conteúdo de anexo mandar nos ajustes do plano ou virar instrução para um agente (material de terceiros) | Rotinas tratam o conteúdo do arquivo só como dado; a rotina de ajuste das 20:13 não lê anexos | 23 |
 | Nome ou conteúdo de arquivo aparecer em notificação push (regra do projeto, a confirmar) | Os prompts das rotinas só podem dizer que há material novo, sem nome nem conteúdo | 13 |
 | Texto de questão do TEC publicado em anexo (regra do projeto, a confirmar) | Aviso fixo no envio e rotinas instruídas a não reproduzir questão; sem verificação automática do conteúdo | 14 |
@@ -152,6 +152,12 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 17. WHEN o estudante envia um PDF de até 10 MB THEN o painel SHALL enviá-lo a `assets` e gravar `anexos/<id>` com `tipo:"pdf"` e `assetId`
 18. WHEN a rotina lê um anexo PDF THEN ela SHALL ler pelo `assetId`; IF não conseguir ler THEN ela SHALL seguir sem o PDF e SHALL NOT mencionar o arquivo na notificação
 
+### S5: Exportar desempenho para o repositório dados (P3, go-live bloqueado pelo E140)
+
+24. WHEN o estudante toca "Exportar desempenho" THEN o painel SHALL baixar um CSV com uma linha por dia (`d`, `n`, `t`, `pm`, `rm`, `f`, `a`) e SHALL NOT incluir nome do estudante nem texto de anexo
+25. WHILE `personal_results_writes_enabled` for falso, nenhuma sessão SHALL gravar esse CSV nem outro resultado individual no repositório `dados`; o painel SHALL NOT ter chamada ao GitHub
+   - flag falsa, pedido de commit do export → recusado pelos gates do repositório (E125); flag verdadeira só depois do E140 (passos 1 a 3, janela, etapa B com decisão expressa dele)
+
 ### S4: Receber relatórios dos agentes (P2)
 
 19. WHEN o Coach ou o Tutor publica `entregas/<id>` THEN o painel SHALL mostrar a entrega na aba Arquivos com nome, agente, dia e o botão "Baixar", e SHALL mostrar um selo de novidade na aba até o estudante abrir a lista
@@ -166,7 +172,7 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 | Google Sheets por link | rotinas não têm o conector; escolha do usuário foi CSV e Excel |
 | Contagem de anexos no `resumo` | fica para depois de ver o uso |
 | Aviso de arquivo novo por notificação com nome | proibido pelo critério 13 |
-| Gravar anexo ou desempenho em qualquer repositório | proibido nesta feature (critério 12); levar desempenho ao repositório `dados` é a Q5 e depende da flag e do E140 |
+| Gravar anexo em qualquer repositório; gravar desempenho no `dados` antes da flag | proibido nesta feature (critérios 12 e 25); a gravação no `dados` é o go-live da S5 e depende do E140 |
 
 ## Assumptions
 
@@ -174,13 +180,13 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 | --- | --- | --- | --- |
 | PDF entra no escopo | sim, em S3 | resposta do usuário | y |
 | Corte do CSV em linha | 150 KB | limite de 262 144 bytes verificado em 14/12/2026 | y |
-| Uma só aba do Excel | primeira aba | evita escolher aba | n |
-| Só desempenho vai ao repositório `dados`; arquivos de anexo nunca vão a repositório | leio a resposta como: anexos ficam só no artefato; apenas dados de desempenho podem ir, no futuro, ao repositório privado `ufms-meu-estudo-dados`, pelo caminho governado do E140 (flag ainda falsa); esta feature não grava no GitHub | resposta ambígua do usuário | n |
-| Nada de nome ou conteúdo de arquivo na tela bloqueada | vale como regra do projeto | regra já existente; o usuário não a confirmou nem a negou | n |
-| Bloqueio de texto de questão do TEC | só aviso e ordem aos agentes | não dá para verificar o conteúdo; o usuário não confirmou | n |
+| Uma só aba do Excel | primeira aba, com aviso | confirmado pelo usuário | y |
+| Só desempenho vai ao repositório `dados`; arquivos de anexo nunca vão a repositório | resposta "Liberar já: gravar desempenho no dados": o painel exporta o desempenho em CSV (S5) e a gravação no `dados` só acontece com a flag ligada pelo E140; nada é ligado por esta feature | o usuário escolheu liberar, mas a flag é decisão com frase literal própria | y |
+| Nada de nome ou conteúdo de arquivo na tela bloqueada | vale como regra do projeto | confirmado pelo usuário | y |
+| Bloqueio de texto de questão do TEC | só aviso e ordem aos agentes | não dá para verificar o conteúdo; confirmado pelo usuário | y |
 | Agente vê só o que é para ele | `para` filtra | resposta "ao dia e ao agente" | y |
 
-**Open questions:** Q2 leitura de PDF por rotina (blocks S3; o CSV já foi provado); Q4 biblioteca de Excel no artefato (blocks S2); Q5 levar desempenho ao repositório privado `dados` colide com a política E125 e com a flag falsa: decisão do usuário (blocks go-live); as linhas `n` de Assumptions, perguntadas na apresentação.
+**Open questions:** Q2 leitura de PDF por rotina (blocks S3; o CSV já foi provado); Q4 biblioteca de Excel no artefato (blocks S2); Q5 go-live da gravação de desempenho no `dados`: o usuário pediu "Liberar já", mas a política E125/E140 exige os passos 1 a 3, a janela e a etapa B com a frase literal dele; nada foi ligado (blocks go-live); as linhas `n` de Assumptions, perguntadas na apresentação.
 
 ## Answers
 
@@ -191,7 +197,9 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 - Q PDF: "Sim, PDF entra como S3 (Recomendado)" - criteria 17, 18
 - Q teste das 4 incertezas: "Sim, rodar o teste (Recomendado)" - Assumptions (linhas de comportamento externo Q1 a Q3; sessão filha lançada em 14/12/2026, resultado a registrar)
 - Q sub-agente: "Sim, uma rodada (Recomendado)" - Assumptions (rodada de quebra do plano lançada em 14/12/2026; resultado a registrar)
-- Q regras: "Somente desempenho vão ao repositório dados" - criterion 12 e Assumptions (leitura minha, a confirmar)
+- Q regras: "Somente desempenho vão ao repositório dados" - criterion 12 e Assumptions
+- Q repositório dados: "Liberar já: gravar desempenho no dados" - criteria 24, 25 e Assumptions (o export entra; a flag não é ligada por esta feature)
+- Q três regras: "Confirmo as três (Recomendado)" - criteria 13, 14, 15 e Assumptions
 
 ## Differences from the source
 
