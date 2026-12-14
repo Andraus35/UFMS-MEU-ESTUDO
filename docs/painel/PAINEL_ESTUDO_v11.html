@@ -274,8 +274,12 @@ b,strong{font-weight:800}
 .cal button.full,.cal button.full small{color:var(--white);text-shadow:0 1px 1px rgba(1,30,72,.55)}
 .chk:checked::after{border-color:var(--white);filter:drop-shadow(0 1px 1px rgba(1,30,72,.55))}
 @media (min-width:900px){.tab[aria-selected="true"]{color:var(--white);text-shadow:0 1px 1px rgba(1,30,72,.55)}.tab[aria-selected="true"] .ico{text-shadow:none}}
-/* Garantia: todo botão verde tem letras e ícones brancos em negrito */
-.btn-g,.btn-g *,.cal button.full,.cal button.full small{color:var(--white);font-weight:800}
+/* Garantia: toda superfície verde (botão, selo, contador, bloco, cartão) tem letras e ícones brancos em negrito */
+.btn-g,.btn-g *,.cal button.full,.cal button.full small,.count,.count *,.pill.g,.t-g,.t-g *,.focus.done,.focus.done *{color:var(--white);font-weight:800;text-shadow:0 1px 1px rgba(1,30,72,.55)}
+.focus.done .lab,.focus.done .meta{color:var(--white)}
+/* Caixas de seleção sempre redondas */
+input[type=checkbox]{border-radius:50%}
+.mini input.chk{width:28px;height:28px;flex:none}
 .btn-g svg,.btn-g svg *{stroke:currentColor}
 .tab[aria-selected="true"] .ico,.tab[aria-selected="true"] .ico svg{font-weight:800}
 .chk{color:var(--white)}
@@ -475,7 +479,7 @@ function renderFocus(today){const box=$("focus");box.innerHTML="";const iso=sele
    lastQ&&lastQ.iso===fi&&lastQ.id===x.id?h("button",{class:"btn btn-o sm",id:"fUndo",type:"button",style:"margin-top:10px",onclick:undoQ},ic("undo"),"Desfazer"):null));}
  box.append(card);}
 
-function miniRow(r,i){const lab=h("label",{},h("input",{type:"checkbox",id:"pr-"+i+"-"+r.iso+"-"+r.id,checked:r.done,"aria-label":r.a.x,onchange:e=>toggleDone(r.iso,r.id,e.target.checked)}),h("span",{},r.a.x.replace(/^Revisão /,"")));
+function miniRow(r,i){const lab=h("label",{},h("input",{class:"chk",type:"checkbox",id:"pr-"+i+"-"+r.iso+"-"+r.id,checked:r.done,"aria-label":r.a.x,onchange:e=>toggleDone(r.iso,r.id,e.target.checked)}),h("span",{},r.a.x.replace(/^Revisão /,"")));
  return h("div",{class:"mini"},lab,h("span",{class:"r"},fmt(r.iso)));}
 function buildSummary(c,today){c.innerHTML="";const d=DAYS[dayIdx[selected]],cn=counts(d),ws=weekStats(selected);const st=state[selected];
  let f=0,a=0;if(st)tasksOf(d).forEach(x=>{const q=st.q[x.id];if(q){f+=q.f;a+=q.a;}});
