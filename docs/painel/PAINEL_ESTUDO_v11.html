@@ -374,7 +374,7 @@ const PHASES=[
  {name:"Teoria e revisão",from:"2026-12-14",to:"2027-01-01",sub:"14/12 a 01/01"},{name:"Simulado 1",from:"2027-01-02",to:"2027-01-03",sub:"02/01, análise em 04/01"},
  {name:"Teoria e revisão",from:"2027-01-04",to:"2027-01-08",sub:"04/01 a 08/01"},{name:"Simulado 2",from:"2027-01-09",to:"2027-01-10",sub:"09/01, análise em 11/01"},
  {name:"Fase final",from:"2027-01-11",to:"2027-01-16",sub:"11/01 a 16/01"},{name:"Prova",from:"2027-01-17",to:"2027-01-17",sub:"17/01, às 14h"}];
-const CHIPS=["Menos tempo","Cansado","Não estudei","Revisar assunto","Imprevisto","Estudei mais"];
+const CHIPS=["Rendeu bem","Menos tempo","Cansado","Não estudei","Travei em um assunto","Revisar assunto","Imprevisto","Estudei mais"];
 const $=id=>document.getElementById(id);
 const dayIdx=Object.fromEntries(DAYS.map((d,i)=>[d.d,i]));
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -425,12 +425,21 @@ function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS)||"{}");if(s
 let dbT=null;
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1400);}
 function persist(iso,quiet){saveLocal();pend.add(iso);clearTimeout(dbT);dbT=setTimeout(flush,600);if(!quiet)toast(db?"Salvo":"Salvo neste aparelho");}
+function buildResumo(){const today=todayIso();const dias=[];
+ DAYS.forEach(d=>{if(d.d>today)return;const st=state[d.d];const c=counts(d);let f=0,a=0;if(st)tasksOf(d).forEach(x=>{const q=st.q[x.id];if(q){f+=q.f;a+=q.a;}});
+  dias.push({d:d.d,k:d.kind,n:c.n,t:c.total,pm:planMin(d),rm:sumReal(st),f,a,c:(st&&st.ex&&st.ex.chips)||[]});});
+ const mat=subjAcc(),porMateria={};Object.keys(mat).forEach(k=>{const o=mat[k];porMateria[k]={f:o.f,a:o.a};});
+ const cnt={};DAYS.forEach(d=>{const st=state[d.d];if(st&&st.erros)st.erros.forEach(e=>{const k=String(e.t||"").trim().toLowerCase();if(k)cnt[k]=(cnt[k]||0)+1;});});
+ const recorrentes=Object.keys(cnt).filter(k=>cnt[k]>=2).sort((x,y)=>cnt[y]-cnt[x]).slice(0,5);
+ const rv=revItems(),revisoes={atrasadas:rv.filter(r=>r.iso<today&&!r.done).length,hoje:rv.filter(r=>r.iso===today&&!r.done).length,proximas:rv.filter(r=>r.iso>today&&!r.done).length};
+ return{geradoEm:today,updatedAt:new Date().toISOString(),dias,porMateria,errosRecorrentes:recorrentes,revisoes};}
+let rsT=null;function saveResumo(){clearTimeout(rsT);rsT=setTimeout(async()=>{if(!db)return;try{await db.doc("resumo/atual").set(buildResumo());}catch(e){}},1500);}
 async function flush(){clearTimeout(dbT);if(!db||!pend.size)return;const list=[...pend];
- for(const iso of list){try{const v=state[iso];if(!v){pend.delete(iso);continue;}await db.doc("dias/"+iso).set({done:v.done,real:v.real,ex:v.ex,mood:v.mood,erros:v.erros,q:v.q,updatedAt:new Date().toISOString()});pend.delete(iso);}catch(e){toast("Sem sincronia agora");return;}}}
+ for(const iso of list){try{const v=state[iso];if(!v){pend.delete(iso);continue;}await db.doc("dias/"+iso).set({done:v.done,real:v.real,ex:v.ex,mood:v.mood,erros:v.erros,q:v.q,updatedAt:new Date().toISOString()});pend.delete(iso);}catch(e){toast("Sem sincronia agora");return;}}saveResumo();}
 async function saveCfg(){saveLocal();if(!db)return;try{await db.doc("config/painel").set({tema:cfg.tema||"auto",updatedAt:new Date().toISOString()});}catch(e){}}
 async function initDb(){try{if(!window.claude||!claude.use)return;const d=await claude.use("db");if(!d)return;db=d;
   db.collection("dias").onSnapshot(snap=>{snap.docs.forEach(s=>{const v=s.data();const iso=s.id;if(v&&dayIdx[iso]!==undefined&&!pend.has(iso))state[iso]=norm({done:v.done,real:v.real,ex:v.ex,mood:v.mood,erros:v.erros,q:v.q});});saveLocal();render();});
-  if(pend.size)flush();}catch(e){}}
+  if(pend.size)flush();else saveResumo();}catch(e){}}
 
 /* ---------- cronômetro (mesma lógica) ---------- */
 function stopTimer(){if(!timer)return;const {iso,id,start}=timer;const m=Math.max(1,Math.round((Date.now()-start)/60000));const st=ds(iso);st.real[id]=(st.real[id]||0)+m;timer=null;try{localStorage.removeItem(LS+"-t");}catch(e){}persist(iso);}
@@ -530,7 +539,7 @@ function renderAgenda(today){const box=$("agenda");box.innerHTML="";const iso=se
 function renderReg(){const iso=selected,st=ds(iso),ex=st.ex;const b=$("regBody");const keep=document.activeElement&&b.contains(document.activeElement)?document.activeElement.id:null;b.innerHTML="";
  const scale=(k,nm)=>h("div",{class:"scale",role:"group","aria-label":nm},[1,2,3,4,5].map(i=>h("button",{type:"button",id:k+"-"+i,"aria-pressed":st.mood[k]===i?"true":"false","aria-label":nm+" "+i,onclick:()=>{st.mood[k]=st.mood[k]===i?0:i;persist(iso);render();}},String(i))));
  b.append(h("span",{class:"lbl"},"Humor"),scale("humor","Humor"),h("span",{class:"lbl"},"Energia"),scale("energia","Energia"),
-  h("span",{class:"lbl"},"Exceções"),h("div",{class:"chips"},CHIPS.map((c,i)=>h("button",{class:"chip",type:"button",id:"chip-"+i,"aria-pressed":ex.chips.includes(c)?"true":"false",onclick:e=>{const j=ex.chips.indexOf(c);if(j>=0)ex.chips.splice(j,1);else ex.chips.push(c);e.currentTarget.setAttribute("aria-pressed",j>=0?"false":"true");persist(iso,true);}},c))),
+  h("span",{class:"lbl"},"Recado para o Coach e o Tutor"),h("div",{class:"chips"},CHIPS.map((c,i)=>h("button",{class:"chip",type:"button",id:"chip-"+i,"aria-pressed":ex.chips.includes(c)?"true":"false",onclick:e=>{const j=ex.chips.indexOf(c);if(j>=0)ex.chips.splice(j,1);else ex.chips.push(c);e.currentTarget.setAttribute("aria-pressed",j>=0?"false":"true");persist(iso,true);}},c))),
   h("label",{class:"lbl",for:"mins"},"Tempo hoje"),h("select",{id:"mins",onchange:e=>{ex.mins=e.target.value;persist(iso,true);}},[["","Previsto"],["60","1 hora"],["120","2 horas"],["180","3 horas"],["240","4 horas"]].map(o=>h("option",{value:o[0],selected:(ex.mins||"")===o[0]},o[1]))),
   h("label",{class:"lbl",for:"note"},"Recado"),h("textarea",{id:"note",maxlength:"200",value:ex.note||"",oninput:e=>{ex.note=e.target.value.slice(0,200);},onchange:()=>persist(iso,true)}),
   h("label",{class:"lbl",for:"errIn"},"Erros"),h("div",{class:"row2"},h("input",{type:"text",id:"errIn",maxlength:"60",placeholder:"Assunto","aria-label":"Assunto que errei",onkeydown:e=>{if(e.key==="Enter"){e.preventDefault();addErr();}}}),h("button",{class:"btn btn-g",id:"errAdd",type:"button",onclick:addErr},"Adicionar")),
