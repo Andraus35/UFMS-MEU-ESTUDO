@@ -164,11 +164,12 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 
 | Assumption | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
-| PDF entra no escopo | sim, em S3 | o pedido original cita PDF, embora a primeira pergunta tenha marcado só planilhas e relatórios | n |
+| PDF entra no escopo | sim, em S3 | resposta do usuário | y |
 | Corte do CSV em linha | 200 KB | limite do documento `db` não verificado | n |
 | Uma só aba do Excel | primeira aba | evita escolher aba | n |
-| Regra "nada no repositório público" e "nada na tela bloqueada" | vale como regra do projeto | já existe no projeto; o usuário não marcou na pergunta | n |
-| Bloqueio de texto de questão do TEC | só aviso e ordem aos agentes | não dá para verificar o conteúdo | n |
+| Só desempenho vai ao repositório `dados`; arquivos de anexo nunca vão a repositório | leio a resposta como: anexos ficam só no artefato; apenas dados de desempenho podem ir, no futuro, ao repositório privado `ufms-meu-estudo-dados`, pelo caminho governado do E140 (flag ainda falsa); esta feature não grava no GitHub | resposta ambígua do usuário | n |
+| Nada de nome ou conteúdo de arquivo na tela bloqueada | vale como regra do projeto | regra já existente; o usuário não a confirmou nem a negou | n |
+| Bloqueio de texto de questão do TEC | só aviso e ordem aos agentes | não dá para verificar o conteúdo; o usuário não confirmou | n |
 | Agente vê só o que é para ele | `para` filtra | resposta "ao dia e ao agente" | y |
 
 **Open questions:** Q1 gravação por sessão de rotina (blocks); Q2 leitura de asset por rotina (blocks S3); Q3 tamanho do documento `db` (blocks); Q4 biblioteca de Excel no artefato (blocks S2); as quatro linhas `n` de Assumptions, perguntadas na apresentação.
@@ -179,6 +180,10 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 - Q anexo: "Ao dia e ao agente (Recomendado)" - criteria 1, 7
 - Q planilhas: "CSV e Excel, convertendo no painel (Recomendado)" - criteria 15, 16, AD (door 2)
 - Q limites: "Acima de 10 MB ou apagar sem confirmar (Recomendado)" - criteria 3, 9
+- Q PDF: "Sim, PDF entra como S3 (Recomendado)" - criteria 17, 18
+- Q teste das 4 incertezas: "Sim, rodar o teste (Recomendado)" - External behavior Q1 a Q3 (sessão filha lançada em 14/12/2026; resultado a registrar)
+- Q sub-agente: "Sim, uma rodada (Recomendado)" - Break the plan (lançado em 14/12/2026)
+- Q regras: "Somente desempenho vão ao repositório dados" - criterion 12 e Assumptions (leitura minha, a confirmar)
 
 ## Differences from the source
 
