@@ -274,6 +274,10 @@ b,strong{font-weight:800}
 .cal button.full,.cal button.full small{color:var(--white);text-shadow:0 1px 1px rgba(1,30,72,.55)}
 .chk:checked::after{border-color:var(--white);filter:drop-shadow(0 1px 1px rgba(1,30,72,.55))}
 @media (min-width:900px){.tab[aria-selected="true"]{color:var(--white);text-shadow:0 1px 1px rgba(1,30,72,.55)}.tab[aria-selected="true"] .ico{text-shadow:none}}
+/* Garantia: todo botão verde tem letras e ícones brancos em negrito */
+.btn-g,.btn-g *,.cal button.full,.cal button.full small{color:var(--white);font-weight:800}
+.btn-g svg,.btn-g svg *{stroke:currentColor}
+.tab[aria-selected="true"] .ico,.tab[aria-selected="true"] .ico svg{font-weight:800}
 .chk{color:var(--white)}
 .logo-ph{font-weight:800;font-size:13px;letter-spacing:.04em;color:var(--navy)}
 </style>
