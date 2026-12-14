@@ -317,7 +317,7 @@ input[type=checkbox]{border-radius:50%}
             <div class="mid"><h2 id="dayh">Hoje</h2><div class="meta" id="daymeta"></div></div>
             <button type="button" class="btn btn-n ic" id="next" aria-label="Próximo dia"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
-          <div id="focus" aria-live="polite"></div>
+          <div id="hojeAdj"></div><div id="focus" aria-live="polite"></div>
           <div id="agenda"></div>
           <details class="more inline" id="moreHoje"><summary><span class="o">Ver mais</span><span class="c">Ver menos</span></summary>
 <div id="hojeSum"></div><div id="hojePrior"></div><div id="hojeAttn"></div>
@@ -400,7 +400,7 @@ function weekOf(iso){const t=utc(iso);const dow=(new Date(t).getUTCDay()+6)%7;re
 function addDays(iso,n){return new Date(utc(iso)+n*864e5).toISOString().slice(0,10);}
 
 /* ---------- dados e regras (inalterados) ---------- */
-function tasksOf(d){const o=[];d.am.forEach((a,i)=>o.push({id:"m"+i,w:"am",a}));d.pm.forEach((a,i)=>o.push({id:"p"+i,w:"pm",a}));return o;}
+function tasksOf(d){const o=[];d.am.forEach((a,i)=>{if(!a.oculta)o.push({id:"m"+i,w:"am",a});});d.pm.forEach((a,i)=>{if(!a.oculta)o.push({id:"p"+i,w:"pm",a});});return o;}
 function ds(iso){return state[iso]||(state[iso]={done:{},real:{},ex:{chips:[],mins:"",note:""},mood:{humor:0,energia:0},erros:[],q:{}});}
 function norm(v){v=v||{};v.done=v.done||{};v.real=v.real||{};v.ex=v.ex||{chips:[],mins:"",note:""};v.ex.chips=v.ex.chips||[];v.mood=v.mood||{humor:0,energia:0};v.erros=v.erros||[];v.q=v.q||{};return v;}
 function isRev(a){return /^(Revisão \d|Passada final)/.test(a.x);}
@@ -433,12 +433,34 @@ function buildResumo(){const today=todayIso();const dias=[];
  const recorrentes=Object.keys(cnt).filter(k=>cnt[k]>=2).sort((x,y)=>cnt[y]-cnt[x]).slice(0,5);
  const rv=revItems(),revisoes={atrasadas:rv.filter(r=>r.iso<today&&!r.done).length,hoje:rv.filter(r=>r.iso===today&&!r.done).length,proximas:rv.filter(r=>r.iso>today&&!r.done).length};
  return{geradoEm:today,updatedAt:new Date().toISOString(),dias,porMateria,errosRecorrentes:recorrentes,revisoes};}
+/* ---------- ajustes do plano pelo Coach e pelo Tutor (aplicados com desfazer; limites no código) ---------- */
+const BASE=JSON.parse(JSON.stringify(DAYS.map(d=>({am:d.am,pm:d.pm})))),LIM=240;let ADJ=[],APPLIED=[];
+function addMin(t,m){const[a,b]=t.split(":").map(Number),v=a*60+b+m;return String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0");}
+function visMin(d){return d.am.concat(d.pm).reduce((n,x)=>n+(x.oculta?0:(x.min||0)),0);}
+function adjOk(a,today){const di=dayIdx[a.dia];if(di===undefined||a.dia<=today)return null;const d=DAYS[di];if(d.kind==="Descanso"||/imulado/.test(d.kind))return null;
+ const find=id=>{if(id==="mista")return d.pm.concat(d.am).find(x=>!x.oculta&&/^Prática mista/.test(x.x))||null;const m=/^([mp])(\d+)$/.exec(id||"");if(!m)return null;const arr=m[1]==="m"?d.am:d.pm,x=arr[+m[2]];return x&&!x.oculta?x:null;};
+ const mat=String(a.materia||"").slice(0,40);
+ if(a.tipo==="redirecionar"){const x=find(a.tarefa);if(!x||!/^Prática mista/.test(x.x)||!mat)return null;return()=>{x.x=x.x.replace(/ · ênfase em .*$/,"")+" · ênfase em "+mat;};}
+ if(a.tipo==="reduzir"){const x=find(a.tarefa);if(!x||!/^Prática/.test(x.x))return null;const m=Math.max(10,Math.min(+a.min||0,x.min-1));if(!(m<x.min))return null;return()=>{x.min=m;if(x.t)x.e=addMin(x.t,m);};}
+ if(a.tipo==="acrescentar"){const m=Math.max(5,Math.min(+a.min||0,30));if(!mat||visMin(d)+m>LIM)return null;return()=>{const l=d.pm[d.pm.length-1],t=l?l.e:"15:00";d.pm.push({t,e:addMin(t,m),x:"Prática · "+mat,min:m,q:Math.max(1,Math.round(m/5.5))});};}
+ if(a.tipo==="mover"){const pi=dayIdx[a.para];if(pi===undefined||a.para<=today)return null;const p=DAYS[pi];if(p.kind==="Descanso"||/imulado/.test(p.kind))return null;const x=find(a.tarefa);if(!x||!/^Prática/.test(x.x)||visMin(p)+(x.min||0)>LIM)return null;
+  return()=>{x.oculta=true;const l=p.pm[p.pm.length-1],t=l?l.e:"15:00";p.pm.push({t,e:addMin(t,x.min||0),x:x.x,min:x.min,q:x.q});};}
+ return null;}
+function rebuildAdj(){const today=todayIso();DAYS.forEach((d,i)=>{const b=JSON.parse(JSON.stringify(BASE[i]));d.am=b.am;d.pm=b.pm;});APPLIED=[];
+ ADJ.filter(a=>!a.desfeito).sort((x,y)=>String(x.criadoEm).localeCompare(String(y.criadoEm))).forEach(a=>{try{const run=adjOk(a,today);if(run){run();APPLIED.push(a);}}catch(e){}});}
+function adjText(a){const dt=fmt(a.dia),m=String(a.materia||"").slice(0,40),who=a.por==="tutor"?"Tutor":"Coach";
+ if(a.tipo==="redirecionar")return who+": prática mista de "+dt+" com ênfase em "+m;if(a.tipo==="reduzir")return who+": prática de "+dt+" mais leve ("+a.min+" min)";
+ if(a.tipo==="acrescentar")return who+": prática extra de "+m+" em "+dt;if(a.tipo==="mover")return who+": prática movida de "+dt+" para "+fmt(a.para);return who+": ajuste em "+dt;}
+function buildAdjCard(c){if(!c)return;c.innerHTML="";const l=APPLIED.slice(-3);if(!l.length)return;const card=h("div",{class:"card"},h("h2",{class:"ct"},"Plano ajustado"));
+ l.forEach(a=>card.append(h("div",{class:"li"},h("span",{},adjText(a)),h("button",{class:"btn btn-n sm",type:"button","aria-label":"Desfazer ajuste",onclick:async()=>{try{await db.doc("ajustes/"+a.id).set(Object.assign({},a.raw,{desfeito:true,desfeitoEm:new Date().toISOString()}));}catch(e){toast("Sem sincronia agora");}}},"Desfazer"))));
+ c.append(card);}
 let rsT=null;function saveResumo(){clearTimeout(rsT);rsT=setTimeout(async()=>{if(!db)return;try{await db.doc("resumo/atual").set(buildResumo());}catch(e){}},1500);}
 async function flush(){clearTimeout(dbT);if(!db||!pend.size)return;const list=[...pend];
  for(const iso of list){try{const v=state[iso];if(!v){pend.delete(iso);continue;}await db.doc("dias/"+iso).set({done:v.done,real:v.real,ex:v.ex,mood:v.mood,erros:v.erros,q:v.q,updatedAt:new Date().toISOString()});pend.delete(iso);}catch(e){toast("Sem sincronia agora");return;}}saveResumo();}
 async function saveCfg(){saveLocal();if(!db)return;try{await db.doc("config/painel").set({tema:cfg.tema||"auto",updatedAt:new Date().toISOString()});}catch(e){}}
 async function initDb(){try{if(!window.claude||!claude.use)return;const d=await claude.use("db");if(!d)return;db=d;
   db.collection("dias").onSnapshot(snap=>{snap.docs.forEach(s=>{const v=s.data();const iso=s.id;if(v&&dayIdx[iso]!==undefined&&!pend.has(iso))state[iso]=norm({done:v.done,real:v.real,ex:v.ex,mood:v.mood,erros:v.erros,q:v.q});});saveLocal();render();});
+  db.collection("ajustes").onSnapshot(snap=>{ADJ=snap.docs.map(q=>{const v=q.data()||{};return Object.assign({},v,{id:q.id,raw:v});});rebuildAdj();render();saveResumo();});
   if(pend.size)flush();else saveResumo();}catch(e){}}
 
 /* ---------- cronômetro (mesma lógica) ---------- */
@@ -548,8 +570,8 @@ function renderReg(){const iso=selected,st=ds(iso),ex=st.ex;const b=$("regBody")
  if(keep&&$(keep))$(keep).focus();}
 function addErr(){const i=$("errIn");const v=i.value.trim().slice(0,60);if(!v)return;ds(selected).erros.push({t:v,n:1});persist(selected);render();$("errIn").focus();}
 
-function renderLive(){const today=todayIso();renderBand(today);if(tab==="hoje"){renderFocus(today);buildSummary($("hojeSum"),today);buildPrior($("hojePrior"),today);buildAttn($("hojeAttn"));}buildSummary($("railSum"),today);buildPrior($("railPrior"),today);buildAttn($("railAttn"));}
-function renderHoje(today){renderDaybar(today);renderFocus(today);buildSummary($("hojeSum"),today);buildPrior($("hojePrior"),today);buildAttn($("hojeAttn"));renderAgenda(today);renderReg();}
+function renderLive(){const today=todayIso();renderBand(today);if(tab==="hoje"){renderFocus(today);buildSummary($("hojeSum"),today);buildPrior($("hojePrior"),today);buildAdjCard($("hojeAdj"));buildAttn($("hojeAttn"));}buildSummary($("railSum"),today);buildPrior($("railPrior"),today);buildAttn($("railAttn"));}
+function renderHoje(today){renderDaybar(today);renderFocus(today);buildSummary($("hojeSum"),today);buildPrior($("hojePrior"),today);buildAdjCard($("hojeAdj"));buildAttn($("hojeAttn"));renderAgenda(today);renderReg();}
 
 /* ---------- Revisões ---------- */
 function renderRev(today){const items=revItems();
