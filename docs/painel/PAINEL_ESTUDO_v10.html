@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel de estudo UFMS</title>
+<meta name="claude:search" content="Painel de estudo no estilo de perfil de rede social para o concurso da UFMS, com capa azul-marinho, destaques em verde vivo, textos em negrito, linha do tempo do dia e rodapé de navegação com quatro seções: Hoje, Revisões, Desempenho e Plano. Tem contagem regressiva, cronômetro por bloco, questões feitas e acertos, humor e assuntos que mais erra. Lembra um planejador diário de estudos.">
+<style>
+/* Direção: minimalista. Faixa azul-marinho no topo (como no app de referência), conteúdo branco, listas sem caixas.
+   Cores: azul-marinho #011E48 (letras, faixa, controles), verde-limão #A6E500 (só preenchimento, com letra azul-marinho), branco. */
+:root{
+  --navy:#011e48; --lime:#02cb01; --white:#ffffff;
+  --ink:var(--navy); --muted:#5d6f8a; --line:#e3e7ee; --soft:#f1f3f7; --lime-soft:#d9f7d9;
+  --on-navy-muted:#b9c4d6; --track:#3f5676;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:16px; --r-sm:10px;
+  /* compatibilidade com o script */
+  --ok:var(--lime); --on-ok:var(--navy); --accent:var(--navy); --warn:var(--navy); --card:var(--white); --bg:var(--white);
+  --ok-soft:var(--lime-soft); --ok-faint:#effbef; --accent-soft:var(--soft); --warn-soft:var(--soft); --on-ink:var(--white); --on-accent:var(--white);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--white);color:var(--ink);font:400 17px/1.45 var(--font)}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.mast :focus-visible{outline-color:var(--lime)}
+[hidden]{display:none!important}
+.muted,.label,.note,.fine{color:var(--muted)}.label{font-size:14px}.note{font-size:14px;margin-top:8px}.fine{font-size:13px;margin-top:12px}
+.center{text-align:center}
+
+/* faixa azul-marinho */
+.mast{background:var(--navy);color:var(--white);padding:16px 16px 20px}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:40px;width:auto;display:block}
+.brand h1{font-size:18px;font-weight:700;line-height:1.15}
+.brand small{display:block;font-size:13px;font-weight:400;color:var(--on-navy-muted)}
+.hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast .label{color:var(--on-navy-muted)}
+.big{font-weight:700;font-size:clamp(36px,10vw,48px);line-height:1;font-variant-numeric:tabular-nums}
+.big small{font-size:17px;font-weight:400;color:var(--on-navy-muted);margin-inline-start:8px}
+#phase{background:var(--lime);color:var(--navy);font-weight:600;border-radius:99px;padding:3px 12px;font-size:13px}
+.barrow{display:grid;gap:6px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted)}
+.row b{color:var(--navy);font-variant-numeric:tabular-nums}
+.mast .row{color:var(--on-navy-muted)}.mast .row b{color:var(--white)}
+.bar{height:10px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar>span{display:block;height:100%;border-radius:99px;background:var(--white);transition:width .3s}
+.bar.ok>span{background:var(--lime)}
+
+/* conteúdo */
+main{max-width:720px;margin:0 auto;padding:0 16px calc(48px + env(safe-area-inset-bottom))}
+.tabs{display:flex;gap:4px;position:sticky;top:0;z-index:5;background:var(--white);border-bottom:1px solid var(--line);margin:0 -16px;padding:0 12px}
+.tab{flex:1;border:0;background:none;padding:14px 4px 12px;font-size:15px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;min-height:48px}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--lime);box-shadow:none}
+[role="tabpanel"]{padding-top:8px}[role="tabpanel"]:focus{outline:none}
+.card{padding:20px 0;border:0;border-bottom:1px solid var(--line);background:none;margin:0}
+.card:last-child{border-bottom:0}
+h3.s{font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+h2{font-size:22px;font-weight:700}
+summary{cursor:pointer;font-size:15px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);list-style:none;padding:2px 0}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";float:right;font-size:20px;line-height:1}details[open]>summary::after{content:"–"}
+
+.daynav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.daynav h2{flex:1;text-align:center}
+.nbtn{border:1px solid var(--line);background:var(--white);border-radius:var(--r-sm);min-width:44px;height:44px;font-size:20px;color:var(--navy)}
+.nbtn:disabled{opacity:.35}
+.small{border:0;background:var(--soft);color:var(--navy);border-radius:99px;padding:7px 14px;font-size:14px;font-weight:600}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--lime-soft);color:var(--navy)}
+.pill.prova{background:var(--navy);color:var(--white)}
+.pill.rest{background:none;border:1px dashed var(--muted);color:var(--muted)}
+.pill.late{background:none;border:2px solid var(--navy)}
+
+.win{margin-top:18px}
+.win h3{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.win h3 span{font-weight:400;letter-spacing:0;text-transform:none;font-size:13px}
+.task{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+.win .task:first-of-type{border-top:0}
+.task input[type=checkbox]{width:24px;height:24px;margin:1px 0 0;accent-color:var(--navy)}
+.task .t{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.task .x{font-size:17px}
+.task.done .x{color:var(--muted);text-decoration:line-through}
+.task.done .x::after{content:"✓";display:inline-block;margin-inline-start:8px;padding:0 6px;border-radius:4px;background:var(--lime);color:var(--navy);font-size:13px;font-weight:700;text-decoration:none}
+.task details{margin-top:2px}.task summary{font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--navy);text-decoration:underline}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.tbtn{border:1px solid var(--navy);background:var(--white);border-radius:var(--r-sm);padding:6px 12px;font-size:14px;font-weight:600;color:var(--navy)}
+.tbtn.run{background:var(--lime)}
+.real{width:68px;padding:6px 8px;font:inherit;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:var(--r-sm)}
+.revs{background:var(--lime-soft);border-radius:var(--r);padding:14px 16px;margin-top:14px;font-size:15px}
+.revs ul{margin:6px 0 0;padding-left:18px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--white);border-radius:99px;padding:9px 14px;font-size:15px;color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--lime);border-color:var(--navy);font-weight:600}
+.scale{display:flex;gap:6px;margin:6px 0}
+.scale button{flex:1;border:1px solid var(--line);background:var(--white);border-radius:var(--r-sm);padding:10px 0;font-weight:600;color:var(--navy)}
+.scale button[aria-pressed="true"]{background:var(--lime);border-color:var(--navy)}
+label.f{display:block;font-size:14px;color:var(--muted);margin-top:14px}
+select,textarea,input[type=text]{width:100%;font:inherit;color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px}
+textarea{min-height:72px;resize:vertical}
+.save{margin-top:14px;border:0;border-radius:var(--r);background:var(--lime);color:var(--navy);padding:14px 20px;font-weight:700;font-size:16px;width:100%}
+.qrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.list{list-style:none;margin:0;padding:0}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}
+.group{margin-top:16px}.group h4{margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center}
+.rk{display:grid;grid-template-columns:1fr 46px;gap:8px;align-items:center;margin:8px 0}.rk .bar{height:8px;background:var(--soft)}.rk .bar>span{background:var(--navy)}.rk .bar.ok>span{background:var(--lime);box-shadow:inset 0 0 0 1px var(--navy)}.rk b{text-align:right}
+.mastless .bar{background:var(--soft)}
+main .bar{background:var(--soft)}main .bar>span{background:var(--navy)}main .bar.ok>span{background:var(--lime);box-shadow:inset 0 0 0 1px var(--navy)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:8px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.col .stack{display:flex;gap:3px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+.col i{display:block;width:40%;border-radius:4px 4px 0 0;min-height:2px}.col .pl{background:var(--soft);border:1px solid var(--line)}.col .rl{background:var(--navy)}
+.cols{display:flex;gap:8px;margin-top:4px}.cols span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.spark{width:100%;height:70px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px;border:1px solid var(--muted)}
+.legend i[style*="ok-soft"]{background:var(--lime)!important}
+
+.timeline{display:flex;overflow-x:auto;padding:4px 0 8px}
+.step{flex:1 0 108px;min-width:108px;position:relative;padding-top:22px;font-size:13px;line-height:1.25;color:var(--muted);padding-right:6px}
+.step::before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--line)}
+.step::after{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--white);border:3px solid var(--line)}
+.step.past::before{background:var(--navy)}.step.past::after{background:var(--lime);border-color:var(--navy)}
+.step.now::before{background:linear-gradient(90deg,var(--navy),var(--line))}.step.now::after{background:var(--navy);border-color:var(--lime);box-shadow:0 0 0 4px var(--lime-soft)}
+.step b{display:block;color:var(--navy);font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.cal .h{font-size:12px;text-align:center;color:var(--muted)}
+.cal button{border:1px solid var(--line);background:var(--white);border-radius:var(--r-sm);padding:6px 2px;min-height:48px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;color:var(--navy)}
+.cal button small{font-size:11px;color:var(--muted)}
+.cal button.full{background:var(--lime);border-color:var(--navy)}.cal button.full small{color:var(--navy)}
+.cal button.part{background:var(--soft)}
+.cal button.restd{border-style:dashed;color:var(--muted)}
+.cal button.prova{border:2px solid var(--navy)}
+.cal button.sel{outline:3px solid var(--navy);outline-offset:1px}
+.cal button.today{background:var(--lime-soft);box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--navy)}
+.cal .empty{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.bar>span{transition:none}}
+@media (prefers-contrast:more){.card,.task,.li{border-color:var(--navy)}}
+
+/* ===== Opção B: perfil com capa. Sistema de botões por função =====
+   Lime + letra azul-marinho  = AÇÃO que registra ou avança (salvar, adicionar, registrar, iniciar).
+   Azul-marinho + letra branca = NAVEGAÇÃO ou controle (dia anterior/próximo, voltar para hoje, parar, remover).
+   Seleção (abas, opções marcadas) = azul-marinho preenchido; progresso feito = limão. */
+.profile{background:var(--white);padding-bottom:0}
+.cover{height:96px;background:var(--navy);position:relative;border-bottom:4px solid var(--lime)}
+.profile .wrap{display:block;margin:0 auto;max-width:720px;padding:0 16px}
+.id{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 12px;margin-top:-36px;position:relative;z-index:1}
+.id .av{width:72px;height:72px;border-radius:50%;background:var(--white);border:3px solid var(--white);box-shadow:0 0 0 2px var(--navy);display:grid;place-items:center;flex:none;overflow:hidden}
+.id .av img{width:58%;height:auto}
+.who{order:3;flex-basis:100%;min-width:0}.who h1{font-size:22px;line-height:1.1;color:var(--navy)}.who p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.profile #phase{align-self:flex-end;margin:0 0 6px;background:var(--lime);color:var(--navy);border:1px solid var(--navy)}
+.when{margin-top:12px;color:var(--muted)}
+.stats{display:flex;margin:10px 0 14px;border:1px solid var(--line);border-radius:16px}
+.stats>div{flex:1;text-align:center;padding:12px 4px;border-inline-start:1px solid var(--line)}.stats>div:first-child{border:0}
+.stats b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--navy)}
+.stats .l b{display:inline-block;background:var(--lime);border-radius:8px;padding:0 10px}
+.stats small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.bars{display:grid;gap:8px;padding-bottom:14px}
+.bars .barrow{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:10px}.bars .barrow>span{font-size:13px;color:var(--muted)}
+.profile .bar{background:var(--soft);border:1px solid var(--line);height:10px}.profile .bar>span{background:var(--navy)}.profile .bar.ok>span{background:var(--lime);box-shadow:inset 0 0 0 1px var(--navy)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:14px;border:1.5px solid var(--navy);font-weight:700;font-size:16px;line-height:1;text-decoration:none}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-lime{background:var(--lime);color:var(--navy)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px;border-radius:12px}
+.btn.icon{min-width:44px;padding:0;font-size:22px}
+.btn.block{width:100%;margin-top:14px}
+.btn:disabled{opacity:.35}
+.btn:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.btn-navy:focus-visible{outline-color:var(--lime)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 6px 18px rgba(1,30,72,.28)}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* seleção: azul-marinho preenchido */
+.chip[aria-pressed="true"],.scale button[aria-pressed="true"]{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--lime)}
+.tabs{margin:0 -16px}
+
+/* linha do tempo do dia (tarefas) */
+.win .task{position:relative;grid-template-columns:28px 1fr;border-top:0;padding:10px 0}
+.win .task::before{content:"";position:absolute;left:13px;top:40px;bottom:-10px;width:2px;background:var(--line)}
+.win .task:last-child::before{display:none}
+.task input[type=checkbox]{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border-radius:50%;border:3px solid var(--navy);background:var(--white);display:grid;place-items:center;cursor:pointer;position:relative;z-index:1}
+.task input[type=checkbox]:checked{background:var(--lime)}
+.task input[type=checkbox]:checked::after{content:"";width:10px;height:6px;border:solid var(--navy);border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px)}
+.task.done .x::after{display:none}
+
+/* ===== Cores vivas e negrito, conforme o aplicativo de referência; rodapé fixo ===== */
+body{font-weight:500}
+h1,h2,h3,h4{font-weight:800}
+.who h1{font-weight:800;font-size:24px}
+.who p{font-weight:500}
+.stats b{font-weight:800;font-size:26px}
+.stats .l b{background:var(--lime);color:var(--navy)}
+.stats small{font-weight:600}
+h2{font-weight:800}
+h3.s,.win h3,summary{font-weight:800}
+.task .x{font-weight:700}
+.task .t{font-weight:600}
+.step b,.cal button{font-weight:700}
+.pill{background:var(--lime);color:var(--navy);font-weight:800}
+.pill.prova{background:var(--navy);color:var(--white)}
+.pill.rest{background:none;color:var(--muted)}
+.revs{background:var(--lime);color:var(--navy);font-weight:600;border-radius:18px}
+.revs b{font-weight:800;font-size:16px}
+.cal button.full{background:var(--lime);color:var(--navy);border:0}
+.cal button.today{background:var(--lime-soft)}
+.btn{min-height:50px;border:0;border-radius:16px;font-weight:800;font-size:17px}
+.btn.sm{min-height:40px;border-radius:12px;font-size:15px}
+.btn.icon{min-width:48px}
+.btn.block{min-height:56px;font-size:18px}
+.btn-lime{background:var(--lime);color:var(--navy)}
+.btn-navy{background:var(--navy);color:var(--white)}
+.profile #phase{border:0}
+.chip{font-weight:700}
+.chip[aria-pressed="true"],.scale button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+.scale button{font-weight:800}
+.bar{height:12px}
+.bar.ok>span{background:var(--lime);box-shadow:none}
+.task input[type=checkbox]:checked{background:var(--lime)}
+
+/* rodapé */
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--white);border-top:1px solid var(--line);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
+.foot .tab{display:grid;justify-items:center;align-content:center;gap:3px;border:0;background:none;border-radius:14px;min-height:58px;padding:4px 0;font-size:12px;font-weight:800;color:var(--muted);border-bottom:0}
+.foot .tab .ico{display:grid;place-items:center;padding:4px 20px;border-radius:99px}
+.foot .tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.foot .tab[aria-selected="true"]{color:var(--navy);border:0}
+.foot .tab[aria-selected="true"] .ico{background:var(--lime)}
+.foot .tab:focus-visible{outline:3px solid var(--navy);outline-offset:-3px}
+main{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+[role="tabpanel"]{padding-top:0}
+
+/* ===== Cards arredondados e tiles quadrados com cantos arredondados ===== */
+:root{--r-card:24px;--r-tile:22px}
+.card{border:1.5px solid var(--line);border-radius:var(--r-card);padding:18px;margin:0 0 14px;background:var(--white);box-shadow:0 1px 0 rgba(1,30,72,.04)}
+.card:last-child{border-bottom:1.5px solid var(--line)}
+[role="tabpanel"]{padding-top:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.tiles.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{aspect-ratio:1/1;border-radius:var(--r-tile);border:1.5px solid var(--line);background:var(--white);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-width:0}
+.tile b{display:block;font-size:clamp(22px,7.4vw,32px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden;text-overflow:clip}
+.tiles.four .tile b{font-size:clamp(17px,5.4vw,26px)}
+.tile small{font-size:13px;font-weight:700;opacity:.85}
+.t-lime{background:var(--lime);border-color:var(--lime);color:var(--navy)}
+.t-navy{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.profile .wrap{padding-bottom:4px}
+.bars{padding-bottom:6px}.bars .barrow{grid-template-columns:1fr}
+.revs{border-radius:var(--r-card)}
+.cal{grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal button{aspect-ratio:1/1;min-height:0;border-radius:14px;min-width:0}
+.step::after{border-radius:50%}
+.chip,.scale button,select,textarea,input[type=text],.real{border-radius:16px}
+.btn{border-radius:18px}.btn.sm{border-radius:14px}
+.fine{text-align:center;margin:8px 0 0}
+.win h3 span{font-weight:600}
+.logo-ph{font-weight:800;font-size:15px;letter-spacing:.04em;color:var(--navy)}
+</style>
+</head>
+<body>
+  <header class="profile" aria-live="polite">
+    <div class="cover"></div>
+    <div class="wrap">
+      <div class="id">
+        <div class="av"><span class="logo-ph" aria-hidden="true">UFMS</span></div>
+        <div class="who"><h1>Estudante</h1><p>UFMS 2027 · cargo 324</p></div>
+        <div class="pill" id="phase"></div>
+      </div>
+      <div class="vh" id="when"></div>
+      <div class="tiles">
+        <div class="tile t-lime"><b id="days">–</b><small id="dayslabel">dias</small></div>
+        <div class="tile t-navy"><b id="planNum">–</b><small>plano</small></div>
+        <div class="tile"><b id="doneNum">–</b><small>feito</small></div>
+      </div>
+      <div class="bars">
+        <div class="barrow"><div class="bar" id="planBox" role="progressbar" aria-label="Dias do plano" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="planBar" style="width:0"></span></div><b id="planTxt" class="vh"></b></div>
+        <div class="barrow"><div class="bar ok" id="doneBox" role="progressbar" aria-label="Tarefas marcadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="doneBar" style="width:0"></span></div><b id="doneTxt" class="vh"></b></div>
+      </div>
+    </div>
+  </header>
+<main>
+
+
+
+
+  <div id="p-hoje" role="tabpanel" tabindex="0" aria-labelledby="tab-hoje">
+    <section class="card">
+      <div class="daynav"><button class="btn btn-navy icon" id="prev" aria-label="Dia anterior">‹</button><h2 id="dayh"></h2><button class="btn btn-navy icon" id="next" aria-label="Próximo dia">›</button></div>
+      <div class="center" style="margin-top:8px"><button class="btn btn-navy sm" id="goToday" hidden>Hoje</button></div>
+      <div id="daymeta" class="label center"></div>
+      <div id="dayBody"></div>
+    </section>
+    <section class="card" id="exSec"><details>
+      <summary>Registrar</summary>
+      <div class="label" style="margin-top:10px">Humor</div><div class="scale" id="humor"></div>
+      <div class="label">Energia</div><div class="scale" id="energia"></div>
+      <div class="chips" id="chips"></div>
+      <label class="f" for="mins">Tempo hoje</label>
+      <select id="mins"><option value="">Previsto</option><option value="60">1 hora</option><option value="120">2 horas</option><option value="180">3 horas</option><option value="240">4 horas</option></select>
+      <label class="f" for="note">Recado</label>
+      <textarea id="note" maxlength="200"></textarea>
+      <label class="f" for="errIn">Erros</label>
+      <div style="display:flex;gap:8px"><input type="text" id="errIn" maxlength="60" placeholder="Assunto" aria-label="Assunto que errei"><button class="btn btn-lime" id="errAdd" style="margin:0">Adicionar</button></div>
+      <ul class="list" id="errList" style="margin-top:6px"></ul>
+      <button class="btn btn-lime block" id="saveEx">Salvar</button>
+      <div class="note" id="exNote"></div>
+    </details></section>
+  </div>
+
+  <div id="p-revisoes" role="tabpanel" tabindex="0" aria-labelledby="tab-revisoes" hidden>
+    <section class="card"><h3 class="s">Revisões</h3><div id="revBody"></div></section>
+    <section class="card"><h3 class="s">Erros</h3><div id="revErr"></div></section>
+  </div>
+
+  <div id="p-desempenho" role="tabpanel" tabindex="0" aria-labelledby="tab-desempenho" hidden>
+    <div class="tiles four" id="perfTiles"></div>
+    <div class="vh" id="perfConst"></div>
+    <section class="card"><h3 class="s">Acertos</h3><div id="perfAcc"></div></section>
+    <section class="card"><h3 class="s">Tempo</h3><div class="label">Cinza previsto · azul real</div><div id="perfTime"></div></section>
+    <section class="card"><h3 class="s">Erros</h3><div id="perfErr"></div></section>
+    <section class="card"><h3 class="s">Humor</h3><div id="perfMood"></div></section>
+  </div>
+
+  <div id="p-plano" role="tabpanel" tabindex="0" aria-labelledby="tab-plano" hidden>
+    <section class="card"><h3 class="s">Fases</h3><div class="timeline" id="timeline"></div></section>
+    <section class="card"><h3 class="s">Calendário</h3><div class="cal" id="cal"></div>
+      <div class="legend"><span><i style="background:var(--ok-soft)"></i>tudo marcado</span><span><i style="background:var(--warn-soft)"></i>em andamento</span><span><i style="border-style:dashed"></i>descanso</span></div>
+</section>
+
+    <div class="fine">Painel pessoal, sem vínculo oficial com a UFMS.</div>
+    <div class="note vh" id="saveState"></div>
+  </div>
+
+</main>
+<button class="btn btn-lime fab" id="fab" type="button">+ Registrar</button>
+<nav class="foot" role="tablist" aria-label="Seções do painel">
+  <button class="tab" role="tab" id="tab-hoje" data-tab="hoje" aria-controls="p-hoje" aria-selected="false" tabindex="-1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></span>Hoje</button>
+  <button class="tab" role="tab" id="tab-revisoes" data-tab="revisoes" aria-controls="p-revisoes" aria-selected="false" tabindex="-1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></svg></span>Revisões</button>
+  <button class="tab" role="tab" id="tab-desempenho" data-tab="desempenho" aria-controls="p-desempenho" aria-selected="false" tabindex="-1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Desempenho</button>
+  <button class="tab" role="tab" id="tab-plano" data-tab="plano" aria-controls="p-plano" aria-selected="false" tabindex="-1"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>Plano</button>
+</nav>
+
+<script>
+const DAYS = [{"d":"2026-12-14","dow":"seg","kind":"Teoria","q":31,"rev":[],"am":[{"t":"06:00","e":"07:00","x":"Resolução 430, parte A","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Raciocínio Lógico: tabela-verdade, equivalências e negação","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:11","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:11","e":"15:28","x":"Prática · Resolução 430, parte A","min":17,"q":3},{"t":"15:28","e":"15:45","x":"Prática · Raciocínio Lógico: tabela-verdade, equivalências e negação","min":17,"q":3},{"t":"15:45","e":"15:51","x":"Interpretação de texto","min":6,"q":1},{"t":"15:51","e":"16:58","x":"Prática mista","min":67,"q":12}]},{"d":"2026-12-15","dow":"ter","kind":"Teoria","q":28,"rev":[{"marco":"1 dia","mat":"Específicos","blocos":["Resolução 430, parte A"]},{"marco":"1 dia","mat":"Raciocínio Lógico","blocos":["Raciocínio Lógico: tabela-verdade, equivalências e negação"]}],"am":[{"t":"06:00","e":"07:00","x":"Resolução 430, parte B","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Inglês: verbos, conectivos e leitura","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Específicos","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Raciocínio Lógico","min":14,"q":2},{"t":"15:28","e":"15:38","x":"Fichas","min":10,"q":0},{"t":"15:38","e":"15:55","x":"Prática · Resolução 430, parte B","min":17,"q":3},{"t":"15:55","e":"16:12","x":"Prática · Inglês: verbos, conectivos e leitura","min":17,"q":3},{"t":"16:12","e":"16:18","x":"Interpretação de texto","min":6,"q":1},{"t":"16:18","e":"16:57","x":"Prática mista","min":39,"q":7}]},{"d":"2026-12-16","dow":"qua","kind":"Teoria","q":28,"rev":[{"marco":"1 dia","mat":"Específicos","blocos":["Resolução 430, parte B"]},{"marco":"1 dia","mat":"Inglês","blocos":["Inglês: verbos, conectivos e leitura"]}],"am":[{"t":"06:00","e":"07:00","x":"Lei de Diretrizes e Bases, artigos 39 a 60","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Lei 8.112: provimento","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Específicos","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Inglês","min":14,"q":2},{"t":"15:28","e":"15:38","x":"Fichas","min":10,"q":0},{"t":"15:38","e":"15:49","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"15:49","e":"16:06","x":"Prática · Lei de Diretrizes e Bases, artigos 39 a 60","min":17,"q":3},{"t":"16:06","e":"16:23","x":"Prática · Lei 8.112: provimento","min":17,"q":3},{"t":"16:23","e":"16:29","x":"Interpretação de texto","min":6,"q":1},{"t":"16:29","e":"16:57","x":"Prática mista","min":28,"q":5}]},{"d":"2026-12-17","dow":"qui","kind":"Teoria","q":28,"rev":[{"marco":"1 dia","mat":"Específicos","blocos":["Lei de Diretrizes e Bases, artigos 39 a 60"]},{"marco":"1 dia","mat":"Legislação","blocos":["Lei 8.112: provimento"]}],"am":[{"t":"06:00","e":"07:00","x":"Instrução Normativa 88","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Estatuto e Regimento da UFMS","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Específicos","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Legislação","min":14,"q":2},{"t":"15:28","e":"15:38","x":"Fichas","min":10,"q":0},{"t":"15:38","e":"15:49","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:49","e":"16:00","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"16:00","e":"16:17","x":"Prática · Instrução Normativa 88","min":17,"q":3},{"t":"16:17","e":"16:34","x":"Prática · Estatuto e Regimento da UFMS","min":17,"q":3},{"t":"16:34","e":"16:40","x":"Interpretação de texto","min":6,"q":1},{"t":"16:40","e":"16:57","x":"Prática mista","min":17,"q":3}]},{"d":"2026-12-18","dow":"sex","kind":"Revisão","q":38,"rev":[{"marco":"1 dia","mat":"Específicos","blocos":["Instrução Normativa 88"]},{"marco":"1 dia","mat":"Legislação","blocos":["Estatuto e Regimento da UFMS"]}],"am":[{"t":"06:00","e":"06:11","x":"Inglês · 2 questões","min":11,"q":2},{"t":"06:11","e":"06:22","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"06:22","e":"06:33","x":"Interpretação de texto","min":11,"q":2},{"t":"06:33","e":"07:56","x":"Prática mista","min":83,"q":15}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Específicos","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Legislação","min":14,"q":2},{"t":"15:28","e":"15:43","x":"Fichas","min":15,"q":0},{"t":"15:43","e":"16:55","x":"Prática mista","min":72,"q":13}]},{"d":"2026-12-19","dow":"sáb","kind":"Revisão","q":38,"rev":[{"marco":"5 dias","mat":"Específicos","blocos":["Resolução 430, parte A","Resolução 430, parte B","Lei de Diretrizes e Bases, artigos 39 a 60","Instrução Normativa 88"]},{"marco":"5 dias","mat":"Raciocínio Lógico","blocos":["Raciocínio Lógico: tabela-verdade, equivalências e negação"]},{"marco":"5 dias","mat":"Inglês","blocos":["Inglês: verbos, conectivos e leitura"]}],"am":[{"t":"06:00","e":"06:11","x":"Interpretação de texto","min":11,"q":2},{"t":"06:11","e":"07:56","x":"Prática mista","min":105,"q":19}],"pm":[{"t":"15:00","e":"15:23","x":"Revisão 5 dias · Específicos","min":23,"q":3},{"t":"15:23","e":"15:30","x":"Revisão 5 dias · Raciocínio Lógico","min":7,"q":1},{"t":"15:30","e":"15:37","x":"Revisão 5 dias · Inglês","min":7,"q":1},{"t":"15:37","e":"15:52","x":"Fichas","min":15,"q":0},{"t":"15:52","e":"16:59","x":"Prática mista","min":67,"q":12}]},{"d":"2026-12-20","dow":"dom","kind":"Descanso","q":0,"rev":[],"am":[],"pm":[]},{"d":"2026-12-21","dow":"seg","kind":"Teoria","q":29,"rev":[{"marco":"5 dias","mat":"Legislação","blocos":["Lei 8.112: provimento","Estatuto e Regimento da UFMS"]}],"am":[{"t":"06:00","e":"07:00","x":"Resolução 497","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Raciocínio Lógico: conjuntos, diagramas e argumentos","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 5 dias · Legislação","min":14,"q":2},{"t":"15:14","e":"15:24","x":"Fichas","min":10,"q":0},{"t":"15:24","e":"15:35","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:35","e":"15:52","x":"Prática · Resolução 497","min":17,"q":3},{"t":"15:52","e":"16:09","x":"Prática · Raciocínio Lógico: conjuntos, diagramas e argumentos","min":17,"q":3},{"t":"16:09","e":"16:15","x":"Interpretação de texto","min":6,"q":1},{"t":"16:15","e":"16:59","x":"Prática mista","min":44,"q":8}]},{"d":"2026-12-22","dow":"ter","kind":"Teoria","q":28,"rev":[{"marco":"1 dia","mat":"Específicos","blocos":["Resolução 497"]},{"marco":"1 dia","mat":"Raciocínio Lógico","blocos":["Raciocínio Lógico: conjuntos, diagramas e argumentos"]}],"am":[{"t":"06:00","e":"07:00","x":"Administração, parte 1","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Código de Conduta Ética (Resolução 496)","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Específicos","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Raciocínio Lógico","min":14,"q":2},{"t":"15:28","e":"15:38","x":"Fichas","min":10,"q":0},{"t":"15:38","e":"15:49","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:49","e":"16:06","x":"Prática · Administração, parte 1","min":17,"q":3},{"t":"16:06","e":"16:23","x":"Prática · Código de Conduta Ética (Resolução 496)","min":17,"q":3},{"t":"16:23","e":"16:29","x":"Interpretação de texto","min":6,"q":1},{"t":"16:29","e":"16:57","x":"Prática mista","min":28,"q":5}]},{"d":"2026-12-23","dow":"qua","kind":"Teoria","q":28,"rev":[{"marco":"1 dia","mat":"Específicos","blocos":["Administração, parte 1"]},{"marco":"1 dia","mat":"Legislação","blocos":["Código de Conduta Ética (Resolução 496)"]}],"am":[{"t":"06:00","e":"07:00","x":"Administração, parte 2","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Inglês: vocabulário, cognatos e leitura","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Específicos","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Legislação","min":14,"q":2},{"t":"15:28","e":"15:38","x":"Fichas","min":10,"q":0},{"t":"15:38","e":"15:49","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"15:49","e":"16:06","x":"Prática · Administração, parte 2","min":17,"q":3},{"t":"16:06","e":"16:23","x":"Prática · Inglês: vocabulário, cognatos e leitura","min":17,"q":3},{"t":"16:23","e":"16:29","x":"Interpretação de texto","min":6,"q":1},{"t":"16:29","e":"16:57","x":"Prática mista","min":28,"q":5}]},{"d":"2026-12-24","dow":"qui","kind":"Teoria","q":26,"rev":[{"marco":"10 dias","mat":"Específicos","blocos":["Resolução 430, parte A","Resolução 430, parte B","Lei de Diretrizes e Bases, artigos 39 a 60","Instrução Normativa 88","Resolução 497","Administração, parte 1","Administração, parte 2"]},{"marco":"10 dias","mat":"Raciocínio Lógico","blocos":["Raciocínio Lógico: tabela-verdade, equivalências e negação","Raciocínio Lógico: conjuntos, diagramas e argumentos"]},{"marco":"1 dia","mat":"Inglês","blocos":["Inglês: vocabulário, cognatos e leitura"]}],"am":[{"t":"06:00","e":"07:00","x":"Atendimento e Lei 13.460","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Lei 8.112: regime disciplinar e processo disciplinar","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:38","x":"Revisão 10 dias · Específicos","min":38,"q":5},{"t":"15:38","e":"15:52","x":"Revisão 10 dias · Raciocínio Lógico","min":14,"q":2},{"t":"15:52","e":"16:06","x":"Revisão 1 dia · Inglês","min":14,"q":2},{"t":"16:06","e":"16:16","x":"Fichas","min":10,"q":0},{"t":"16:16","e":"16:33","x":"Prática · Atendimento e Lei 13.460","min":17,"q":3},{"t":"16:33","e":"16:50","x":"Prática · Lei 8.112: regime disciplinar e processo disciplinar","min":17,"q":3},{"t":"16:50","e":"16:56","x":"Interpretação de texto","min":6,"q":1}]},{"d":"2026-12-25","dow":"sex","kind":"Revisão","q":38,"rev":[{"marco":"1 dia","mat":"Específicos","blocos":["Atendimento e Lei 13.460"]},{"marco":"10 dias","mat":"Inglês","blocos":["Inglês: verbos, conectivos e leitura","Inglês: vocabulário, cognatos e leitura"]},{"marco":"1 dia","mat":"Legislação","blocos":["Lei 8.112: regime disciplinar e processo disciplinar"]}],"am":[{"t":"06:00","e":"06:11","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"06:11","e":"06:22","x":"Interpretação de texto","min":11,"q":2},{"t":"06:22","e":"07:56","x":"Prática mista","min":94,"q":17}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Específicos","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 10 dias · Inglês","min":14,"q":2},{"t":"15:28","e":"15:42","x":"Revisão 1 dia · Legislação","min":14,"q":2},{"t":"15:42","e":"15:57","x":"Fichas","min":15,"q":0},{"t":"15:57","e":"16:58","x":"Prática mista","min":61,"q":11}]},{"d":"2026-12-26","dow":"sáb","kind":"Revisão","q":38,"rev":[{"marco":"10 dias","mat":"Legislação","blocos":["Lei 8.112: provimento","Estatuto e Regimento da UFMS","Código de Conduta Ética (Resolução 496)","Lei 8.112: regime disciplinar e processo disciplinar"]}],"am":[{"t":"06:00","e":"06:11","x":"Inglês · 2 questões","min":11,"q":2},{"t":"06:11","e":"06:22","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"06:22","e":"06:33","x":"Interpretação de texto","min":11,"q":2},{"t":"06:33","e":"07:56","x":"Prática mista","min":83,"q":15}],"pm":[{"t":"15:00","e":"15:28","x":"Revisão 10 dias · Legislação","min":28,"q":4},{"t":"15:28","e":"15:43","x":"Fichas","min":15,"q":0},{"t":"15:43","e":"16:55","x":"Prática mista","min":72,"q":13}]},{"d":"2026-12-27","dow":"dom","kind":"Descanso","q":0,"rev":[],"am":[],"pm":[]},{"d":"2026-12-28","dow":"seg","kind":"Teoria","q":31,"rev":[],"am":[{"t":"06:00","e":"07:00","x":"Materiais e patrimônio","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Raciocínio Lógico: combinatória e probabilidade básica","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:11","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:11","e":"15:28","x":"Prática · Materiais e patrimônio","min":17,"q":3},{"t":"15:28","e":"15:45","x":"Prática · Raciocínio Lógico: combinatória e probabilidade básica","min":17,"q":3},{"t":"15:45","e":"15:51","x":"Interpretação de texto","min":6,"q":1},{"t":"15:51","e":"16:58","x":"Prática mista","min":67,"q":12}]},{"d":"2026-12-29","dow":"ter","kind":"Teoria","q":28,"rev":[{"marco":"1 dia","mat":"Específicos","blocos":["Materiais e patrimônio"]},{"marco":"1 dia","mat":"Raciocínio Lógico","blocos":["Raciocínio Lógico: combinatória e probabilidade básica"]}],"am":[{"t":"06:00","e":"07:00","x":"Português: pontuação","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Lei 8.112: licenças e afastamentos","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Específicos","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Raciocínio Lógico","min":14,"q":2},{"t":"15:28","e":"15:38","x":"Fichas","min":10,"q":0},{"t":"15:38","e":"15:49","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:49","e":"16:06","x":"Prática · Português: pontuação","min":17,"q":3},{"t":"16:06","e":"16:23","x":"Prática · Lei 8.112: licenças e afastamentos","min":17,"q":3},{"t":"16:23","e":"16:29","x":"Interpretação de texto","min":6,"q":1},{"t":"16:29","e":"16:57","x":"Prática mista","min":28,"q":5}]},{"d":"2026-12-30","dow":"qua","kind":"Teoria","q":28,"rev":[{"marco":"1 dia","mat":"Legislação","blocos":["Lei 8.112: licenças e afastamentos"]},{"marco":"1 dia","mat":"Português","blocos":["Português: pontuação"]}],"am":[{"t":"06:00","e":"07:00","x":"Lei 9.784: processo administrativo, com recurso","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Raciocínio Lógico: equivalências e argumentos","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Legislação","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Português","min":14,"q":2},{"t":"15:28","e":"15:38","x":"Fichas","min":10,"q":0},{"t":"15:38","e":"15:49","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:49","e":"16:06","x":"Prática · Lei 9.784: processo administrativo, com recurso","min":17,"q":3},{"t":"16:06","e":"16:23","x":"Prática · Raciocínio Lógico: equivalências e argumentos","min":17,"q":3},{"t":"16:23","e":"16:56","x":"Prática mista","min":33,"q":6}]},{"d":"2026-12-31","dow":"qui","kind":"Teoria","q":28,"rev":[{"marco":"1 dia","mat":"Raciocínio Lógico","blocos":["Raciocínio Lógico: equivalências e argumentos"]},{"marco":"1 dia","mat":"Legislação","blocos":["Lei 9.784: processo administrativo, com recurso"]}],"am":[{"t":"06:00","e":"07:00","x":"Constituição Federal, artigos 37 a 41","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Raciocínio Lógico: sequências e associação","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Raciocínio Lógico","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Legislação","min":14,"q":2},{"t":"15:28","e":"15:38","x":"Fichas","min":10,"q":0},{"t":"15:38","e":"15:49","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:49","e":"16:06","x":"Prática · Constituição Federal, artigos 37 a 41","min":17,"q":3},{"t":"16:06","e":"16:23","x":"Prática · Raciocínio Lógico: sequências e associação","min":17,"q":3},{"t":"16:23","e":"16:29","x":"Interpretação de texto","min":6,"q":1},{"t":"16:29","e":"16:57","x":"Prática mista","min":28,"q":5}]},{"d":"2027-01-01","dow":"sex","kind":"Revisão","q":35,"rev":[{"marco":"20 dias","mat":"Específicos","blocos":["Resolução 430, parte A","Resolução 430, parte B","Lei de Diretrizes e Bases, artigos 39 a 60","Instrução Normativa 88","Resolução 497","Administração, parte 1","Administração, parte 2","Atendimento e Lei 13.460","Materiais e patrimônio"]},{"marco":"20 dias","mat":"Raciocínio Lógico","blocos":["Raciocínio Lógico: tabela-verdade, equivalências e negação","Raciocínio Lógico: conjuntos, diagramas e argumentos","Raciocínio Lógico: combinatória e probabilidade básica","Raciocínio Lógico: equivalências e argumentos","Raciocínio Lógico: sequências e associação"]},{"marco":"1 dia","mat":"Legislação","blocos":["Constituição Federal, artigos 37 a 41"]},{"marco":"5 dias","mat":"Português","blocos":["Português: pontuação"]}],"am":[{"t":"06:00","e":"06:11","x":"Inglês · 2 questões","min":11,"q":2},{"t":"06:11","e":"07:56","x":"Prática mista","min":105,"q":19}],"pm":[{"t":"15:00","e":"15:41","x":"Revisão 20 dias · Específicos","min":41,"q":5},{"t":"15:41","e":"16:16","x":"Revisão 20 dias · Raciocínio Lógico","min":35,"q":5},{"t":"16:16","e":"16:30","x":"Revisão 1 dia · Legislação","min":14,"q":2},{"t":"16:30","e":"16:37","x":"Revisão 5 dias · Português","min":7,"q":1},{"t":"16:37","e":"16:52","x":"Fichas","min":15,"q":0},{"t":"16:52","e":"16:58","x":"Prática mista","min":6,"q":1}]},{"d":"2027-01-02","dow":"sáb","kind":"Simulado","q":60,"rev":[],"am":[{"t":"06:00","e":"07:00","x":"Opcional: fichas de erro","min":60,"q":0}],"pm":[{"t":"14:00","e":"18:00","x":"Simulado 1 · 14h–18h","min":240,"q":60}]},{"d":"2027-01-03","dow":"dom","kind":"Descanso","q":0,"rev":[],"am":[],"pm":[]},{"d":"2027-01-04","dow":"seg","kind":"Teoria","q":29,"rev":[{"marco":"20 dias","mat":"Inglês","blocos":["Inglês: verbos, conectivos e leitura","Inglês: vocabulário, cognatos e leitura"]}],"am":[{"t":"06:00","e":"07:00","x":"Análise do simulado 1","min":60,"q":0},{"t":"07:00","e":"07:44","x":"Bateria: normas da UFMS","min":44,"q":8},{"t":"07:44","e":"07:55","x":"Prática mista","min":11,"q":2}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 20 dias · Inglês","min":14,"q":2},{"t":"15:14","e":"15:24","x":"Fichas","min":10,"q":0},{"t":"15:24","e":"15:35","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"15:35","e":"15:41","x":"Interpretação de texto","min":6,"q":1},{"t":"15:41","e":"16:59","x":"Prática mista","min":78,"q":14}]},{"d":"2027-01-05","dow":"ter","kind":"Teoria","q":27,"rev":[{"marco":"20 dias","mat":"Legislação","blocos":["Lei 8.112: provimento","Estatuto e Regimento da UFMS","Código de Conduta Ética (Resolução 496)","Lei 8.112: regime disciplinar e processo disciplinar","Lei 8.112: licenças e afastamentos","Lei 9.784: processo administrativo, com recurso","Constituição Federal, artigos 37 a 41"]}],"am":[{"t":"06:00","e":"07:00","x":"Resolução 1.035 e Manual de Atos","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Português: coesão e conectores","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:38","x":"Revisão 20 dias · Legislação","min":38,"q":5},{"t":"15:38","e":"15:48","x":"Fichas","min":10,"q":0},{"t":"15:48","e":"15:59","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:59","e":"16:10","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"16:10","e":"16:27","x":"Prática · Resolução 1.035 e Manual de Atos","min":17,"q":3},{"t":"16:27","e":"16:44","x":"Prática · Português: coesão e conectores","min":17,"q":3},{"t":"16:44","e":"16:50","x":"Interpretação de texto","min":6,"q":1},{"t":"16:50","e":"16:56","x":"Prática mista","min":6,"q":1}]},{"d":"2027-01-06","dow":"qua","kind":"Teoria","q":33,"rev":[{"marco":"1 dia","mat":"Específicos","blocos":["Resolução 1.035 e Manual de Atos"]},{"marco":"1 dia","mat":"Português","blocos":["Português: coesão e conectores"]}],"am":[{"t":"06:00","e":"07:00","x":"Português: concordância e regência","min":60,"q":5},{"t":"07:00","e":"07:44","x":"Bateria: Administração, parte 3","min":44,"q":8},{"t":"07:44","e":"07:55","x":"Prática mista","min":11,"q":2}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Específicos","min":14,"q":2},{"t":"15:14","e":"15:28","x":"Revisão 1 dia · Português","min":14,"q":2},{"t":"15:28","e":"15:38","x":"Fichas","min":10,"q":0},{"t":"15:38","e":"15:49","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:49","e":"16:00","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"16:00","e":"16:17","x":"Prática · Português: concordância e regência","min":17,"q":3},{"t":"16:17","e":"16:56","x":"Prática mista","min":39,"q":7}]},{"d":"2027-01-07","dow":"qui","kind":"Teoria","q":29,"rev":[{"marco":"1 dia","mat":"Português","blocos":["Português: concordância e regência"]}],"am":[{"t":"06:00","e":"07:00","x":"Português: interpretação e tipologia","min":60,"q":5},{"t":"07:00","e":"08:00","x":"Português: acentuação, crase e conjugação","min":60,"q":5}],"pm":[{"t":"15:00","e":"15:14","x":"Revisão 1 dia · Português","min":14,"q":2},{"t":"15:14","e":"15:24","x":"Fichas","min":10,"q":0},{"t":"15:24","e":"15:35","x":"Inglês · 2 questões","min":11,"q":2},{"t":"15:35","e":"15:46","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"15:46","e":"16:03","x":"Prática · Português: interpretação e tipologia","min":17,"q":3},{"t":"16:03","e":"16:20","x":"Prática · Português: acentuação, crase e conjugação","min":17,"q":3},{"t":"16:20","e":"16:59","x":"Prática mista","min":39,"q":7}]},{"d":"2027-01-08","dow":"sex","kind":"Revisão","q":38,"rev":[{"marco":"10 dias","mat":"Português","blocos":["Português: pontuação","Português: coesão e conectores","Português: concordância e regência","Português: interpretação e tipologia","Português: acentuação, crase e conjugação"]}],"am":[{"t":"06:00","e":"06:11","x":"Inglês · 2 questões","min":11,"q":2},{"t":"06:11","e":"06:22","x":"Raciocínio Lógico · 2 questões","min":11,"q":2},{"t":"06:22","e":"07:56","x":"Prática mista","min":94,"q":17}],"pm":[{"t":"15:00","e":"15:35","x":"Revisão 10 dias · Português","min":35,"q":5},{"t":"15:35","e":"15:50","x":"Fichas","min":15,"q":0},{"t":"15:50","e":"16:57","x":"Prática mista","min":67,"q":12}]},{"d":"2027-01-09","dow":"sáb","kind":"Simulado","q":60,"rev":[],"am":[{"t":"06:00","e":"07:00","x":"Opcional: fichas de erro","min":60,"q":0}],"pm":[{"t":"14:00","e":"18:00","x":"Simulado 2 · 14h–18h","min":240,"q":60}]},{"d":"2027-01-10","dow":"dom","kind":"Descanso","q":0,"rev":[],"am":[],"pm":[]},{"d":"2027-01-11","dow":"seg","kind":"Fase final","q":23,"rev":[],"am":[{"t":"06:00","e":"07:30","x":"Análise do simulado 2","min":90,"q":0},{"t":"07:30","e":"07:58","x":"Recuperação ativa","min":28,"q":5}],"pm":[{"t":"15:00","e":"15:15","x":"Fichas","min":15,"q":0},{"t":"15:15","e":"16:55","x":"Prática","min":100,"q":18}]},{"d":"2027-01-12","dow":"ter","kind":"Minissimulado","q":48,"rev":[{"marco":"passada final","mat":"Português","blocos":["Português: pontuação","Português: coesão e conectores","Português: concordância e regência","Português: interpretação e tipologia","Português: acentuação, crase e conjugação"]}],"am":[{"t":"06:00","e":"06:35","x":"Passada final · Português","min":35,"q":5},{"t":"06:35","e":"06:45","x":"Fichas","min":10,"q":0},{"t":"06:45","e":"07:57","x":"Recuperação dos erros","min":72,"q":13}],"pm":[{"t":"14:00","e":"16:00","x":"Minissimulado · 14h–16h","min":120,"q":30}]},{"d":"2027-01-13","dow":"qua","kind":"Minissimulado","q":36,"rev":[{"marco":"30 dias","mat":"Específicos","blocos":["Resolução 430, parte A","Resolução 430, parte B","Lei de Diretrizes e Bases, artigos 39 a 60","Instrução Normativa 88","Resolução 497","Administração, parte 1","Administração, parte 2","Atendimento e Lei 13.460","Materiais e patrimônio","Resolução 1.035 e Manual de Atos"]},{"marco":"30 dias","mat":"Raciocínio Lógico","blocos":["Raciocínio Lógico: tabela-verdade, equivalências e negação","Raciocínio Lógico: conjuntos, diagramas e argumentos","Raciocínio Lógico: combinatória e probabilidade básica","Raciocínio Lógico: equivalências e argumentos","Raciocínio Lógico: sequências e associação"]}],"am":[{"t":"06:00","e":"07:00","x":"Análise do simulado anterior","min":60,"q":0},{"t":"07:00","e":"07:27","x":"Revisão 30 dias · Específicos","min":27,"q":3},{"t":"07:27","e":"07:49","x":"Revisão 30 dias · Raciocínio Lógico","min":22,"q":3},{"t":"07:49","e":"07:59","x":"Fichas","min":10,"q":0}],"pm":[{"t":"14:00","e":"16:00","x":"Minissimulado · 14h–16h","min":120,"q":30}]},{"d":"2027-01-14","dow":"qui","kind":"Simulado curto","q":38,"rev":[{"marco":"30 dias","mat":"Inglês","blocos":["Inglês: verbos, conectivos e leitura","Inglês: vocabulário, cognatos e leitura"]}],"am":[{"t":"06:00","e":"07:00","x":"Análise do simulado anterior","min":60,"q":0},{"t":"07:00","e":"07:14","x":"Revisão 30 dias · Inglês","min":14,"q":2},{"t":"07:14","e":"07:24","x":"Fichas","min":10,"q":0},{"t":"07:24","e":"07:57","x":"Recuperação dos erros","min":33,"q":6}],"pm":[{"t":"14:00","e":"16:00","x":"Simulado curto · 14h–16h","min":120,"q":30}]},{"d":"2027-01-15","dow":"sex","kind":"Minissimulado","q":37,"rev":[{"marco":"30 dias","mat":"Legislação","blocos":["Lei 8.112: provimento","Estatuto e Regimento da UFMS","Código de Conduta Ética (Resolução 496)","Lei 8.112: regime disciplinar e processo disciplinar","Lei 8.112: licenças e afastamentos","Lei 9.784: processo administrativo, com recurso","Constituição Federal, artigos 37 a 41"]}],"am":[{"t":"06:00","e":"07:00","x":"Análise do simulado anterior","min":60,"q":0},{"t":"07:00","e":"07:38","x":"Revisão 30 dias · Legislação","min":38,"q":5},{"t":"07:38","e":"07:48","x":"Fichas","min":10,"q":0},{"t":"07:48","e":"07:59","x":"Recuperação dos erros","min":11,"q":2}],"pm":[{"t":"14:00","e":"16:00","x":"Minissimulado · 14h–16h","min":120,"q":30}]},{"d":"2027-01-16","dow":"sáb","kind":"Último dia","q":0,"rev":[],"am":[{"t":"06:00","e":"06:45","x":"Análise do minissimulado de 15/01","min":45,"q":0},{"t":"06:45","e":"07:00","x":"Fichas de erro (sem conteúdo novo)","min":15,"q":0}],"pm":[]}];
+const EXAM="2027-01-17", TZ="America/Campo_Grande";
+const MONTHS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const WEEK={seg:"segunda-feira",ter:"terça-feira",qua:"quarta-feira",qui:"quinta-feira",sex:"sexta-feira",sáb:"sábado",dom:"domingo"};
+const PHASES=[
+ {name:"Teoria e revisão",from:"2026-12-14",to:"2027-01-01",sub:"14/12 a 01/01"},{name:"Simulado 1",from:"2027-01-02",to:"2027-01-03",sub:"02/01, análise em 04/01"},
+ {name:"Teoria e revisão",from:"2027-01-04",to:"2027-01-08",sub:"04/01 a 08/01"},{name:"Simulado 2",from:"2027-01-09",to:"2027-01-10",sub:"09/01, análise em 11/01"},
+ {name:"Fase final",from:"2027-01-11",to:"2027-01-16",sub:"11/01 a 16/01"},{name:"Prova",from:"2027-01-17",to:"2027-01-17",sub:"17/01, às 14h"}];
+const CHIPS=["Menos tempo","Cansado","Não estudei","Revisar assunto","Imprevisto","Estudei mais"];
+const $=id=>document.getElementById(id);
+const dayIdx=Object.fromEntries(DAYS.map((d,i)=>[d.d,i]));
+let state={}, cfg={tema:"auto"}, db=null, selected=null, tab="hoje", timer=null; const openSet=new Set();
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+
+/* datas */
+function todayIso(){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+function utc(s){const [y,m,d]=s.split("-").map(Number);return Date.UTC(y,m-1,d);}
+function diffDays(a,b){return Math.round((utc(b)-utc(a))/86400000);}
+function fmt(iso){const [,m,d]=iso.split("-");return d+"/"+m;}
+function longDate(iso){const [,m,d]=iso.split("-");return (+d)+" de "+MONTHS[+m-1];}
+function tasksOf(d){const o=[];d.am.forEach((a,i)=>o.push({id:"m"+i,w:"am",a}));d.pm.forEach((a,i)=>o.push({id:"p"+i,w:"pm",a}));return o;}
+function ds(iso){return state[iso]||(state[iso]={done:{},real:{},ex:{chips:[],mins:"",note:""},mood:{humor:0,energia:0},erros:[],q:{}});}
+function norm(v){v.done=v.done||{};v.real=v.real||{};v.ex=v.ex||{chips:[],mins:"",note:""};v.mood=v.mood||{humor:0,energia:0};v.erros=v.erros||[];v.q=v.q||{};return v;}
+function isRev(a){return /^(Revisão \d|Passada final)/.test(a.x);}
+function counts(d){const st=state[d.d];const t=tasksOf(d);return{n:t.filter(x=>st&&st.done&&st.done[x.id]).length,total:t.length};}
+
+function subjectOf(x){if(/Raciocínio Lógico/.test(x))return"Raciocínio Lógico";if(/Inglês/.test(x))return"Inglês";if(/Português/.test(x))return"Português";
+ if(/Lei 8\.112|Lei 9\.784|Constituição|Estatuto|Código de Conduta/.test(x))return"Legislação";if(/Resolução|Instrução|Diretrizes|Administração|Atendimento|Materiais|Manual/.test(x))return"Específicos";return null;}
+/* tema */
+function applyTheme(){document.documentElement.setAttribute("data-theme","light");}
+/* persistência */
+const LS="painel-estudo-v2";
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify({state,cfg}));}catch(e){}}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS)||"{}");if(s.state)state=s.state;if(s.cfg)cfg=s.cfg;
+  if(!s.state){const old=JSON.parse(localStorage.getItem("painel-estudo-v1")||"{}");Object.keys(old).forEach(k=>state[k]=old[k]);}}catch(e){}
+  Object.keys(state).forEach(k=>norm(state[k]));}
+async function persist(iso){saveLocal();
+ if(!db){$("saveState").textContent="Salvo só neste navegador.";return;}
+ try{const v=state[iso];await db.doc("dias/"+iso).set({done:v.done,real:v.real,ex:v.ex,mood:v.mood,erros:v.erros,q:v.q,updatedAt:new Date().toISOString()});$("saveState").textContent="Salvo e sincronizado.";}
+ catch(e){$("saveState").textContent="Não consegui sincronizar agora. Fica salvo neste navegador.";}}
+async function saveCfg(){saveLocal();if(!db)return;try{await db.doc("config/painel").set({tema:cfg.tema||"auto",updatedAt:new Date().toISOString()});}catch(e){}}
+async function initDb(){try{if(!window.claude||!claude.use)return;const d=await claude.use("db");if(!d)return;db=d;
+  db.collection("dias").onSnapshot(snap=>{snap.docs.forEach(s=>{const v=s.data();const iso=s.id;if(v&&dayIdx[iso]!==undefined)state[iso]=norm({done:v.done,real:v.real,ex:v.ex,mood:v.mood,erros:v.erros,q:v.q});});saveLocal();render();$("saveState").textContent="Sincronizado entre seus aparelhos.";});
+  db.doc("config/painel").onSnapshot(s=>{if(s.exists){const v=s.data();}});}catch(e){}}
+
+/* cabeçalho */
+function renderHeader(today){const first=DAYS[0].d,last=DAYS[DAYS.length-1].d,left=diffDays(today,EXAM);
+ $("when").textContent=today<first?"O plano começa em "+fmt(first):"Hoje, "+longDate(today);
+ if(left>0){$("days").textContent=left;$("dayslabel").textContent=left===1?"dia":"dias";}
+ else if(left===0){$("days").textContent="Hoje";$("dayslabel").textContent="prova";}
+ else{$("days").textContent="✓";$("dayslabel").textContent="fim";}
+ const total=DAYS.length,idx=today<first?0:today>last?total:(dayIdx[today]!==undefined?dayIdx[today]+1:total);
+ $("planTxt").textContent="dia "+Math.min(idx,total)+" de "+total;$("planNum").textContent=Math.min(idx,total)+"/"+total;$("planBar").style.width=(Math.min(idx,total)/total*100)+"%";$("planBox").setAttribute("aria-valuenow",Math.round(Math.min(idx,total)/total*100));
+ let all=0,done=0;DAYS.forEach(d=>{const c=counts(d);all+=c.total;done+=c.n;});
+ $("doneTxt").textContent=done+" de "+all;$("doneNum").textContent=done+"/"+all;$("doneBar").style.width=(all?done/all*100:0)+"%";$("doneBox").setAttribute("aria-valuenow",Math.round(all?done/all*100:0));
+ const cur=PHASES.find(p=>today>=p.from&&today<=p.to);$("phase").textContent=today<first?"Antes do início":(cur?cur.name:(today>EXAM?"Concluído":"Em andamento"));}
+
+/* aba Hoje */
+function elapsedMin(){return timer?Math.floor((Date.now()-timer.start)/60000):0;}
+function stopTimer(){if(!timer)return;const {iso,id,start}=timer;const m=Math.max(1,Math.round((Date.now()-start)/60000));const st=ds(iso);st.real[id]=(st.real[id]||0)+m;timer=null;try{localStorage.removeItem(LS+"-t");}catch(e){}persist(iso);}
+function startTimer(iso,id){if(timer)stopTimer();timer={iso,id,start:Date.now()};try{localStorage.setItem(LS+"-t",JSON.stringify(timer));}catch(e){}}
+function renderDay(today){const iso=selected,d=DAYS[dayIdx[iso]],st=ds(iso);
+ $("dayh").textContent=WEEK[d.dow].replace(/^./,c=>c.toUpperCase())+", "+fmt(iso);
+ $("prev").disabled=dayIdx[iso]===0;$("next").disabled=dayIdx[iso]===DAYS.length-1;$("goToday").hidden=(iso===today)||dayIdx[today]===undefined;
+ const body=$("dayBody");body.innerHTML="";const meta=$("daymeta");meta.textContent="";
+ const pill=document.createElement("span");pill.className="pill"+(d.kind==="Descanso"?" rest":(/imulado/.test(d.kind)?" prova":""));pill.textContent=d.kind;meta.append(pill);if(d.q)meta.append(document.createTextNode("  "+d.q+" questões"));
+ if(d.kind==="Descanso"){const p=document.createElement("p");p.className="muted center";p.textContent="Descanso";body.append(p);$("exSec").hidden=true;return;}
+ $("exSec").hidden=false;
+ if(d.rev.length){const r=document.createElement("div");r.className="revs";const t=document.createElement("b");t.textContent="Revisões · 15h";r.append(t);const ul=document.createElement("ul");
+  d.rev.forEach(x=>{const li=document.createElement("li");const bl=x.blocos.map(b=>b.startsWith(x.mat+":")?b.slice(x.mat.length+1).trim():b).join("; ");li.textContent=(x.marco==="passada final"?"Passada final":x.marco)+" · "+x.mat+": "+bl;ul.append(li);});r.append(ul);body.append(r);}
+ const lbl={am:"Manhã",pm:"Tarde"};
+ ["am","pm"].forEach(w=>{const list=tasksOf(d).filter(x=>x.w===w);if(!list.length)return;
+  const sec=document.createElement("div");sec.className="win";const h=document.createElement("h3");h.textContent=lbl[w];const sp=document.createElement("span");sp.textContent=list[0].a.t+"–"+list[list.length-1].a.e;h.append(sp);sec.append(h);
+  list.forEach(x=>{const row=document.createElement("div");row.className="task"+(st.done[x.id]?" done":"");
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!st.done[x.id];cb.id="c-"+iso+"-"+x.id;cb.setAttribute("aria-label",x.a.x);
+   cb.addEventListener("change",()=>{if(cb.checked)st.done[x.id]=true;else delete st.done[x.id];persist(iso);render();});
+   const box=document.createElement("div");const tm=document.createElement("div");tm.className="t";tm.textContent=x.a.t+(x.a.min?" · "+x.a.min+" min":"");
+   const tx=document.createElement("div");tx.className="x";tx.textContent=x.a.x;box.append(tm,tx);
+   const hasQ=x.a.q>0&&!/^Fichas/.test(x.a.x);const hasT=x.a.min>=10;
+   if(hasQ||hasT){const dt=document.createElement("details");dt.style.marginTop="4px";const ok=iso+x.id;if(openSet.has(ok))dt.open=true;dt.addEventListener("toggle",()=>{if(dt.open)openSet.add(ok);else openSet.delete(ok);});const sm=document.createElement("summary");sm.style.cssText="font-family:var(--body);font-weight:400;font-size:14px;color:var(--ink);text-decoration:underline";sm.textContent="Detalhes";dt.append(sm);
+    if(hasT){const tools=document.createElement("div");tools.className="tools";const running=timer&&timer.iso===iso&&timer.id===x.id;
+     const b=document.createElement("button");b.type="button";b.className="btn sm "+(running?"btn-navy":"btn-lime");b.id="t-"+x.id;b.textContent=running?"Parar · "+elapsedMin()+" min":"Iniciar";
+     b.addEventListener("click",()=>{if(running)stopTimer();else startTimer(iso,x.id);render();});
+     const lb=document.createElement("label");lb.htmlFor="r-"+iso+"-"+x.id;lb.textContent="Real (min)";lb.style.fontSize="14px";
+     const inp=document.createElement("input");inp.type="number";inp.min="0";inp.max="600";inp.className="real";inp.id="r-"+iso+"-"+x.id;inp.value=st.real[x.id]||"";
+     inp.addEventListener("change",()=>{const v=clamp(parseInt(inp.value,10)||0,0,600);if(v)st.real[x.id]=v;else delete st.real[x.id];persist(iso);});tools.append(b,lb,inp);dt.append(tools);}
+    if(hasQ){const q=document.createElement("div");q.className="qrow tools";const cur=st.q[x.id]||{f:0,a:0};
+     const l1=document.createElement("label");l1.htmlFor="qf-"+iso+"-"+x.id;l1.textContent="Feitas";const i1=document.createElement("input");i1.type="number";i1.min="0";i1.max="200";i1.className="real";i1.id="qf-"+iso+"-"+x.id;i1.value=cur.f||"";
+     const l2=document.createElement("label");l2.htmlFor="qa-"+iso+"-"+x.id;l2.textContent="Acertos";const i2=document.createElement("input");i2.type="number";i2.min="0";i2.max="200";i2.className="real";i2.id="qa-"+iso+"-"+x.id;i2.value=cur.a||"";
+     const save=()=>{const f=clamp(parseInt(i1.value,10)||0,0,200);let a=clamp(parseInt(i2.value,10)||0,0,200);if(a>f)a=f;i2.value=a||"";if(f||a)st.q[x.id]={f,a};else delete st.q[x.id];persist(iso);};
+     i1.addEventListener("change",save);i2.addEventListener("change",save);q.append(l1,i1,l2,i2);dt.append(q);}
+    box.append(dt);}
+   row.append(cb,box);sec.append(row);});
+  body.append(sec);});
+ // humor e energia
+ ["humor","energia"].forEach(k=>{const sc=$(k);sc.innerHTML="";for(let i=1;i<=5;i++){const b=document.createElement("button");b.type="button";b.textContent=i;b.setAttribute("aria-pressed",st.mood[k]===i?"true":"false");b.setAttribute("aria-label",(k==="humor"?"Humor ":"Energia ")+i);
+  b.addEventListener("click",()=>{st.mood[k]=st.mood[k]===i?0:i;persist(iso);render();});sc.append(b);}});
+ const ex=st.ex,chips=$("chips");chips.innerHTML="";
+ CHIPS.forEach(c=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=c;b.setAttribute("aria-pressed",ex.chips.includes(c)?"true":"false");
+  b.addEventListener("click",()=>{const i=ex.chips.indexOf(c);if(i>=0)ex.chips.splice(i,1);else ex.chips.push(c);b.setAttribute("aria-pressed",i>=0?"false":"true");});chips.append(b);});
+ if(document.activeElement!==$("note"))$("note").value=ex.note||"";$("mins").value=ex.mins||"";
+ const el=$("errList");el.innerHTML="";st.erros.forEach((e,i)=>{const li=document.createElement("li");li.className="li";const s=document.createElement("span");s.textContent=e.t;const b=document.createElement("button");b.className="btn btn-navy sm";b.type="button";b.textContent="Remover";b.setAttribute("aria-label","Remover "+e.t);
+  b.addEventListener("click",()=>{st.erros.splice(i,1);persist(iso);render();});li.append(s,b);el.append(li);});}
+
+/* aba Revisões */
+function revItems(){const out=[];DAYS.forEach(d=>{const st=state[d.d];tasksOf(d).filter(x=>isRev(x.a)).forEach(x=>out.push({iso:d.d,id:x.id,a:x.a,done:!!(st&&st.done[x.id])}));});return out;}
+function renderRev(today){const box=$("revBody");box.innerHTML="";const items=revItems();
+ const late=items.filter(r=>r.iso<today&&!r.done),now=items.filter(r=>r.iso===today),next=items.filter(r=>r.iso>today&&diffDays(today,r.iso)<=7),doneN=items.filter(r=>r.done).length;
+ const tl=document.createElement("div");tl.className="tiles";[["Atrasadas",late.length,late.length?"t-navy":""],["Hoje",now.length,"t-lime"],["Próximas",next.length,""]].forEach(([n,v,c])=>{const t=document.createElement("div");t.className="tile "+c;const b=document.createElement("b");b.textContent=v;const sm=document.createElement("small");sm.textContent=n;t.append(b,sm);tl.append(t);});box.append(tl);
+ [["Atrasadas",late,true],["Hoje",now,false],["Próximas",next,false]].forEach(([n,list,warn])=>{const g=document.createElement("div");g.className="group";const h=document.createElement("h4");h.textContent=n;const p=document.createElement("span");p.className="pill"+(warn&&list.length?" late":"");p.textContent=list.length;h.append(p);g.append(h);
+  if(!list.length)return;
+  const ul=document.createElement("ul");ul.className="list";list.forEach(r=>{const li=document.createElement("li");li.className="li";const lab=document.createElement("label");lab.style.cssText="display:flex;gap:10px;align-items:center;flex:1";
+   const cb=document.createElement("input");cb.type="checkbox";cb.checked=r.done;cb.style.cssText="width:24px;height:24px;accent-color:var(--ok)";cb.addEventListener("change",()=>{const st=ds(r.iso);if(cb.checked)st.done[r.id]=true;else delete st.done[r.id];persist(r.iso);render();});
+   const t=document.createElement("span");t.textContent=r.a.x.replace(/^Revisão /,"")+" · "+fmt(r.iso);lab.append(cb,t);li.append(lab);ul.append(li);});g.append(ul);box.append(g);});
+ const e=$("revErr");e.innerHTML="";const rank=errRank();if(!rank.length){e.innerHTML='<div class="label" style="margin-top:8px">Sem erros.</div>';return;}
+ const max=rank[0].n;rank.slice(0,12).forEach(r=>{const w=document.createElement("div");w.className="rk";const b=document.createElement("div");const t=document.createElement("div");t.textContent=r.t;const bar=document.createElement("div");bar.className="bar";const sp=document.createElement("span");sp.style.width=(r.n/max*100)+"%";bar.append(sp);b.append(t,bar);const n=document.createElement("b");n.textContent=r.n+"×";w.append(b,n);e.append(w);});}
+function errRank(){const m=new Map();Object.values(state).forEach(v=>(v.erros||[]).forEach(e=>{const k=e.t.trim().toLowerCase();const o=m.get(k)||{t:e.t.trim(),n:0};o.n+=e.n||1;m.set(k,o);}));return [...m.values()].sort((a,b)=>b.n-a.n);}
+
+/* aba Desempenho */
+function renderPerfTiles(today){const el=$("perfTiles");el.innerHTML="";
+ const past=DAYS.filter(d=>d.d<=today&&d.kind!=="Descanso");const full=past.filter(d=>{const c=counts(d);return c.total&&c.n===c.total;}).length;
+ let f=0,a=0,planQ=0,real=0;DAYS.forEach(d=>{const st=state[d.d];tasksOf(d).forEach(x=>{planQ+=x.a.q||0;const q=st&&st.q[x.id];if(q){f+=q.f;a+=q.a;}});if(st)real+=Object.values(st.real).reduce((s,v)=>s+v,0);});
+ [[full+"/"+past.length,"dias","t-lime"],[f?Math.round(a/f*100)+"%":"–","acerto","t-navy"],[f+"/"+planQ,"questões",""],[real,"min",""]].forEach(([v,n,c])=>{const t=document.createElement("div");t.className="tile "+c;const b=document.createElement("b");b.textContent=v;const sm=document.createElement("small");sm.textContent=n;t.append(b,sm);el.append(t);});}
+function renderPerf(today){renderPerfTiles(today);
+ const pastDays=DAYS.filter(d=>d.d<=today&&d.kind!=="Descanso");const full=pastDays.filter(d=>{const c=counts(d);return c.total&&c.n===c.total;}).length;
+ let streak=0;for(let i=pastDays.length-1;i>=0;i--){const c=counts(pastDays[i]);if(c.total&&c.n===c.total)streak++;else if(pastDays[i].d===today)continue;else break;}
+ $("perfConst").innerHTML="";const c=$("perfConst");
+ const r=document.createElement("div");r.className="barrow";r.innerHTML='<div class="row"><span>Dias de estudo com tudo marcado</span><b></b></div><div class="bar ok"><span></span></div>';
+ r.querySelector("b").textContent=full+" de "+pastDays.length;r.querySelector("span:last-child").style.width=(pastDays.length?full/pastDays.length*100:0)+"%";c.append(r);
+ const s=document.createElement("div");s.className="note";s.textContent=pastDays.length?"Sequência atual: "+streak+(streak===1?" dia":" dias")+" seguidos com tudo marcado.":"O plano ainda não começou.";c.append(s);
+ // acertos por matéria
+ const acc=$("perfAcc");acc.innerHTML="";const tot={};let planQ=0,doneQ=0;DAYS.forEach(d=>{const st=state[d.d];tasksOf(d).forEach(x=>{planQ+=x.a.q||0;const q=st&&st.q[x.id];if(q){doneQ+=q.f;const k=subjectOf(x.a.x)||"Outras";const o=tot[k]||(tot[k]={f:0,a:0});o.f+=q.f;o.a+=q.a;}});});
+ const ks=Object.keys(tot);
+ if(!ks.length){const e=document.createElement("div");e.className="label";e.textContent="Sem dados.";acc.append(e);}
+ ks.sort((a,b)=>tot[b].f-tot[a].f).forEach(k=>{const o=tot[k],p=o.f?Math.round(o.a/o.f*100):0;const w=document.createElement("div");w.className="rk";const b=document.createElement("div");const t=document.createElement("div");t.textContent=k+" · "+o.f+" questões";const bar=document.createElement("div");bar.className="bar ok";const sp=document.createElement("span");sp.style.width=p+"%";bar.append(sp);b.append(t,bar);const n=document.createElement("b");n.textContent=p+"%";w.append(b,n);acc.append(w);});
+ // tempo
+ const t=$("perfTime");t.innerHTML="";const win=DAYS.filter(d=>d.d<=today&&d.kind!=="Descanso").slice(-7);
+ if(!win.length){t.innerHTML='<div class="label">Sem dados.</div>';}else{
+  const vals=win.map(d=>{const st=state[d.d];const plan=tasksOf(d).reduce((s,x)=>s+(x.a.min||0),0);const real=st?Object.values(st.real).reduce((s,v)=>s+v,0):0;return{d:d.d,plan,real};});
+  const mx=Math.max(1,...vals.map(v=>Math.max(v.plan,v.real)));
+  const ch=document.createElement("div");ch.className="chart";vals.forEach(v=>{const col=document.createElement("div");col.className="col";const stk=document.createElement("div");stk.className="stack";
+   const a=document.createElement("i");a.className="pl";a.style.height=(v.plan/mx*100)+"%";a.title="Previsto "+v.plan+" min";const b=document.createElement("i");b.className="rl";b.style.height=(v.real/mx*100)+"%";b.title="Real "+v.real+" min";stk.append(a,b);col.append(stk);ch.append(col);});
+  const cl=document.createElement("div");cl.className="cols";vals.forEach(v=>{const s=document.createElement("span");s.textContent=fmt(v.d);cl.append(s);});t.append(ch,cl);
+  const tp=vals.reduce((s,v)=>s+v.plan,0),tr=vals.reduce((s,v)=>s+v.real,0);const n=document.createElement("div");n.className="note";n.textContent="";t.append(n);}
+ // erros
+ const e=$("perfErr");e.innerHTML="";const rank=errRank();if(!rank.length)e.innerHTML='<div class="label">Sem erros.</div>';else{const max=rank[0].n;rank.slice(0,10).forEach(x=>{const w=document.createElement("div");w.className="rk";const b=document.createElement("div");const tt=document.createElement("div");tt.textContent=x.t;const bar=document.createElement("div");bar.className="bar";const sp=document.createElement("span");sp.style.width=(x.n/max*100)+"%";bar.append(sp);b.append(tt,bar);const n=document.createElement("b");n.textContent=x.n+"×";w.append(b,n);e.append(w);});}
+ // humor
+ const m=$("perfMood");m.innerHTML="";const pts=DAYS.filter(d=>state[d.d]&&(state[d.d].mood.humor||state[d.d].mood.energia));
+ if(!pts.length){m.innerHTML='<div class="label">Sem registros.</div>';return;}
+ const W=300,H=70;const x=i=>pts.length===1?W/2:8+i*(W-16)/(pts.length-1),y=v=>H-8-(v-1)*(H-16)/4;
+ const line=(k,cls)=>{const p=pts.map((d,i)=>({i,v:state[d.d].mood[k]})).filter(o=>o.v);if(!p.length)return "";const dd=p.map((o,j)=>(j?"L":"M")+x(o.i).toFixed(1)+" "+y(o.v).toFixed(1)).join(" ");return (k==="energia"?'<path d="'+dd+'" fill="none" stroke="var(--ink)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>':"")+'<path d="'+dd+'" fill="none" stroke="'+cls+'" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+p.map(o=>'<circle cx="'+x(o.i).toFixed(1)+'" cy="'+y(o.v).toFixed(1)+'" r="3.5" fill="'+cls+'" stroke="var(--ink)" stroke-width="1.5"/>').join("");};
+ m.innerHTML='<svg class="spark" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Humor e energia por dia">'+line("humor","var(--ink)")+line("energia","var(--ok)")+'</svg><div class="legend"><span><i style="background:var(--ink)"></i>humor</span><span><i style="background:var(--ok)"></i>energia</span></div>';}
+
+/* aba Plano */
+function renderPlan(today){$("timeline").innerHTML="";PHASES.forEach(p=>{const el=document.createElement("div");el.className="step"+(today>p.to?" past":(today>=p.from&&today<=p.to?" now":""));const b=document.createElement("b");b.textContent=p.name;const s=document.createElement("span");s.textContent=p.sub;el.append(b,s);$("timeline").append(el);});
+ const cal=$("cal");cal.innerHTML="";const order=["seg","ter","qua","qui","sex","sáb","dom"];order.forEach(n=>{const h=document.createElement("div");h.className="h";h.textContent=n;cal.append(h);});
+ for(let i=0;i<order.indexOf(DAYS[0].dow);i++){const e=document.createElement("div");e.className="empty";cal.append(e);}
+ DAYS.forEach(d=>{const b=document.createElement("button");b.type="button";const c=counts(d);let cls="";if(d.kind==="Descanso")cls="restd";else if(c.total&&c.n===c.total)cls="full";else if(c.n>0)cls="part";
+  b.className=cls+(d.d===selected?" sel":"")+(/imulado/.test(d.kind)?" prova":"")+(d.d===today?" today":"");const n=document.createElement("span");n.textContent=d.d.split("-")[2];const s=document.createElement("small");
+  s.textContent=d.kind==="Descanso"?"descanso":(/imulado/.test(d.kind)?"prova":(d.d===today?"hoje":(c.total?c.n+"/"+c.total:"")));b.append(n,s);b.setAttribute("aria-label","Dia "+fmt(d.d)+", "+d.kind);
+  b.addEventListener("click",()=>{selected=d.d;setTab("hoje");});cal.append(b);});
+ const eb=document.createElement("button");eb.type="button";eb.className="prova";eb.disabled=true;const en=document.createElement("span");en.textContent="17";const es=document.createElement("small");es.textContent="prova";eb.append(en,es);cal.append(eb);}
+
+/* abas */
+const TABS=["hoje","revisoes","desempenho","plano"];
+function syncTabs(){TABS.forEach(n=>{$("p-"+n).hidden=n!==tab;const b=$("tab-"+n);b.setAttribute("aria-selected",n===tab?"true":"false");b.tabIndex=n===tab?0:-1;});}
+function setTab(t,focus){if(!TABS.includes(t))t="hoje";tab=t;syncTabs();if(focus)$("tab-"+t).focus();
+ try{history.replaceState(null,"","#"+t);}catch(e){}render();window.scrollTo({top:0});}
+document.querySelector('[role="tablist"]').addEventListener("keydown",e=>{const i=TABS.indexOf(tab);let j=null;
+ if(e.key==="ArrowRight")j=(i+1)%TABS.length;else if(e.key==="ArrowLeft")j=(i-1+TABS.length)%TABS.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=TABS.length-1;
+ if(j!==null){e.preventDefault();setTab(TABS[j],true);}});
+function render(){const today=todayIso(),first=DAYS[0].d,last=DAYS[DAYS.length-1].d;
+ if(!selected)selected=(today<first)?first:(dayIdx[today]!==undefined?today:last);
+ renderHeader(today);
+ $("fab").hidden=tab!=="hoje";if(tab==="hoje")renderDay(today);else if(tab==="revisoes")renderRev(today);else if(tab==="desempenho")renderPerf(today);else if(tab==="plano")renderPlan(today);}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+$("prev").addEventListener("click",()=>{const i=dayIdx[selected];if(i>0){selected=DAYS[i-1].d;render();}});
+$("next").addEventListener("click",()=>{const i=dayIdx[selected];if(i<DAYS.length-1){selected=DAYS[i+1].d;render();}});
+$("fab").addEventListener("click",()=>{const d=$("exSec").querySelector("details");d.open=true;openSet.add("exd");$("exSec").scrollIntoView({behavior:"smooth",block:"start"});});
+$("goToday").addEventListener("click",()=>{selected=todayIso();render();});
+$("mins").addEventListener("change",()=>{ds(selected).ex.mins=$("mins").value;});
+$("note").addEventListener("input",()=>{ds(selected).ex.note=$("note").value.slice(0,200);});
+function addErr(){const v=$("errIn").value.trim().slice(0,60);if(!v)return;ds(selected).erros.push({t:v,n:1});$("errIn").value="";persist(selected);render();}
+$("errAdd").addEventListener("click",addErr);$("errIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addErr();}});
+$("exSec").querySelector("details").open=false;
+$("exSec").querySelector("details").addEventListener("toggle",e=>{if(e.target.open)openSet.add("exd");else openSet.delete("exd");});
+if(openSet.has("exd"))$("exSec").querySelector("details").open=true;
+$("saveEx").addEventListener("click",()=>{const st=ds(selected);st.ex.mins=$("mins").value;st.ex.note=$("note").value.slice(0,200);persist(selected).then(()=>{$("exNote").textContent="Salvo";});});
+loadLocal();applyTheme();
+try{const t=JSON.parse(localStorage.getItem(LS+"-t")||"null");if(t&&t.iso&&dayIdx[t.iso]!==undefined)timer=t;}catch(e){}
+const h0=(location.hash||"").replace("#","");tab=TABS.includes(h0)?h0:"hoje";syncTabs();
+render();initDb();
+setInterval(()=>{if(!document.hidden&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render();},30000);
+window.addEventListener("hashchange",()=>{const h=(location.hash||"").replace("#","");if(TABS.includes(h)&&h!==tab)setTab(h);});
+</script>
+</body>
+</html>
