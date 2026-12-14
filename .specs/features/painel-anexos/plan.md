@@ -1,0 +1,190 @@
+# Painel anexos
+
+**Approved**: pending
+**Settled mid-build:** none
+**Review:** pending
+**Fix pass:** pending
+**Break the plan:** round 1 - critical: not run - sem sub-agente: o usuário não autorizou o lançamento nesta sessão; o prompt fixo da skill aguarda o go-ahead dele (ver mensagem de apresentação)
+
+## Problem
+
+Hoje o painel de estudo só recebe o que o estudante marca nele (tarefas, acertos, erros, recado). O Coach e o Tutor só leem o `resumo` gerado pelo painel. Planilhas de desempenho e cadernos do estudante, fichas de erro e qualquer relatório que os agentes queiram devolver não têm caminho: ficam fora do painel e dos agentes, e o estudante precisa colar à mão no chat. O custo é o desempenho real (planilhas) não chegar às decisões do Coach e do Tutor, e os relatórios deles não chegarem ao estudante em arquivo. Não há evidência escrita pelo usuário além do pedido: "receber, postar e anexar arquivos PDF e planilhas para os agentes via front end".
+
+Quando isto entrar: o estudante escolhe um arquivo (CSV, Excel ou PDF) no painel, diz o dia (ou geral) e o agente (Coach, Tutor ou os dois); os agentes leem o anexo na próxima rodada; e os relatórios que os agentes publicarem aparecem numa lista no painel para baixar.
+
+## Must never
+
+| Must never | Mechanism | Criterion |
+| --- | --- | --- |
+| Arquivo acima de 10 MB entrar no painel (resposta do usuário) | Função pura `validarArquivo` no painel recusa antes de ler o arquivo | 3 |
+| Excluir um anexo sem confirmar (resposta do usuário) | Excluir exige o segundo toque em "Confirmar exclusão"; sem ele o documento não muda | 9 |
+| Arquivo ou seu conteúdo ir para o repositório público (regra do projeto, a confirmar) | Arquivos só em `db` e `assets` do artefato; o painel não tem chamada ao GitHub; a cópia do repositório não traz anexo nenhum | 12 |
+| Nome ou conteúdo de arquivo aparecer em notificação push (regra do projeto, a confirmar) | Os prompts das rotinas só podem dizer que há material novo, sem nome nem conteúdo | 13 |
+| Texto de questão do TEC publicado em anexo (regra do projeto, a confirmar) | Aviso fixo no envio e rotinas instruídas a não reproduzir questão; sem verificação automática do conteúdo | 14 |
+
+## External behavior
+
+| Behavior relied on | Verified by | Evidence |
+| --- | --- | --- |
+| `assets.upload` aceita PDF e CSV, até 32 MiB; **não** lista Excel (.xlsx) | doc | `describe_capabilities assets`, 14/12/2026 |
+| Só Editores e acima recebem `assets`; o dono é Editor | doc | mesma fonte |
+| Uma sessão de rotina lê documentos `db` do artefato (ArtifactData, só leitura) | sandbox | teste de sessão filha em 14/12/2026: lista da coleção `dias` funcionou |
+| Uma sessão de rotina **grava** em `db` | assumed | `blocks`: Q1 (teste de uma gravação em `ajustes`/`entregas` por sessão filha) |
+| Uma sessão de rotina **lê um asset** (PDF ou CSV grande) pelo id | assumed | `blocks`: Q2 |
+| Tamanho máximo de um documento `db` | assumed | `blocks`: Q3 (define o corte entre CSV em linha e CSV em asset; padrão 200 KB) |
+| A biblioteca de leitura de Excel carrega e roda dentro do artefato (sem bloqueio de rede da página) | assumed | `blocks`: Q4 (teste na primeira fatia que a usa) |
+| `db.collection(...).onSnapshot` entrega documentos novos escritos por outra sessão | sandbox | o painel já recebe `dias` e `ajustes` assim |
+
+## Shape
+
+Reaproveita o banco `db` e o `resumo` já existentes (coleções `dias`, `resumo`, `ajustes`) e o cartão de lista do painel; as regras que mudam o resultado (validar arquivo, escolher armazenamento, converter Excel, filtrar o que cada agente enxerga) são funções puras no script do painel, testadas pelo Playwright versionado em `tests/painel/` (novo).
+
+1. Estudante escolhe arquivo, dia e agente -> `Aba Arquivos` (door 3) - lê o arquivo no aparelho
+2. `validarArquivo` (new) - recusa por tipo e por tamanho (10 MB) antes de qualquer envio
+3. `converterPlanilha` (door 2) - Excel vira CSV no aparelho; CSV passa direto
+4. `guardarAnexo` (new) - CSV até o corte vai em linha no documento; PDF e CSV grandes vão para `assets`; grava o documento de anexo (door 1)
+5. Rotina do Coach ou do Tutor (exists) lê os anexos filtrando pelo agente e, se tiver relatório, publica uma entrega (door 1)
+6. `Aba Arquivos` (door 3) lista `anexos` e `entregas` e baixa; excluir pede confirmação
+
+```mermaid
+flowchart LR
+  E[Estudante] -->|1 arquivo dia agente| A[Aba Arquivos]
+  A -->|2| V[validarArquivo]
+  V -->|3| C[converterPlanilha]
+  C -->|4| G[guardarAnexo]
+  G --> D[(db anexos / assets)]
+  R[Rotina Coach Tutor] -->|5 le anexos| D
+  R -->|5 publica| X[(db entregas)]
+  X -->|6 lista e baixa| A
+```
+
+**Changes underneath**
+
+| Front | What changes |
+| --- | --- |
+| domain | "arquivo" é novo; nada existente muda de significado |
+| stored data | duas coleções novas, `anexos` e `entregas`; nada a migrar |
+| readers | a aba Arquivos; os prompts do Coach, do Tutor e da rotina de ajuste passam a ler `anexos` |
+| shared code | `resumo/atual`: acrescentar contagem de anexos não lidos? Não - fica fora (Out of scope); `declare_capabilities`: acrescentar `assets` e as regras de `anexos` e `entregas` - chamadores: só o artefato |
+
+```mermaid
+erDiagram
+    ANEXO }o--|| DIA : "pertence a (ou geral)"
+    ANEXO }o--o| ASSET : "guarda conteudo grande em"
+    ENTREGA }o--o| ASSET : "guarda conteudo em"
+    AGENTE ||--o{ ENTREGA : "publica"
+    AGENTE }o--o{ ANEXO : "le"
+```
+
+New: `ANEXO`, `ENTREGA` e a ligação com `ASSET`. One-way constraints: id do documento = `AAAA-MM-DD-hhmmss-n` (door 1).
+
+States: `anexo`: `ativo` -> `removido` (excluir com confirmação); `removido` não volta. `entrega`: `nova` -> `baixada` (marcada pelo estudante) -> `removida`.
+
+```mermaid
+stateDiagram-v2
+    [*] --> ativo : enviar
+    ativo --> removido : excluir e confirmar
+    [*] --> nova : agente publica
+    nova --> baixada : estudante baixa
+    nova --> removida : excluir e confirmar
+    baixada --> removida : excluir e confirmar
+```
+
+## Surface
+
+None - nothing consumed outside (as coleções são lidas só pelas rotinas do estudante).
+
+## Landing
+
+| One-way door | Literal shape | Alternative rejected |
+| --- | --- | --- |
+| 1. Esquema dos documentos | `anexos/<AAAA-MM-DD-hhmmss-n>` = `{nome, tipo:"csv"\|"pdf", dia:"AAAA-MM-DD"\|"geral", para:["coach","tutor"], bytes, criadoEm, csv?:string, assetId?:string, removido:false}`; `entregas/<id>` = `{nome, tipo, por:"coach"\|"tutor", dia, criadoEm, csv?, assetId?, baixada:false, removida:false}` | arquivo inteiro em base64 no documento: estoura o limite de documento e não serve PDF |
+| 2. Biblioteca de Excel | SheetJS, carregada no aparelho, só ao escolher um `.xlsx`/`.xls` | exigir CSV: o usuário escolheu converter no painel |
+| 3. Aba nova | quinta aba "Arquivos" no menu | caber na aba Plano: mistura plano e anexos |
+
+- Nothing else in this change is hard to reverse
+
+## Criteria
+
+### S1: Enviar um CSV para o Coach ou o Tutor e eles lerem (P1)
+
+O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Passa pelo painel, pelo `db` e pelo prompt da rotina.
+
+**Acceptance Criteria**
+
+1. WHEN o estudante escolhe um `.csv` de até 10 MB na aba Arquivos, escolhe o dia (ou "geral") e o agente (Coach, Tutor ou os dois) e toca "Enviar" THEN o painel SHALL gravar `anexos/<id>` com `nome`, `tipo:"csv"`, `dia`, `para`, `bytes` e `criadoEm`, e SHALL mostrar o item na lista com nome, dia e agentes
+   - `notas.csv` de 3 KB para o Coach em 15/12 → item na lista; `notas.csv` sem agente escolhido → ver 4
+2. WHEN o CSV tem até 200 KB THEN o painel SHALL guardar o texto no campo `csv` do documento
+   - 150 KB → em linha; 250 KB → vai para `assets` (ver 6)
+3. IF o arquivo tem mais de 10 MB THEN o painel SHALL recusar com a mensagem "Arquivo acima de 10 MB" e SHALL NOT gravar nada
+   - 10 485 760 bytes → aceito; 10 485 761 bytes → recusado
+4. IF o estudante toca "Enviar" sem agente escolhido THEN o painel SHALL manter o arquivo selecionado e mostrar "Escolha para quem enviar"
+5. IF o tipo do arquivo não é CSV, Excel ou PDF THEN o painel SHALL recusar com "Tipo não aceito: use CSV, Excel ou PDF"
+   - uma imagem PNG → recusado; `NOTAS.CSV` (maiúsculas) → aceito
+6. WHEN o CSV tem mais de 200 KB THEN o painel SHALL enviá-lo a `assets` e gravar `assetId` no documento, sem o campo `csv`
+7. WHEN a rotina do Coach ou do Tutor roda THEN ela SHALL ler `anexos` com `removido` falso e `para` contendo o seu nome, do dia de hoje, de ontem e "geral", e SHALL ignorar os demais
+8. WHEN o painel abre a aba Arquivos sem nenhum anexo THEN o painel SHALL mostrar "Nenhum arquivo ainda" e o botão de escolher arquivo
+9. WHEN o estudante toca "Excluir" num anexo THEN o painel SHALL pedir "Confirmar exclusão" e SHALL marcar `removido:true` só depois do segundo toque
+   - um toque e sair → anexo continua na lista; dois toques → some da lista
+10. WHEN o painel não consegue gravar no `db` THEN ele SHALL mostrar "Sem sincronia agora" e SHALL NOT mostrar o anexo como enviado
+11. WHILE a aba Arquivos está aberta em 390 px de largura, o painel SHALL mostrar a lista sem rolagem horizontal, com os controles de 48 px de altura e as letras brancas em negrito nas superfícies verdes
+12. The painel SHALL NOT conter chamada de rede ao GitHub nem arquivo de anexo na pasta `docs/painel/`
+   - teste: busca no script por `github` e `fetch(` para hosts externos → nenhuma ocorrência fora da biblioteca de Excel
+13. The rotinas do Coach e do Tutor SHALL ter no prompt a ordem de nunca citar nome nem conteúdo de arquivo em notificação, só "há material novo"
+14. WHEN o estudante escolhe um arquivo THEN o painel SHALL mostrar o aviso "Não envie texto de questão do TEC" ao lado do botão Enviar
+
+### S2: Excel vira CSV no aparelho (P1)
+
+15. WHEN o estudante escolhe `.xlsx` ou `.xls` THEN o painel SHALL converter a primeira planilha em CSV no aparelho e SHALL tratá-la como a S1 (critérios 1 a 6), mostrando o nome original
+   - `desempenho.xlsx` com 2 abas → só a primeira vira CSV, com aviso "Só a primeira aba foi lida"
+16. IF a conversão falhar ou a biblioteca não carregar THEN o painel SHALL mostrar "Não consegui ler o Excel: exporte como CSV" e SHALL NOT gravar nada
+
+### S3: PDF (P2)
+
+17. WHEN o estudante envia um PDF de até 10 MB THEN o painel SHALL enviá-lo a `assets` e gravar `anexos/<id>` com `tipo:"pdf"` e `assetId`
+18. WHEN a rotina lê um anexo PDF THEN ela SHALL ler pelo `assetId`; IF não conseguir ler THEN ela SHALL seguir sem o PDF e SHALL NOT mencionar o arquivo na notificação
+
+### S4: Receber relatórios dos agentes (P2)
+
+19. WHEN o Coach ou o Tutor publica `entregas/<id>` THEN o painel SHALL mostrar a entrega na aba Arquivos com nome, agente, dia e o botão "Baixar", e SHALL mostrar um selo de novidade na aba até o estudante abrir a lista
+20. WHEN o estudante toca "Baixar" THEN o painel SHALL baixar o arquivo com o nome original e SHALL marcar `baixada:true`
+21. WHEN o estudante exclui uma entrega THEN valem os mesmos passos do critério 9
+
+## Out of scope
+
+| Excluded | Why |
+| --- | --- |
+| Texto extraído de PDF no aparelho | biblioteca nova pesada; PDFs são lidos pelos agentes (Q2) |
+| Google Sheets por link | rotinas não têm o conector; escolha do usuário foi CSV e Excel |
+| Contagem de anexos no `resumo` | fica para depois de ver o uso |
+| Aviso de arquivo novo por notificação com nome | proibido pelo critério 13 |
+| Gravar anexo no repositório | proibido (critério 12); consolidação segue manual |
+
+## Assumptions
+
+| Assumption | Chosen default | Rationale | Confirmed? |
+| --- | --- | --- | --- |
+| PDF entra no escopo | sim, em S3 | o pedido original cita PDF, embora a primeira pergunta tenha marcado só planilhas e relatórios | n |
+| Corte do CSV em linha | 200 KB | limite do documento `db` não verificado | n |
+| Uma só aba do Excel | primeira aba | evita escolher aba | n |
+| Regra "nada no repositório público" e "nada na tela bloqueada" | vale como regra do projeto | já existe no projeto; o usuário não marcou na pergunta | n |
+| Bloqueio de texto de questão do TEC | só aviso e ordem aos agentes | não dá para verificar o conteúdo | n |
+| Agente vê só o que é para ele | `para` filtra | resposta "ao dia e ao agente" | y |
+
+**Open questions:** Q1 gravação por sessão de rotina (blocks); Q2 leitura de asset por rotina (blocks S3); Q3 tamanho do documento `db` (blocks); Q4 biblioteca de Excel no artefato (blocks S2); as quatro linhas `n` de Assumptions, perguntadas na apresentação.
+
+## Answers
+
+- Q uso: "Planilhas de desempenho e cadernos, Receber relatórios dos agentes, Material de questões (fichas de erro)" - criteria 1, 15, 19, 20
+- Q anexo: "Ao dia e ao agente (Recomendado)" - criteria 1, 7
+- Q planilhas: "CSV e Excel, convertendo no painel (Recomendado)" - criteria 15, 16, AD (door 2)
+- Q limites: "Acima de 10 MB ou apagar sem confirmar (Recomendado)" - criteria 3, 9
+
+## Differences from the source
+
+None - the product matches the source
+
+## Sources
+
+- Pedido do usuário em 14/12/2026: "receber, postar e anexar arquivos PDF e planilhas para os agentes via front end" - binding - escopo
+- `describe_capabilities assets` (14/12/2026) - binding - tipos e limites do armazenamento
