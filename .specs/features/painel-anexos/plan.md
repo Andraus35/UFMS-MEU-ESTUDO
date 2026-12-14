@@ -181,8 +181,8 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 - Q planilhas: "CSV e Excel, convertendo no painel (Recomendado)" - criteria 15, 16, AD (door 2)
 - Q limites: "Acima de 10 MB ou apagar sem confirmar (Recomendado)" - criteria 3, 9
 - Q PDF: "Sim, PDF entra como S3 (Recomendado)" - criteria 17, 18
-- Q teste das 4 incertezas: "Sim, rodar o teste (Recomendado)" - External behavior Q1 a Q3 (sessão filha lançada em 14/12/2026; resultado a registrar)
-- Q sub-agente: "Sim, uma rodada (Recomendado)" - Break the plan (lançado em 14/12/2026)
+- Q teste das 4 incertezas: "Sim, rodar o teste (Recomendado)" - Assumptions (linhas de comportamento externo Q1 a Q3; sessão filha lançada em 14/12/2026, resultado a registrar)
+- Q sub-agente: "Sim, uma rodada (Recomendado)" - Assumptions (rodada de quebra do plano lançada em 14/12/2026; resultado a registrar)
 - Q regras: "Somente desempenho vão ao repositório dados" - criterion 12 e Assumptions (leitura minha, a confirmar)
 
 ## Differences from the source
