@@ -1,7 +1,7 @@
 # Painel anexos
 
 **Approved**: 2026-12-14 - user: "Aprovo o plano painel-anexos revisado, começar pela S1b"
-**Settled mid-build:** 2026-12-14 - decisão de construção minha (S1b): as respostas aos recados saem de uma rotina própria, "Mensagens do painel" (05:27, 14:27 e 20:27), em vez de ampliar as rotinas do Coach, do Tutor e a das 20:13; mantém a resposta na próxima rodada que o usuário escolheu e evita reenviar os três prompts longos; 2026-12-14 - aprovação anterior, só da S1: user: "Aprovo o plano painel-anexos, começar pela S1"; depois, o pedido de mudança: user: "Substitua o card revisões no rodapé pelo card mensagens. Ali deixarei recados e perguntas ao coach e ao tutor. Informarei e ou anexarei desempenho. No caso os anexos ficarão aqui e não mais separado. Assim como no chat onde e possível anexar arquivos. Ali receberei recados e dicas e instruções dos agentes"
+**Settled mid-build:** 2026-12-14 - user: "Redistribua os espaços do rodapé. De opção de desmarcar o que já marcou com flexibilidade. Elimine mensagens de LLM ou de Engenharia do projeto do front end" (rodapé em 4 colunas iguais; botões − para tirar acerto ou erro e "Desmarcar" da última tarefa; textos técnicos da tela trocados por linguagem do estudante, e comentários de código removidos do HTML); 2026-12-14 - decisão de construção minha (S1b): as respostas aos recados saem de uma rotina própria, "Mensagens do painel" (05:27, 14:27 e 20:27), em vez de ampliar as rotinas do Coach, do Tutor e a das 20:13; mantém a resposta na próxima rodada que o usuário escolheu e evita reenviar os três prompts longos; 2026-12-14 - aprovação anterior, só da S1: user: "Aprovo o plano painel-anexos, começar pela S1"; depois, o pedido de mudança: user: "Substitua o card revisões no rodapé pelo card mensagens. Ali deixarei recados e perguntas ao coach e ao tutor. Informarei e ou anexarei desempenho. No caso os anexos ficarão aqui e não mais separado. Assim como no chat onde e possível anexar arquivos. Ali receberei recados e dicas e instruções dos agentes"
 **Review:** pending
 **Fix pass:** pending
 **Break the plan:** round 1 - critical: 1 - C1 resposta sobre o repositório de dados descartada e em colisão com a política E125 (agora Q5 aberta e linha em Out of scope); high: 3 - H1 leitura e gravação pelas rotinas (critério 22, status de leitura), H2 teto de 10 MB depois da conversão e corpo fora da coleção da lista (critérios 3b e 1b, porta 1), H3 privacidade só por prompt (critérios 13 e 23)
@@ -130,7 +130,7 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
    - xlsx de 4 MB que vira CSV de 12 MB → recusado; xlsx de 6 MB → recusado sem tentar converter
 4. WHILE a conversa ativa é a do Coach (ou a do Tutor) THEN o painel SHALL gravar `para` com só esse agente
    - conversa do Tutor → `para:["tutor"]`; ao trocar de conversa antes de enviar → vale a conversa aberta no envio
-5. IF o tipo do arquivo não é CSV, Excel ou PDF THEN o painel SHALL recusar com "Tipo não aceito: use CSV, Excel ou PDF"
+5. IF o tipo do arquivo não é CSV, Excel ou PDF THEN o painel SHALL recusar com "Arquivo não aceito. Envie um CSV." (ajustado em 14/12/2026 a pedido do usuário: textos técnicos saem da tela)
    - uma imagem PNG → recusado; `NOTAS.CSV` (maiúsculas) → aceito
 6. WHEN o CSV tem mais de 150 KB THEN o painel SHALL enviá-lo a `assets` e gravar `assetId` em `corpos/<id>`, sem o campo `csv`
 7. WHEN a rotina do Coach ou do Tutor roda THEN ela SHALL ler `anexos` com `removido` falso e `para` contendo o seu nome, do dia de hoje (fuso America/Campo_Grande), de ontem e "geral", e SHALL ignorar os demais
@@ -138,7 +138,7 @@ O estudante envia uma planilha CSV, escolhe dia e agente, e a rotina a lê. Pass
 8. WHEN a conversa aberta não tem nenhuma mensagem THEN o painel SHALL mostrar "Nenhuma mensagem ainda" e o campo de recado com o clipe
 9. WHEN o estudante toca "Excluir" num anexo THEN o painel SHALL pedir "Confirmar exclusão" e SHALL marcar `removido:true` só depois do segundo toque
    - um toque e sair → anexo continua na lista; dois toques → some da lista
-10. WHEN o painel não consegue gravar no `db` THEN ele SHALL mostrar "Sem sincronia agora" e SHALL NOT mostrar o anexo como enviado
+10. WHEN o painel não consegue gravar no `db` THEN ele SHALL mostrar "Não consegui salvar. Tente de novo." e SHALL NOT mostrar o anexo como enviado
 11. WHILE a tela Mensagens está aberta em 390 px de largura, o painel SHALL mostrar as mensagens sem rolagem horizontal, com os controles de 48 px de altura e as letras brancas em negrito nas superfícies verdes
 12. The painel SHALL NOT conter chamada de rede ao GitHub nem arquivo de anexo na pasta `docs/painel/`
    - teste: busca no script por `github` e `fetch(` para hosts externos → nenhuma ocorrência fora da biblioteca de Excel
@@ -161,13 +161,13 @@ O chat com o Coach e o Tutor vira uma tela do menu e abriga o envio de arquivos 
 31. WHEN uma mensagem de um agente chega THEN o painel SHALL mostrar o balão do agente (com o nome Coach ou Tutor), um selo com a quantidade de não lidas no ícone de Mensagens e, ao abrir a conversa, SHALL marcar as mensagens como `lida:true` e tirar o selo
 32. WHEN o agente responde a uma mensagem THEN o painel SHALL trocar "Aguardando resposta" por "Respondida" naquele recado
 33. WHEN a aba Hoje abre THEN o painel SHALL mostrar o cartão "Revisões" com as revisões atrasadas, de hoje e as próximas (o conteúdo de antes da aba Revisões), e o selo de revisões atrasadas SHALL passar para o ícone de Hoje
-34. IF a coleção de mensagens não carrega THEN o painel SHALL mostrar "Sem sincronia agora" e SHALL NOT mostrar recado como enviado
+34. IF a coleção de mensagens não carrega THEN o painel SHALL mostrar "Não consegui salvar. Tente de novo." e SHALL NOT mostrar recado como enviado
 35. WHILE a tela Mensagens está aberta, o painel SHALL assinar `mensagens` e `anexos` (só metadados) uma vez e SHALL NOT recriar o campo de texto a cada mensagem nova (o texto digitado e o foco ficam)
 36. The rotinas SHALL ter no prompt a ordem de que a notificação push de resposta diz só "Você tem uma mensagem do Coach" (ou "do Tutor"), sem nenhum texto da mensagem
 37. WHEN a rotina "Mensagens do painel" roda (05:27, 14:27 e 20:27, fuso de Campo Grande) THEN ela SHALL ler os recados do estudante sem resposta e SHALL gravar a resposta, no papel do Coach ou do Tutor conforme o destino, como `mensagens/<id>` (`de` o agente, `para:"estudante"`, `texto` até 600 letras, `lida:false`), uma por recado e no máximo 5 por execução, sem ler anexos (o Coach às 05:41 e o Tutor às 14:43 leem os anexos)
 38. The respostas dos agentes SHALL NOT alterar o plano: a única escrita delas é em `mensagens` (e `lidoPor` dos anexos); mudar o plano segue só pela coleção `ajustes` e seus limites
 39. WHEN o estudante toca em "Excluir" num anexo da conversa THEN o painel SHALL seguir os passos do critério 9
-40. IF o estudante abre a tela Mensagens sem ter enviado nada THEN o painel SHALL mostrar "Nenhuma mensagem ainda" (critério 8) e o aviso "Respostas chegam na próxima rodada do Coach e do Tutor"
+40. IF o estudante abre a tela Mensagens sem ter enviado nada THEN o painel SHALL mostrar "Nenhuma mensagem ainda" (critério 8) e o aviso "O Coach e o Tutor respondem de manhã cedo, à tarde e à noite"
 
 ### S2: Excel vira CSV no aparelho (P1)
 

@@ -17,7 +17,7 @@ ok(await p.evaluate(()=>/revisões/i.test(document.querySelector("#hojeRev").inn
 await p.click('#tab-mensagens');
 ok(await p.evaluate(()=>document.querySelector('#msg-coach').getAttribute('aria-pressed')==='true'&&document.querySelector('#msg-tutor').getAttribute('aria-pressed')==='false')&&await p.isVisible('#msgText')&&await p.isVisible('#arqPick')&&await p.isVisible('#msgSend')&&await p.isVisible('.tabs'),'28: seletor Coach|Tutor (Coach aberto), campo, clipe, Enviar e menu visíveis');
 // 40
-ok(/Nenhuma mensagem ainda/.test(await p.innerText('#msgThread'))&&/Respostas chegam na próxima rodada do Coach e do Tutor/.test(await p.innerText('#msgThread')),'40: conversa vazia com aviso de próxima rodada');
+ok(/Nenhuma mensagem ainda/.test(await p.innerText('#msgThread'))&&/O Coach e o Tutor respondem de manhã cedo, à tarde e à noite/.test(await p.innerText('#msgThread')),'40: conversa vazia com aviso de próxima rodada');
 // 29
 const msg=()=>p.innerText('#arqMsg');
 await p.fill('#msgText','Travei em Raciocínio Lógico hoje.');await p.click('#msgSend');await p.waitForTimeout(300);
@@ -54,8 +54,8 @@ await p.evaluate(()=>{window.__store['mensagens/2099-01-01-000002-cccccc']={de:'
 ok(await p.evaluate(()=>document.querySelector('#msgText').value==='rascunho em andamento'&&document.activeElement.id==='msgText'),'35: texto digitado e foco ficam quando chega mensagem nova');
 // 34 erro de carga
 await p.evaluate(()=>{window.__err.mensagens&&window.__err.mensagens()});await p.waitForTimeout(100);
-ok(/Sem sincronia agora/.test(await msg()),'34: erro da coleção mostra "Sem sincronia agora"');
+ok(/Não consegui salvar\. Tente de novo\./.test(await msg()),'34: erro da coleção mostra "Não consegui salvar. Tente de novo."');
 await p.evaluate(()=>{window.__fail=true;document.querySelector('#msgText').value='não vai';});const antes=await p.evaluate(()=>Object.keys(window.__store).length);await p.click('#msgSend');await p.waitForTimeout(300);
-ok(/Sem sincronia agora/.test(await msg())&&!/não vai/.test(await p.innerText('#msgThread')),'34: falha de gravação não mostra o recado como enviado');
+ok(/Não consegui salvar\. Tente de novo\./.test(await msg())&&!/não vai/.test(await p.innerText('#msgThread')),'34: falha de gravação não mostra o recado como enviado');
 ok(!errs.length,'sem erros de página '+errs.slice(0,2));
 await p.screenshot({path:process.env.SHOT||'/tmp/msg.png'});await b.close();console.log(fails?'FALHAS '+fails:'TUDO OK');process.exit(fails?1:0)})();

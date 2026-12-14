@@ -40,7 +40,7 @@ const cut=await p.evaluate(()=>[PA.planoCorpo('a'.repeat(153600)).onde,PA.planoC
 ok(JSON.stringify(cut)==='["linha","asset","asset"]','2/6: corte em 150 KB medido em bytes UTF-8: '+JSON.stringify(cut));
 // 5 tipos
 const tipos=await p.evaluate(()=>['foto.png','NOTAS.CSV','x.xlsx','y.pdf','sem_extensao'].map(n=>PA.validarArquivo({name:n,size:10}).erro||'ok'));
-ok(tipos[0]==='Tipo não aceito: use CSV, Excel ou PDF'&&tipos[1]==='ok'&&/próximas etapas/.test(tipos[2])&&/próximas etapas/.test(tipos[3])&&tipos[4]==='Tipo não aceito: use CSV, Excel ou PDF','5: PNG recusado; NOTAS.CSV aceito; Excel e PDF adiados com aviso: '+JSON.stringify(tipos));
+ok(tipos[0]==='Arquivo não aceito. Envie um CSV.'&&tipos[1]==='ok'&&/envie o arquivo em CSV/.test(tipos[2])&&/envie o arquivo em CSV/.test(tipos[3])&&tipos[4]==='Arquivo não aceito. Envie um CSV.','5: PNG recusado; NOTAS.CSV aceito; Excel e PDF adiados com aviso: '+JSON.stringify(tipos));
 // 7 visibilidade
 const vis=await p.evaluate(()=>{const A=(o)=>Object.assign({removido:false,para:['coach'],dia:'2026-12-15'},o);const H='2026-12-15',O='2026-12-14';return[PA.visivelParaAgente(A({}),'coach',H,O),PA.visivelParaAgente(A({}),'tutor',H,O),PA.visivelParaAgente(A({dia:'geral'}),'coach',H,O),PA.visivelParaAgente(A({dia:'2026-12-14'}),'coach',H,O),PA.visivelParaAgente(A({dia:'2026-12-13'}),'coach',H,O),PA.visivelParaAgente(A({removido:true}),'coach',H,O)]});
 ok(JSON.stringify(vis)==='[true,false,true,true,false,false]','7: regra de visibilidade (hoje, ontem, geral; outro agente e removido ficam de fora): '+JSON.stringify(vis));
@@ -55,7 +55,7 @@ const af=await p.evaluate(()=>({l:document.querySelector('#msgThread').innerText
 ok(/Arquivo removido/.test(af.l)&&af.a.includes('notas.csv:true'),'9: segundo toque marca removido:true e o balão passa a "Arquivo removido"');
 // 10 falha de gravação
 await p.evaluate(()=>{window.__fail=true});await pick('falha.csv',2000,'a,b\n1,2\n');await p.click('#msgSend');await p.waitForTimeout(300);
-ok(/Sem sincronia agora/.test(await msg())&&!/falha\.csv/.test(await list()),'10: falha no banco mostra "Sem sincronia agora" e não lista como enviado');
+ok(/Não consegui salvar\. Tente de novo\./.test(await msg())&&!/falha\.csv/.test(await list()),'10: falha no banco mostra "Não consegui salvar. Tente de novo." e não lista como enviado');
 await p.evaluate(()=>{window.__fail=false});
 // 11 layout 390 px
 const lay=await p.evaluate(()=>{const d=document.documentElement;const bs=[...document.querySelectorAll('#p-mensagens button,#p-mensagens select')].filter(e=>e.offsetParent);const g=document.querySelector('#msgSend');const c=getComputedStyle(g);return{sw:d.scrollWidth,cw:d.clientWidth,min:Math.min(...bs.map(e=>e.getBoundingClientRect().height)),col:c.color,w:c.fontWeight}});
