@@ -1,6 +1,6 @@
 # Painel anexos
 
-**Approved**: pending - plano revisado em 14/12/2026 (Mensagens no lugar de Revisões e de Arquivos); a versão anterior, com aba Arquivos, foi aprovada só para a S1 e a S1 está entregue (ver Settled mid-build)
+**Approved**: 2026-12-14 - user: "Aprovo o plano painel-anexos revisado, começar pela S1b"
 **Settled mid-build:** 2026-12-14 - aprovação anterior, só da S1: user: "Aprovo o plano painel-anexos, começar pela S1"; depois, o pedido de mudança: user: "Substitua o card revisões no rodapé pelo card mensagens. Ali deixarei recados e perguntas ao coach e ao tutor. Informarei e ou anexarei desempenho. No caso os anexos ficarão aqui e não mais separado. Assim como no chat onde e possível anexar arquivos. Ali receberei recados e dicas e instruções dos agentes"
 **Review:** pending
 **Fix pass:** pending
