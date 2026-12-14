@@ -264,6 +264,11 @@ input[type=checkbox]{border-radius:50%}
 .btn-g svg,.btn-g svg *{stroke:currentColor}
 .tab[aria-selected="true"] .ico,.tab[aria-selected="true"] .ico svg{font-weight:800}
 .chk{color:var(--white)}
+.fine,.meta,.nm,.sub,.tx,.tm,.empty,.aviso,.msg,.fn,.li>span,.mini>label>span,.rk>div,.focus h2,.card h3,.bub,.timeline *,.grp p{text-align:justify!important;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.btn,.tab,.chip,.pill,.tile,.cal button,.badge,.count,.ct{text-align:center;hyphens:none}
+.mat{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:800;color:inherit;text-align:left!important;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:0}
+.mat .cv{display:inline-block;transition:transform .15s;font-size:.8em}.mat[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.ass{display:block;font-weight:600;font-size:.82em;opacity:.92;margin-top:3px}
 .qpair{display:flex;gap:6px;min-width:0}.qpair .btn{min-width:0;padding:0 8px}.qpair .btn.ic{flex:none;width:44px;min-width:44px;padding:0;font-size:22px}.qpair .btn:not(.ic){flex:1;font-size:16px;gap:4px}.qpair .btn svg.i{width:18px;height:18px}.qpair .btn:disabled{opacity:.45}
 .arq .row2{display:flex;gap:10px;flex-wrap:wrap}.arq .fn{font-weight:700;overflow-wrap:anywhere;margin-top:8px}
 .arq .aviso{font-size:14px;font-weight:700;color:var(--muted);margin-top:10px}.arq .msg{min-height:22px;font-weight:800;margin-top:10px;overflow-wrap:anywhere}
@@ -405,6 +410,14 @@ function isRev(a){return /^(Revisão \d|Passada final)/.test(a.x);}
 function counts(d){const st=state[d.d];const t=tasksOf(d);return{n:t.filter(x=>st&&st.done&&st.done[x.id]).length,total:t.length};}
 function subjectOf(x){if(/Raciocínio Lógico/.test(x))return"Raciocínio Lógico";if(/Inglês/.test(x))return"Inglês";if(/Português/.test(x))return"Português";
  if(/Lei 8\.112|Lei 9\.784|Constituição|Estatuto|Código de Conduta/.test(x))return"Legislação";if(/Resolução|Instrução|Diretrizes|Administração|Atendimento|Materiais|Manual/.test(x))return"Específicos";return null;}
+const assOpen=new Set();
+function partes(nome){let pre="",n=String(nome);const mp=/^(Prática · |Bloco novo: )/.exec(n);if(mp){pre=mp[1];n=n.slice(pre.length);}
+ const m=subjectOf(n);if(!m)return{curto:nome,ass:""};let ass=n;const mm=/^(Raciocínio Lógico|Inglês|Português)\s*[:·]\s*(.*)$/.exec(n);if(mm)ass=mm[2];
+ if(/^\d+ questões?$/.test(ass)||!ass)return{curto:nome,ass:""};return{curto:pre+m,ass};}
+function nomeEl(nome){const pt=partes(nome);if(!pt.ass)return document.createTextNode(nome);
+ const ass=h("span",{class:"ass"},pt.ass);const open=assOpen.has(nome);ass.hidden=!open;
+ const btn=h("button",{type:"button",class:"mat","aria-expanded":open?"true":"false","aria-label":"Mostrar ou ocultar o assunto de "+pt.curto,onclick:()=>{const o=ass.hidden;ass.hidden=!o;btn.setAttribute("aria-expanded",o?"true":"false");if(o)assOpen.add(nome);else assOpen.delete(nome);}},pt.curto,h("span",{class:"cv","aria-hidden":"true"},"▾"));
+ return h("span",{},btn,ass);}
 function hasQ(x){return x.a.q>0&&!/^Fichas/.test(x.a.x);}
 function hasT(x){return x.a.min>=10;}
 function sumReal(st){return st?Object.values(st.real).reduce((s,v)=>s+v,0):0;}
@@ -519,7 +532,7 @@ function runningTask(){if(!timer||dayIdx[timer.iso]===undefined)return null;cons
 let lastDone=null;
 function nomeTarefa(iso,id){const d=DAYS[dayIdx[iso]];const t=d?tasksOf(d).find(x=>x.id===id):null;return t?t.a.x:"";}
 function dropQ(iso,id,kind){const st=ds(iso);const cur=st.q[id];if(!cur)return;let f=cur.f,a=cur.a;if(kind==="a"){if(a<=0)return;a--;f--;}else{if(f-a<=0)return;f--;}if(f>0||a>0)st.q[id]={f,a};else delete st.q[id];lastQ=null;persist(iso);render();}
-function unmarkBtn(){if(!lastDone)return null;const st=state[lastDone.iso];if(!st||!st.done[lastDone.id])return null;const nm=nomeTarefa(lastDone.iso,lastDone.id);return h("button",{class:"btn btn-o sm",id:"fUnmark",type:"button",style:"margin-top:10px",onclick:()=>{const l=lastDone;lastDone=null;toggleDone(l.iso,l.id,false);}},ic("undo"),"Desmarcar: "+nm.slice(0,38));}
+function unmarkBtn(){if(!lastDone)return null;const st=state[lastDone.iso];if(!st||!st.done[lastDone.id])return null;const nm=partes(nomeTarefa(lastDone.iso,lastDone.id)).curto;return h("button",{class:"btn btn-o sm",id:"fUnmark",type:"button",style:"margin-top:10px",onclick:()=>{const l=lastDone;lastDone=null;toggleDone(l.iso,l.id,false);}},ic("undo"),"Desmarcar: "+nm.slice(0,38));}
 function toggleDone(iso,id,on){const st=ds(iso);if(on)lastDone={iso,id};else if(lastDone&&lastDone.iso===iso&&lastDone.id===id)lastDone=null;if(on)st.done[id]=true;else delete st.done[id];if(on&&timer&&timer.iso===iso&&timer.id===id)stopTimer();persist(iso);render();}
 function bumpQ(iso,id,kind){const st=ds(iso);const cur=st.q[id]||{f:0,a:0};const f=clamp(cur.f+1,0,200),a=clamp(cur.a+(kind==="a"?1:0),0,f);st.q[id]={f,a};lastQ={iso,id,kind};persist(iso);render();}
 function undoQ(){if(!lastQ)return;const {iso,id,kind}=lastQ;const st=ds(iso);const cur=st.q[id];if(!cur)return;const f=Math.max(0,cur.f-1),a=Math.min(kind==="a"?Math.max(0,cur.a-1):cur.a,f);if(f||a)st.q[id]={f,a};else delete st.q[id];lastQ=null;persist(iso);render();}
@@ -545,7 +558,7 @@ function renderFocus(today){const box=$("focus");box.innerHTML="";const iso=sele
  const sf=ds(fi);const running=!!run;const q=sf.q[x.id]||{f:0,a:0};
  const card=h("div",{class:"focus"},
   h("div",{class:"lab"},h("span",{},running?"Em execução":"Próxima"),h("span",{class:"pill g"},(x.w==="am"?"Manhã":"Tarde")+(fi!==iso?" · "+fmt(fi):""))),
-  h("h2",{},x.a.x),
+  h("h2",{},nomeEl(x.a.x)),
   h("div",{class:"meta"},x.a.t+(x.a.min?" · "+x.a.min+" min":"")));
  if(running)card.append(h("div",{class:"clock","data-tm":"clk"},mmss(Date.now()-timer.start)));
  const acts=h("div",{class:"acts"+(hasT(x)?" two":"")});
@@ -598,7 +611,7 @@ function renderAgenda(today){const box=$("agenda");box.innerHTML="";const iso=se
   const ol=h("ol",{class:"tl"});
   list.forEach(x=>{const run=timer&&timer.iso===iso&&timer.id===x.id;const done=!!st.done[x.id];
    const li=h("li",{class:"it"+(done?" done":"")+(run?" run":"")});
-   const body=h("div",{},h("div",{class:"tm"},x.a.t+(x.a.min?" · "+x.a.min+" min":""),run?h("span",{class:"pill g","data-tm":"tag"},"Em execução"):null,done?h("span",{class:"pill"},"Concluída"):null),h("div",{class:"nm"},x.a.x));
+   const body=h("div",{},h("div",{class:"tm"},x.a.t+(x.a.min?" · "+x.a.min+" min":""),run?h("span",{class:"pill g","data-tm":"tag"},"Em execução"):null,done?h("span",{class:"pill"},"Concluída"):null),h("div",{class:"nm"},nomeEl(x.a.x)));
    if(hasQ(x)||hasT(x)){const key=iso+x.id;const dt=h("details",{});if(openSet.has(key))dt.open=true;dt.addEventListener("toggle",()=>{if(dt.open)openSet.add(key);else openSet.delete(key);});dt.append(h("summary",{},"Detalhes"));
     const det=h("div",{class:"det"});
     if(hasT(x)){det.append(h("div",{class:"r"},run?h("button",{class:"btn btn-n sm",id:"t-"+x.id,type:"button","data-tm":"btn",onclick:()=>{stopTimer();render();}},"Parar · "+mmss(Date.now()-timer.start)):h("button",{class:"btn btn-g sm",id:"t-"+x.id,type:"button",onclick:()=>{startTimer(iso,x.id);render();}},"Iniciar"),

@@ -25,3 +25,4 @@ Arquivo único `PAINEL_ESTUDO_v11.html`: painel pessoal de acompanhamento do pla
 
 **Aba Arquivos (S1 do plano `.specs/features/painel-anexos`, 14/12/2026).** O estudante escolhe um CSV (até 10 MB), o dia (ou "geral") e o agente (Coach, Tutor ou os dois). Os dados do anexo vão para `anexos/<id>` e o conteúdo para `corpos/<id>` (CSV até 150 KB em linha; maior vai para o armazenamento de arquivos do artefato). A lista mostra "Aguardando leitura" até a rotina marcar `lidoPor`. Excluir pede segundo toque. Nada vai ao GitHub. Excel e PDF chegam nas próximas fatias. Testes: `node tests/painel/anexos_s1.js` (exige `playwright`).
 
+**Matéria em destaque (14/12/2026).** Nas tarefas (cartão de foco e agenda) aparece só a matéria; o assunto fica oculto e abre ao tocar na matéria (seta). O texto das telas é justificado. Testes: `node tests/painel/assuntos.js`.
