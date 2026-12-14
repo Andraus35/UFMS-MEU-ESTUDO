@@ -1,6 +1,6 @@
 # Painel anexos
 
-**Approved**: pending
+**Approved**: 2026-12-14 - user: "Aprovo o plano painel-anexos, começar pela S1"
 **Settled mid-build:** none
 **Review:** pending
 **Fix pass:** pending

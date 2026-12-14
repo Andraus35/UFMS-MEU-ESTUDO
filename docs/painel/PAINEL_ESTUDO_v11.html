@@ -65,7 +65,7 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stro
 /* navegação: rodapé no celular, menu lateral em telas largas */
 .side{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--white);border-top:1px solid var(--line);padding:6px 8px calc(8px + env(safe-area-inset-bottom))}
 .side .brand{display:none}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .tab{display:grid;justify-items:center;align-content:center;gap:3px;border:0;background:none;border-radius:16px;min-height:58px;padding:4px 0;font-size:12px;font-weight:800;color:var(--muted)}
 .tab .ico{display:grid;place-items:center;padding:4px 20px;border-radius:99px}
 .tab[aria-selected="true"]{color:var(--navy)}
@@ -283,6 +283,12 @@ input[type=checkbox]{border-radius:50%}
 .btn-g svg,.btn-g svg *{stroke:currentColor}
 .tab[aria-selected="true"] .ico,.tab[aria-selected="true"] .ico svg{font-weight:800}
 .chk{color:var(--white)}
+/* Arquivos (anexos para o Coach e o Tutor) */
+.arq .row2{display:flex;gap:10px;flex-wrap:wrap}.arq .fn{font-weight:700;overflow-wrap:anywhere;margin-top:8px}
+.arq .aviso{font-size:14px;font-weight:700;color:var(--muted);margin-top:10px}.arq .msg{min-height:22px;font-weight:800;margin-top:10px;overflow-wrap:anywhere}
+.arq .it2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.arq .it2:first-of-type{border-top:0}
+@media (max-width:899px){.tab{font-size:11px;white-space:nowrap}.tab .ico{padding:4px 14px}}
+.arq .it2 .nm{font-weight:800;overflow-wrap:anywhere}.arq .it2 .sub{font-size:14px;font-weight:700;color:var(--muted)}
 .logo-ph{font-weight:800;font-size:13px;letter-spacing:.04em;color:var(--navy)}
 </style>
 </head>
@@ -296,6 +302,7 @@ input[type=checkbox]{border-radius:50%}
       <button type="button" class="tab" role="tab" id="tab-revisoes" data-tab="revisoes" aria-controls="p-revisoes" aria-selected="false" tabindex="-1"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/></svg></span>Revisões<span class="badge" id="rvBadge" hidden>0</span></button>
       <button type="button" class="tab" role="tab" id="tab-desempenho" data-tab="desempenho" aria-controls="p-desempenho" aria-selected="false" tabindex="-1"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Desempenho</button>
       <button type="button" class="tab" role="tab" id="tab-plano" data-tab="plano" aria-controls="p-plano" aria-selected="false" tabindex="-1"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>Plano</button>
+      <button type="button" class="tab" role="tab" id="tab-arquivos" data-tab="arquivos" aria-controls="p-arquivos" aria-selected="false" tabindex="-1"><span class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-8.5 8.5a5 5 0 0 1-7-7L13 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L14 7"/></svg></span>Arquivos</button>
     </nav>
   </aside>
   <div class="col">
@@ -357,6 +364,19 @@ input[type=checkbox]{border-radius:50%}
           </details>
           </details>
           <p class="fine">Painel pessoal, sem vínculo oficial com a UFMS.</p>
+        </section>
+        <section id="p-arquivos" class="arq" role="tabpanel" aria-labelledby="tab-arquivos" tabindex="0" hidden>
+          <div class="card"><h2 class="ct">Enviar arquivo</h2>
+            <input type="file" id="arqFile" accept=".csv,text/csv" hidden>
+            <button type="button" class="btn btn-n block" id="arqPick">Escolher arquivo</button>
+            <div class="fn" id="arqName" aria-live="polite"></div>
+            <label class="lbl" for="arqDia">Dia</label><select id="arqDia" aria-label="Dia do arquivo"></select>
+            <span class="lbl">Para quem</span><div class="chips" id="arqPara"></div>
+            <div class="aviso">Não envie texto de questão do TEC.</div>
+            <button type="button" class="btn btn-g lg block" id="arqSend" style="margin-top:14px">Enviar</button>
+            <div class="msg" id="arqMsg" role="status" aria-live="polite"></div>
+          </div>
+          <div class="card"><h2 class="ct">Arquivos enviados</h2><div id="arqList"></div></div>
         </section>
       </div>
       <aside class="rail" aria-label="Indicadores"><div id="railSum"></div><div id="railPrior"></div><div id="railAttn"></div></aside>
@@ -454,12 +474,44 @@ function adjText(a){const dt=fmt(a.dia),m=String(a.materia||"").slice(0,40),who=
 function buildAdjCard(c){if(!c)return;c.innerHTML="";const l=APPLIED.slice(-3);if(!l.length)return;const card=h("div",{class:"card"},h("h2",{class:"ct"},"Plano ajustado"));
  l.forEach(a=>card.append(h("div",{class:"li"},h("span",{},adjText(a)),h("button",{class:"btn btn-n sm",type:"button","aria-label":"Desfazer ajuste",onclick:async()=>{try{await db.doc("ajustes/"+a.id).set(Object.assign({},a.raw,{desfeito:true,desfeitoEm:new Date().toISOString()}));}catch(e){toast("Sem sincronia agora");}}},"Desfazer"))));
  c.append(card);}
+/* ---------- arquivos para o Coach e o Tutor (S1: CSV) ---------- */
+const MAXB=10*1024*1024,INLINE=150*1024;let ANX=[],ARQ={para:[],conf:null,busy:false};
+function utf8(t){return new TextEncoder().encode(t).length;}
+function validarArquivo(f){const n=String((f&&f.name)||"");if(!n)return{ok:false,erro:"Escolha um arquivo"};const ext=(n.split(".").pop()||"").toLowerCase();
+ if(ext==="csv"){if(f.size>MAXB)return{ok:false,erro:"Arquivo acima de 10 MB"};return{ok:true,tipo:"csv"};}
+ if(ext==="xlsx"||ext==="xls"||ext==="pdf")return{ok:false,erro:"Excel e PDF chegam nas próximas etapas: por ora envie CSV"};
+ return{ok:false,erro:"Tipo não aceito: use CSV, Excel ou PDF"};}
+function idAnexo(d){d=d||new Date();const p=n=>String(n).padStart(2,"0"),r=(Math.random().toString(36).slice(2)+"000000").slice(0,6);return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+"-"+r;}
+function planoCorpo(t){const b=utf8(t);return{onde:b<=INLINE?"linha":"asset",bytes:b};}
+function visivelParaAgente(a,ag,hoje,ontem){return!a.removido&&(a.para||[]).includes(ag)&&(a.dia==="geral"||a.dia===hoje||a.dia===ontem);}
+function estadoAnexo(a){const l=a.lidoPor||[];return l.length?"Lido pelo "+l.map(x=>x==="coach"?"Coach":"Tutor").join(" e "):"Aguardando leitura";}
+window.PA={validarArquivo,idAnexo,planoCorpo,visivelParaAgente,estadoAnexo};
+function arqMsg(t){const e=$("arqMsg");if(e)e.textContent=t||"";}
+function arqSetup(){const sel=$("arqDia");if(!sel||sel.options.length)return;sel.append(h("option",{value:"geral"},"Geral"));DAYS.forEach(d=>sel.append(h("option",{value:d.d},fmt(d.d)+" · "+d.dow)));
+ const ch=$("arqPara");[["coach","Coach"],["tutor","Tutor"]].forEach(([k,n])=>ch.append(h("button",{class:"chip",type:"button",id:"arq-"+k,"aria-pressed":"false",onclick:e=>{const j=ARQ.para.indexOf(k);if(j>=0)ARQ.para.splice(j,1);else ARQ.para.push(k);e.currentTarget.setAttribute("aria-pressed",j>=0?"false":"true");}},n)));
+ $("arqPick").onclick=()=>$("arqFile").click();$("arqFile").onchange=()=>{const f=$("arqFile").files[0];$("arqName").textContent=f?f.name:"";arqMsg("");};$("arqSend").onclick=enviarAnexo;}
+async function enviarAnexo(){if(ARQ.busy)return;const f=$("arqFile").files[0],v=validarArquivo(f);if(!v.ok){arqMsg(v.erro);return;}
+ if(!ARQ.para.length){arqMsg("Escolha para quem enviar");return;}if(!db){arqMsg("Sem sincronia agora");return;}
+ ARQ.busy=true;const id=idAnexo();let ok=false;try{const t=await f.text(),pl=planoCorpo(t),corpo={};
+  if(pl.onde==="linha")corpo.csv=t;else{const as=await claude.use("assets");if(!as){arqMsg("Envio de arquivo grande indisponível aqui");ARQ.busy=false;return;}const r=await as.upload(new Blob([t],{type:"text/csv"}));corpo.assetId=r.id;}
+  await db.doc("corpos/"+id).set(corpo);
+  try{await db.doc("anexos/"+id).set({nome:f.name.slice(0,120),tipo:"csv",dia:$("arqDia").value,para:ARQ.para.slice(),bytes:f.size,criadoEm:new Date().toISOString(),lidoPor:[],removido:false});ok=true;}catch(e){try{await db.doc("corpos/"+id).delete();}catch(x){}throw e;}
+ }catch(e){arqMsg("Sem sincronia agora");}
+ ARQ.busy=false;if(ok){arqMsg("Enviado");$("arqFile").value="";$("arqName").textContent="";}}
+async function excluirAnexo(a){if(ARQ.conf!==a.id){ARQ.conf=a.id;clearTimeout(excluirAnexo.t);excluirAnexo.t=setTimeout(()=>{ARQ.conf=null;renderArq();},6000);renderArq();return;}
+ ARQ.conf=null;try{await db.doc("anexos/"+a.id).set(Object.assign({},a.raw,{removido:true,removidoEm:new Date().toISOString()}));try{await db.doc("corpos/"+a.id).delete();}catch(e){}}catch(e){arqMsg("Sem sincronia agora");}renderArq();}
+function renderArq(){arqSetup();const box=$("arqList");if(!box)return;box.innerHTML="";const l=ANX.filter(a=>!a.removido).sort((x,y)=>String(y.criadoEm).localeCompare(String(x.criadoEm)));
+ if(!l.length){box.append(h("p",{class:"fine",style:"text-align:left"},"Nenhum arquivo ainda"));return;}
+ l.forEach(a=>{const ag=(a.para||[]).map(x=>x==="coach"?"Coach":"Tutor").join(" e "),dia=a.dia==="geral"?"Geral":fmt(a.dia);
+  box.append(h("div",{class:"it2"},h("div",{},h("div",{class:"nm"},a.nome),h("div",{class:"sub"},dia+" · "+ag+" · "+estadoAnexo(a))),
+   h("button",{class:"btn btn-n sm",type:"button","aria-label":"Excluir "+a.nome,onclick:()=>excluirAnexo(a)},ARQ.conf===a.id?"Confirmar exclusão":"Excluir")));});}
 let rsT=null;function saveResumo(){clearTimeout(rsT);rsT=setTimeout(async()=>{if(!db)return;try{await db.doc("resumo/atual").set(buildResumo());}catch(e){}},1500);}
 async function flush(){clearTimeout(dbT);if(!db||!pend.size)return;const list=[...pend];
  for(const iso of list){try{const v=state[iso];if(!v){pend.delete(iso);continue;}await db.doc("dias/"+iso).set({done:v.done,real:v.real,ex:v.ex,mood:v.mood,erros:v.erros,q:v.q,updatedAt:new Date().toISOString()});pend.delete(iso);}catch(e){toast("Sem sincronia agora");return;}}saveResumo();}
 async function saveCfg(){saveLocal();if(!db)return;try{await db.doc("config/painel").set({tema:cfg.tema||"auto",updatedAt:new Date().toISOString()});}catch(e){}}
 async function initDb(){try{if(!window.claude||!claude.use)return;const d=await claude.use("db");if(!d)return;db=d;
   db.collection("dias").onSnapshot(snap=>{snap.docs.forEach(s=>{const v=s.data();const iso=s.id;if(v&&dayIdx[iso]!==undefined&&!pend.has(iso))state[iso]=norm({done:v.done,real:v.real,ex:v.ex,mood:v.mood,erros:v.erros,q:v.q});});saveLocal();render();});
+  db.collection("anexos").onSnapshot(snap=>{ANX=snap.docs.map(q=>{const v=q.data()||{};return Object.assign({},v,{id:q.id,raw:v});});if(tab==="arquivos")renderArq();});
   db.collection("ajustes").onSnapshot(snap=>{ADJ=snap.docs.map(q=>{const v=q.data()||{};return Object.assign({},v,{id:q.id,raw:v});});rebuildAdj();render();saveResumo();});
   if(pend.size)flush();else saveResumo();}catch(e){}}
 
@@ -625,7 +677,7 @@ function setupBackup(){$("bkCopy").addEventListener("click",async()=>{const t=ba
   armed=false;$("bkRest").textContent="Restaurar";let n=0;Object.keys(p.state).forEach(k=>{if(dayIdx[k]!==undefined){state[k]=norm(p.state[k]);pend.add(k);n++;}});saveLocal();flush();render();$("bkMsg").textContent=n+" dias restaurados.";toast("Restaurado");});}
 
 /* ---------- navegação e renderização ---------- */
-const TABS=["hoje","revisoes","desempenho","plano"];
+const TABS=["hoje","revisoes","desempenho","plano","arquivos"];
 function syncTabs(){TABS.forEach(n=>{$("p-"+n).hidden=n!==tab;const b=$("tab-"+n);b.setAttribute("aria-selected",n===tab?"true":"false");b.tabIndex=n===tab?0:-1;});}
 function setTab(t,focus){if(!TABS.includes(t))t="hoje";tab=t;syncTabs();if(focus)$("tab-"+t).focus();try{history.replaceState(null,"","#"+t);}catch(e){}render();window.scrollTo({top:0});}
 function renderBand(today){const first=DAYS[0].d,last=DAYS[DAYS.length-1].d,left=diffDays(today,EXAM);
@@ -639,7 +691,7 @@ function render(){const today=todayIso(),first=DAYS[0].d,last=DAYS[DAYS.length-1
  if(!selected)selected=(today<first)?first:(dayIdx[today]!==undefined?today:last);
  const act=document.activeElement&&document.activeElement.id?document.activeElement.id:null;
  renderBand(today);
- if(tab==="hoje")renderHoje(today);else if(tab==="revisoes")renderRev(today);else if(tab==="desempenho")renderPerf(today);else renderPlan(today);
+ if(tab==="hoje")renderHoje(today);else if(tab==="revisoes")renderRev(today);else if(tab==="desempenho")renderPerf(today);else if(tab==="arquivos")renderArq();else renderPlan(today);
  buildSummary($("railSum"),today);buildPrior($("railPrior"),today);buildAttn($("railAttn"));
  if(act&&$(act)&&document.activeElement!==$(act)&&!/^(note|errIn|mins)$/.test(act))try{$(act).focus({preventScroll:true});}catch(e){}
  tick();}
